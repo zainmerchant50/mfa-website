@@ -489,6 +489,10 @@ def _pricing_lines():
               "quoted up front; tips reporting and the tips deduction; quarterly estimates; bookkeeping from $300/month.",
               "- Rideshare and delivery drivers (https://mfa-advisory.com/rideshare-driver-taxes/): Schedule C + SE tax returns for Uber, Lyft, DoorDash, Instacart and Amazon Flex drivers "
               "quoted up front; 2026 mileage deduction (72.5¢ Jan–Jun, 76¢ Jul–Dec) or actual car costs; app 1099-K/1099-NEC matched; tips deduction; quarterly estimates; bookkeeping from $300/month.",
+              "- Travel nurses and travel healthcare workers (https://mfa-advisory.com/travel-nurse-taxes/): tax returns quoted up front; tax home and one-year rule checks, "
+              "stipends reviewed, multi-state returns; 1099 traveler bookkeeping from $300/month.",
+              "- Owner-operator truck drivers (https://mfa-advisory.com/truck-driver-taxes/): Schedule C tax returns quoted up front; $80/day transportation per diem (Oct 1, 2026) at 80% for DOT hours of service; "
+              "Form 2290 for trucks 55,000 lbs+; truck depreciation; quarterly estimates; bookkeeping from $300/month.",
               "- Content creators and streamers (https://mfa-advisory.com/content-creator-taxes/): Schedule C + SE tax returns for streamers, YouTubers, TikTok creators, influencers and podcasters "
               "quoted up front; hobby vs business, platform 1099-K payouts, gifted products, gear by business use; quarterly estimates; bookkeeping from $300/month.",
               "- Tax preparation, tax planning, financial reporting, fractional CFO, audit support and technical accounting: quoted up front before any work starts."]
@@ -535,6 +539,8 @@ def build_llms(posts):
         f"- [Rental property taxes for landlords and short-term rental hosts]({BASE}/rental-property-taxes/): Schedule E tax returns (quoted up front), rental bookkeeping from $300/month, depreciation over 27.5 years, repairs vs improvements, the 14-day rule, passive loss allowance",
         f"- [Rideshare and delivery driver taxes for Uber, Lyft and DoorDash drivers]({BASE}/rideshare-driver-taxes/): Schedule C tax returns (quoted up front), 2026 standard mileage rate 72.5¢ (Jan–Jun) and 76¢ (Jul–Dec), tolls and parking on top, self-employment tax 15.3%, app 1099s, no tax on tips (2025–2028), quarterly estimates, bookkeeping from $300/month",
         f"- [Booth renter taxes for stylists, barbers, nail and lash techs]({BASE}/booth-renters/): Schedule C tax returns (quoted up front), booth rent deduction, self-employment tax 15.3%, cash and app tips, no tax on tips (2025–2028), quarterly estimates, bookkeeping from $300/month",
+        f"- [Travel nurse taxes]({BASE}/travel-nurse-taxes/): tax returns (quoted up front), tax home, untaxed stipends under an accountable plan, the one-year rule, itinerant workers, multi-state returns, W-2 employees cannot deduct unreimbursed travel, 1099 bookkeeping from $300/month",
+        f"- [Owner-operator truck driver taxes]({BASE}/truck-driver-taxes/): Schedule C tax returns (quoted up front), transportation-industry per diem $80/day CONUS and $86 OCONUS from Oct 1, 2026, 80% meal deduction under DOT hours of service, Form 2290 for 55,000 lbs+ (due Aug 31 for July first use, e-file for 25+ vehicles), Section 179 and bonus depreciation, self-employment tax 15.3%, quarterly estimates, bookkeeping from $300/month",
         f"- [Content creator taxes for streamers, YouTubers and influencers]({BASE}/content-creator-taxes/): Schedule C tax returns (quoted up front), hobby vs business, gear and software deductions by business use, gifted products as income, 1099-K over $20,000 and 200 transactions, self-employment tax 15.3%, quarterly estimates, bookkeeping from $300/month",
         f"- [Machine-readable catalog]({BASE}/catalog.json): all services, prices, tools and products as schema.org JSON",
         "",
@@ -658,7 +664,9 @@ def audience_services():
     import build_booth
     import build_rideshare
     import build_creators
-    return [build_intl.service_node(), build_artists.service_node(), build_rental.service_node(), build_booth.service_node(), build_creators.service_node(), build_rideshare.service_node()]
+    import build_niche_extra as nx
+    return [build_intl.service_node(), build_artists.service_node(), build_rental.service_node(), build_booth.service_node(), build_creators.service_node(), build_rideshare.service_node(),
+            nx.service_node(nx.NURSE), nx.service_node(nx.TRUCK)]
 
 
 def build_catalog(posts):
@@ -740,6 +748,8 @@ PAGE_KEYWORDS = {
                                 "rental property depreciation"],
     "/booth-renters/": ["booth renter taxes", "salon booth rental", "barber taxes", "nail tech taxes", "no tax on tips"],
     "/rideshare-driver-taxes/": ["rideshare driver taxes", "uber driver taxes", "doordash taxes", "mileage deduction", "delivery driver taxes"],
+    "/travel-nurse-taxes/": ["travel nurse taxes", "travel nurse tax home", "travel nurse stipends", "one-year rule", "multi-state tax return"],
+    "/truck-driver-taxes/": ["owner operator taxes", "truck driver taxes", "trucker per diem", "form 2290", "truck depreciation"],
     "/content-creator-taxes/": ["content creator taxes", "streamer taxes", "YouTuber taxes", "influencer taxes", "hobby or business"],
     "/tools/2027-tax-calendar/": ["2027 tax calendar", "2027 tax deadlines", "tax due dates 2027", "estimated tax due dates 2027", "NJ NY tax deadlines 2027"],
     "/answers/": ["tax answers", "booth renter tax questions", "Airbnb host tax questions", "landlord tax questions"],
@@ -806,6 +816,8 @@ PAGE_GUIDES = {
     "/artists/": ["small-business-tax-write-offs-2026", "schedule-c-guide-single-member-llc", "1099-income-filing-threshold"],
     "/booth-renters/": ["small-business-tax-write-offs-2026", "schedule-c-guide-single-member-llc", "1099-income-filing-threshold"],
     "/rideshare-driver-taxes/": ["schedule-c-guide-single-member-llc", "1099-income-filing-threshold", "small-business-tax-write-offs-2026"],
+    "/travel-nurse-taxes/": ["travel-nurse-taxes-tax-home-stipends-2026", "1099-income-filing-threshold", "how-long-to-keep-business-records"],
+    "/truck-driver-taxes/": ["section-179-bonus-depreciation-2026", "schedule-c-guide-single-member-llc", "small-business-tax-write-offs-2026"],
     "/content-creator-taxes/": ["small-business-tax-write-offs-2026", "1099-income-filing-threshold", "internet-deduction-business-use"],
     "/rental-property-taxes/": ["rental-property-repairs-vs-improvements-2026", "section-179-bonus-depreciation-2026", "how-long-to-keep-business-records"],
     "/princeton-nj/": ["nj-property-tax-relief-anchor-stay-nj-2026", "nj-sales-tax-st50-filing-guide", "salt-cap-2026-nj-ny-pte-tax", "2027-tax-calendar"],

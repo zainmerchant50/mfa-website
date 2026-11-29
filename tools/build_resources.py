@@ -496,6 +496,8 @@ if __name__ == "__main__":
     urls.append(build_rideshare.build())
     import build_creators  # noqa: E402  (/content-creator-taxes/, streamers/YouTubers/influencers; Zain 2026-11-18)
     urls.append(build_creators.build())
+    import build_niche_extra  # noqa: E402  (/travel-nurse-taxes/, /truck-driver-taxes/; Zain 2026-11-29)
+    urls.extend(build_niche_extra.build_all())
     import build_referrals  # noqa: E402  (/referrals/, client referral program, noindex + NOT in sitemap; Zain 2026-11-19)
     build_referrals.build()
     import build_answers  # noqa: E402  (/answers/ Q&A library for Copilot/AI search; Zain 2026-11-17 "add the website features")
