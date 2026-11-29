@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Merchant Financial Advisory//MFA Insights//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:owner-operator-truck-driver-taxes-per-diem-form-2290-2026-0@mfa-advis
+ ory.com
+DTSTAMP:20261129T124831Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:Owner-operators: 4th 2026 estimated tax payment due
+DESCRIPTION:Covers Sept. 1–Dec. 31\, 2026 income. You can skip it if yo
+ u file your 2026 return by Feb. 1\, 2027 and pay the entire balance.\n\nD
+ etails: https://mfa-advisory.com/blog/owner-operator-truck-driver-taxes-p
+ er-diem-form-2290-2026/\nGeneral information\, not tax advice. Merchant F
+ inancial Advisory\, mfa-advisory.com
+URL:https://mfa-advisory.com/blog/owner-operator-truck-driver-taxes-per-d
+ iem-form-2290-2026/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Owner-operators: 4th 2026 estimated tax payment due
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

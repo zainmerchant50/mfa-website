@@ -1,0 +1,54 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Merchant Financial Advisory//MFA Insights//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Owner-Operator Truck Driver Taxes: Per Diem\, Form 2290 and 
+ Deductions
+X-WR-TIMEZONE:America/New_York
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:owner-operator-truck-driver-taxes-per-diem-form-2290-2026-0@mfa-advis
+ ory.com
+DTSTAMP:20261129T124831Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:Owner-operators: 4th 2026 estimated tax payment due
+DESCRIPTION:Covers Sept. 1–Dec. 31\, 2026 income. You can skip it if yo
+ u file your 2026 return by Feb. 1\, 2027 and pay the entire balance.\n\nD
+ etails: https://mfa-advisory.com/blog/owner-operator-truck-driver-taxes-p
+ er-diem-form-2290-2026/\nGeneral information\, not tax advice. Merchant F
+ inancial Advisory\, mfa-advisory.com
+URL:https://mfa-advisory.com/blog/owner-operator-truck-driver-taxes-per-d
+ iem-form-2290-2026/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Owner-operators: 4th 2026 estimated tax payment due
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:owner-operator-truck-driver-taxes-per-diem-form-2290-2026-1@mfa-advis
+ ory.com
+DTSTAMP:20261129T124831Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Owner-operators: file 2026 return by today to skip the Jan. 15 es
+ timate
+DESCRIPTION:Only if you pay the entire balance due with the return (2026 
+ Form 1040-ES).\n\nDetails: https://mfa-advisory.com/blog/owner-operator-t
+ ruck-driver-taxes-per-diem-form-2290-2026/\nGeneral information\, not tax
+  advice. Merchant Financial Advisory\, mfa-advisory.com
+URL:https://mfa-advisory.com/blog/owner-operator-truck-driver-taxes-per-d
+ iem-form-2290-2026/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Owner-operators: file 2026 return by today to skip the Jan. 1
+ 5 estimate
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+END:VCALENDAR
