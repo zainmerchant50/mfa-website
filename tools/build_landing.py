@@ -24,8 +24,11 @@ LOCATIONS = {
                       area=["Princeton", "West Windsor", "Plainsboro", "Lawrenceville", "Montgomery", "Hopewell", "Kingston"]),
     # NYC (Zain, 2026-10-20: Google Ads now also targets New York City's five boroughs)
     "new-york": dict(slug="new-york-ny", city="New York", region="the five boroughs", st="NY", state="New York",
-                     eyebrow="New York City · All five boroughs",
+                     eyebrow="New York City · All five boroughs", who="Small businesses across the five boroughs",
                      area=["Manhattan", "Brooklyn", "Queens", "The Bronx", "Staten Island"]),
+    # North NJ (Zain, 2026-11-30: Google Ads for Bergen County; Jersey City and Union City use /union-city-nj/)
+    "bergen": dict(slug="bergen-county-nj", city="Bergen County", region="North Jersey",
+                   area=["Hackensack", "Fort Lee", "Paramus", "Teaneck", "Englewood", "Ridgewood", "Fair Lawn"]),
 }
 # NJ pages default to st="NJ", state="New Jersey", eyebrow="<city> · <region>, NJ".
 BOOK_URL = "https://calendar.google.com/calendar/appointments/schedules/AcZssZ2z1XCM1FcZDRE6VnHyWPfqXcgkL1-kxgrTJaKaM-0VCun9u0cVIziW87B0XAQGVXE51SZ0LOo9"
@@ -42,6 +45,10 @@ FORM_ENDPOINT = "https://formsubmit.co/ajax/" + EMAIL
 #   https://mfa-advisory.com/bookkeeping/princeton-nj/
 SERVICE_PAGES = {
     "bookkeeping-princeton": dict(loc="princeton", slug="bookkeeping/princeton-nj"),
+    # Zain, 2026-11-30: bookkeeping ads by area (Bookkeeping campaign ad groups)
+    "bookkeeping-nyc": dict(loc="new-york", slug="bookkeeping/new-york-ny"),
+    "bookkeeping-bergen": dict(loc="bergen", slug="bookkeeping/bergen-county-nj"),
+    "bookkeeping-union-city": dict(loc="union-city", slug="bookkeeping/union-city-nj"),
 }
 
 if len(sys.argv) < 2:   # build every location page, then every service landing page
@@ -265,7 +272,7 @@ call_top = f'<a href="tel:{tel}" class="tel" data-conv="call">{phone_ico}<span>{
 
 BK_CSS = """
 .hero.bk{padding:56px 0 64px}.hero.bk h1{margin-bottom:14px}.hero.bk .lead{margin-bottom:24px}
-.hero.bk .ctas{margin-bottom:24px}
+.hero.bk .ctas{margin-bottom:24px}.hero.bk .ctas .bk-book svg{width:16px;height:16px;margin-right:8px}
 .hero-card .row3{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .inc{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 .inc .card{padding:26px}.inc .card h3{font-size:24px;margin-bottom:8px}.inc .card p{font-size:15px;color:var(--muted)}
@@ -290,7 +297,7 @@ BK_CSS = """
 .revs-sum{display:flex;align-items:center;gap:14px;margin:-18px 0 30px;font-size:14px;color:var(--muted)}
 .revs-sum b{font-family:'Cormorant Garamond',serif;font-size:40px;color:var(--ink);line-height:1}.revs-sum .st{color:var(--gold);letter-spacing:2px}
 @media (max-width:900px){.inc{grid-template-columns:1fr 1fr}.prices,.fit{grid-template-columns:1fr}.fit{gap:28px}.hero.bk{padding:28px 0 40px}
-  .hero.bk h1{font-size:38px;margin-bottom:10px}.hero.bk .lead{font-size:17px;margin-bottom:18px}.hero.bk .ctas{margin-bottom:0}.hero.bk .ctas .btn-line,.hero.bk .trust{display:none}
+  .hero.bk h1{font-size:38px;margin-bottom:10px}.hero.bk .lead{font-size:17px;margin-bottom:18px}.hero.bk .ctas{margin-bottom:0}.hero.bk .ctas .btn-line:not(.bk-book),.hero.bk .trust{display:none}.hero.bk .ctas{margin-bottom:0;flex-wrap:wrap}
   .hero.bk .hero-g{gap:24px}.hero.bk .hero-card h2{font-size:24px}.hero.bk .hero-card p.s{margin-bottom:12px}}
 @media (max-width:480px){.inc{grid-template-columns:1fr}.hero-card{padding:22px}}
 """
@@ -303,6 +310,8 @@ def bookkeeping_page():
     price = build_llc.MONTHLY["price"]   # $300: Zain, 2026-11-17 (was $199) (same figure as /services/)
     city = L["city"] + ", " + ST
     title = f"Bookkeeping in {city} | Flat Monthly or Hourly | MFA"
+    if len(title) > 60:
+        title = f"Bookkeeping in {city} | Flat Fee or Hourly | MFA"
     desc = (f"Monthly bookkeeping for {city} small businesses: reconciliations, P&amp;L and balance sheet every month. "
             "Flat fee or hourly, quoted up front.")
     ico = lambda p: f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{p}</svg>'
@@ -330,7 +339,7 @@ def bookkeeping_page():
     ]
     price_html = "".join(f'<div class="card"><span class="pt">{n}</span><p class="pp"><b>{p}</b><span>{s}</span></p><p class="d">{t}</p>{b}</div>'
                          for n, p, s, t, b in PRICES)
-    WHO = [f"Small businesses in {L['city']} &amp; {L['region']}", "Sole proprietors and freelancers", "Single- and multi-member LLCs",
+    WHO = [L.get("who", f"Small businesses in {L['city']} &amp; {L['region']}"), "Sole proprietors and freelancers", "Single- and multi-member LLCs",
            "S corporations", "Retail and e-commerce sellers who collect sales tax"]
     SOFT = ["QuickBooks Online", "QuickBooks Desktop", "Xero", "Sage", "Wave", "FreshBooks", "Spreadsheets and bank statements"]   # Zain, 2026-10-25: QuickBooks (Online and Desktop), Xero, Sage, Wave and FreshBooks
     pills = lambda xs: '<div class="pills">' + "".join(f"<span>{x}</span>" for x in xs) + "</div>"
@@ -346,7 +355,8 @@ def bookkeeping_page():
          f"Yes. We track taxable sales so the totals for your {STATE} sales tax return are ready each period, and at year-end we hand "
          "reconciled books to your tax preparer, or to us. Sales tax filings and tax returns are quoted separately."),
         ("Do I need to come to an office?",
-         f"No. We're based in {city} and work with businesses across {L['region']}, including {', '.join(AREA[1:4])} and {AREA[4]}. "
+         (f"No. We're based in Princeton, NJ and work with businesses across {L['region']}, including {', '.join(AREA[1:4])} and {AREA[4]}. " if L["city"] == "Princeton" else
+          f"No. We're based in Princeton, NJ and work with businesses across {L['region']}, including {', '.join(AREA[:3])} and {AREA[3]}. ") +
          "Most work happens by video call, phone and secure document upload."),
     ]
     faq_bk = ui_kit.faq_accordion(FAQ_BK, prefix="bkfaq")
@@ -410,7 +420,7 @@ def bookkeeping_page():
     <span class="eyebrow">§EYEBROW§</span>
     <h1>Bookkeeping in {city}</h1>
     <p class="lead">Flat monthly or hourly pricing, from a senior accounting team. Your price is agreed up front, before we start.</p>
-    <div class="ctas">{call_btn("btn btn-gold", "Call " + esc(PHONE))}<a href="#included" class="btn btn-line">What's included</a></div>
+    <div class="ctas">{call_btn("btn btn-gold", "Call " + esc(PHONE))}<a href="{BOOK_URL}" target="_blank" rel="noopener" class="btn btn-line bk-book" data-conv="book">{cal_ico}Book a 30-min call</a></div>
     <div class="trust"><span>{check}QuickBooks ProAdvisor</span><span>{check}Big Four (ex-PwC)</span><span>{check}Flat monthly or hourly</span><span>{check}Senior accounting team</span></div>
   </div>
   <div class="hero-card" id="quote">

@@ -52,7 +52,7 @@ PAGE_MAP = {
     "quarterly-estimated-taxes": ["1099-self-employed-tax-calculator-2026", "1099-income-tracker-freelancers-2026"],
     "s-corp-election": ["s-corp-vs-llc-savings-calculator", "augusta-rule-2026", "new-business-setup-checklist"],
     "year-end-tax-planning": _YE + ["hire-your-kid-2026"],
-    "princeton-nj": _LOCAL, "new-york-ny": _LOCAL, "union-city-nj": _LOCAL,
+    "princeton-nj": _LOCAL, "new-york-ny": _LOCAL, "union-city-nj": _LOCAL, "bergen-county-nj": _LOCAL,
 }
 # /resources/ index: a short shop strip
 HUB = ["1099-kit", "1099-self-employed-tax-calculator-2026", "self-employed-tax-deduction-tracker-2026"]

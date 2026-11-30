@@ -173,7 +173,7 @@ NAV = [
                          ("Artists & creatives", "/artists/"),
                          ("LLC costs by state", "/llc-formation/#states")]),
         ("By location", [("Princeton, NJ", "/princeton-nj/"), ("Union City, NJ", "/union-city-nj/"),
-                         ("New York City", "/new-york-ny/")]),
+                         ("Bergen County, NJ", "/bergen-county-nj/"), ("New York City", "/new-york-ny/")]),
     ], ("All services", "/services/")),
     ("res", "Resources", "/resources/", [
         ("Browse by type", [("Checkers", "/resources/#checkers"), ("Calculators", "/resources/#calculators"),

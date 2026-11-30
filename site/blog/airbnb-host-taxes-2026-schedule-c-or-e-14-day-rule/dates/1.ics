@@ -6,7 +6,7 @@ METHOD:PUBLISH
  rsonal-use days
 BEGIN:VEVENT
 UID:airbnb-host-taxes-2026-schedule-c-or-e-14-day-rule-0@mfa-advisory.com
-DTSTAMP:20261120T124910Z
+DTSTAMP:20261130T234154Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Airbnb hosts: last day that counts toward 2026 rental and persona
