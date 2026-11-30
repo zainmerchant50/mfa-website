@@ -64,3 +64,9 @@ export async function guardPost(ctx) {
   if (!ctx.env.HUB_DB) return json({ ok: false, error: "database not bound" }, 503);
   return null;
 }
+
+// Which hub page a comment belongs to (the comments table only accepts real pages; the Everything page posts for every type).
+export function pageForRef(ref) {
+  const p = String(ref || "").split(":")[0];
+  return { deadline: "home", lead: "leads", need: "board", idea: "board", agent: "board", activity: "board", request: "tasks", finance: "finance", platform: "ads" }[p] || "calendar";
+}

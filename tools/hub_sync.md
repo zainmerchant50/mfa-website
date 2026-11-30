@@ -165,6 +165,21 @@ UPDATE calendar_items SET stats_link = ?2 WHERE id = ?1;   -- a post's stats pag
 URLs must be `https://`. Always put a post's live URL in `calendar_items.link` (LinkedIn: linkedin_published_url, pins: the pin URL, Meta: the permalink).
 Hub routes you can paste in notes: `/hub/ads/#platform=google-ads&range=7d`, `/hub/calendar/#item=<id>`, `/hub/leads/#lead=<id>`, `/hub/finance/#q=<id>`, `/hub/board/#agent=Ads`, `/hub/log/#agent=Ads`.
 
+## 4c. Zain edits status and leaves notes in the hub (v4, 2026-11-29)
+- Everything (/hub/all/) and Leads have a status dropdown per row → `POST /api/hub/status {type, id, status}` updates the row directly
+  (deadline open|done|dropped · lead new|drafted|sent|won|lost|closed · decision open|done · request new|in_progress|done ·
+  post planned|draft|scheduled|published|missed · idea proposed|approved|in_progress|live|done|declined). Treat his change as final: don't reopen it.
+- Every change also writes a `comments` row (`[status → x] …`) and his "Note" box writes one with `status='new'` under the item's own page
+  (`deadline:<id>` → home, `lead:<id>` → leads, `need:<id>` → board, `request:<n>` → tasks, calendar id → calendar). Read them in the inbox (section 2).
+- The hub groups every status into Overdue / Open / In progress / Waiting on them / Blocked / Done / Closed; default view = active only.
+
+## 4d. Totals by period (Content Calendar) — daily account rows
+Write one `ads_metrics` row per platform per day (`window_days = 1`) on every morning sync, from Windsor.ai first (trial keeps 30 days):
+Instagram `views` → platform 'Instagram', campaign 'Organic' (impressions); TikTok `video_views` → 'TikTok'/'Organic'; Search Console
+(sc-domain:mfa-advisory.com) impressions + clicks → 'Google Search'/'Organic'; Google Ads impressions/clicks/spend → 'Google Ads'/'All search campaigns'
+(a day with no Windsor row = 0). Facebook, YouTube, LinkedIn, Pinterest: add daily rows when you read them in the platform. The hub sums these for
+Last 7 days / last week / this & last month / 30 days / this & last quarter / year to date and shows "data for n of N days" when a channel has gaps.
+
 ## 5. Quick check
 ```sql
 SELECT 'needs open', COUNT(*) FROM needs WHERE status='open' UNION ALL SELECT 'inbox new', (SELECT COUNT(*) FROM comments WHERE status='new')

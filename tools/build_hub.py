@@ -38,7 +38,7 @@ HEAD = """<!doctype html><html lang="en"><head>
 <link rel="icon" href="/favicon.png"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="/blog/blog.css"/><link rel="stylesheet" href="/hub/hub.css?v=13"/>
+<link rel="stylesheet" href="/blog/blog.css"/><link rel="stylesheet" href="/hub/hub.css?v=14"/>
 </head><body class="hub v3" data-page="{page}">
 <aside class="hs" id="hubSide" aria-label="Hub menu">
 <a class="hs-brand" href="/hub/"><img src="/apple-touch-icon.png" alt=""/><span><b>MFA Hub</b><i>Private workspace</i></span></a>
@@ -57,7 +57,7 @@ HEAD = """<!doctype html><html lang="en"><head>
 """
 FOOT = """</main></div>
 <script src="/hub/hub_links.js?v=11"></script>
-<script src="/hub/hub.js?v=13"></script>
+<script src="/hub/hub.js?v=14"></script>
 </body></html>
 """
 
@@ -92,6 +92,7 @@ PAGES = {
 {pn("Needs you", "needs", "approvals and blocks from the agents")}
 <div class="g2">{pn("Ideas", "ideas", "approve or comment on any row")}{pn("Activity · 30 days", "activity")}</div>"""),
     "calendar": ("calendar/", "Content Calendar", f"""<div class="rbar" id="rbar"></div><div class="kpis" id="kpis"></div>
+<section class="pn"><div class="pn-h"><h2>Totals by period</h2><span class="sub" id="totSub"></span></div><div class="ev-bar tot-bar" id="totBar"></div><div class="pn-b np" id="tot"></div></section>
 <section class="pn"><div class="pn-h"><h2>Content matrix</h2><span class="sub" id="calMeta"></span></div>
 <div class="slicers" id="slicers"></div><div class="tw tall" id="cal"></div></section>"""),
     "ads": ("ads/", "Ads Monitor", f"""<div class="rbar" id="rbar"></div>

@@ -425,3 +425,18 @@ body.hub.v3{--sw:236px;background:#f5f3ee;font-size:13.5px;color:#1d2433}
   .v3 .hh-menu{display:flex}
   .v3 .hub-main{padding:14px 12px 40px;gap:14px}
 }
+
+/* v4 (2026-11-29): one clean status set + edit in place + totals by period */
+.v3 .pill.g-overdue{background:#fbe7e5;color:#b3261e}
+.v3 .pill.g-open{background:#eef0f4;color:#2c3e5a}
+.v3 .pill.g-in_progress{background:var(--h-warn-bg);color:var(--h-warn)}
+.v3 .pill.g-waiting{background:#f3ecdc;color:#7a5a12}
+.v3 .pill.g-blocked{background:var(--h-bad-bg);color:var(--h-bad)}
+.v3 .pill.g-done{background:var(--h-ok-bg);color:var(--h-ok)}
+.v3 .pill.g-closed{background:#ececec;color:#6b6f76}
+.v3 .st-cell{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:150px}
+.v3 .st-edit{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.v3 .st-sel{font-size:12px;padding:3px 6px;height:auto;min-height:28px;max-width:190px}
+.v3 .st-msg{font-size:11.5px}
+.v3 .tot-bar{padding:10px 16px 0}
+.v3 .up{color:var(--h-ok);font-weight:600}.v3 .down{color:#b3261e;font-weight:600}

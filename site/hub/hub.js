@@ -23,6 +23,43 @@
   function merge(a, b) { var o = {}, k; for (k in a) o[k] = a[k]; for (k in b) o[k] = b[k]; return o; }
   function setHash(p) { var q = HL.qs(p); if (q !== location.hash.replace(/^#/, "")) location.hash = q; }
   function pill(s) { return el("span", "pill " + String(s || "").replace(/[^A-Za-z_]/g, ""), String(s || "—").replace(/_/g, " ")); }
+  // ---------- status: one clean set of groups + edit in place (Zain 2026-11-29: "status is too messed up") ----------
+  var SG_LABEL = { overdue: "Overdue", open: "Open", "in progress": "In progress", waiting: "Waiting on them", blocked: "Blocked", done: "Done", closed: "Closed", active: "Active (not done or closed)" };
+  function sgroup(type, s) {
+    s = String(s || "").toLowerCase();
+    if (s === "overdue") return "overdue";
+    if (s === "blocked") return "blocked";
+    if (/^(done|published|won|live|answered|posted|auto_posted)$/.test(s)) return "done";
+    if (/^(closed|dropped|declined|lost|missed|archived|test|failed)$/.test(s)) return "closed";
+    if (s === "sent") return type === "lead" ? "waiting" : "done";
+    if (/^(in_progress|drafted|scheduled|seen|assigned|working|at risk)$/.test(s)) return "in progress";
+    return "open";
+  }
+  function gpill(type, s) { var g = sgroup(type, s), p = el("span", "pill g-" + g.replace(/ /g, "_"), SG_LABEL[g]); p.title = "Status: " + String(s || "—").replace(/_/g, " "); return p; }
+  var EDIT_ST = { deadline: ["open", "done", "dropped"], lead: ["new", "drafted", "sent", "won", "lost", "closed"], decision: ["open", "done"], request: ["new", "in_progress", "done"],
+    post: ["planned", "draft", "scheduled", "published", "missed"], idea: ["proposed", "approved", "in_progress", "live", "done", "declined"] };
+  var ST_NICE = { open: "Open", done: "Done", dropped: "Closed (dropped)", new: "New", drafted: "Reply drafted", sent: "Sent · waiting on them", won: "Won (client)", lost: "Lost", closed: "Closed",
+    in_progress: "In progress", planned: "Planned", draft: "Draft", scheduled: "Scheduled", published: "Published", missed: "Missed", proposed: "Proposed", approved: "Approved", live: "Live", declined: "Declined" };
+  // <select> that saves the new status right away (POST /api/hub/status); onSaved(newStatus) lets the caller refresh its row
+  function statusEdit(type, id, cur, onSaved) {
+    var opts = EDIT_ST[type]; if (!opts || id === undefined || id === null || id === "") return null;
+    var w = el("span", "st-edit"), s = el("select", "fld st-sel"), msg = el("span", "st-msg");
+    s.setAttribute("aria-label", "Change status");
+    if (opts.indexOf(cur) < 0) { var o0 = new Option((ST_NICE[cur] || String(cur || "—").replace(/_/g, " ")) + " (current)", cur || ""); o0.disabled = true; s.appendChild(o0); }
+    opts.forEach(function (v) { s.appendChild(new Option(ST_NICE[v] || v, v)); });
+    s.value = cur || "";
+    s.addEventListener("change", function () {
+      var v = s.value; s.disabled = true; msg.className = "st-msg muted"; msg.textContent = "Saving…";
+      post("/api/hub/status", { type: type, id: String(id), status: v }).then(function () { msg.className = "st-msg ok-msg"; msg.textContent = "Saved ✓"; cur = v; if (onSaved) onSaved(v); })
+        .catch(function (e) { msg.className = "st-msg err-msg"; msg.textContent = "Not saved (" + e.message + ")"; s.value = cur || ""; }).then(function () { s.disabled = false; });
+    });
+    return add(w, s, msg);
+  }
+  function statusCell(type, id, cur, shown) {
+    var w = el("div", "st-cell"), p = gpill(type, shown || cur);
+    add(w, p, statusEdit(type, id, cur, function (v) { var np = gpill(type, v); w.insertBefore(np, p); w.removeChild(p); p = np; }));
+    return w;
+  }
   function clip(text) { var d = el("div", "clip", text || ""); d.title = "Click to expand"; d.addEventListener("click", function () { d.classList.toggle("open"); }); return d; }
   // readable text: HubLinks.rich splits it into a headline / bullets and marks bold runs; text goes on the page via textContent only
   function segsTo(p, list) { list.forEach(function (x) { p.appendChild(x.b ? el("strong", x.k ? "k-" + x.k : null, x.t) : document.createTextNode(x.t)); }); return p; }
@@ -856,7 +893,58 @@
     CS.sort = ["date", "title", "topic", "tot"].concat(PCOLS.map(function (p) { return p[0]; })).indexOf(H.sort) >= 0 ? H.sort : "date"; CS.dir = H.dir === "asc" ? "asc" : "desc";
   }
   function calSet(ch) { var n = merge(H, ch); delete n.item; if (ch.item) n.item = ch.item; setHash(n); }
+  // ---------- Totals by period (Zain 2026-11-29: "total views and total clicks ... last week, last month, last quarter") ----------
+  // Account-level daily totals per platform from ads_metrics (window_days = 1), written by the agents from Windsor.ai / each platform.
+  function periods(t) {
+    var y = +t.slice(0, 4), m = +t.slice(5, 7), dow = (new Date(t + "T12:00:00Z").getUTCDay() + 6) % 7, mon = addDays(t, -dow);
+    var ym = function (yy, mm) { while (mm < 1) { mm += 12; yy--; } while (mm > 12) { mm -= 12; yy++; } return yy + "-" + (mm < 10 ? "0" : "") + mm; };
+    var mEnd = function (yy, mm) { return addDays(ym(yy, mm + 1) + "-01", -1); };
+    var q0 = Math.floor((m - 1) / 3) * 3 + 1;
+    return [
+      ["7d", "Last 7 days", addDays(t, -6), t, addDays(t, -13), addDays(t, -7)],
+      ["lw", "Last week", addDays(mon, -7), addDays(mon, -1), addDays(mon, -14), addDays(mon, -8)],
+      ["tm", "This month", ym(y, m) + "-01", t, ym(y, m - 1) + "-01", addDays(ym(y, m - 1) + "-01", +t.slice(8, 10) - 1)],
+      ["lm", "Last month", ym(y, m - 1) + "-01", mEnd(y, m - 1), ym(y, m - 2) + "-01", mEnd(y, m - 2)],
+      ["30d", "Last 30 days", addDays(t, -29), t, addDays(t, -59), addDays(t, -30)],
+      ["tq", "This quarter", ym(y, q0) + "-01", t, ym(y, q0 - 3) + "-01", addDays(ym(y, q0 - 3) + "-01", Math.round((new Date(t + "T12:00:00Z") - new Date(ym(y, q0) + "-01T12:00:00Z")) / 864e5))],
+      ["lq", "Last quarter", ym(y, q0 - 3) + "-01", mEnd(y, q0 - 1), ym(y, q0 - 6) + "-01", mEnd(y, q0 - 4)],
+      ["ytd", "Year to date", y + "-01-01", t, (y - 1) + "-01-01", (y - 1) + t.slice(4)]
+    ];
+  }
+  function totals(list) {
+    var host = $("tot"), barH = $("totBar"); if (!host || !barH) return;
+    var t = today(), P = periods(t), k = H.tp || "30d", cur = P.filter(function (p) { return p[0] === k; })[0] || P[4];
+    clear(barH);
+    P.forEach(function (p) { var a = el("a", "ev-chip" + (p[0] === cur[0] ? " on" : ""), p[1]); a.href = "#" + HL.qs(merge(H, { tp: p[0] })); barH.appendChild(a); });
+    var from = cur[2], to = cur[3] > t ? t : cur[3], days = Math.round((new Date(to + "T12:00:00Z") - new Date(from + "T12:00:00Z")) / 864e5) + 1;
+    var LBL = { Instagram: "Instagram · views", TikTok: "TikTok · video views", "Google Search": "Google Search · site impressions / clicks", "Google Ads": "Google Ads · impressions / clicks",
+      Facebook: "Facebook · views", "YouTube Shorts": "YouTube Shorts · views", LinkedIn: "LinkedIn · impressions" };
+    var by = {}, first = {};
+    (list || []).forEach(function (r) {
+      var p = r.platform; if (!first[p] || r.date < first[p]) first[p] = r.date;
+      var b = by[p] = by[p] || { platform: p, v: 0, c: 0, cn: false, dd: {}, pv: 0, pd: {} };
+      if (r.date >= from && r.date <= to) { b.v += r.impressions || 0; if (r.clicks !== null && r.clicks !== undefined) { b.c += r.clicks; b.cn = true; } b.dd[r.date] = 1; }
+      if (r.date >= cur[4] && r.date <= cur[5]) { b.pv += r.impressions || 0; b.pd[r.date] = 1; }
+    });
+    var rows = Object.keys(by).map(function (p) { var b = by[p]; b.days = Object.keys(b.dd).length; b.pdays = Object.keys(b.pd).length; b.label = LBL[p] || p; return b; }).filter(function (b) { return b.days || b.pdays; });
+    var sub = $("totSub"); if (sub) sub.textContent = fmtD(from) + " – " + fmtD(to) + " · " + days + " days · account totals from each platform (not per post)";
+    table(host, {
+      rows: rows, search: false, sort: { k: "v", dir: "desc" },
+      cols: [
+        { k: "label", l: "Channel", cls: "nw", cell: function (b) { var w = el("div"); add(w, el("b", null, b.label)); if (b.days < days) { var m = el("div", "muted", "data for " + b.days + " of " + days + " days" + (first[b.platform] ? " · starts " + fmtD(first[b.platform]) : "")); w.appendChild(m); } return w; } },
+        { k: "v", l: "Views / impressions", num: true, get: function (b) { return b.days ? b.v : null; } },
+        { k: "c", l: "Clicks", num: true, get: function (b) { return b.cn ? b.c : null; } },
+        { k: "pv", l: "Prior period", num: true, get: function (b) { return b.pdays ? b.pv : null; } },
+        { k: "dl", l: "Change", num: true, get: function (b) { return b.pdays && b.pv ? Math.round(100 * (b.v - b.pv) / b.pv) : null; }, cell: function (b) { if (!b.days || !b.pdays || !b.pv || b.pdays < b.days) return el("span", "muted", "n/a"); var x = Math.round(100 * (b.v - b.pv) / b.pv); return el("span", x >= 0 ? "up" : "down", (x >= 0 ? "▲ " : "▼ ") + Math.abs(x) + "%"); } }
+      ],
+      total: function (rs) { var v = 0, c = 0, pv = 0, cv = 0; rs.forEach(function (b) { v += b.v; c += b.cn ? b.c : 0; if (b.days && b.pdays >= b.days) { pv += b.pv; cv += b.v; } });
+        return ["Total", n0(v), n0(c), pv ? n0(pv) : "—", pv ? (cv >= pv ? "▲ " : "▼ ") + Math.abs(Math.round(100 * (cv - pv) / pv)) + "%" : ""]; },
+      empty: "No account totals for this period yet."
+    });
+  }
+
   R.calendar = function (d) {
+    totals(d.metricsDaily);
     var items = d.calendar || [], t = today();
     csFromHash(t);
     var groups = {};
@@ -888,9 +976,17 @@
     rangeBar({ drop: ["from", "to"], note: "drives the tiles and the matrix start date (set From/To to override)" });
     var since = ((d.calSince || [])[0] || {}).min_date || items.map(function (i) { return i.date; }).sort()[0] || null, curOk = HL.covered(since, w.from), prevOk = HL.covered(since, w.pFrom);
     function daily(m) { var o = days.map(function (dd) { return pub.filter(function (i) { return i.date === dd; }).reduce(function (s, i) { return s + (m ? (i[m] || 0) : 1); }, 0); }); return o; }
+    var MD = (d.metricsDaily || []), mdSince = MD.map(function (r) { return r.date; }).sort()[0] || null;
+    function acct(m, a, b) { return MD.reduce(function (s0, r) { return r.date >= a && r.date <= b && r[m] !== null && r[m] !== undefined ? s0 + r[m] : s0; }, 0); }
+    function acctDaily(m) { return days.map(function (dd) { return acct(m, dd, dd); }); }
     function per(m, a, b) { return items.filter(function (i) { return i.status === "published" && i.date >= a && i.date <= b && (!CS.plat || pcol(i.platform) === CS.plat); }).reduce(function (s, i) { return s + (m ? (i[m] || 0) : 1); }, 0); }
     var strip = clear($("kpis"));
-    [["Published", null], ["Impressions", "impressions"], ["Clicks", "clicks"], ["Engagements", "engagements"], ["Leads", "leads"]].forEach(function (x) {
+    // Views + clicks come from the account totals (every channel, Totals by period below); the per-post tiles kept 0 when agents didn't log post numbers
+    ["impressions", "clicks"].forEach(function (m) {
+      var ok = HL.covered(mdSince, w.from), pok = HL.covered(mdSince, w.pFrom), cur = acct(m, w.from, w.to), prev = pok ? acct(m, w.pFrom, w.pTo) : null;
+      kpi(strip, (m === "impressions" ? "Total views · " : "Total clicks · ") + rl, ok ? n0(cur) : "n/a", !ok ? NA("totals start " + fmtD(mdSince)) : pok ? "prior " + n0(prev) : "prior: n/a until data builds", { delta: ok && pok ? delta(cur, prev) : null, spark: acctDaily(m), href: "#" + HL.qs(merge(H, { tp: RK() === "7d" ? "7d" : "30d" })) });
+    });
+    [["Published", null], ["Engagements", "engagements"], ["Leads", "leads"]].forEach(function (x) {
       var cur = per(x[1], w.from, w.to), prev = prevOk ? per(x[1], w.pFrom, w.pTo) : null;
       kpi(strip, x[0] + " · " + rl, curOk ? n0(cur) : "n/a", !curOk ? NA("calendar starts " + fmtD(since)) : prevOk ? "prior " + n0(prev) : "prior " + rl + ": n/a until data builds", { delta: curOk && prevOk ? delta(cur, prev) : null, spark: daily(x[1]), href: HL.route("calendar", { range: RK(), status: "published", from: w.from, to: w.to, sort: x[1] ? "tot" : "date" }) });
     });
@@ -1127,11 +1223,11 @@
         { k: "received_at", l: "Received (ET)", cls: "nw", cell: function (x) { return hl(fmtD(x.received_at, true), LR(merge(H, { lead: x.id }))); } },
         { k: "first_name", l: "Name", cls: "nw", cell: function (x) { return hl(x.first_name || "(no name)", LR(merge(H, { lead: x.id })), "b"); } }, { k: "email_domain", l: "Email domain", cls: "nw" },
         { k: "topic", l: "Topic", cls: "w", cell: function (x) { return clip(x.topic || ""); } }, { k: "source", l: "Source", cls: "nw" },
-        { k: "status", l: "Reply", cell: function (x) { return pill(x.status); } },
+        { k: "status", l: "Status", cls: "nw", cell: function (x) { return statusCell("lead", x.id, x.status); } },
         { k: "reminder_at", l: "Reminder", cls: "nw", cell: function (x) { return fmtD(x.reminder_at, true); } },
         { k: "note", l: "Note", cls: "ww", cell: function (x) { return clip(x.note || ""); } },
         { k: "gm", l: "Open", cls: "nw", get: function () { return ""; }, cell: function (x) { return link(HL.gmailSearch(x.first_name), "Gmail ↗") || ""; } }
-      ], ref: function (x) { return "lead:" + x.id; }, empty: why ? "No leads for " + why + "." : "No leads logged yet."
+      ], ref: function (x) { return "lead:" + x.id; }, reply: { label: "Note", head: "Your note" }, empty: why ? "No leads for " + why + "." : "No leads logged yet."
     });
     if (why) host.insertBefore(filterChip("Leads: " + why, LR({ range: "all" })), host.firstChild);
     var x = H.lead && L.filter(function (l) { return l.id === H.lead; })[0], close = merge(H, {}); delete close.lead;
@@ -1139,7 +1235,7 @@
     if (!x) { showDetail({ title: "Lead not found", close: close }); return; }
     showDetail({ title: (x.first_name || "Lead") + " · " + (x.email_domain || ""), sub: fmtD(x.received_at, true), close: close,
       links: [link(HL.gmailSearch(x.first_name), "Find in Gmail ↗"), docTag("Lead Engine")],
-      fields: [["Topic", x.topic], ["Source", x.source], ["Reply", pill(x.status)], ["Reminder", fmtD(x.reminder_at, true)], ["Note", x.note], ["Updated", fmtD(x.updated_at, true)]],
+      fields: [["Topic", x.topic], ["Source", x.source], ["Status", statusCell("lead", x.id, x.status)], ["Reminder", fmtD(x.reminder_at, true)], ["Note", x.note], ["Updated", fmtD(x.updated_at, true)]],
       ref: "lead:" + x.id });
   };
 
@@ -1178,32 +1274,46 @@
   // ---------- v3: Everything page (Zain 2026-11-20: "i dont see everything") ----------
   R.all = function (d) {
     var rows = [], t0 = today();
-    function push(type, when, title, status, owner, note, href, ext) { rows.push({ type: type, when: when || "", title: title || "", status: status || "", owner: owner || "", note: note || "", href: href, ext: ext }); }
-    (d.deadlinesAll || []).forEach(function (r) { var late = r.status === "open" && r.due < t0; push("deadline", r.due, r.title, late ? "overdue" : r.status, r.owner || r.area, r.note, HL.route("home"), r.link); });
-    (d.leadsAll || []).forEach(function (r) { push("lead", (r.received_at || "").slice(0, 10), (r.first_name || "Lead") + (r.topic ? " · " + r.topic : ""), r.status, r.source, r.note + (r.reminder_at ? " · next: " + r.reminder_at : ""), HL.route("leads")); });
-    (d.needsAll || []).forEach(function (r) { push("decision", (r.created_at || "").slice(0, 10), r.title, r.status, r.agent, r.agent_note || r.detail, HL.route("board")); });
-    (d.requests || []).forEach(function (r) { push("request", (r.created_at || "").slice(0, 10), r.body, r.status, r.area, r.agent_note, HL.route("tasks")); });
-    (d.calNext || []).forEach(function (r) { push("post", r.date + (r.time ? " " + r.time : ""), r.title, r.status, r.platform, r.note, HL.route("calendar"), r.link); });
-    (d.agents || []).forEach(function (r) { var x = r.data || {}; push("agent", (r.updated_at || r.at || "").slice(0, 10), r.agent + (x.now ? " · " + x.now : ""), r.status, x.next_run, x.needs_zain || x.last_result, HL.route("board")); });
-    (d.ideas || []).slice(0, 60).forEach(function (r) { push("idea", (r.at || "").slice(0, 10), r.title, r.status, r.agent, (r.data || {}).progress, HL.route("board")); });
+    function push(type, id, when, title, status, owner, note, href, ext, ref) {
+      var shown = type === "deadline" && status === "open" && when && when < t0 ? "overdue" : status;
+      rows.push({ type: type, id: id, when: when || "", title: title || "", status: status || "", shown: shown || "", grp: sgroup(type, shown), owner: owner || "", note: note || "", href: href, ext: ext, ref: ref });
+    }
+    (d.deadlinesAll || []).forEach(function (r) { push("deadline", r.id, r.due, r.title, r.status, r.owner || r.area, r.note, HL.route("home"), r.link, "deadline:" + r.id); });
+    (d.leadsAll || []).forEach(function (r) { push("lead", r.id, (r.received_at || "").slice(0, 10), (r.first_name || "Lead") + (r.topic ? " · " + r.topic : ""), r.status, r.source, (r.note || "") + (r.reminder_at ? " · next: " + r.reminder_at : ""), HL.route("leads", { lead: r.id, range: "all" }), null, "lead:" + r.id); });
+    (d.needsAll || []).forEach(function (r) { push("decision", r.id, (r.created_at || "").slice(0, 10), r.title, r.status === "new" || r.status === "seen" ? "done" : r.status, r.agent, r.agent_note || r.detail, HL.route("board"), null, "need:" + r.id); });
+    (d.requests || []).forEach(function (r) { push("request", r.id, (r.created_at || "").slice(0, 10), r.body, r.status, r.area, r.agent_note, HL.route("tasks"), null, "request:" + r.id); });
+    (d.calNext || []).forEach(function (r) { push("post", r.id, r.date + (r.time ? " " + r.time : ""), r.title, r.status, r.platform, r.note, HL.route("calendar", { item: r.id }), r.link, r.id); });
+    (d.agents || []).forEach(function (r) { var x = r.data || {}; push("agent", null, (r.updated_at || r.at || "").slice(0, 10), r.agent + (x.now ? " · " + x.now : ""), r.status, x.next_run, x.needs_zain || x.last_result, HL.route("board", { agent: r.agent }), null, "agent:" + r.agent); });
+    (d.ideas || []).slice(0, 60).forEach(function (r) { push("idea", r.id, (r.at || "").slice(0, 10), r.title, r.status, r.agent, (r.data || {}).progress, HL.route("board"), null, r.id); });
     var hp = HL.parseHash(location.hash), q = new URLSearchParams(location.search).get("q") || "";
-    var counts = {}; rows.forEach(function (r) { counts[r.type] = (counts[r.type] || 0) + 1; });
+    var stWant = hp.status !== undefined ? hp.status : "active";
+    var activeOf = function (r) { return r.grp !== "done" && r.grp !== "closed"; };
+    var counts = {}; rows.filter(function (r) { return stWant !== "active" || activeOf(r); }).forEach(function (r) { counts[r.type] = (counts[r.type] || 0) + 1; });
     var bar = $("evBar"); clear(bar);
-    [["", "All", rows.length]].concat(["deadline", "lead", "decision", "request", "post", "agent", "idea"].map(function (k) { return [k, k.charAt(0).toUpperCase() + k.slice(1) + "s", counts[k] || 0]; })).forEach(function (c) {
-      var a = el("a", "ev-chip" + ((hp.type || "") === c[0] ? " on" : ""), c[1] + " "); a.href = "#" + (c[0] ? "type=" + c[0] : ""); add(a, el("b", null, String(c[2]))); bar.appendChild(a);
+    var shownN = rows.filter(function (r) { return stWant !== "active" || activeOf(r); }).length;
+    [["", "All", shownN]].concat(["deadline", "lead", "decision", "request", "post", "agent", "idea"].map(function (k) { return [k, k.charAt(0).toUpperCase() + k.slice(1) + "s", counts[k] || 0]; })).forEach(function (c) {
+      var hh = {}; if (c[0]) hh.type = c[0]; if (hp.status !== undefined) hh.status = hp.status;
+      var a = el("a", "ev-chip" + ((hp.type || "") === c[0] ? " on" : ""), c[1] + " "); a.href = "#" + HL.qs(hh); add(a, el("b", null, String(c[2]))); bar.appendChild(a);
     });
+    var sub = $("evSub"); if (sub) sub.textContent = "Change a status right in the row (it saves at once). “Note” sends your update to the agents.";
     table($("ev"), {
       rows: rows, sort: { k: "when", dir: "asc" },
-      selects: [{ k: "type", l: "Type", value: hp.type || "", match: true }, { k: "status", l: "Status" }],
+      selects: [{ k: "type", l: "Type", value: hp.type || "", match: true },
+        { k: "grp", l: "Status", value: stWant, labels: SG_LABEL, match: function (r, want) { return want === "active" ? activeOf(r) : r.grp === want; } }],
       cols: [
         { k: "type", l: "Type", cell: function (r) { return el("span", "ev-t ev-" + r.type, r.type); } },
         { k: "when", l: "Date", cls: "nw" },
         { k: "title", l: "What", cls: "ww", cell: function (r) { var a = hl(r.title, r.href); return r.ext ? add(el("span"), a, " ", link(r.ext, "open")) : a; } },
-        { k: "status", l: "Status", cell: function (r) { return pill(r.status); } },
+        { k: "grp", l: "Status", cls: "nw", get: function (r) { return r.grp; }, cell: function (r) {
+          if (!EDIT_ST[r.type]) return gpill(r.type, r.shown);
+          var w = el("div", "st-cell"), p = gpill(r.type, r.shown);
+          add(w, p, statusEdit(r.type, r.id, r.status, function (v) { r.status = v; r.shown = v; r.grp = sgroup(r.type, v); var np = gpill(r.type, v); w.insertBefore(np, p); w.removeChild(p); p = np; }));
+          return w; } },
         { k: "owner", l: "Who / where" },
         { k: "note", l: "Notes", cls: "w", cell: function (r) { return r.note ? clip(r.note) : el("span", "muted", "—"); } }
       ],
-      empty: "Nothing here yet."
+      ref: function (r) { return r.ref; }, reply: { label: "Note", head: "Your note" },
+      empty: stWant === "active" ? "Nothing active here. Pick “Status: all” to see done and closed items." : "Nothing here yet."
     });
     if (q) { var inp = $("ev").querySelector(".tb input[type=search]"); if (inp) { inp.value = q; inp.dispatchEvent(new Event("input")); } var hq = $("hubQ"); if (hq) hq.value = q; }
   };

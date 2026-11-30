@@ -30,6 +30,8 @@ const Q = {
   counts: "SELECT (SELECT COUNT(*) FROM needs WHERE status IN ('open','new')) AS needs, (SELECT COUNT(*) FROM deadlines WHERE status = 'open' AND due < date('now','-5 hours')) AS late, (SELECT COUNT(*) FROM deadlines WHERE status = 'open' AND due <= date('now','+7 days')) AS due7, (SELECT COUNT(*) FROM leads WHERE status NOT IN ('closed','won','lost','test')) AS leads, (SELECT COUNT(*) FROM requests WHERE status <> 'done') AS reqs, (SELECT COUNT(*) FROM calendar_items WHERE date >= date('now','-5 hours') AND date <= date('now','+6 days')) AS posts7",
   deadlinesAll: "SELECT id, due, title, area, owner, status, link, note, updated_at FROM deadlines WHERE status = 'open' OR updated_at >= datetime('now','-30 days') ORDER BY CASE status WHEN 'open' THEN 0 ELSE 1 END, due, id LIMIT 500",
   leadsAll: "SELECT id, received_at, first_name, email_domain, topic, source, status, reminder_at, note, updated_at FROM leads ORDER BY received_at DESC LIMIT 200",
+  // daily account totals per platform (window_days = 1) for "Totals by period" on the calendar
+  metricsDaily: "SELECT date, platform, campaign, impressions, clicks FROM ads_metrics WHERE window_days = 1 AND date >= date('now','-400 days') ORDER BY date LIMIT 5000",
   needsAll: "SELECT id, created_at, source, agent, title, detail, ref, suggestions, status, answer, answered_at, agent_note FROM needs ORDER BY CASE WHEN status IN ('open','new') THEN 0 ELSE 1 END, id DESC LIMIT 300",
 };
 
@@ -43,7 +45,7 @@ export async function onRequestGet(ctx) {
   const want = {
     home: ["kpis", "leads", "needs", "financeOpen", "agents", "calNext", "deadlines", "log", "requests", "links"],
     board: ["agents", "ideas", "activity", "needs", "logRecent", "logMin", "links"],
-    calendar: ["calendar", "calSince", "links"],
+    calendar: ["calendar", "calSince", "metricsDaily", "links"],
     ads: ["ads", "kpis", "links"],
     finance: ["finance", "needs", "links"],
     leads: ["leads", "links"],
@@ -53,7 +55,9 @@ export async function onRequestGet(ctx) {
   }[page];
   want.push("counts");
   const stmts = want.map((k) => db.prepare(Q[k]));
-  stmts.push(db.prepare("SELECT id, created_at, item_ref, body, kind, status, agent_note FROM comments WHERE page = ?1 ORDER BY id DESC LIMIT 1000").bind(page));
+  stmts.push(page === "all"
+    ? db.prepare("SELECT id, created_at, item_ref, body, kind, status, agent_note FROM comments ORDER BY id DESC LIMIT 1500")
+    : db.prepare("SELECT id, created_at, item_ref, body, kind, status, agent_note FROM comments WHERE page = ?1 ORDER BY id DESC LIMIT 1000").bind(page));
   const res = await db.batch(stmts);
   const out = { ok: true, page, now: new Date().toISOString() };
   want.forEach((k, i) => { out[k] = res[i].results || []; });

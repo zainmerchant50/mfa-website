@@ -10,6 +10,7 @@ import { onRequestGet as dataGet } from "../functions/api/hub/data.js";
 import { onRequestPost as answerPost } from "../functions/api/hub/answer.js";
 import { onRequestPost as requestPost } from "../functions/api/hub/request.js";
 import { onRequestGet as logGet } from "../functions/api/hub/log.js";
+import { onRequestPost as statusPost } from "../functions/api/hub/status.js";
 
 let pass = 0, fail = 0;
 const t = async (name, fn) => { try { await fn(); pass++; console.log("ok   ", name); } catch (e) { fail++; console.log("FAIL ", name, "-", e.message); } };
@@ -398,12 +399,12 @@ function fakeDom() {
     querySelectorAll(sel) { const out = []; const walk = (n) => n.childNodes.forEach((c) => { if (c.tagName) { if (c.matches(sel)) out.push(c); walk(c); } }); walk(this); return out; }
     querySelector(sel) { return this.querySelectorAll(sel)[0] || null; }
   }
-  const one = (n, s) => { const m = /^([a-z0-9]*)((?:\.[\w-]+)*)(?:\[([\w-]+)="([^"]*)"\])?$/i.exec(s); if (!m) throw new Error("selector " + s);
-    return (!m[1] || n.tagName === m[1].toUpperCase()) && (m[2] ? m[2].slice(1).split(".") : []).every((c) => n._cls.has(c)) && (!m[3] || n.getAttribute(m[3]) === m[4]); };
+  const one = (n, s) => { const m = /^([a-z0-9]*)((?:\.[\w-]+)*)(?:\[([\w-]+)(?:="([^"]*)")?\])?$/i.exec(s); if (!m) throw new Error("selector " + s);
+    return (!m[1] || n.tagName === m[1].toUpperCase()) && (m[2] ? m[2].slice(1).split(".") : []).every((c) => n._cls.has(c)) && (!m[3] || (m[4] === undefined ? n.getAttribute(m[3]) !== null : n.getAttribute(m[3]) === m[4])); };
   const matchChain = (n, parts) => { if (!one(n, parts[parts.length - 1])) return false; let rest = parts.slice(0, -1), p = n.parentNode; while (rest.length && p && p.tagName) { if (one(p, rest[rest.length - 1])) rest = rest.slice(0, -1); p = p.parentNode; } return !rest.length; };
   const html = new N("html"), body = html.appendChild(new N("body"));
   const document = { body, documentElement: html, createElement: (t) => new N(t), createElementNS: (ns, t) => new N(t), createTextNode: (t) => { const x = new N(null); x._text = String(t); return x; },
-    getElementById: (id) => findId(body, id), querySelector: (s) => body.querySelector(s) };
+    getElementById: (id) => findId(body, id), querySelector: (s) => body.querySelector(s), querySelectorAll: (s) => body.querySelectorAll(s) };
   const findId = (n, id) => { for (const c of n.childNodes) { if (!c.tagName) continue; if (c.attrs.id === id) return c; const f = findId(c, id); if (f) return f; } return null; };
   function Option(text, value) { const o = new N("option"); o.textContent = text; o.value = value; return o; }
   return { N, document, body, Option };
@@ -417,13 +418,16 @@ function hubPage(page, mock, hash = "") {
   const pn = (id) => { const s = mk("section", "pn"), h = mk("div", "pn-h", null, s); mk("h2", null, null, h); mk("span", "sub", id + "Sub", h); return mk("div", "pn-b", id, s); };
   if (page === "finance") { pn("finAsk"); mk("div", null, "finFilter").hidden = true; mk("div", "confwrap", "finConf").hidden = true; pn("finTxn"); pn("finOther"); }
   if (page === "board") { pn("agents"); pn("needs"); pn("ideas"); pn("activity"); }
-  const posts = [], location = { hash, reload() {} };
+  if (page === "all") { mk("div", "ev-bar", "evBar"); pn("ev"); }
+  if (page === "leads") pn("leads");
+  if (page === "calendar") { mk("div", "ev-bar", "totBar"); pn("tot"); }
+  const posts = [], location = { hash, search: "", reload() {} };
   const fetch = async (url, o = {}) => {
     const u = String(url), json = (j) => ({ ok: true, status: 200, json: async () => j });
     if (o.method === "POST") { const b = JSON.parse(o.body); posts.push([u, b]); return json({ ok: true, item: { id: b.id, status: b.undo ? "open" : "new", answer: b.answer || null, answered_at: new Date().toISOString() } }); }
     const pg = /page=(\w+)/.exec(u); return json({ ok: true, page: pg && pg[1], links: [], comments: [], ...(mock[pg && pg[1]] || {}) });
   };
-  const win = { document, location, fetch, Node: N, Option: D.Option, URL, encodeURIComponent, decodeURIComponent, setTimeout, clearTimeout, setInterval: () => 0, clearInterval() {}, innerWidth: 1440, innerHeight: 900, scrollY: 0,
+  const win = { document, location, fetch, Node: N, Option: D.Option, URL, URLSearchParams, Event: class { constructor(t) { this.type = t; } }, encodeURIComponent, decodeURIComponent, setTimeout, clearTimeout, setInterval: () => 0, clearInterval() {}, innerWidth: 1440, innerHeight: 900, scrollY: 0,
     matchMedia: () => ({ matches: true }), addEventListener() {}, console };
   win.window = win; win.globalThis = win; vm.createContext(win);
   vm.runInContext(readFileSync(new URL("../site/hub/hub_links.js", import.meta.url), "utf8"), win);
@@ -495,6 +499,70 @@ await t("render: Board finance cards get badges, the chip row, Low first, and qu
   const ap = cards.filter((c) => c.textContent.includes("Adobe"))[0]; eq(ap.querySelector("div.ap-l").textContent, apLabel); eq(ap.querySelectorAll("button.chip").map((c) => c.textContent).join(), "Undo?");
   const L = hubPage("board", { board: { agents: [], ideas: [], activity: [], logRecent: [], logMin: [], needs: [] }, home: { financeOpen: fo }, calendar: { calendar: [] } }, "#conf=high"); await L.settle();
   eq(L.$("needs").querySelectorAll("article.card").map((c) => c.querySelector("span.conf").textContent).join(), "High,High");
+});
+
+// ---------- v4 (2026-11-29): status edit + notes from Everything / Leads, totals by period ----------
+const SU = "https://hub.mfa-advisory.com/api/hub/status";
+function statusCtx(body, { changes = 1, origin } = {}) {
+  const c = apiCtx(SU, { body, origin }); const calls = [];
+  c.ctx.env.HUB_DB = { prepare(sql) { return { sql, bind(...a) { return { sql, a }; } }; }, async batch(list) { list.forEach((x) => calls.push([x.sql, x.a])); return list.map(() => ({ results: [], meta: { changes } })); } };
+  return { ctx: c.ctx, calls };
+}
+await t("status: deadline -> done updates the row, files a done comment and a log line", async () => {
+  const { ctx, calls } = statusCtx({ type: "deadline", id: "qbo-post-2026-11-30", status: "done" }); const r = await statusPost(ctx); eq(r.status, 200);
+  eq(calls[0][0].startsWith("UPDATE deadlines SET status = ?2"), true); eq(calls[0][1].join("|"), "qbo-post-2026-11-30|done");
+  eq(calls[1][1][0], "home"); eq(calls[1][1][1], "deadline:qbo-post-2026-11-30"); eq(calls[2][0].includes("INSERT INTO log"), true);
+});
+await t("status: note only goes to the agents' inbox (no row update)", async () => {
+  const { ctx, calls } = statusCtx({ type: "lead", id: "lead-lynn-20261128", note: "Quote $448 flat" }); const r = await statusPost(ctx); eq(r.status, 200);
+  eq(calls[0][0].startsWith("INSERT INTO comments"), true); eq(calls[0][1].join("|"), "leads|lead:lead-lynn-20261128|Quote $448 flat");
+});
+await t("status: bad type / status / id / empty rejected; cross-origin 403; missing row 404", async () => {
+  for (const b of [{ type: "finance", id: "x", status: "done" }, { type: "deadline", id: "x", status: "published" }, { type: "lead", id: "a b<", status: "won" }, { type: "lead", id: "x" }]) eq((await statusPost(statusCtx(b).ctx)).status, 400, JSON.stringify(b));
+  eq((await statusPost(statusCtx({ type: "lead", id: "x", status: "won" }, { origin: "https://evil.example" }).ctx)).status, 403);
+  eq((await statusPost(statusCtx({ type: "lead", id: "nope", status: "won" }, { changes: 0 }).ctx)).status, 404);
+});
+await t("comment: the Everything page files a note under the item's own page", async () => {
+  for (const [ref, pg] of [["deadline:x1", "home"], ["lead:l1", "leads"], ["need:n1", "board"], ["request:7", "tasks"], ["2026-11-30-tt", "calendar"]]) {
+    const { ctx, db } = apiCtx(CU, { body: { page: "all", item_ref: ref, body: "update" } }); const r = await commentPost(ctx); eq(r.status, 200, ref); eq(db.log[0][1][0], pg, ref);
+  }
+});
+const today0 = new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
+const dAdd = (n) => { const d = new Date(today0 + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+const ALL = { all: { deadlinesAll: [{ id: "d-late", due: dAdd(-3), title: "Late thing", status: "open", owner: "Zain" }, { id: "d-done", due: dAdd(-5), title: "Finished thing", status: "done", owner: "Hub" }, { id: "d-next", due: dAdd(2), title: "Next thing", status: "open", owner: "Site" }],
+  leadsAll: [{ id: "lead-lynn", received_at: dAdd(-1) + "T01:36:00Z", first_name: "Lynn", topic: "Late 2025 return", status: "drafted", source: "Website" }, { id: "lead-old", received_at: dAdd(-20) + "T01:00:00Z", first_name: "Darshan", status: "closed", source: "Website" }],
+  needsAll: [], requests: [], calNext: [], agents: [], ideas: [] } };
+await t("render: Everything shows active items by default with one clean status set", async () => {
+  const P = hubPage("all", ALL); await P.settle();
+  const rows = rowsOf(P.$("ev")); eq(rows.length, 3, "done deadline + closed lead hidden");
+  const pills = rows.map((r) => r.querySelector("span.pill").textContent).sort().join(","); eq(pills, "In progress,Open,Overdue");
+});
+await t("render: changing a status in the row saves it through /api/hub/status", async () => {
+  const P = hubPage("all", ALL); await P.settle();
+  const row = rowsOf(P.$("ev")).filter((r) => r.textContent.includes("Late thing"))[0], sel = row.querySelector("select.st-sel");
+  sel.value = "done"; sel.dispatch("change"); await P.settle();
+  const p = P.posts.filter((x) => x[0] === "/api/hub/status")[0]; eq(JSON.stringify(p[1]), JSON.stringify({ type: "deadline", id: "d-late", status: "done" }));
+  eq(row.querySelector("span.pill").textContent, "Done"); eq(row.textContent.includes("Saved ✓"), true);
+});
+await t("render: Everything rows have a Note box that posts to the item", async () => {
+  const P = hubPage("all", ALL); await P.settle();
+  const row = rowsOf(P.$("ev")).filter((r) => r.textContent.includes("Lynn"))[0]; row.querySelector("button.reply").click();
+  const ta = P.$("ev").querySelector("tr.subrow textarea"); ta.value = "Quote $448 flat"; P.$("ev").querySelector("tr.subrow button.btn-s").click(); await P.settle();
+  const p = P.posts.filter((x) => x[0] === "/api/hub/comment")[0]; eq(p[1].page, "all"); eq(p[1].item_ref, "lead:lead-lynn"); eq(p[1].body, "Quote $448 flat");
+});
+await t("render: Leads status is editable", async () => {
+  const P = hubPage("leads", { leads: { leads: ALL.all.leadsAll } }, "#range=all"); await P.settle();
+  const sel = P.$("leads").querySelector("select.st-sel"); eq(!!sel, true); sel.value = "won"; sel.dispatch("change"); await P.settle();
+  eq(P.posts.filter((x) => x[0] === "/api/hub/status")[0][1].status, "won");
+});
+await t("render: calendar Totals by period sums daily account rows and shows coverage", async () => {
+  const M = []; for (let i = 0; i < 30; i++) { M.push({ date: dAdd(-i), platform: "Instagram", campaign: "Organic", impressions: 10, clicks: null }); M.push({ date: dAdd(-i), platform: "Google Search", campaign: "Organic", impressions: 100, clicks: 2 }); }
+  M.push({ date: dAdd(-40), platform: "Facebook", campaign: "Organic", impressions: 55, clicks: 0 });
+  const P = hubPage("calendar", { calendar: { calendar: [], calSince: [], metricsDaily: M } }, "#tp=7d"); await P.settle();
+  const tot = P.$("tot"), rows = rowsOf(tot);
+  eq(rows.length, 2, "Facebook has no data in the last 14 days"); eq(rows[0].textContent.includes("Google Search"), true); eq(rows[0].textContent.includes("700"), true); eq(rows[0].textContent.includes("14"), true);
+  eq(tot.querySelector("tr.total").textContent.includes("770"), true);
+  eq(P.$("totBar").querySelectorAll("a.ev-chip").length, 8); eq(P.$("totBar").querySelector("a.on").textContent, "Last 7 days");
 });
 
 console.log(`\n${pass} passed, ${fail} failed`);
