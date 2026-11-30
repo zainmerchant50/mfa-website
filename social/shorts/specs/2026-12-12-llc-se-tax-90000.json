@@ -1,0 +1,117 @@
+{
+  "date": "2026-12-12",
+  "slug": "llc-se-tax-90000",
+  "lane": "scorp",
+  "title": "LLC made $90,000? About $12,717 went to self-employment tax",
+  "type": "value",
+  "accent": "slate",
+  "theme": "paper",
+  "label": "Owner Tax Check",
+  "checked": "November 30, 2026",
+  "series": "Owner Tax Check",
+  "link": {
+    "path": "/s-corp-election/",
+    "label": "S corp election (MFA)"
+  },
+  "hook": {
+    "text": "LLC made *$90,000?*",
+    "sub": "About $12,717 went to self-employment tax."
+  },
+  "beats": [
+    {
+      "type": "values",
+      "kicker": "How the IRS figures it",
+      "items": [
+        {
+          "v": "92.35%",
+          "l": "of net profit counts"
+        },
+        {
+          "v": "15.3%",
+          "l": "Social Security + Medicare"
+        }
+      ],
+      "note": "$90,000 × 92.35% × 15.3% ≈ $12,717"
+    },
+    {
+      "type": "rows",
+      "kicker": "S corp, in one line",
+      "items": [
+        {
+          "l": "Owner who works takes a reasonable salary",
+          "r": "First",
+          "ok": true
+        },
+        {
+          "l": "Payroll taxes on that salary",
+          "r": "Yes",
+          "ok": true
+        },
+        {
+          "l": "Right for every LLC",
+          "r": "No",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "type": "stat",
+      "kicker": "Want S corp status for 2027?",
+      "value": "Mar 15, 2027",
+      "sub": "Form 2553 deadline for a calendar year",
+      "note": "Within 2 months and 15 days of the year starting."
+    }
+  ],
+  "cta": {
+    "big": "Comment *SCORP*",
+    "url": "mfa-advisory.com",
+    "sub": "See if an S corp fits."
+  },
+  "captions": {
+    "comment_word": "SCORP",
+    "instagram": "Your LLC made $90,000 this year? 📊 A big piece of it went to self-employment tax: Social Security and Medicare on most of your net profit.\n\nAn S corp changes how that works: the owner who works in the business takes a reasonable salary first, and payroll taxes apply to that salary. It isn't right for every LLC.\n\nWant it for 2027? Form 2553 is due by March 15, 2027.\n\nComment SCORP and we'll send our S corp page.\n\nGeneral information, not advice for your situation.",
+    "hashtags": [
+      "#llc",
+      "#scorp",
+      "#smallbusiness",
+      "#selfemployed",
+      "#businessowner",
+      "#taxtips"
+    ],
+    "youtube_hashtags": [
+      "#shorts",
+      "#llc",
+      "#scorp"
+    ],
+    "youtube_title": "LLC Made $90,000? About $12,717 Went to Self-Employment Tax",
+    "youtube_description": "Self-employment tax is 15.3% (12.4% Social Security + 2.9% Medicare) on 92.35% of net earnings from self-employment: $90,000 x 92.35% x 15.3% is about $12,717. S corporation shareholder-employees take reasonable compensation subject to payroll taxes. For a calendar-year 2027 election, file Form 2553 within 2 months and 15 days of the start of the year: by March 15, 2027. Sources: IRS Topic 554, IRS SE tax page, Instructions for Form 2553. General information, not advice for your situation.",
+    "pinterest_title": "LLC Made $90,000? About $12,717 Went to Self-Employment Tax",
+    "pinterest_description": "SE tax applies to 92.35% of net profit. An S corp owner takes a reasonable salary first. Form 2553 for 2027 is due March 15, 2027. Sources: IRS Topic 554, Form 2553 instructions.",
+    "pinterest_alt": "Paper card: LLC made $90,000? About $12,717 went to self-employment tax.",
+    "pinterest_board": "Small Business Tax Tips"
+  },
+  "sync": {
+    "ads_keywords": [
+      "s corp election"
+    ],
+    "pin_ids": []
+  },
+  "sources": [
+    {
+      "fact": "92.35% of net SE earnings",
+      "url": "https://www.irs.gov/taxtopics/tc554"
+    },
+    {
+      "fact": "SE tax rate 15.3% (12.4% + 2.9%)",
+      "url": "https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes"
+    },
+    {
+      "fact": "Form 2553: no more than 2 months 15 days after start of tax year",
+      "url": "https://www.irs.gov/instructions/i2553"
+    }
+  ],
+  "thumb": {
+    "title": "$90,000 LLC: *$12,717*",
+    "sub": "to self-employment tax."
+  }
+}

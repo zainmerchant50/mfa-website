@@ -1,0 +1,111 @@
+{
+  "date": "2026-12-09",
+  "slug": "streamer-sep-ira",
+  "lane": "creators",
+  "title": "Streamers can open a SEP-IRA for 2026 until the filing due date",
+  "type": "value",
+  "accent": "plum",
+  "theme": "vice",
+  "label": "Creator Tax Check",
+  "checked": "November 30, 2026",
+  "series": "Creator Tax Check",
+  "link": {
+    "path": "/content-creator-taxes/",
+    "label": "Content creator taxes (MFA)"
+  },
+  "hook": {
+    "text": "Streaming *GTA VI* paid this year?",
+    "sub": "Myth: no job, no retirement plan."
+  },
+  "beats": [
+    {
+      "type": "rows",
+      "kicker": "Self-employed streamer",
+      "items": [
+        {
+          "l": "\"Only employees get a retirement plan\"",
+          "r": "Myth",
+          "ok": false
+        },
+        {
+          "l": "SEP-IRA for your own business",
+          "r": "Fact",
+          "ok": true
+        },
+        {
+          "l": "Solo 401(k) if no employees",
+          "r": "Option",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "kicker": "IRS timing",
+      "text": "Set up a SEP for 2026 as late as your *filing due date*",
+      "sub": "Including extensions."
+    },
+    {
+      "type": "list",
+      "kicker": "Before you file",
+      "items": [
+        {
+          "t": "Know your net stream profit"
+        },
+        {
+          "t": "Compare SEP vs Solo 401(k)"
+        },
+        {
+          "t": "Fund it by the due date"
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "big": "Comment *STREAM*",
+    "url": "mfa-advisory.com",
+    "sub": "Creator tax help for streamers."
+  },
+  "captions": {
+    "comment_word": "STREAM",
+    "instagram": "GTA VI streamers: streaming actually paid this year? 💸\n\nMyth: no employer means no retirement plan.\n\nFact: self-employed streamers can use a SEP-IRA, and for 2026 you can set one up as late as your filing due date, including extensions. A Solo 401(k) is another option if you have no employees.\n\n✔️ Know your net profit from streaming.\n✔️ Compare a SEP with a Solo 401(k).\n✔️ Fund it by the due date.\n\nComment STREAM and we'll send the creator tax page.\n\nNot affiliated with Rockstar Games. General information, not advice for your situation.",
+    "hashtags": [
+      "#gtavi",
+      "#gta6",
+      "#streamer",
+      "#twitchstreamer",
+      "#contentcreator",
+      "#creatortaxes",
+      "#retirement"
+    ],
+    "youtube_hashtags": [
+      "#shorts",
+      "#gtavi",
+      "#streamer"
+    ],
+    "youtube_title": "Streamers Can Still Open a SEP-IRA for 2026 (Self-Employed)",
+    "youtube_description": "Self-employed people, including streamers who run their channel as a business, can set up a SEP plan. For a given year you can set up a SEP as late as the due date (including extensions) of your business income tax return. Contributions for yourself are figured on net earnings from self-employment. Source: IRS 'Simplified Employee Pension Plan (SEP)'. Not affiliated with Rockstar Games. General information, not advice for your situation.",
+    "pinterest_title": "Streamers: You Can Still Open a SEP-IRA for 2026",
+    "pinterest_description": "Self-employed streamers can set up a SEP for 2026 as late as the filing due date including extensions. Compare with a Solo 401(k). Source: IRS SEP page.",
+    "pinterest_alt": "Sunset card: Streaming paid this year? A SEP-IRA is open to the self-employed.",
+    "pinterest_board": "Small Business Tax Tips"
+  },
+  "sync": {
+    "ads_keywords": [
+      "streamer taxes",
+      "sep ira self employed"
+    ],
+    "pin_ids": []
+  },
+  "sources": [
+    {
+      "fact": "SEP can be set up as late as the due date (including extensions); self-employed compensation = net SE earnings",
+      "url": "https://www.irs.gov/retirement-plans/plan-sponsor/simplified-employee-pension-plan-sep"
+    }
+  ],
+  "thumb": {
+    "title": "Streamers *retire* too",
+    "sub": "SEP-IRA: open it by your due date."
+  },
+  "voice": "Streaming GTA VI paid this year? No job doesn't mean no retirement plan. Self-employed streamers can use a SEP-IRA, and for 2026 you can set one up as late as your filing due date, including extensions. A Solo 401(k) is another option. Link in bio."
+}

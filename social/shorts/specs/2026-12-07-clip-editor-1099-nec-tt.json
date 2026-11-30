@@ -1,0 +1,113 @@
+{
+  "date": "2026-12-07",
+  "slug": "clip-editor-1099-nec-tt",
+  "lane": "tiktok-test",
+  "title": "Paid a clip editor $2,000 or more in 2026? Form 1099-NEC",
+  "type": "value",
+  "accent": "amber",
+  "theme": "vice",
+  "label": "Creator Tax Check",
+  "checked": "November 30, 2026",
+  "series": "Creator Tax Check",
+  "link": {
+    "path": "/content-creator-taxes/",
+    "label": "Content creator taxes (MFA)"
+  },
+  "hook": {
+    "text": "Paid an editor to cut your *GTA VI* clips?",
+    "sub": "Myth: that's their tax problem, not yours."
+  },
+  "beats": [
+    {
+      "type": "rows",
+      "kicker": "Paid in 2026 for your channel",
+      "items": [
+        {
+          "l": "Editor, $2,000+ by bank transfer",
+          "r": "1099-NEC",
+          "ok": true
+        },
+        {
+          "l": "Paid by card or PayPal goods",
+          "r": "1099-K",
+          "ok": true
+        },
+        {
+          "l": "Under $2,000 all year",
+          "r": "No 1099",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "type": "stat",
+      "kicker": "New 2026 threshold",
+      "value": "$2,000",
+      "sub": "Up from $600 for payments in 2026",
+      "note": "Due to the editor by Feb 1, 2027."
+    },
+    {
+      "type": "list",
+      "kicker": "Do it in December",
+      "items": [
+        {
+          "t": "Get a W-9 from every editor"
+        },
+        {
+          "t": "Total what you paid each one"
+        },
+        {
+          "t": "Keep invoices with the W-9"
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "big": "Link in *bio*",
+    "url": "mfa-advisory.com",
+    "sub": "Creator tax help for streamers."
+  },
+  "captions": {
+    "comment_word": "EDITOR",
+    "instagram": "GTA VI streamers: paid someone to edit your clips this year? 🎬\n\nMyth: the editor handles all the tax paperwork.\n\nFact: if your channel is a business and you paid one editor $2,000 or more in 2026 (not by card or PayPal goods), you send them a Form 1099-NEC by Feb 1, 2027.\n\n✔️ Get a W-9 from every editor now.\n✔️ Total what you paid each one.\n✔️ Keep the invoices with the W-9.\n\nComment EDITOR and we'll send the creator tax page.\n\nNot affiliated with Rockstar Games. General information, not advice for your situation.",
+    "hashtags": [
+      "#gtavi",
+      "#gta6",
+      "#streamer",
+      "#contentcreator",
+      "#videoeditor",
+      "#creatortaxes",
+      "#1099"
+    ],
+    "youtube_hashtags": [
+      "#shorts",
+      "#gtavi",
+      "#streamer",
+      "#contentcreator"
+    ],
+    "youtube_title": "Paid a Clip Editor $2,000+? Send a 1099-NEC (Streamers, 2026)",
+    "youtube_description": "For payments made in 2026, a business that pays a contractor $2,000 or more for services reports it on Form 1099-NEC (the threshold rose from $600). Payments by card or third-party network are reported on Form 1099-K instead. Furnish the form to the contractor by Feb 1, 2027. Get a Form W-9 first. Source: IRS 2026 Instructions for Forms 1099-MISC and 1099-NEC. Not affiliated with Rockstar Games. General information, not advice for your situation.",
+    "pinterest_title": "Streamers: Paid a Clip Editor $2,000+ in 2026? Form 1099-NEC",
+    "pinterest_description": "For 2026 payments the 1099-NEC threshold is $2,000. Get a W-9 from each editor, total what you paid, send the form by Feb 1, 2027. Source: IRS.",
+    "pinterest_alt": "Sunset card: Paid an editor to cut your clips? Form 1099-NEC at $2,000.",
+    "pinterest_board": "Small Business Tax Tips"
+  },
+  "sync": {
+    "ads_keywords": [
+      "streamer taxes",
+      "1099-nec threshold 2026"
+    ],
+    "pin_ids": []
+  },
+  "sources": [
+    {
+      "fact": "Reporting threshold increased to $2,000 (P.L. 119-21) for 2026 payments; 1099-NEC box 1",
+      "url": "https://www.irs.gov/instructions/i1099mec"
+    }
+  ],
+  "thumb": {
+    "title": "Paid an *editor?*",
+    "sub": "$2,000+ in 2026 = Form 1099-NEC."
+  },
+  "voice": "Paid an editor to cut your GTA VI clips? That's not just their tax problem. If your channel is a business and you paid one editor two thousand dollars or more in 2026, you send them a 1099-NEC by February first. Get a W-9 now, and total what you paid. Link in bio."
+}

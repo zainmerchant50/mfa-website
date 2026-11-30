@@ -1,0 +1,113 @@
+{
+  "date": "2026-12-08",
+  "slug": "f1-no-standard-deduction",
+  "lane": "students",
+  "title": "Most F-1 students can't take the $16,100 standard deduction",
+  "type": "value",
+  "accent": "forest",
+  "label": "Student Tax Check",
+  "checked": "November 30, 2026",
+  "series": "Student Tax Check",
+  "link": {
+    "path": "/international-students/",
+    "label": "Tax help for international students (MFA)"
+  },
+  "hook": {
+    "text": "On F-1? The *$16,100* standard deduction",
+    "sub": "Myth: every student gets it."
+  },
+  "beats": [
+    {
+      "type": "rows",
+      "kicker": "Nonresident on F-1, tax year 2026",
+      "items": [
+        {
+          "l": "Standard deduction",
+          "r": "Not allowed",
+          "ok": false
+        },
+        {
+          "l": "Students eligible under the US-India treaty",
+          "r": "Allowed",
+          "ok": true
+        },
+        {
+          "l": "Return to file",
+          "r": "Form 1040-NR",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "type": "stat",
+      "kicker": "2026 standard deduction (single)",
+      "value": "$16,100",
+      "sub": "For residents, not most nonresidents",
+      "note": "Source: IRS Pub 519 and IR-2025-103."
+    },
+    {
+      "type": "list",
+      "kicker": "Before you file",
+      "items": [
+        {
+          "t": "Check: resident or nonresident?"
+        },
+        {
+          "t": "Nonresident: Form 1040-NR"
+        },
+        {
+          "t": "Add Form 8843"
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "big": "Comment *F1*",
+    "url": "mfa-advisory.com",
+    "sub": "Tax help for international students."
+  },
+  "captions": {
+    "comment_word": "F1",
+    "instagram": "On F-1 and filing for 2026? 🎓\n\nMyth: every student gets the standard deduction.\n\nFact: nonresident aliens can't claim the standard deduction. Students eligible under the US-India tax treaty are the main exception. Nonresidents file Form 1040-NR, plus Form 8843.\n\n✔️ First check if you're a resident or nonresident for tax.\n✔️ Nonresident? Use Form 1040-NR, not the regular 1040.\n✔️ Don't forget Form 8843.\n\nComment F1 and we'll send our student tax page.\n\nGeneral information, not advice for your situation.",
+    "hashtags": [
+      "#f1student",
+      "#f1visa",
+      "#internationalstudents",
+      "#opt",
+      "#studenttaxes",
+      "#taxseason"
+    ],
+    "youtube_hashtags": [
+      "#shorts",
+      "#f1student",
+      "#internationalstudents"
+    ],
+    "youtube_title": "F-1 Students: Why You Can't Take the $16,100 Standard Deduction",
+    "youtube_description": "Nonresident aliens cannot claim the standard deduction (IRS Publication 519). Students eligible for Article 21(2) of the US-India income tax treaty are an exception. The 2026 standard deduction for single filers is $16,100 (IRS IR-2025-103). Nonresident students file Form 1040-NR and Form 8843. General information, not advice for your situation.",
+    "pinterest_title": "F-1 Students: Most Can't Take the $16,100 Standard Deduction",
+    "pinterest_description": "Nonresident aliens can't claim the standard deduction; students under the US-India treaty are the exception. File Form 1040-NR plus Form 8843. Source: IRS Pub 519.",
+    "pinterest_alt": "Navy card: On F-1? The $16,100 standard deduction usually isn't yours.",
+    "pinterest_board": "Small Business Tax Tips"
+  },
+  "sync": {
+    "ads_keywords": [
+      "f1 student tax return"
+    ],
+    "pin_ids": []
+  },
+  "sources": [
+    {
+      "fact": "Nonresident aliens cannot claim the standard deduction; India Art. 21(2) exception",
+      "url": "https://www.irs.gov/publications/p519"
+    },
+    {
+      "fact": "2026 standard deduction $16,100 single",
+      "url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill"
+    }
+  ],
+  "thumb": {
+    "title": "F-1? *No $16,100*",
+    "sub": "Most nonresidents can't take it."
+  },
+  "voice": "On F-1? The sixteen thousand one hundred dollar standard deduction? Most nonresident students can't take it. Students under the US-India treaty are the main exception. Nonresidents file Form 1040-NR, not the regular 1040, plus Form 8843. Link in bio."
+}

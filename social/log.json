@@ -1173,12 +1173,14 @@
     "platforms": [
       "tiktok"
     ],
-    "status": "ready",
-    "time": "Sun Dec 6 2026 5:00 PM ET (not yet scheduled)",
+    "status": "scheduled",
+    "time": "Sun Dec 6 2026 5:00 PM ET",
     "lane": "tiktok-test",
     "slug": "stream-gear-in-service-dec-31",
     "link": "https://mfa-advisory.com/content-creator-taxes/",
-    "note": "Reel studio Nov 26. Rendered with voice; TikTok dropped the Dec 6 schedule (past its 10-day window at 3 PM Nov 26). Schedule next run."
+    "note": "Reel studio Nov 26. Rendered with voice; TikTok dropped the Dec 6 schedule (past its 10-day window at 3 PM Nov 26). Schedule next run.",
+    "sound": "Sunrise (TikTok Unlimited, -15 dB); Digital Horizon attempts failed to publish x2",
+    "voice": "Kokoro am_michael 1.05"
   },
   {
     "date": "2026-12-01",
@@ -1192,5 +1194,104 @@
     "slug": "Form-2553-March-15",
     "link": "https://mfa-advisory.com/s-corp-election/?utm_source=linkedin&utm_medium=social&utm_campaign=scorp&utm_content=form-2553-march-15",
     "note": "Social Nov 30 run. Native LinkedIn (Typefully 10/10). Comment SCORP. Reel brief to Reel studio in T15."
+  },
+  {
+    "date": "2026-12-07",
+    "time": "Mon Dec 7 2026 5:00 PM ET",
+    "platforms": [
+      "tiktok"
+    ],
+    "slug": "clip-editor-1099-nec-tt",
+    "title": "Paid an editor to cut your GTA VI clips? 1099-NEC at $2,000",
+    "status": "scheduled",
+    "lane": "tiktok-test",
+    "sound": "Future (Unlimited, -15 dB)",
+    "voice": "Kokoro am_michael 1.05"
+  },
+  {
+    "date": "2026-12-08",
+    "time": "Tue Dec 8 2026 5:00 PM ET",
+    "platforms": [
+      "tiktok"
+    ],
+    "slug": "f1-no-standard-deduction-tt",
+    "title": "On F-1? Most nonresident students can't take the standard deduction",
+    "status": "scheduled",
+    "lane": "tiktok-test",
+    "sound": "Quick Slice (Unlimited, -15 dB)",
+    "voice": "Kokoro am_michael 1.05"
+  },
+  {
+    "date": "2026-12-09",
+    "time": "Wed Dec 9 2026 5:00 PM ET",
+    "platforms": [
+      "tiktok"
+    ],
+    "slug": "streamer-sep-ira-tt",
+    "title": "Streaming GTA VI paid this year? SEP-IRA for 2026",
+    "status": "scheduled",
+    "lane": "tiktok-test",
+    "sound": "Give (Unlimited, -15 dB)",
+    "voice": "Kokoro am_michael 1.05"
+  },
+  {
+    "date": "2026-12-09",
+    "time": "Wed Dec 9 2026 6:00 PM ET",
+    "platforms": [
+      "instagram",
+      "facebook"
+    ],
+    "slug": "clip-editor-1099-nec",
+    "title": "GTA VI streamers: paid someone to edit your clips this year?",
+    "status": "scheduled",
+    "lane": "creators"
+  },
+  {
+    "date": "2026-12-12",
+    "time": "Sat Dec 12 2026 5:30 PM ET",
+    "platforms": [
+      "youtube"
+    ],
+    "slug": "clip-editor-1099-nec",
+    "title": "Paid a Clip Editor $2,000+? Send a 1099-NEC (Streamers, 2026)",
+    "status": "scheduled",
+    "lane": "creators",
+    "url": "https://youtube.com/shorts/wjrCwCjJtvg"
+  },
+  {
+    "date": "2026-12-12",
+    "time": "Sat Dec 12 2026 6:00 PM ET",
+    "platforms": [
+      "instagram",
+      "facebook"
+    ],
+    "slug": "llc-se-tax-90000",
+    "title": "LLC made $90,000? About $12,717 went to self-employment tax",
+    "status": "scheduled",
+    "lane": "scorp"
+  },
+  {
+    "date": "2026-12-13",
+    "time": "Sun Dec 13 2026 5:30 PM ET",
+    "platforms": [
+      "youtube"
+    ],
+    "slug": "f1-no-standard-deduction",
+    "title": "F-1 Students: Why You Can't Take the $16,100 Standard Deduction",
+    "status": "scheduled",
+    "lane": "students",
+    "url": "https://youtube.com/shorts/4N28akaz5yc"
+  },
+  {
+    "date": "2026-12-13",
+    "time": "Sun Dec 13 2026 6:00 PM ET",
+    "platforms": [
+      "instagram",
+      "facebook"
+    ],
+    "slug": "streamer-sep-ira",
+    "title": "GTA VI streamers: streaming actually paid this year? SEP-IRA",
+    "status": "scheduled",
+    "lane": "creators"
   }
 ]
