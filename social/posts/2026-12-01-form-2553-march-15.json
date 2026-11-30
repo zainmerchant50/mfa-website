@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-01",
+  "number": 1,
+  "slug": "Form-2553-March-15",
+  "topic": "Sprint 2 lane scorp (rule 24, Dec 1-14 professionals / S corp) + live pay-now offer /s-corp-election/ (nov-push). Deadline hook: Form 2553 due by March 15, 2027 (2 months 15 days after the 2027 tax year starts). SE tax 15.3% on 92.35% of net profit; example $90,000 profit x 0.9235 x 0.153 = $12,716.60 (about $12,717). S corp: reasonable compensation before non-wage distributions. Eligible LLC filing 2553 needs no Form 8832. Comment SCORP. LinkedIn only, Fri Jan 15, 2027 6 PM ET (native; Typefully 10/10 until Dec 1; every LinkedIn Mon/Wed/Fri Nov 30-Jan 13 already holds a post, Dec 25 + Jan 1 holidays). Different angle from the Dec 4 native 'S corp owner, $0 salary?' post (deadline, not salary).",
+  "type": "service",
+  "accent": "plum",
+  "label": "LLC OWNERS / S CORP 2027",
+  "kicker": "Form 2553 deadline",
+  "headline": "S corp for 2027? File Form 2553 by *March 15*",
+  "headline_size": 68,
+  "layout": "list",
+  "items": [
+    {
+      "title": "The deadline",
+      "text": "Form 2553 is due by March 15, 2027 for a 2027 start."
+    },
+    {
+      "title": "As an LLC today",
+      "text": "Self-employment tax is 15.3% on 92.35% of net profit."
+    },
+    {
+      "title": "Example: $90,000 of profit",
+      "text": "That is about $12,717 of self-employment tax."
+    },
+    {
+      "title": "As an S corp",
+      "text": "You pay yourself a reasonable salary through payroll first."
+    }
+  ],
+  "body": [],
+  "cta_word": "SCORP",
+  "link": "mfa-advisory.com/s-corp-election",
+  "checked": "November 30, 2026",
+  "ig_caption": "Want your LLC taxed as an S corp for 2027? Form 2553 is due by March 15, 2027.\n\n✔️ As a single-member LLC, self-employment tax is 15.3% on 92.35% of net profit.\n✔️ Example: $90,000 of profit is about $12,717 of self-employment tax.\n✔️ As an S corp, you pay yourself a reasonable salary through payroll before other distributions.\n✔️ Check your profit, a fair salary for your role, and payroll costs first. State rules vary.\n\nComment SCORP and we'll send you the link, or find it at mfa-advisory.com/s-corp-election\n\nGeneral information, not tax advice.\n\n#scorp #llc #smallbusiness #taxtips #selfemployed #entrepreneur #businessowner #taxplanning",
+  "li_caption": "If you want your LLC taxed as an S corporation for 2027, the IRS form has a firm date. For a calendar-year business, Form 2553 is due by March 15, 2027.\n\nWhy owners look at it: as a single-member LLC, self-employment tax is 15.3% on 92.35% of net profit.\n\nExample: $90,000 of profit comes to about $12,717 of self-employment tax.\n\nAs an S corp, you pay yourself a reasonable salary through payroll, and the IRS expects that salary before other distributions. Payroll tax applies to the salary.\n\nBefore you file, check:\n\n1. Your 2027 profit estimate, not your revenue.\n2. A salary that fits your role and hours.\n3. Payroll costs and your state's rules, which vary.\n\nAn eligible LLC that files Form 2553 does not need a separate Form 8832.\n\nWe run the numbers, file Form 2553 and set up the salary and payroll plan.\n\nComment SCORP and we will send it.\n\nLink in the first comment.\n\n#SCorp #LLC #SmallBusiness #TaxPlanning #SelfEmployed",
+  "li_caption_native": "If you want your LLC taxed as an S corporation for 2027, the IRS form has a firm date. For a calendar-year business, Form 2553 is due by March 15, 2027.\n\nWhy owners look at it: as a single-member LLC, self-employment tax is 15.3% on 92.35% of net profit.\n\nExample: $90,000 of profit comes to about $12,717 of self-employment tax.\n\nAs an S corp, you pay yourself a reasonable salary through payroll, and the IRS expects that salary before other distributions. Payroll tax applies to the salary.\n\nBefore you file, check:\n\n1. Your 2027 profit estimate, not your revenue.\n2. A salary that fits your role and hours.\n3. Payroll costs and your state's rules, which vary.\n\nAn eligible LLC that files Form 2553 does not need a separate Form 8832.\n\nWe run the numbers, file Form 2553 and set up the salary and payroll plan.\n\nComment SCORP and we will send it, or see https://mfa-advisory.com/s-corp-election/?utm_source=linkedin&utm_medium=social&utm_campaign=scorp&utm_content=form-2553-march-15\n\n#SCorp #LLC #SmallBusiness #TaxPlanning #SelfEmployed",
+  "sources": [
+    {
+      "fact": "Form 2553: file no more than 2 months and 15 days after the beginning of the tax year the election is to take effect, or any time during the preceding tax year (calendar 2027 -> March 15, 2027); an eligible entity treated as a corporation by the S election doesn't need Form 8832 (Instructions for Form 2553 (12/2020), read in Chrome 2026-11-30)",
+      "url": "https://www.irs.gov/instructions/i2553"
+    },
+    {
+      "fact": "Self-employment tax rate 15.3% (12.4% Social Security + 2.9% Medicare); 2026 Social Security wage base $184,500 (page updated 27-Nov-2026, read 2026-11-30)",
+      "url": "https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes"
+    },
+    {
+      "fact": "Amount subject to SE tax is generally 92.35% of net earnings; $90,000 x 0.9235 x 0.153 = $12,716.60 (illustration, not a client) (Topic 554, updated 09-Nov-2026, read 2026-11-30)",
+      "url": "https://www.irs.gov/taxtopics/tc554"
+    },
+    {
+      "fact": "S corporations must pay reasonable compensation to a shareholder-employee before non-wage distributions (read 2026-11-30)",
+      "url": "https://www.irs.gov/businesses/small-businesses-self-employed/s-corporation-compensation-and-medical-insurance-issues"
+    },
+    {
+      "fact": "MFA live pay-now offer: S corp switch for 2027 (savings check, Form 2553, salary + payroll plan); no prices in social posts",
+      "url": "https://mfa-advisory.com/s-corp-election/"
+    }
+  ],
+  "utm_links": {
+    "linkedin": "https://mfa-advisory.com/s-corp-election/?utm_source=linkedin&utm_medium=social&utm_campaign=scorp&utm_content=form-2553-march-15",
+    "instagram": "https://mfa-advisory.com/s-corp-election/?utm_source=instagram&utm_medium=video&utm_campaign=scorp&utm_content=form-2553-march-15"
+  },
+  "post_times": {
+    "instagram": "Not posted: IG+FB photo slot dropped from Nov 20 (Zain, Nov 17 11:29); reel brief sent to Reel studio",
+    "linkedin": "Fri Jan 15, 2027, 6:00 PM ET (native LinkedIn scheduler, link in body, image attached; listed once in View all scheduled posts; caption read back = exact match; Typefully 10/10 until Dec 1; every LinkedIn Mon/Wed/Fri Nov 30-Jan 13 already held a post, Dec 25 + Jan 1 holidays)"
+  }
+}
