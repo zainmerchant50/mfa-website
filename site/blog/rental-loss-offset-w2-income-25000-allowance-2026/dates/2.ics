@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Merchant Financial Advisory//MFA Insights//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:rental-loss-offset-w2-income-25000-allowance-2026-1@mfa-advisory.com
+DTSTAMP:20261201T011354Z
+DTSTART;VALUE=DATE:20270415
+DTEND;VALUE=DATE:20270416
+SUMMARY:2026 Form 1040 due (Form 8582 for rental losses)
+DESCRIPTION:File your 2026 return and pay any tax due. Form 8582 figures 
+ how much rental loss you can deduct and what carries forward.\n\nDetails:
+  https://mfa-advisory.com/blog/rental-loss-offset-w2-income-25000-allowan
+ ce-2026/\nGeneral information\, not tax advice. Merchant Financial Adviso
+ ry\, mfa-advisory.com
+URL:https://mfa-advisory.com/blog/rental-loss-offset-w2-income-25000-allo
+ wance-2026/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:2026 Form 1040 due (Form 8582 for rental losses)
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

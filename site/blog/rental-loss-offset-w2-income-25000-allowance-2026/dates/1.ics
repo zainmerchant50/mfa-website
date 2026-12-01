@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Merchant Financial Advisory//MFA Insights//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:rental-loss-offset-w2-income-25000-allowance-2026-0@mfa-advisory.com
+DTSTAMP:20261201T011354Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Landlords: last day of the 2026 tax year
+DESCRIPTION:Rental expenses and management hours count for 2026 only if t
+ hey happen by today. Keep your tenant\, lease and repair approvals on rec
+ ord.\n\nDetails: https://mfa-advisory.com/blog/rental-loss-offset-w2-inco
+ me-25000-allowance-2026/\nGeneral information\, not tax advice. Merchant 
+ Financial Advisory\, mfa-advisory.com
+URL:https://mfa-advisory.com/blog/rental-loss-offset-w2-income-25000-allo
+ wance-2026/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Landlords: last day of the 2026 tax year
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+END:VCALENDAR
