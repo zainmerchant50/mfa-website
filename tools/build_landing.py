@@ -29,6 +29,10 @@ LOCATIONS = {
     # North NJ (Zain, 2026-11-30: Google Ads for Bergen County; Jersey City and Union City use /union-city-nj/)
     "bergen": dict(slug="bergen-county-nj", city="Bergen County", region="North Jersey",
                    area=["Hackensack", "Fort Lee", "Paramus", "Teaneck", "Englewood", "Ridgewood", "Fair Lawn"]),
+    # San Francisco (Zain, 2026-11-30: all Google Ads campaigns also target 25 mi around San Francisco)
+    "san-francisco": dict(slug="san-francisco-ca", city="San Francisco", region="the Bay Area", st="CA", state="California",
+                          eyebrow="San Francisco · Bay Area, California", who="Small businesses across the Bay Area",
+                          area=["San Francisco", "Oakland", "Berkeley", "Daly City", "San Mateo", "South San Francisco", "Burlingame"]),
 }
 # NJ pages default to st="NJ", state="New Jersey", eyebrow="<city> · <region>, NJ".
 BOOK_URL = "https://calendar.google.com/calendar/appointments/schedules/AcZssZ2z1XCM1FcZDRE6VnHyWPfqXcgkL1-kxgrTJaKaM-0VCun9u0cVIziW87B0XAQGVXE51SZ0LOo9"
@@ -49,6 +53,7 @@ SERVICE_PAGES = {
     "bookkeeping-nyc": dict(loc="new-york", slug="bookkeeping/new-york-ny"),
     "bookkeeping-bergen": dict(loc="bergen", slug="bookkeeping/bergen-county-nj"),
     "bookkeeping-union-city": dict(loc="union-city", slug="bookkeeping/union-city-nj"),
+    "bookkeeping-sf": dict(loc="san-francisco", slug="bookkeeping/san-francisco-ca"),
 }
 
 if len(sys.argv) < 2:   # build every location page, then every service landing page

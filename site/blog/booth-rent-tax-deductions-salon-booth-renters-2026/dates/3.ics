@@ -6,7 +6,7 @@ METHOD:PUBLISH
  7 estimate due
 BEGIN:VEVENT
 UID:booth-rent-tax-deductions-salon-booth-renters-2026-2@mfa-advisory.com
-DTSTAMP:20261130T234154Z
+DTSTAMP:20261201T000336Z
 DTSTART;VALUE=DATE:20270415
 DTEND;VALUE=DATE:20270416
 SUMMARY:2026 Form 1040 with Schedule C and Schedule SE due\; 1st 2027 est

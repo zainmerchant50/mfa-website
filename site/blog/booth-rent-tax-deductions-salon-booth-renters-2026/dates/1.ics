@@ -6,7 +6,7 @@ METHOD:PUBLISH
  ion
 BEGIN:VEVENT
 UID:booth-rent-tax-deductions-salon-booth-renters-2026-0@mfa-advisory.com
-DTSTAMP:20261130T234154Z
+DTSTAMP:20261201T000336Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Last day to pay 2026 booth renter expenses for a 2026 deduction
