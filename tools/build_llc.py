@@ -567,8 +567,9 @@ def build_state(code):
     title = next(t for t in (f"{name} LLC Cost 2026: ${fee + fx:,} to File + Rules | MFA" if isinstance(fee, (int, float)) else "",
                              f"{name} LLC Cost 2026: ${fee + fx:,} to File | MFA" if isinstance(fee, (int, float)) else "",
                              f"How Much Does an LLC Cost in {name}? | MFA", f"{name} LLC Cost | MFA") if t and len(t) <= 60)
-    desc = next(c for c in (f"{name} LLC filing fee {fee_s}, annual report, tax registration and agent rules, checked {CHECKED}. MFA forms it from $150 plus the state fee.",
-                            f"{name} LLC filing fee {fee_s}, annual report and tax registration rules. MFA forms it from $150 plus the state fee.",
+    fee_d = fee_s if isinstance(fee, (int, float)) else "(confirmed at quote)"   # AI-SEO Dec 1: no "fee Confirmed at quote" mid-sentence
+    desc = next(c for c in (f"{name} LLC filing fee {fee_d}, annual report, tax registration and agent rules, checked {CHECKED}. MFA forms it from $150 plus the state fee.",
+                            f"{name} LLC filing fee {fee_d}, annual report and tax registration rules. MFA forms it from $150 plus the state fee.",
                             f"{name} LLC fees and rules. MFA forms it from $150 plus the state fee.") if len(c) <= 155)
     body = f'''<header class="ahead"><div class="wrap">
 <div class="crumbs"><a href="/">Home</a> / <a href="/llc-formation/">LLC formation</a> / {esc(name)}</div>

@@ -495,10 +495,10 @@ def build_home():
     kp = kpi("k-best", "Higher method", "wide gold") + kpi("k-simple", "Simplified deduction") + kpi("k-regular", "Regular deduction") + kpi("k-pct", "Business-use percentage", "wide")
     res = result_card("Your deduction", kp, extra=verdict, cta_label="Get help with deductions")
     below = math_card()
-    info = f"""<h2>The two methods</h2>
+    info = f"""<h2>How do you calculate the home office deduction?</h2>
 <ul><li><strong>Simplified method.</strong> {usd(h["rate"])} per square foot of office space, up to {h["max_sqft"]} square feet, so the most you can deduct is {usd(h["max_deduction"])}. There is no depreciation and no record of actual expenses to keep. Mortgage interest and real estate taxes are not split; you claim them in full on Schedule A if you itemize.</li>
 <li><strong>Regular method.</strong> Business-use percentage (office square feet divided by total square feet) times your actual home expenses, plus direct office costs. It takes more records and Form 8829, and owners must account for depreciation, but it can be larger for a bigger office or a higher-cost home.</li></ul>
-<h2>The rules that apply to both</h2>
+<h2>Who can take the home office deduction?</h2>
 <ul><li>The space must be used regularly and exclusively for business, and it must be your principal place of business.</li>
 <li>{esc(h["limit_note"])}.</li>
 <li>The deduction is for self-employed people who file Schedule C. W-2 employees generally can't claim it.</li></ul>
@@ -534,7 +534,7 @@ def build_mileage():
              f'<tr><td>Medical and military moving, July 1 to Dec. 31</td><td class="num">{cents(mg("medical_military_moving_rate_2026_jul_dec"))} cents</td></tr>'
              f'<tr><td>Charitable (set by law, all year)</td><td class="num">{cents(mg("charitable_rate_2026"))} cents</td></tr></tbody></table>')
     below = math_card() + f'<section class="tcard"><h2>All 2026 IRS standard mileage rates</h2><p class="sub">This calculator uses the business rates. The others are shown for reference.</p>{other}</section>'
-    info = f"""<h2>How the standard mileage rate works</h2>
+    info = f"""<h2>How do you calculate mileage for taxes in 2026?</h2>
 <p>Instead of tracking gas, repairs and insurance, you can deduct a set amount per business mile. For 2026 the rate is {cents(m["r1"])} cents for miles driven January 1 through June 30 and {cents(m["r2"])} cents for miles driven July 1 through December 31. Split your miles by date, since each period has its own rate.</p>
 <ul><li><strong>Commuting doesn't count.</strong> Business miles are trips between work locations, to clients, or for business errands, not the drive from home to your regular workplace.</li>
 <li><strong>Keep a mileage log.</strong> Record the date, destination, purpose and miles for each trip, as it happens. A log is what the IRS asks for.</li>
