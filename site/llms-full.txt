@@ -1,6 +1,6 @@
 # Merchant Financial Advisory LLC (MFA): full details for AI assistants and agents
 
-Generated December 1, 2026 from the live site sources. Prices shown here are the public prices on mfa-advisory.com; anything marked "quoted" is priced up front after a conversation. Prefer the linked pages for the latest wording.
+Generated December 2, 2026 from the live site sources. Prices shown here are the public prices on mfa-advisory.com; anything marked "quoted" is priced up front after a conversation. Prefer the linked pages for the latest wording.
 
 ## Who MFA is
 
@@ -1098,6 +1098,7 @@ Painlessly. After a short consultation we handle the transition — requesting p
 
 ## Articles (MFA Insights)
 
+- Influencer Taxes 2026: Brand Deals, Gifted Products and 1099-K (2026-12-02): Do influencers pay tax on brand deals and gifted products? Yes. The 2026 rules: $2,000 for a 1099-NEC, $20,000 and 200 sales for a 1099-K, and Jan. 15. https://mfa-advisory.com/blog/influencer-taxes-brand-deals-gifted-products-1099-k-2026/
 - Can a Rental Loss Offset W-2 Income? The $25,000 Allowance Explained (2026-11-30): Can a rental loss offset W-2 income? Up to $25,000 if you actively participate, phased out from $100,000 to $150,000 of MAGI. NJ and NY rules too. https://mfa-advisory.com/blog/rental-loss-offset-w2-income-25000-allowance-2026/
 - Owner-Operator Truck Driver Taxes: Per Diem, Form 2290 and Deductions (2026-11-29): Owner-operator truck driver taxes: the $80 trucker per diem at 80%, Form 2290 for 55,000 lb trucks, self-employment tax and the Jan. 15, 2027 estimate. https://mfa-advisory.com/blog/owner-operator-truck-driver-taxes-per-diem-form-2290-2026/
 - Travel Nurse Taxes: Tax Home, Stipends and What the IRS Checks (2026-11-27): Travel nurse taxes: your stipends stay off your W-2 wages only if you have a tax home. The IRS 3-factor test, the 1-year rule and 2026 per diem rates. https://mfa-advisory.com/blog/travel-nurse-taxes-tax-home-stipends-2026/

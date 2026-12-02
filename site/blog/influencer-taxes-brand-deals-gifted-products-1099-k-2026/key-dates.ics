@@ -1,0 +1,94 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Merchant Financial Advisory//MFA Insights//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Influencer Taxes 2026: Brand Deals\, Gifted Products and 109
+ 9-K
+X-WR-TIMEZONE:America/New_York
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:influencer-taxes-brand-deals-gifted-products-1099-k-2026-0@mfa-adviso
+ ry.com
+DTSTAMP:20261202T134710Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Creators: last day of the 2026 tax year
+DESCRIPTION:Brand payments and products received by today count as 2026 i
+ ncome. Business costs paid by today count as 2026 deductions. Log each pr
+ oduct's value now.\n\nDetails: https://mfa-advisory.com/blog/influencer-t
+ axes-brand-deals-gifted-products-1099-k-2026/\nGeneral information\, not 
+ tax advice. Merchant Financial Advisory\, mfa-advisory.com
+URL:https://mfa-advisory.com/blog/influencer-taxes-brand-deals-gifted-pro
+ ducts-1099-k-2026/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Creators: last day of the 2026 tax year
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:influencer-taxes-brand-deals-gifted-products-1099-k-2026-1@mfa-adviso
+ ry.com
+DTSTAMP:20261202T134710Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:4th 2026 estimated tax payment due (Form 1040-ES)
+DESCRIPTION:Last 2026 estimated payment for self-employed creators who ex
+ pect to owe $1\,000 or more.\n\nDetails: https://mfa-advisory.com/blog/in
+ fluencer-taxes-brand-deals-gifted-products-1099-k-2026/\nGeneral informat
+ ion\, not tax advice. Merchant Financial Advisory\, mfa-advisory.com
+URL:https://mfa-advisory.com/blog/influencer-taxes-brand-deals-gifted-pro
+ ducts-1099-k-2026/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:4th 2026 estimated tax payment due (Form 1040-ES)
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:influencer-taxes-brand-deals-gifted-products-1099-k-2026-2@mfa-adviso
+ ry.com
+DTSTAMP:20261202T134710Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:2026 Forms 1099-NEC due to creators
+DESCRIPTION:Brands that paid you $2\,000 or more in 2026 must furnish you
+ r 1099-NEC (Jan. 31 falls on a Sunday). Compare each form with your own r
+ ecords.\n\nDetails: https://mfa-advisory.com/blog/influencer-taxes-brand-
+ deals-gifted-products-1099-k-2026/\nGeneral information\, not tax advice.
+  Merchant Financial Advisory\, mfa-advisory.com
+URL:https://mfa-advisory.com/blog/influencer-taxes-brand-deals-gifted-pro
+ ducts-1099-k-2026/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:2026 Forms 1099-NEC due to creators
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:influencer-taxes-brand-deals-gifted-products-1099-k-2026-3@mfa-adviso
+ ry.com
+DTSTAMP:20261202T134710Z
+DTSTART;VALUE=DATE:20270415
+DTEND;VALUE=DATE:20270416
+SUMMARY:2026 Form 1040 due (Schedule C and Schedule SE)
+DESCRIPTION:File your 2026 return with all creator income\, including pro
+ ducts valued at fair market value\, and pay any balance.\n\nDetails: http
+ s://mfa-advisory.com/blog/influencer-taxes-brand-deals-gifted-products-10
+ 99-k-2026/\nGeneral information\, not tax advice. Merchant Financial Advi
+ sory\, mfa-advisory.com
+URL:https://mfa-advisory.com/blog/influencer-taxes-brand-deals-gifted-pro
+ ducts-1099-k-2026/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:2026 Form 1040 due (Schedule C and Schedule SE)
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

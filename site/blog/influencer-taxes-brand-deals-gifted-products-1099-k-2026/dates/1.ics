@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Merchant Financial Advisory//MFA Insights//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:influencer-taxes-brand-deals-gifted-products-1099-k-2026-0@mfa-adviso
+ ry.com
+DTSTAMP:20261202T134710Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Creators: last day of the 2026 tax year
+DESCRIPTION:Brand payments and products received by today count as 2026 i
+ ncome. Business costs paid by today count as 2026 deductions. Log each pr
+ oduct's value now.\n\nDetails: https://mfa-advisory.com/blog/influencer-t
+ axes-brand-deals-gifted-products-1099-k-2026/\nGeneral information\, not 
+ tax advice. Merchant Financial Advisory\, mfa-advisory.com
+URL:https://mfa-advisory.com/blog/influencer-taxes-brand-deals-gifted-pro
+ ducts-1099-k-2026/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Creators: last day of the 2026 tax year
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

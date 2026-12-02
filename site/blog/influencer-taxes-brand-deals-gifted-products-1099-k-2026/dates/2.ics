@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Merchant Financial Advisory//MFA Insights//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:influencer-taxes-brand-deals-gifted-products-1099-k-2026-1@mfa-adviso
+ ry.com
+DTSTAMP:20261202T134710Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:4th 2026 estimated tax payment due (Form 1040-ES)
+DESCRIPTION:Last 2026 estimated payment for self-employed creators who ex
+ pect to owe $1\,000 or more.\n\nDetails: https://mfa-advisory.com/blog/in
+ fluencer-taxes-brand-deals-gifted-products-1099-k-2026/\nGeneral informat
+ ion\, not tax advice. Merchant Financial Advisory\, mfa-advisory.com
+URL:https://mfa-advisory.com/blog/influencer-taxes-brand-deals-gifted-pro
+ ducts-1099-k-2026/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:4th 2026 estimated tax payment due (Form 1040-ES)
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

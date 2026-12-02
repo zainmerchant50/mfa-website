@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Merchant Financial Advisory//MFA Insights//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:influencer-taxes-brand-deals-gifted-products-1099-k-2026-2@mfa-adviso
+ ry.com
+DTSTAMP:20261202T134710Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:2026 Forms 1099-NEC due to creators
+DESCRIPTION:Brands that paid you $2\,000 or more in 2026 must furnish you
+ r 1099-NEC (Jan. 31 falls on a Sunday). Compare each form with your own r
+ ecords.\n\nDetails: https://mfa-advisory.com/blog/influencer-taxes-brand-
+ deals-gifted-products-1099-k-2026/\nGeneral information\, not tax advice.
+  Merchant Financial Advisory\, mfa-advisory.com
+URL:https://mfa-advisory.com/blog/influencer-taxes-brand-deals-gifted-pro
+ ducts-1099-k-2026/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:2026 Forms 1099-NEC due to creators
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

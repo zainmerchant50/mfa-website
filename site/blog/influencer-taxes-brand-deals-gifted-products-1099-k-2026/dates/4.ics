@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Merchant Financial Advisory//MFA Insights//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:influencer-taxes-brand-deals-gifted-products-1099-k-2026-3@mfa-adviso
+ ry.com
+DTSTAMP:20261202T134710Z
+DTSTART;VALUE=DATE:20270415
+DTEND;VALUE=DATE:20270416
+SUMMARY:2026 Form 1040 due (Schedule C and Schedule SE)
+DESCRIPTION:File your 2026 return with all creator income\, including pro
+ ducts valued at fair market value\, and pay any balance.\n\nDetails: http
+ s://mfa-advisory.com/blog/influencer-taxes-brand-deals-gifted-products-10
+ 99-k-2026/\nGeneral information\, not tax advice. Merchant Financial Advi
+ sory\, mfa-advisory.com
+URL:https://mfa-advisory.com/blog/influencer-taxes-brand-deals-gifted-pro
+ ducts-1099-k-2026/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:2026 Form 1040 due (Schedule C and Schedule SE)
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+END:VCALENDAR
