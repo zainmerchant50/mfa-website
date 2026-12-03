@@ -1,0 +1,113 @@
+{
+  "date": "2026-12-10",
+  "slug": "capture-card-de-minimis-tt",
+  "lane": "tiktok-test",
+  "title": "Bought a capture card for GTA VI streams? The $2,500 de minimis rule",
+  "type": "value",
+  "accent": "teal",
+  "theme": "neon",
+  "label": "Creator Tax Check",
+  "checked": "December 3, 2026",
+  "series": "Creator Tax Check",
+  "link": {
+    "path": "/content-creator-taxes/",
+    "label": "Content creator taxes (MFA)"
+  },
+  "hook": {
+    "text": "Bought a capture card for your *GTA VI* streams?",
+    "sub": "Myth: all stream gear gets written off over years."
+  },
+  "beats": [
+    {
+      "type": "rows",
+      "kicker": "Gear bought for your channel",
+      "items": [
+        {
+          "l": "Up to $2,500 per item or invoice",
+          "r": "Deduct this year",
+          "ok": true
+        },
+        {
+          "l": "Election statement with your return",
+          "r": "Every year",
+          "ok": true
+        },
+        {
+          "l": "Also used just for fun",
+          "r": "Business part only",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "type": "stat",
+      "kicker": "De minimis safe harbor",
+      "value": "$2,500",
+      "sub": "Per item or invoice",
+      "note": "For businesses without audited financial statements."
+    },
+    {
+      "type": "list",
+      "kicker": "Before you file",
+      "items": [
+        {
+          "t": "Keep the invoice"
+        },
+        {
+          "t": "Note business vs personal use"
+        },
+        {
+          "t": "Attach the election to your 2026 return"
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "big": "Link in *bio*",
+    "url": "mfa-advisory.com",
+    "sub": "Creator tax help for streamers."
+  },
+  "captions": {
+    "comment_word": "GEAR",
+    "instagram": "GTA VI streamers: bought a capture card for the channel? 🎮\n\nMyth: every piece of stream gear has to be depreciated over several years.\n\nFact: if your channel is a business, the IRS de minimis safe harbor lets you deduct items that cost up to $2,500 per item or invoice in the year you buy them. You elect it each year with a statement attached to your return. Use it for fun too? Only the business part counts.\n\n✔️ Keep the invoice.\n✔️ Note business vs personal use.\n✔️ Attach the election to your 2026 return.\n\nComment GEAR and we'll send the creator tax page.\n\nNot affiliated with Rockstar Games. General information, not advice for your situation.",
+    "hashtags": [
+      "#gtavi",
+      "#gta6",
+      "#streamer",
+      "#capturecard",
+      "#contentcreator",
+      "#creatortaxes",
+      "#taxtips"
+    ],
+    "youtube_hashtags": [
+      "#shorts",
+      "#gtavi",
+      "#streamer",
+      "#creatortaxes"
+    ],
+    "youtube_title": "Bought a Capture Card? The $2,500 Rule for Streamers (2026 Taxes)",
+    "youtube_description": "A business without an applicable financial statement can use the de minimis safe harbor to deduct amounts up to $2,500 per invoice or item in the year paid, instead of depreciating them. The election is made each year with a statement attached to the timely filed return (including extensions). Only the business-use part of gear you also use personally counts. Source: IRS, Tangible Property Final Regulations. Not affiliated with Rockstar Games. General information, not advice for your situation.",
+    "pinterest_title": "Streamers: Bought a Capture Card? The $2,500 De Minimis Rule",
+    "pinterest_description": "Business gear up to $2,500 per item or invoice can be deducted in the year bought with the de minimis safe harbor election. Business part only. Source: IRS.",
+    "pinterest_alt": "Neon card: Bought a capture card for your streams? The $2,500 rule.",
+    "pinterest_board": "Small Business Tax Tips"
+  },
+  "sync": {
+    "ads_keywords": [
+      "streamer taxes",
+      "de minimis safe harbor"
+    ],
+    "pin_ids": []
+  },
+  "sources": [
+    {
+      "fact": "De minimis safe harbor: up to $2,500 per invoice or item without an AFS; annual election statement with timely filed return",
+      "url": "https://www.irs.gov/businesses/small-businesses-self-employed/tangible-property-final-regulations"
+    }
+  ],
+  "thumb": {
+    "title": "Bought a *capture card?*",
+    "sub": "The $2,500 rule for streamers."
+  },
+  "voice": "Bought a capture card for your GTA VI streams? You may not have to spread it over years. If your channel is a business, gear up to twenty-five hundred dollars per item can be deducted this year with the de minimis election. Business part only. Link in bio."
+}

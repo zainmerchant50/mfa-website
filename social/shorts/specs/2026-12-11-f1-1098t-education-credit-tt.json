@@ -1,0 +1,111 @@
+{
+  "date": "2026-12-11",
+  "slug": "f1-1098t-education-credit-tt",
+  "lane": "tiktok-test",
+  "title": "On F-1 and got a 1098-T? Education credits and nonresidents",
+  "type": "value",
+  "accent": "forest",
+  "theme": "paper",
+  "label": "F-1 Tax in 30s",
+  "checked": "December 3, 2026",
+  "series": "F-1 Tax in 30s",
+  "link": {
+    "path": "/international-students/",
+    "label": "Tax help for international students (MFA)"
+  },
+  "hook": {
+    "text": "On F-1 and got a *1098-T*?",
+    "sub": "Myth: tuition paid = an education credit."
+  },
+  "beats": [
+    {
+      "type": "rows",
+      "kicker": "Nonresident for any part of 2026",
+      "items": [
+        {
+          "l": "American opportunity credit",
+          "r": "Generally no",
+          "ok": false
+        },
+        {
+          "l": "Lifetime learning credit",
+          "r": "Generally no",
+          "ok": false
+        },
+        {
+          "l": "Form 8843",
+          "r": "Still file",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "kicker": "The IRS rule",
+      "text": "Nonresident aliens can't claim education credits",
+      "sub": "Unless they choose to be treated as residents."
+    },
+    {
+      "type": "list",
+      "kicker": "Do this instead",
+      "items": [
+        {
+          "t": "Keep your 1098-T on file"
+        },
+        {
+          "t": "Check your residency status first"
+        },
+        {
+          "t": "File Form 8843 on time"
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "big": "Link in *bio*",
+    "url": "mfa-advisory.com",
+    "sub": "Tax help for international students."
+  },
+  "captions": {
+    "comment_word": "F1",
+    "instagram": "On F-1 and your school sent a 1098-T? 🎓\n\nMyth: if you paid tuition, you get an education credit.\n\nFact: the IRS says you can't claim the American opportunity or lifetime learning credit if you were a nonresident alien for any part of the year, unless you chose to be treated as a resident. Most F-1 students in their first five calendar years are nonresidents.\n\n✔️ Keep the 1098-T with your records.\n✔️ Check your residency status first.\n✔️ File Form 8843 on time.\n\nComment F1 and we'll send our student tax page.\n\nTax information only, not immigration advice. General information, not advice for your situation.",
+    "hashtags": [
+      "#f1student",
+      "#internationalstudent",
+      "#1098t",
+      "#studenttaxes",
+      "#nonresident",
+      "#taxtips"
+    ],
+    "youtube_hashtags": [
+      "#shorts",
+      "#f1student",
+      "#internationalstudent",
+      "#1098t"
+    ],
+    "youtube_title": "F-1 Student With a 1098-T? Why You Can't Claim Education Credits",
+    "youtube_description": "You cannot claim the American opportunity tax credit or the lifetime learning credit if you (or your spouse) were a nonresident alien for any part of the year and did not choose to be treated as a resident alien for tax purposes (IRS, Education Credits AOTC and LLC; Publication 519). Keep the 1098-T, confirm your residency status, and file Form 8843. Tax information only, not immigration advice. General information, not advice for your situation.",
+    "pinterest_title": "F-1 Students: Got a 1098-T? Why Education Credits Usually Don't Apply",
+    "pinterest_description": "Nonresident aliens for any part of the year can't claim the AOTC or lifetime learning credit unless they choose resident treatment. Source: IRS.",
+    "pinterest_alt": "Paper card: On F-1 and got a 1098-T? Education credits and nonresidents.",
+    "pinterest_board": "Small Business Tax Tips"
+  },
+  "sync": {
+    "ads_keywords": [
+      "f1 student taxes",
+      "1098-t international student"
+    ],
+    "pin_ids": []
+  },
+  "sources": [
+    {
+      "fact": "Can't claim an education credit if nonresident alien for any part of the year and didn't choose resident treatment",
+      "url": "https://www.irs.gov/individuals/education-credits-aotc-llc"
+    }
+  ],
+  "thumb": {
+    "title": "F-1 + *1098-T?*",
+    "sub": "Why the education credit usually doesn't apply."
+  },
+  "voice": "On F-1 and your school sent a 1098-T? That doesn't mean you get an education credit. If you were a nonresident for any part of the year, the IRS says you generally can't claim the American opportunity or lifetime learning credit. Keep the form, and file 8843. Link in bio."
+}

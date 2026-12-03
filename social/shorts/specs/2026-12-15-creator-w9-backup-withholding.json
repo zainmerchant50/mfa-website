@@ -1,0 +1,113 @@
+{
+  "date": "2026-12-15",
+  "slug": "creator-w9-backup-withholding",
+  "lane": "creators",
+  "title": "Skipped the tax form on your GTA VI stream payouts? Backup withholding",
+  "type": "value",
+  "accent": "plum",
+  "theme": "vice",
+  "label": "Creator Tax Check",
+  "checked": "December 3, 2026",
+  "series": "Creator Tax Check",
+  "link": {
+    "path": "/content-creator-taxes/",
+    "label": "Content creator taxes (MFA)"
+  },
+  "hook": {
+    "text": "Skipped the tax form for your *GTA VI* stream payouts?",
+    "sub": "Myth: platforms can't hold back your money."
+  },
+  "beats": [
+    {
+      "type": "rows",
+      "kicker": "Payer doesn't have your correct TIN",
+      "items": [
+        {
+          "l": "Backup withholding",
+          "r": "Can start",
+          "ok": false
+        },
+        {
+          "l": "Give a correct SSN or EIN",
+          "r": "Stops it",
+          "ok": true
+        },
+        {
+          "l": "Amounts withheld",
+          "r": "Credit on your return",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "type": "stat",
+      "kicker": "Current backup withholding rate",
+      "value": "24%",
+      "sub": "Taken out of the payout",
+      "note": "Source: IRS, Backup withholding."
+    },
+    {
+      "type": "list",
+      "kicker": "Do it today",
+      "items": [
+        {
+          "t": "Finish the platform's tax info (W-9)"
+        },
+        {
+          "t": "Name must match your SSN or EIN"
+        },
+        {
+          "t": "Save a copy"
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "big": "Comment *W9*",
+    "url": "mfa-advisory.com",
+    "sub": "Creator tax help for streamers."
+  },
+  "captions": {
+    "comment_word": "W9",
+    "instagram": "GTA VI streamers: still ignoring the tax info form on your payout account? 💸\n\nMyth: a platform can't hold back part of your money.\n\nFact: if a payer doesn't have your correct taxpayer ID (SSN or EIN), the IRS requires backup withholding on reportable payments. You'd claim what was withheld on your return, but it's your cash tied up until then.\n\n✔️ Finish the platform's tax info / W-9.\n✔️ Make sure the name matches your SSN or EIN.\n✔️ Save a copy.\n\nComment W9 and we'll send the creator tax page.\n\nNot affiliated with Rockstar Games. General information, not advice for your situation.",
+    "hashtags": [
+      "#gtavi",
+      "#gta6",
+      "#streamer",
+      "#twitchstreamer",
+      "#contentcreator",
+      "#creatortaxes",
+      "#w9"
+    ],
+    "youtube_hashtags": [
+      "#shorts",
+      "#gtavi",
+      "#streamer",
+      "#creatortaxes"
+    ],
+    "youtube_title": "Streamers: No W-9 on Your Payout Account? 24% Backup Withholding",
+    "youtube_description": "Backup withholding applies when a payee doesn't give the payer a correct taxpayer identification number (SSN, EIN or ITIN), for example when a Form W-9 is never provided. The current rate is 24 percent. Withheld amounts are reported as federal income tax withheld on your return. Source: IRS, Backup withholding. Not affiliated with Rockstar Games. General information, not advice for your situation.",
+    "pinterest_title": "Streamers: Skipped the W-9 on Your Payout Account? Backup Withholding",
+    "pinterest_description": "Without your correct SSN or EIN, a payer can apply backup withholding at the current IRS rate. Finish the tax info form. Source: IRS.",
+    "pinterest_alt": "Sunset card: Skipped the tax form for your stream payouts? Backup withholding.",
+    "pinterest_board": "Small Business Tax Tips"
+  },
+  "sync": {
+    "ads_keywords": [
+      "streamer taxes",
+      "backup withholding"
+    ],
+    "pin_ids": []
+  },
+  "sources": [
+    {
+      "fact": "Backup withholding rate 24%; applies when payee fails to give a correct TIN (W-9)",
+      "url": "https://www.irs.gov/businesses/small-businesses-self-employed/backup-withholding"
+    }
+  ],
+  "thumb": {
+    "title": "No *W-9* on file?",
+    "sub": "Your payouts can face backup withholding."
+  },
+  "voice": "Skipped the tax form on your GTA VI stream payouts? If the payer doesn't have your correct S S N or E I N, the IRS requires backup withholding, twenty-four percent of reportable payments. Finish the W-9 and check the name matches. Link in bio."
+}

@@ -1,0 +1,110 @@
+{
+  "date": "2026-12-15",
+  "slug": "late-filer-penalty-math",
+  "lane": "late",
+  "title": "Didn't file because you can't pay? Filing late costs more",
+  "type": "value",
+  "accent": "slate",
+  "label": "Late Filer Check",
+  "checked": "December 3, 2026",
+  "series": "Late Filer Check",
+  "link": {
+    "path": "/late-tax-return/",
+    "label": "Late tax returns (MFA)"
+  },
+  "hook": {
+    "text": "Didn't file because you *can't pay*?",
+    "sub": "Myth: waiting is the cheaper move."
+  },
+  "beats": [
+    {
+      "type": "rows",
+      "kicker": "IRS penalties, per month late",
+      "items": [
+        {
+          "l": "Not filing",
+          "r": "5% of tax due",
+          "ok": false
+        },
+        {
+          "l": "Not paying",
+          "r": "0.5% of tax due",
+          "ok": false
+        },
+        {
+          "l": "Filing cap",
+          "r": "25% max",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "type": "stat",
+      "kicker": "60+ days late (returns due 2026 on)",
+      "value": "$525",
+      "sub": "Minimum failure-to-file penalty",
+      "note": "Or 100% of the tax owed, if that's less."
+    },
+    {
+      "type": "list",
+      "kicker": "Do this",
+      "items": [
+        {
+          "t": "File, even if you can't pay"
+        },
+        {
+          "t": "Pay what you can"
+        },
+        {
+          "t": "Ask about an IRS payment plan"
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "big": "Comment *LATE*",
+    "url": "mfa-advisory.com",
+    "sub": "Help with late tax returns."
+  },
+  "captions": {
+    "comment_word": "LATE",
+    "instagram": "Haven't filed because you can't pay what you owe? 😬\n\nMyth: waiting until you have the money is cheaper.\n\nFact: the IRS penalty for not filing is ten times the monthly penalty for not paying. File on time even if you can't pay, pay what you can, and ask about a payment plan.\n\nComment LATE and we'll send our late tax return page.\n\nGeneral information, not advice for your situation.",
+    "hashtags": [
+      "#taxes",
+      "#irs",
+      "#latetaxes",
+      "#taxtips",
+      "#smallbusiness",
+      "#selfemployed"
+    ],
+    "youtube_hashtags": [
+      "#shorts",
+      "#irs",
+      "#taxes",
+      "#latetaxes"
+    ],
+    "youtube_title": "Can't Pay Your Taxes? Not Filing Costs 10x More (IRS Penalties)",
+    "youtube_description": "The IRS failure-to-file penalty is 5% of the unpaid tax for each month or part of a month a return is late, up to 25%. The failure-to-pay penalty is 0.5% per month; when both apply, the filing penalty is reduced by the paying penalty. For returns due after Dec 31, 2025, a return more than 60 days late has a minimum penalty of $525 or 100% of the tax owed, whichever is less. File on time even if you can't pay. Source: IRS, Failure to File Penalty. General information, not advice for your situation.",
+    "pinterest_title": "Can't Pay Your Taxes? Why Filing Late Costs More Than Paying Late",
+    "pinterest_description": "The IRS failure-to-file penalty is 10x the monthly failure-to-pay penalty. File on time, pay what you can. Source: IRS.",
+    "pinterest_alt": "Navy card: Didn't file because you can't pay? Filing late costs more.",
+    "pinterest_board": "Small Business Tax Tips"
+  },
+  "sync": {
+    "ads_keywords": [
+      "late tax return",
+      "failure to file penalty"
+    ],
+    "pin_ids": []
+  },
+  "sources": [
+    {
+      "fact": "Failure to file 5% per month up to 25%; reduced by failure to pay 0.5%; minimum $525 if 60+ days late for returns due after 12/31/2025",
+      "url": "https://www.irs.gov/payments/failure-to-file-penalty"
+    }
+  ],
+  "thumb": {
+    "title": "Can't pay? *File anyway.*",
+    "sub": "Not filing costs 10x more per month."
+  }
+}
