@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Merchant Financial Advisory//MFA Insights//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:real-estate-agent-taxes-commissions-car-s-corp-2026-3@mfa-advisory.com
+DTSTAMP:20261204T124704Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270316
+SUMMARY:Form 2553 due for an S corp election for 2027
+DESCRIPTION:A calendar-year LLC or corporation must file Form 2553 within
+  2 months and 15 days after Jan. 1 for S corp status to start in 2027.\n\
+ nDetails: https://mfa-advisory.com/blog/real-estate-agent-taxes-commissio
+ ns-car-s-corp-2026/\nGeneral information\, not tax advice. Merchant Finan
+ cial Advisory\, mfa-advisory.com
+URL:https://mfa-advisory.com/blog/real-estate-agent-taxes-commissions-car
+ -s-corp-2026/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Form 2553 due for an S corp election for 2027
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

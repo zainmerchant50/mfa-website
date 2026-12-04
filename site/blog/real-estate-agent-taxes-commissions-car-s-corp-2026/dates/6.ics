@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Merchant Financial Advisory//MFA Insights//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:real-estate-agent-taxes-commissions-car-s-corp-2026-5@mfa-advisory.com
+DTSTAMP:20261204T124704Z
+DTSTART;VALUE=DATE:20270415
+DTEND;VALUE=DATE:20270416
+SUMMARY:2026 Form 1040 due (Schedule C and Schedule SE)
+DESCRIPTION:File your 2026 return with all commission income and pay any 
+ balance.\n\nDetails: https://mfa-advisory.com/blog/real-estate-agent-taxe
+ s-commissions-car-s-corp-2026/\nGeneral information\, not tax advice. Mer
+ chant Financial Advisory\, mfa-advisory.com
+URL:https://mfa-advisory.com/blog/real-estate-agent-taxes-commissions-car
+ -s-corp-2026/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:2026 Form 1040 due (Schedule C and Schedule SE)
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Merchant Financial Advisory//MFA Insights//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:real-estate-agent-taxes-commissions-car-s-corp-2026-4@mfa-advisory.com
+DTSTAMP:20261204T124704Z
+DTSTART;VALUE=DATE:20270415
+DTEND;VALUE=DATE:20270416
+SUMMARY:NJ: S corporation election for 2027 (online SCORP)
+DESCRIPTION:New Jersey requires its own S election within 3 1/2 months af
+ ter the start of the tax year. New York uses Form CT-6.\n\nDetails: https
+ ://mfa-advisory.com/blog/real-estate-agent-taxes-commissions-car-s-corp-2
+ 026/\nGeneral information\, not tax advice. Merchant Financial Advisory\,
+  mfa-advisory.com
+URL:https://mfa-advisory.com/blog/real-estate-agent-taxes-commissions-car
+ -s-corp-2026/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:NJ: S corporation election for 2027 (online SCORP)
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+END:VCALENDAR
