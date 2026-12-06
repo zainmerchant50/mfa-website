@@ -1,0 +1,73 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Merchant Financial Advisory//MFA Insights//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Home Daycare Tax Deductions 2026: the Time-Space Percentage
+X-WR-TIMEZONE:America/New_York
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:home-daycare-tax-deductions-time-space-percentage-2026-0@mfa-advisory
+ .com
+DTSTAMP:20261206T124617Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Home daycare: last day of the 2026 tax year
+DESCRIPTION:Total your 2026 daycare hours and attendance and meal logs. C
+ osts paid by today count for 2026.\n\nDetails: https://mfa-advisory.com/b
+ log/home-daycare-tax-deductions-time-space-percentage-2026/\nGeneral info
+ rmation\, not tax advice. Merchant Financial Advisory\, mfa-advisory.com
+URL:https://mfa-advisory.com/blog/home-daycare-tax-deductions-time-space-
+ percentage-2026/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Home daycare: last day of the 2026 tax year
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:home-daycare-tax-deductions-time-space-percentage-2026-1@mfa-advisory
+ .com
+DTSTAMP:20261206T124617Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:4th 2026 estimated tax payment due (Form 1040-ES)
+DESCRIPTION:Last 2026 estimated payment for self-employed providers who e
+ xpect to owe $1\,000 or more. You can skip it if you file your 2026 retur
+ n by Feb. 1\, 2027 and pay the full balance.\n\nDetails: https://mfa-advi
+ sory.com/blog/home-daycare-tax-deductions-time-space-percentage-2026/\nGe
+ neral information\, not tax advice. Merchant Financial Advisory\, mfa-adv
+ isory.com
+URL:https://mfa-advisory.com/blog/home-daycare-tax-deductions-time-space-
+ percentage-2026/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:4th 2026 estimated tax payment due (Form 1040-ES)
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:home-daycare-tax-deductions-time-space-percentage-2026-2@mfa-advisory
+ .com
+DTSTAMP:20261206T124617Z
+DTSTART;VALUE=DATE:20270415
+DTEND;VALUE=DATE:20270416
+SUMMARY:2026 Form 1040 due (Schedule C\, Form 8829\, Schedule SE)
+DESCRIPTION:File your 2026 return with your daycare income\, home expense
+ s and food costs\, and pay any balance.\n\nDetails: https://mfa-advisory.
+ com/blog/home-daycare-tax-deductions-time-space-percentage-2026/\nGeneral
+  information\, not tax advice. Merchant Financial Advisory\, mfa-advisory
+ .com
+URL:https://mfa-advisory.com/blog/home-daycare-tax-deductions-time-space-
+ percentage-2026/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:2026 Form 1040 due (Schedule C\, Form 8829\, Schedule SE)
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+END:VCALENDAR
