@@ -10,7 +10,7 @@
   "checked": "December 7, 2026",
   "series": "Payroll Check",
   "link": {
-    "path": "/bookkeeping/",
+    "path": "/services/",
     "label": "Bookkeeping and payroll help (MFA)"
   },
   "hook": {
