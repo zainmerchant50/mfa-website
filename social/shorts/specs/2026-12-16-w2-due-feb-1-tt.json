@@ -1,0 +1,107 @@
+{
+  "date": "2026-12-16",
+  "slug": "w2-due-feb-1-tt",
+  "lane": "payroll",
+  "title": "Have employees? 2026 W-2s are due Feb 1, 2027",
+  "type": "value",
+  "accent": "burgundy",
+  "theme": "neon",
+  "label": "Payroll Check",
+  "checked": "December 7, 2026",
+  "series": "Payroll Check",
+  "link": {
+    "path": "/bookkeeping/",
+    "label": "Bookkeeping and payroll help (MFA)"
+  },
+  "hook": {
+    "text": "Have even *one* employee?",
+    "sub": "Their W-2 has a hard deadline."
+  },
+  "beats": [
+    {
+      "type": "stat",
+      "kicker": "2026 Forms W-2",
+      "value": "Feb 1, 2027",
+      "sub": "To employees AND to the SSA"
+    },
+    {
+      "type": "rows",
+      "kicker": "Check before January",
+      "items": [
+        {
+          "l": "Names + SSNs match cards",
+          "r": "Check",
+          "ok": true
+        },
+        {
+          "l": "Addresses current",
+          "r": "Check",
+          "ok": true
+        },
+        {
+          "l": "Payroll totals tie out",
+          "r": "Check",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "kicker": "Do this in December",
+      "items": [
+        {
+          "t": "Run a year-end payroll report"
+        },
+        {
+          "t": "Fix errors before you file"
+        },
+        {
+          "t": "Calendar Feb 1, 2027"
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "big": "Link in *bio*",
+    "url": "mfa-advisory.com",
+    "sub": "Bookkeeping and payroll help."
+  },
+  "captions": {
+    "comment_word": "W2",
+    "instagram": "Have even one employee? Your 2026 Forms W-2 are due February 1, 2027, both to your employees and to the Social Security Administration.\n\n- Check names and Social Security numbers\n- Confirm current addresses\n- Make sure payroll totals tie out\n\nLink in bio for bookkeeping and payroll help.\n\nGeneral information, not advice for your situation.",
+    "hashtags": [
+      "#payroll",
+      "#w2",
+      "#smallbusiness",
+      "#employer",
+      "#taxtips",
+      "#bookkeeping"
+    ],
+    "youtube_hashtags": [
+      "#shorts",
+      "#payroll",
+      "#w2"
+    ],
+    "youtube_title": "Employers: 2026 W-2s Are Due Feb 1, 2027 (Employees + SSA)",
+    "youtube_description": "For 2026, Forms W-2 must be furnished to employees and filed with the SSA by February 1, 2027 (IRS General Instructions for Forms W-2 and W-3). Check names, SSNs, addresses and payroll totals in December. General information, not advice for your situation.",
+    "pinterest_title": "Employers: 2026 W-2s Are Due Feb 1, 2027 (Employees + SSA)",
+    "pinterest_description": "For 2026, Forms W-2 must be furnished to employees and filed with the SSA by February 1, 2027 (IRS General Instructions for Forms W-2 and W-3). Check names, SSNs, addresses and payroll totals in December. General information, not advice for your situation.",
+    "pinterest_alt": "Card: Have employees? 2026 W-2s are due Feb 1, 2027",
+    "pinterest_board": "Small Business Tax Tips"
+  },
+  "sync": {
+    "ads_keywords": [],
+    "pin_ids": []
+  },
+  "sources": [
+    {
+      "fact": "2026 W-2 due to employees and SSA Feb 1, 2027",
+      "url": "https://www.irs.gov/instructions/iw2w3"
+    }
+  ],
+  "thumb": {
+    "title": "W-2s due *Feb 1*",
+    "sub": "To employees and the SSA."
+  },
+  "voice": "Have even one employee? Their 2026 W-2 is due February first, 2027, to them and to Social Security. Check names, Social Security numbers and addresses now, and make sure payroll totals tie out. Link in bio."
+}

@@ -1,0 +1,107 @@
+{
+  "date": "2026-12-13",
+  "slug": "jan15-last-estimate-tt",
+  "lane": "estimates",
+  "title": "Self-employed? Your last 2026 estimate is due Jan 15, 2027",
+  "type": "value",
+  "accent": "amber",
+  "theme": "neon",
+  "label": "Deadline Check",
+  "checked": "December 7, 2026",
+  "series": "Deadline Check",
+  "link": {
+    "path": "/quarterly-estimated-taxes/",
+    "label": "Quarterly estimated taxes (MFA)"
+  },
+  "hook": {
+    "text": "Self-employed? *Jan 15* is your last 2026 payment.",
+    "sub": "Miss it and the IRS adds a penalty."
+  },
+  "beats": [
+    {
+      "type": "stat",
+      "kicker": "4th 2026 estimated payment",
+      "value": "Jan 15, 2027",
+      "sub": "Form 1040-ES"
+    },
+    {
+      "type": "rows",
+      "kicker": "Who usually pays estimates",
+      "items": [
+        {
+          "l": "Expect to owe $1,000+",
+          "r": "Yes",
+          "ok": true
+        },
+        {
+          "l": "No tax withheld on side income",
+          "r": "Yes",
+          "ok": true
+        },
+        {
+          "l": "File + pay in full by Feb 1, 2027",
+          "r": "Can skip Jan 15",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "kicker": "Do this now",
+      "items": [
+        {
+          "t": "Add up 2026 profit so far"
+        },
+        {
+          "t": "Set the Jan 15 payment aside"
+        },
+        {
+          "t": "Pay on IRS Direct Pay"
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "big": "Link in *bio*",
+    "url": "mfa-advisory.com",
+    "sub": "Quarterly estimated tax help."
+  },
+  "captions": {
+    "comment_word": "EST",
+    "instagram": "Self-employed or have side income? Your last 2026 estimated payment is due January 15, 2027.\n\nIf you expect to owe $1,000 or more, the IRS expects estimates during the year. You can skip the January payment if you file your 2026 return and pay all you owe by February 1, 2027.\n\n- Add up your 2026 profit so far\n- Set the January 15 payment aside\n- Pay with IRS Direct Pay\n\nLink in bio for our estimated tax page.\n\nGeneral information, not advice for your situation.",
+    "hashtags": [
+      "#estimatedtaxes",
+      "#selfemployed",
+      "#smallbusiness",
+      "#taxtips",
+      "#irs",
+      "#1099"
+    ],
+    "youtube_hashtags": [
+      "#shorts",
+      "#estimatedtaxes",
+      "#selfemployed"
+    ],
+    "youtube_title": "Self-Employed? Last 2026 Estimated Tax Payment Due Jan 15, 2027",
+    "youtube_description": "The 4th 2026 estimated tax payment (Form 1040-ES) is due January 15, 2027. Estimates are generally required if you expect to owe $1,000 or more. You don't have to make it if you file your 2026 return by February 1, 2027 and pay the full balance. Source: IRS, Estimated taxes / Form 1040-ES. General information, not advice for your situation.",
+    "pinterest_title": "Self-Employed? Last 2026 Estimated Tax Payment Due Jan 15, 2027",
+    "pinterest_description": "The 4th 2026 estimated tax payment (Form 1040-ES) is due January 15, 2027. Estimates are generally required if you expect to owe $1,000 or more. You don't have to make it if you file your 2026 return by February 1, 2027 and pay the full balance. Source: IRS, Estimated taxes / Form 1040-ES. General information, not advice for your situation.",
+    "pinterest_alt": "Card: Self-employed? Your last 2026 estimate is due Jan 15, 2027",
+    "pinterest_board": "Small Business Tax Tips"
+  },
+  "sync": {
+    "ads_keywords": [],
+    "pin_ids": []
+  },
+  "sources": [
+    {
+      "fact": "4th 2026 estimate Jan 15, 2027; $1,000 rule; skip if filed and paid by Feb 1, 2027",
+      "url": "https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes"
+    }
+  ],
+  "thumb": {
+    "title": "Last 2026 payment: *Jan 15*",
+    "sub": "Self-employed estimated taxes."
+  },
+  "voice": "Self-employed? Your last estimated tax payment for 2026 is due January 15, 2027. If you expect to owe a thousand dollars or more, the IRS wants that money during the year. Add up your profit, set the payment aside, and pay on IRS Direct Pay. Link in bio."
+}

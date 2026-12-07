@@ -1,0 +1,99 @@
+{
+  "date": "2026-12-20",
+  "slug": "contractor-1099-nec-feb1",
+  "lane": "1099",
+  "title": "Paid a contractor $2,000+ in 2026? 1099-NEC due Feb 1, 2027",
+  "type": "value",
+  "accent": "amber",
+  "theme": "paper",
+  "label": "1099 Check",
+  "checked": "December 7, 2026",
+  "series": "1099 Check",
+  "link": {
+    "path": "/1099-filing/",
+    "label": "1099 filing help (MFA)"
+  },
+  "hook": {
+    "text": "Paid a contractor *$2,000+* in 2026?",
+    "sub": "The 1099 line moved up."
+  },
+  "beats": [
+    {
+      "type": "values",
+      "kicker": "Form 1099-NEC",
+      "items": [
+        {
+          "v": "$600",
+          "l": "Old line"
+        },
+        {
+          "v": "$2,000",
+          "l": "2026 payments"
+        }
+      ]
+    },
+    {
+      "type": "stat",
+      "kicker": "Due to the contractor AND the IRS",
+      "value": "Feb 1, 2027",
+      "sub": "Jan 31 falls on a Sunday"
+    },
+    {
+      "type": "list",
+      "kicker": "Do this in December",
+      "items": [
+        {
+          "t": "Get a W-9 from every contractor"
+        },
+        {
+          "t": "Total 2026 payments per person"
+        },
+        {
+          "t": "Skip card + PayPal payments (1099-K)"
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "big": "Comment *1099*",
+    "url": "mfa-advisory.com",
+    "sub": "1099 filing help."
+  },
+  "captions": {
+    "comment_word": "1099",
+    "instagram": "Paid a contractor $2,000 or more in 2026? The 1099-NEC reporting line went up from $600 to $2,000 for payments made in 2026.\n\nThe form is due to the contractor and to the IRS by February 1, 2027 (January 31 is a Sunday).\n\n- Get a W-9 from every contractor now\n- Total 2026 payments per person\n- Card and PayPal payments are reported on 1099-K instead\n\nComment 1099 and we'll send our 1099 filing page.\n\nGeneral information, not advice for your situation.",
+    "hashtags": [
+      "#1099",
+      "#1099nec",
+      "#smallbusiness",
+      "#contractor",
+      "#taxtips",
+      "#bookkeeping"
+    ],
+    "youtube_hashtags": [
+      "#shorts",
+      "#1099",
+      "#smallbusiness"
+    ],
+    "youtube_title": "Paid a Contractor $2,000+ in 2026? 1099-NEC Due Feb 1, 2027",
+    "youtube_description": "For payments made in 2026, Form 1099-NEC is required for nonemployee compensation of $2,000 or more (up from $600). It is due to recipients and the IRS by January 31; when that falls on a weekend the due date is the next business day (February 1, 2027). Payments by card or payment app are reported on Form 1099-K. Source: IRS Instructions for Forms 1099-MISC and 1099-NEC. General information, not advice for your situation.",
+    "pinterest_title": "Paid a Contractor $2,000+ in 2026? 1099-NEC Due Feb 1, 2027",
+    "pinterest_description": "For payments made in 2026, Form 1099-NEC is required for nonemployee compensation of $2,000 or more (up from $600). It is due to recipients and the IRS by January 31; when that falls on a weekend the due date is the next business day (February 1, 2027). Payments by card or payment app are reported on Form 1099-K. Source: IRS Instructions for Forms 1099-MISC and 1099-NEC. General information, not advice for your situation.",
+    "pinterest_alt": "Card: Paid a contractor $2,000+ in 2026? 1099-NEC due Feb 1, 2027",
+    "pinterest_board": "Small Business Tax Tips"
+  },
+  "sync": {
+    "ads_keywords": [],
+    "pin_ids": []
+  },
+  "sources": [
+    {
+      "fact": "$2,000 threshold; due Jan 31, next business day rule",
+      "url": "https://www.irs.gov/instructions/i1099mec"
+    }
+  ],
+  "thumb": {
+    "title": "1099-NEC: *$2,000* line",
+    "sub": "Due Feb 1, 2027."
+  }
+}

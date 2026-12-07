@@ -1,0 +1,115 @@
+{
+  "date": "2026-12-14",
+  "slug": "mileage-two-rates-2026-tt",
+  "lane": "trades",
+  "title": "Drive for work? 2026 has two IRS mileage rates",
+  "type": "value",
+  "accent": "teal",
+  "theme": "paper",
+  "label": "Trades Tax Check",
+  "checked": "December 7, 2026",
+  "series": "Trades Tax Check",
+  "link": {
+    "path": "/tools/mileage-deduction-calculator/",
+    "label": "Mileage deduction calculator (MFA)"
+  },
+  "hook": {
+    "text": "Drive for work? 2026 has *two* mileage rates.",
+    "sub": "The IRS raised it on July 1."
+  },
+  "beats": [
+    {
+      "type": "values",
+      "kicker": "IRS business standard mileage rate, 2026",
+      "items": [
+        {
+          "v": "72.5¢",
+          "l": "Jan 1 – Jun 30"
+        },
+        {
+          "v": "76¢",
+          "l": "Jul 1 – Dec 31"
+        }
+      ]
+    },
+    {
+      "type": "rows",
+      "kicker": "Plumbers, electricians, contractors",
+      "items": [
+        {
+          "l": "Job site to job site",
+          "r": "Counts",
+          "ok": true
+        },
+        {
+          "l": "Supply house runs",
+          "r": "Counts",
+          "ok": true
+        },
+        {
+          "l": "Home to a regular shop",
+          "r": "Commuting",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "kicker": "Before Dec 31",
+      "items": [
+        {
+          "t": "Split your log at June 30"
+        },
+        {
+          "t": "Write date, place, purpose, miles"
+        },
+        {
+          "t": "Keep it with your records"
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "big": "Link in *bio*",
+    "url": "mfa-advisory.com",
+    "sub": "Mileage deduction calculator."
+  },
+  "captions": {
+    "comment_word": "MILES",
+    "instagram": "Drive for your trade? 2026 has two IRS business mileage rates: one for January to June and a higher one from July 1 to December 31.\n\n- Split your mileage log at June 30\n- Job site to job site counts, your regular commute doesn't\n- Write the date, place, purpose and miles for each trip\n\nLink in bio for our mileage calculator.\n\nGeneral information, not advice for your situation.",
+    "hashtags": [
+      "#mileage",
+      "#contractor",
+      "#selfemployed",
+      "#smallbusiness",
+      "#taxtips",
+      "#tradesman"
+    ],
+    "youtube_hashtags": [
+      "#shorts",
+      "#mileage",
+      "#contractor"
+    ],
+    "youtube_title": "2026 Has Two IRS Mileage Rates (72.5¢ and 76¢): Split Your Log",
+    "youtube_description": "The IRS business standard mileage rate is 72.5 cents per mile for January 1 to June 30, 2026 and 76 cents per mile for July 1 to December 31, 2026. Split your mileage log at June 30. Commuting from home to a regular work place isn't deductible. Source: IRS, Standard mileage rates. General information, not advice for your situation.",
+    "pinterest_title": "2026 Has Two IRS Mileage Rates (72.5¢ and 76¢): Split Your Log",
+    "pinterest_description": "The IRS business standard mileage rate is 72.5 cents per mile for January 1 to June 30, 2026 and 76 cents per mile for July 1 to December 31, 2026. Split your mileage log at June 30. Commuting from home to a regular work place isn't deductible. Source: IRS, Standard mileage rates. General information, not advice for your situation.",
+    "pinterest_alt": "Card: Drive for work? 2026 has two IRS mileage rates",
+    "pinterest_board": "Small Business Tax Tips"
+  },
+  "sync": {
+    "ads_keywords": [],
+    "pin_ids": []
+  },
+  "sources": [
+    {
+      "fact": "72.5 cents Jan 1–Jun 30, 2026; 76 cents Jul 1–Dec 31, 2026",
+      "url": "https://www.irs.gov/tax-professionals/standard-mileage-rates"
+    }
+  ],
+  "thumb": {
+    "title": "2026 mileage: *two rates*",
+    "sub": "72.5¢ then 76¢ from July 1."
+  },
+  "voice": "Drive for your trade? 2026 has two IRS mileage rates. 72 and a half cents a mile through June, then 76 cents from July first. Job site to job site counts. Your commute to the shop doesn't. Split your log at June thirtieth. Link in bio."
+}

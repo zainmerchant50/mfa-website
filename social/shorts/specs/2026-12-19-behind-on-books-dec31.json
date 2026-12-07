@@ -1,0 +1,96 @@
+{
+  "date": "2026-12-19",
+  "slug": "behind-on-books-dec31",
+  "lane": "bookkeeping",
+  "title": "Behind on your 2026 books? Catch up before Dec 31",
+  "type": "value",
+  "accent": "slate",
+  "label": "Year-End Books",
+  "checked": "December 7, 2026",
+  "series": "Year-End Books",
+  "link": {
+    "path": "/bookkeeping/new-york-ny/",
+    "label": "Bookkeeping in NYC and New Jersey (MFA)"
+  },
+  "hook": {
+    "text": "Behind on your *2026* books?",
+    "sub": "12 days left in the year."
+  },
+  "beats": [
+    {
+      "type": "story",
+      "kicker": "Sound familiar?",
+      "lines": [
+        "Maya runs a design studio in Jersey City.",
+        "Her books stop in August.",
+        "Her tax return starts with them."
+      ]
+    },
+    {
+      "type": "stat",
+      "kicker": "Days left in 2026",
+      "value": "12",
+      "sub": "Year-end moves need current books"
+    },
+    {
+      "type": "list",
+      "kicker": "Catch up before Dec 31",
+      "items": [
+        {
+          "t": "Download every bank + card statement"
+        },
+        {
+          "t": "Match each month to the books"
+        },
+        {
+          "t": "Flag personal spending"
+        },
+        {
+          "t": "List who you paid $2,000+"
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "big": "Comment *BOOKS*",
+    "url": "mfa-advisory.com",
+    "sub": "Bookkeeping help in NYC and New Jersey."
+  },
+  "captions": {
+    "comment_word": "BOOKS",
+    "instagram": "Behind on your 2026 books? There are 12 days left in the year.\n\nYour tax return starts with your books. Catching up before December 31 gives you time to make year-end moves and send 1099s in January.\n\n- Download every bank and card statement\n- Match each month to the books\n- Flag personal spending\n- List every contractor you paid $2,000 or more\n\nComment BOOKS and we'll send our NYC and New Jersey bookkeeping page.\n\nGeneral information, not advice for your situation.",
+    "hashtags": [
+      "#bookkeeping",
+      "#smallbusiness",
+      "#nycsmallbusiness",
+      "#njsmallbusiness",
+      "#yearend",
+      "#taxtips"
+    ],
+    "youtube_hashtags": [
+      "#shorts",
+      "#bookkeeping",
+      "#smallbusiness"
+    ],
+    "youtube_title": "Behind on Your 2026 Books? Catch Up Before Dec 31",
+    "youtube_description": "Catch up your 2026 books before December 31: download bank and card statements, reconcile each month, separate personal spending, and list contractors paid $2,000 or more for 1099-NEC (2026 threshold, IRS Instructions for Forms 1099-MISC and 1099-NEC). General information, not advice for your situation.",
+    "pinterest_title": "Behind on Your 2026 Books? Catch Up Before Dec 31",
+    "pinterest_description": "Catch up your 2026 books before December 31: download bank and card statements, reconcile each month, separate personal spending, and list contractors paid $2,000 or more for 1099-NEC (2026 threshold, IRS Instructions for Forms 1099-MISC and 1099-NEC). General information, not advice for your situation.",
+    "pinterest_alt": "Card: Behind on your 2026 books? Catch up before Dec 31",
+    "pinterest_board": "Small Business Tax Tips"
+  },
+  "sync": {
+    "ads_keywords": [],
+    "pin_ids": []
+  },
+  "sources": [
+    {
+      "fact": "1099-NEC $2,000 threshold for 2026 payments",
+      "url": "https://www.irs.gov/instructions/i1099mec"
+    }
+  ],
+  "thumb": {
+    "title": "Books behind? *Fix by Dec 31*",
+    "sub": "NYC + New Jersey small business."
+  }
+}

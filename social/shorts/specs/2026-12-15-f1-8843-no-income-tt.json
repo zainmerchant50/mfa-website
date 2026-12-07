@@ -1,0 +1,114 @@
+{
+  "date": "2026-12-15",
+  "slug": "f1-8843-no-income-tt",
+  "lane": "students",
+  "title": "F-1 with no US income? Form 8843 is still on your list",
+  "type": "value",
+  "accent": "forest",
+  "label": "F-1 Tax in 30s",
+  "checked": "December 7, 2026",
+  "series": "F-1 Tax in 30s",
+  "link": {
+    "path": "/international-students/",
+    "label": "Tax help for international students (MFA)"
+  },
+  "hook": {
+    "text": "F-1, *zero* US income?",
+    "sub": "You may still owe the IRS a form."
+  },
+  "beats": [
+    {
+      "type": "rows",
+      "kicker": "F-1 student, 2026",
+      "items": [
+        {
+          "l": "No US income",
+          "r": "Still Form 8843",
+          "ok": true
+        },
+        {
+          "l": "Paid wages",
+          "r": "1040-NR + 8843",
+          "ok": true
+        },
+        {
+          "l": "Spouse or kids on F-2",
+          "r": "Each files one",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "type": "values",
+      "kicker": "When it's due (2026 tax year)",
+      "items": [
+        {
+          "v": "Jun 15",
+          "l": "No wages"
+        },
+        {
+          "v": "Apr 15",
+          "l": "Had wages"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "kicker": "Do this",
+      "items": [
+        {
+          "t": "Count your days in the US"
+        },
+        {
+          "t": "Get your school's info ready"
+        },
+        {
+          "t": "Mail it on time"
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "big": "Link in *bio*",
+    "url": "mfa-advisory.com",
+    "sub": "Tax help for international students."
+  },
+  "captions": {
+    "comment_word": "F1",
+    "instagram": "On F-1 with no US income? You may still need to file Form 8843.\n\nIt tells the IRS your days as a student don't count toward residency. With no wages it's due June 15, 2027; with wages it goes in with your 1040-NR by April 15, 2027.\n\n- Count your days in the US\n- Have your school's details ready\n- Mail it on time\n\nLink in bio for our student tax page.\n\nTax information only, not immigration advice. General information, not advice for your situation.",
+    "hashtags": [
+      "#f1student",
+      "#internationalstudent",
+      "#form8843",
+      "#studenttaxes",
+      "#nonresident",
+      "#taxtips"
+    ],
+    "youtube_hashtags": [
+      "#shorts",
+      "#f1student",
+      "#form8843"
+    ],
+    "youtube_title": "F-1 With No US Income? Form 8843 Is Still Due (2026)",
+    "youtube_description": "Form 8843 is filed by exempt individuals such as F-1 students to exclude days of presence. If you don't have to file Form 1040-NR, mail Form 8843 by the 1040-NR due date (June 15, 2027 for 2026 with no wages). Source: IRS, Form 8843. Tax information only, not immigration advice. General information, not advice for your situation.",
+    "pinterest_title": "F-1 With No US Income? Form 8843 Is Still Due (2026)",
+    "pinterest_description": "Form 8843 is filed by exempt individuals such as F-1 students to exclude days of presence. If you don't have to file Form 1040-NR, mail Form 8843 by the 1040-NR due date (June 15, 2027 for 2026 with no wages). Source: IRS, Form 8843. Tax information only, not immigration advice. General information, not advice for your situation.",
+    "pinterest_alt": "Card: F-1 with no US income? Form 8843 is still on your list",
+    "pinterest_board": "Small Business Tax Tips"
+  },
+  "sync": {
+    "ads_keywords": [],
+    "pin_ids": []
+  },
+  "sources": [
+    {
+      "fact": "Form 8843 for exempt individuals; file by the 1040-NR due date, mail to Austin if no 1040-NR",
+      "url": "https://www.irs.gov/pub/irs-pdf/f8843.pdf"
+    }
+  ],
+  "thumb": {
+    "title": "F-1, $0 income: *Form 8843*",
+    "sub": "Still due for most students."
+  },
+  "voice": "On F-1 with no US income? You may still owe the IRS a form. Form 8843 shows your student days don't count toward residency. With no wages it's due June 15, 2027. Count your days and mail it on time. Link in bio."
+}

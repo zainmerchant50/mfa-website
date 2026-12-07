@@ -1,0 +1,106 @@
+{
+  "date": "2026-12-22",
+  "slug": "late-filer-more-time-to-pay",
+  "lane": "late",
+  "title": "Owe the IRS and can't pay it all? File anyway",
+  "type": "value",
+  "accent": "plum",
+  "theme": "neon",
+  "label": "Late Filer Check",
+  "checked": "December 7, 2026",
+  "series": "Late Filer Check",
+  "link": {
+    "path": "/late-tax-return/",
+    "label": "Late tax returns (MFA)"
+  },
+  "hook": {
+    "text": "Haven't filed because you *owe*?",
+    "sub": "There are options besides waiting."
+  },
+  "beats": [
+    {
+      "type": "rows",
+      "kicker": "What the IRS offers",
+      "items": [
+        {
+          "l": "Up to 120 more days to pay",
+          "r": "Ask online",
+          "ok": true
+        },
+        {
+          "l": "Payment plan",
+          "r": "Monthly",
+          "ok": true
+        },
+        {
+          "l": "Not filing at all",
+          "r": "Penalties grow",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "kicker": "The IRS says",
+      "text": "File all returns that are due",
+      "sub": "Even if you can't pay in full."
+    },
+    {
+      "type": "list",
+      "kicker": "Start here",
+      "items": [
+        {
+          "t": "Pull your IRS transcripts"
+        },
+        {
+          "t": "File the oldest year first"
+        },
+        {
+          "t": "Ask for time or a plan"
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "big": "Comment *LATE*",
+    "url": "mfa-advisory.com",
+    "sub": "Help with late tax returns."
+  },
+  "captions": {
+    "comment_word": "LATE",
+    "instagram": "Haven't filed because you owe and can't pay it all? The IRS says to file every return that is due, even if you can't pay in full.\n\n- You can ask for up to 120 more days to pay in full\n- Or set up a monthly payment plan\n- Not filing lets penalties and interest keep growing\n\nComment LATE and we'll send our late tax return page.\n\nGeneral information, not advice for your situation.",
+    "hashtags": [
+      "#latetaxes",
+      "#irs",
+      "#taxes",
+      "#taxtips",
+      "#selfemployed",
+      "#smallbusiness"
+    ],
+    "youtube_hashtags": [
+      "#shorts",
+      "#irs",
+      "#latetaxes"
+    ],
+    "youtube_title": "Owe the IRS and Can't Pay? File Anyway (More Time or a Payment Plan)",
+    "youtube_description": "The IRS says to file all tax returns that are due, even if you can't pay in full. You can request 60 to 120 more days to pay in full through the Online Payment Agreement or by phone, or set up an installment agreement. Source: IRS, Filing past due tax returns. General information, not advice for your situation.",
+    "pinterest_title": "Owe the IRS and Can't Pay? File Anyway (More Time or a Payment Plan)",
+    "pinterest_description": "The IRS says to file all tax returns that are due, even if you can't pay in full. You can request 60 to 120 more days to pay in full through the Online Payment Agreement or by phone, or set up an installment agreement. Source: IRS, Filing past due tax returns. General information, not advice for your situation.",
+    "pinterest_alt": "Card: Owe the IRS and can't pay it all? File anyway",
+    "pinterest_board": "Small Business Tax Tips"
+  },
+  "sync": {
+    "ads_keywords": [],
+    "pin_ids": []
+  },
+  "sources": [
+    {
+      "fact": "File all returns due; 60-120 more days via OPA; installment agreements",
+      "url": "https://www.irs.gov/pub/irs-utl/oc-havent-filed-tax-return.pdf"
+    }
+  ],
+  "thumb": {
+    "title": "Owe? *File anyway.*",
+    "sub": "More time or a payment plan."
+  }
+}
