@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Builds /travel-nurse-taxes/ and /truck-driver-taxes/ (Hub, Zain 2026-11-29 01:06: "yes build the niche pages now").
+"""Builds /travel-nurse-taxes/, /truck-driver-taxes/ and /foreign-owned-llc/ (AI-SEO, 2026-12-08: sprint 2 niche, PAGE NEEDED since Nov 30)
+and originally (Hub, Zain 2026-11-29 01:06: "yes build the niche pages now").
 
 Rule 25 (Zain 2026-11-16): every niche gets its own page. Same layout as /rideshare-driver-taxes/ (build_rideshare.py).
 No new prices: tax returns quoted up front; bookkeeping from $300/month (approved Nov 17). Never the banned F-word, never "CPA",
@@ -194,6 +195,93 @@ TRUCK = dict(
     ad_kw=["owner operator taxes", "truck driver taxes", "trucker per diem", "form 2290"],
 )
 
+FOREIGN = dict(
+    slug="foreign-owned-llc",
+    checked="2026-12-08",
+    title="Foreign-Owned US LLC Taxes: Form 5472 + Pro Forma 1120 | MFA",
+    desc=("Form 5472 and pro forma 1120 for foreign-owned US LLCs: who files, what counts, April 15 due date, fax-only "
+          "filing and the $25,000 penalty."),
+    keywords=["foreign-owned LLC tax filing", "Form 5472 filing service", "foreign owned single member LLC",
+              "pro forma 1120 Form 5472", "non-resident LLC taxes", "Form 5472 penalty", "Form 5472 due date",
+              "US LLC for non-residents"],
+    eyebrow="Foreign-owned US LLCs",
+    h1="Foreign-owned US LLC taxes <em>with Form 5472 filed right, every year.</em>",
+    lede=("Form 5472 and the pro forma Form 1120 prepared and faxed on time, owner transactions recorded, and extensions filed "
+          "when you need them, for founders abroad who own a US single-member LLC. You see the price before we start."),
+    faq_btn="Form 5472 answers",
+    who_lede="If you live outside the US and own a US single-member LLC, the IRS expects Form 5472 in most years, even with no US income. We start there.",
+    who=[("Founders abroad", "Non-US residents who own a US single-member LLC for a store, an agency, software or consulting work."),
+         ("New LLCs from abroad", "Owners who just formed a US LLC and paid the formation costs or funded the bank account from abroad."),
+         ("LLCs with no US customers", "Foreign-owned LLCs with no US-source income, which can still owe Form 5472."),
+         ("Owners who missed a year", "Founders who never filed Form 5472 and want the past years looked at before an IRS notice arrives.")],
+    services=[("Every tax season", "Form 5472 + pro forma 1120", "Quoted", "up front, by year",
+               "Your pro forma Form 1120 with Form 5472 attached, prepared from your bank records and faxed to the IRS.",
+               ["Reportable owner transactions listed", "Contributions and distributions statement",
+                "Form 7004 extension when you need more time", "Fax confirmation kept for your records"],
+               "/book/", "Get a quote", True),
+              ("Once", "US LLC formation", "From $150", "plus the state fee",
+               "A US LLC formed in any state, with the EIN and the first year's Form 5472 planned from day one.",
+               ["Articles of organization filed", "EIN application", "Owner records set up for Form 5472"],
+               "/llc-formation/", "See LLC formation", False),
+              ("All year", "Bookkeeping for your LLC", "From $300", "/ month",
+               "Monthly books that keep every owner contribution and distribution ready for Form 5472.",
+               ["Bank and payment accounts reconciled", "Owner transactions tagged as they happen",
+                "Year-end package ready for your filing"],
+               "/services/#bookkeeping", "How bookkeeping works", False)],
+    steps=[("Book a call", 'Pick a time on our <a href="/book/" data-conv="book">booking page</a> or call ' + TEL +
+            ". Tell us which state your LLC is in, when you formed it and how money moved between you and the LLC."),
+           ("Get your price", "You get a written quote before any work starts. Nothing is charged until you agree to it."),
+           ("We prepare and file", "We list every reportable transaction, prepare the pro forma Form 1120 and Form 5472, and fax them to the IRS after you review them.")],
+    cmp_h="Foreign-owned vs US-owned single-member LLC: what changes?",
+    cmp_p="For income tax a single-member LLC is usually ignored. For Form 5472, the IRS treats a foreign-owned one as a corporation.",
+    cmp_cols=("US-owned single-member LLC", "Foreign-owned single-member LLC"),
+    cmp_rows=[("Federal filing", "Business income on the owner's Form 1040 (Schedule C for a business)",
+               "Pro forma Form 1120 with Form 5472 attached, for any year with a reportable transaction"),
+              ("What triggers it", "Business income and expenses",
+               "Any reportable transaction with the owner or another related party, such as money put in or taken out"),
+              ("How it's filed", "E-file or mail", "Fax to 855-887-7737 or mail to the IRS in Ogden, Utah; e-filing isn't allowed"),
+              ("Due date for 2026", "April 15, 2027", "April 15, 2027; Form 7004 extends it to Oct. 15, 2027"),
+              ("Penalty for not filing", "Late-filing penalties generally based on the tax owed",
+               "$25,000, even if no tax is owed, plus $25,000 for each 30 days it stays unfiled more than 90 days after an IRS notice")],
+    tools='Read more: <a href="/blog/foreign-owned-llc-form-5472-25000-penalty-2026/">Form 5472 and the $25,000 penalty (guide)</a> · <a href="/answers/does-a-foreign-owned-llc-file-form-5472/">does a foreign-owned LLC file Form 5472?</a> · <a href="/answers/does-a-foreign-owned-llc-file-a-boi-report/">does it file a BOI report?</a> · <a href="/llc-formation/">LLC formation in all 50 states</a>',
+    lead=("Foreign-owned US LLC taxes", "page-foreign-llc", "Get your Form 5472 price.",
+          "Tell us your LLC's state, the year it was formed and which years still need Form 5472, and we'll email a fixed quote within one business day.",
+          [("form-5472", "Form 5472 + pro forma 1120"), ("past-years", "Missed past years"), ("formation", "New US LLC"),
+           ("bookkeeping", "Monthly bookkeeping"), ("question", "A quick question first")],
+          ["Every reportable transaction listed", "Faxed to the IRS, confirmation kept", "Price confirmed before any work starts"],
+          "For example: Wyoming LLC formed in 2025, owner in the UK, funded the bank account in 2026, no US customers"),
+    faq_h="Foreign-owned US LLC tax questions",
+    faq=[("Does a foreign-owned US LLC have to file Form 5472?",
+          "Usually yes. A US single-member LLC wholly owned by a foreign person is treated as a corporation for Form 5472. It must file for "
+          "any year it has a reportable transaction with a related party, and the owner is a related party."),
+         ("What counts as a reportable transaction?",
+          "For a foreign-owned LLC the list is broad: money you put into the LLC, money you take out, loans either way, payments to a company "
+          "you also own, and amounts paid or received for forming or closing the LLC. A series of amounts of $50,000 or less with one related "
+          "party can be reported as \"$50,000 or less\", but it still has to be reported."),
+         ("Does my LLC file if it has no US income?",
+          "It can. The exception for corporations with no US-source income doesn't apply to a foreign-owned single-member LLC. The test is "
+          "a reportable transaction, not profit or US customers."),
+         ("When is Form 5472 due for 2026?",
+          "With the pro forma Form 1120: April 15, 2027 for a calendar-year LLC. Form 7004, marked \"Foreign-owned U.S. DE\" and sent to the "
+          "same fax number or address, extends it to Oct. 15, 2027."),
+         ("Can I e-file Form 5472 for my foreign-owned LLC?",
+          "No. The pro forma Form 1120 and Form 5472 go by fax to 855-887-7737 or by mail to the IRS in Ogden, Utah, not to the usual Form 1120 address."),
+         ("What is the penalty for not filing Form 5472?",
+          "$25,000 for each year it isn't filed on time, and a substantially incomplete form counts as not filed. If it is still missing more "
+          "than 90 days after an IRS notice, another $25,000 applies for each related party for each 30-day period, or part of one."),
+         ("Do you work with LLCs in every state?",
+          "Yes. Form 5472 is a federal filing, so we handle it for LLCs formed in any state. Your state's annual report is a separate filing with its own date.")],
+    sources=[("IRS: Instructions for Form 5472 (foreign-owned U.S. DEs, reportable transactions, filing, penalties)", "https://www.irs.gov/instructions/i5472"),
+             ("IRS: Instructions for Form 5472 (PDF, Rev. December 2024)", "https://www.irs.gov/pub/irs-pdf/i5472.pdf")],
+    cta=("Own a US LLC from abroad? Let's get Form 5472 filed.",
+         "Book a 30-minute call or phone " + TEL + ". Tell us how money moved between you and your LLC, and we'll quote your filing before any work starts."),
+    service=("Form 5472 and tax filing for foreign-owned US LLCs",
+             "Tax filing for foreign-owned US single-member LLCs (pro forma Form 1120, Form 5472, Form 7004, bookkeeping)",
+             "Non-US residents who own a US single-member LLC"),
+    crumb="Foreign-owned US LLC taxes",
+    ad_kw=["form 5472", "foreign owned llc", "non resident llc taxes", "pro forma 1120"],
+)
+
 
 def service_node(c):
     url = BASE + "/" + c["slug"] + "/"
@@ -208,7 +296,7 @@ def service_node(c):
 
 def build_one(c):
     url = BASE + "/" + c["slug"] + "/"
-    nice = date.fromisoformat(CHECKED).strftime("%B %-d, %Y")
+    nice = date.fromisoformat(c.get("checked", CHECKED)).strftime("%B %-d, %Y")
     who = "".join(f'<div class="card"><h3>{esc(a)}</h3><p>{esc(b)}</p></div>' for a, b in c["who"])
     cards = []
     for tag, name, price, note, lead, items, href, btn, feat in c["services"]:
@@ -261,7 +349,7 @@ def build_one(c):
 
 
 def build_all():
-    return [build_one(NURSE), build_one(TRUCK)]
+    return [build_one(NURSE), build_one(TRUCK), build_one(FOREIGN)]
 
 
 if __name__ == "__main__":

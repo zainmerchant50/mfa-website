@@ -154,7 +154,8 @@ def check_copy(rel, h, v, errs):
     for m in PLACEHOLDER.finditer(text):
         errs.append(f'{rel}: placeholder text "{m.group()}" near "...{text[max(0, m.start() - 40):m.end() + 30]}..."')
     for m in PHONE_RE.finditer(text):
-        if re.sub(r"\D", "", m.group()) != "3472054468":
+        # IRS numbers quoted as facts (not our contact line) are allowed: 855-887-7737 = Form 5472 fax (foreign-owned U.S. DE).
+        if re.sub(r"\D", "", m.group()) not in ("3472054468", "8558877737"):
             errs.append(f"{rel}: unexpected phone number {m.group()} (use (347) 205-4468)")
     for t in re.findall(r'href="tel:([^"]+)"', h):
         if re.sub(r"\D", "", t)[-10:] != "3472054468":

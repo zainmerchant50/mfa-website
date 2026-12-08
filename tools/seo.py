@@ -493,6 +493,8 @@ def _pricing_lines():
               "stipends reviewed, multi-state returns; 1099 traveler bookkeeping from $300/month.",
               "- Owner-operator truck drivers (https://mfa-advisory.com/truck-driver-taxes/): Schedule C tax returns quoted up front; $80/day transportation per diem (Oct 1, 2026) at 80% for DOT hours of service; "
               "Form 2290 for trucks 55,000 lbs+; truck depreciation; quarterly estimates; bookkeeping from $300/month.",
+              "- Foreign-owned US LLCs (https://mfa-advisory.com/foreign-owned-llc/): pro forma Form 1120 + Form 5472 quoted up front for non-US owners of US single-member LLCs; "
+              "reportable owner transactions, fax-only filing, Form 7004 extensions, $25,000 penalty explained; LLC formation from $150 plus the state fee; bookkeeping from $300/month.",
               "- Content creators and streamers (https://mfa-advisory.com/content-creator-taxes/): Schedule C + SE tax returns for streamers, YouTubers, TikTok creators, influencers and podcasters "
               "quoted up front; hobby vs business, platform 1099-K payouts, gifted products, gear by business use; quarterly estimates; bookkeeping from $300/month.",
               "- Tax preparation, tax planning, financial reporting, fractional CFO, audit support and technical accounting: quoted up front before any work starts."]
@@ -541,6 +543,7 @@ def build_llms(posts):
         f"- [Booth renter taxes for stylists, barbers, nail and lash techs]({BASE}/booth-renters/): Schedule C tax returns (quoted up front), booth rent deduction, self-employment tax 15.3%, cash and app tips, no tax on tips (2025–2028), quarterly estimates, bookkeeping from $300/month",
         f"- [Travel nurse taxes]({BASE}/travel-nurse-taxes/): tax returns (quoted up front), tax home, untaxed stipends under an accountable plan, the one-year rule, itinerant workers, multi-state returns, W-2 employees cannot deduct unreimbursed travel, 1099 bookkeeping from $300/month",
         f"- [Owner-operator truck driver taxes]({BASE}/truck-driver-taxes/): Schedule C tax returns (quoted up front), transportation-industry per diem $80/day CONUS and $86 OCONUS from Oct 1, 2026, 80% meal deduction under DOT hours of service, Form 2290 for 55,000 lbs+ (due Aug 31 for July first use, e-file for 25+ vehicles), Section 179 and bonus depreciation, self-employment tax 15.3%, quarterly estimates, bookkeeping from $300/month",
+        f"- [Foreign-owned US LLC taxes]({BASE}/foreign-owned-llc/): Form 5472 with a pro forma Form 1120 for US single-member LLCs owned by non-US persons (quoted up front); reportable transactions include contributions, distributions, loans and formation costs; due April 15, 2027 for 2026, Form 7004 to Oct 15, 2027; fax 855-887-7737 or mail to Ogden, no e-file; $25,000 penalty plus $25,000 per 30 days after 90 days from an IRS notice; LLC formation from $150 plus state fee; bookkeeping from $300/month",
         f"- [Content creator taxes for streamers, YouTubers and influencers]({BASE}/content-creator-taxes/): Schedule C tax returns (quoted up front), hobby vs business, gear and software deductions by business use, gifted products as income, 1099-K over $20,000 and 200 transactions, self-employment tax 15.3%, quarterly estimates, bookkeeping from $300/month",
         f"- [Machine-readable catalog]({BASE}/catalog.json): all services, prices, tools and products as schema.org JSON",
         "",
@@ -701,7 +704,7 @@ def patch_home():
     s = path.read_text(encoding="utf-8")
     faq = home_faq(s)
     url = BASE + "/"
-    ld = graph(url, "Accounting & Advisory Services for Small Businesses | MFA",
+    ld = graph(url, "Small Business Bookkeeping & Tax Prep, NJ & NY | MFA",
                plain(re.search(r'<meta name="description" content="(.*?)"', s, re.S).group(1)),
                {"@type": "FAQPage", "@id": url + "#faq", "mainEntity": [
                    {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]} if faq else None,
@@ -729,7 +732,7 @@ KW_MARK = ("<!--seo:kw-->", "<!--/seo:kw-->")
 GUIDES_MARK = ("<!--seo:guides-->", "<!--/seo:guides-->")
 
 PAGE_KEYWORDS = {
-    "/": ["accounting advisory services", "accountant Princeton NJ", "bookkeeping services New Jersey", "tax preparation NJ and NYC", "small business accounting",
+    "/": ["small business bookkeeping", "small business tax preparation", "accounting advisory services", "accountant Princeton NJ", "bookkeeping services New Jersey", "tax preparation NJ and NYC", "small business accounting",
           "QuickBooks bookkeeping", "LLC formation", "fractional CFO"],
     "/services/": ["small business accounting services", "tax preparation services", "tax planning", "monthly bookkeeping",
                    "financial reporting", "fractional CFO", "audit support", "NJ and NYC accountant"],
@@ -756,6 +759,7 @@ PAGE_KEYWORDS = {
     "/rideshare-driver-taxes/": ["rideshare driver taxes", "uber driver taxes", "doordash taxes", "mileage deduction", "delivery driver taxes"],
     "/travel-nurse-taxes/": ["travel nurse taxes", "travel nurse tax home", "travel nurse stipends", "one-year rule", "multi-state tax return"],
     "/truck-driver-taxes/": ["owner operator taxes", "truck driver taxes", "trucker per diem", "form 2290", "truck depreciation"],
+    "/foreign-owned-llc/": ["foreign-owned LLC", "Form 5472", "pro forma 1120", "non-resident LLC taxes", "foreign owned single member LLC"],
     "/content-creator-taxes/": ["content creator taxes", "streamer taxes", "YouTuber taxes", "influencer taxes", "hobby or business"],
     "/tools/2027-tax-calendar/": ["2027 tax calendar", "2027 tax deadlines", "tax due dates 2027", "estimated tax due dates 2027", "NJ NY tax deadlines 2027"],
     "/answers/": ["tax answers", "booth renter tax questions", "Airbnb host tax questions", "landlord tax questions"],
@@ -831,6 +835,7 @@ PAGE_GUIDES = {
     "/rideshare-driver-taxes/": ["schedule-c-guide-single-member-llc", "1099-income-filing-threshold", "small-business-tax-write-offs-2026"],
     "/travel-nurse-taxes/": ["travel-nurse-taxes-tax-home-stipends-2026", "1099-income-filing-threshold", "how-long-to-keep-business-records"],
     "/truck-driver-taxes/": ["section-179-bonus-depreciation-2026", "schedule-c-guide-single-member-llc", "small-business-tax-write-offs-2026"],
+    "/foreign-owned-llc/": ["foreign-owned-llc-form-5472-25000-penalty-2026", "which-tax-form-llc-corporation", "hiring-overseas-contractors-taxes-w8ben"],
     "/content-creator-taxes/": ["small-business-tax-write-offs-2026", "1099-income-filing-threshold", "internet-deduction-business-use"],
     "/rental-property-taxes/": ["rental-property-repairs-vs-improvements-2026", "section-179-bonus-depreciation-2026", "how-long-to-keep-business-records"],
     "/princeton-nj/": ["nj-property-tax-relief-anchor-stay-nj-2026", "nj-sales-tax-st50-filing-guide", "salt-cap-2026-nj-ny-pte-tax", "2027-tax-calendar"],

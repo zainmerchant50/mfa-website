@@ -45,7 +45,7 @@ LANES = [("booth", "Booth renters and beauty pros", "/booth-renters/", "Booth re
          ("landlord", "Landlords and real estate investors", "/rental-property-taxes/", "Rental property taxes"),
          ("scorp", "S corp and LLC owners", "/s-corp-election/", "S corp election"),
          ("ecom", "Online sellers (Etsy, Shopify, Amazon)", "/bookkeeping-cleanup/", "Bookkeeping for online sellers"),
-         ("foreign", "Foreign-owned US LLCs", "/llc-formation/", "LLC formation and compliance")]
+         ("foreign", "Foreign-owned US LLCs", "/foreign-owned-llc/", "Foreign-owned US LLC taxes")]
 
 # slug, lane, question, answer (40-60 words, plain text), facts [(k, v)], detail html, tool (href, label) or None, sources
 ANSWERS = [
@@ -235,7 +235,7 @@ ANSWERS = [
 ]
 
 
-PRICE = {"scorp": "/s-corp-election/#prices", "ecom": "/bookkeeping-cleanup/#quote", "foreign": "/book/"}
+PRICE = {"scorp": "/s-corp-election/#prices", "ecom": "/bookkeeping-cleanup/#quote", "foreign": "/foreign-owned-llc/#get-price"}
 
 
 def url(slug):
