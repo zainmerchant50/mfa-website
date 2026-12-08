@@ -1,0 +1,28 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Merchant Financial Advisory//MFA Insights//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+ 2026)
+BEGIN:VEVENT
+UID:foreign-owned-llc-form-5472-25000-penalty-2026-1@mfa-advisory.com
+DTSTAMP:20261208T011109Z
+DTSTART;VALUE=DATE:20270415
+DTEND;VALUE=DATE:20270416
+SUMMARY:Form 5472 + pro forma Form 1120 due (foreign-owned US LLC\, 2026)
+DESCRIPTION:File by fax or mail (no e-filing)\, or file Form 7004 by toda
+ y for a 6-month extension. Penalty for missing it: $25\,000.\n\nDetails: 
+ https://mfa-advisory.com/blog/foreign-owned-llc-form-5472-25000-penalty-2
+ 026/\nGeneral information\, not tax advice. Merchant Financial Advisory\,
+  mfa-advisory.com
+URL:https://mfa-advisory.com/blog/foreign-owned-llc-form-5472-25000-penal
+ ty-2026/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Form 5472 + pro forma Form 1120 due (foreign-owned US LLC\, 2
+ 026)
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

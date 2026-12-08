@@ -1,0 +1,28 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Merchant Financial Advisory//MFA Insights//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+ US LLC)
+BEGIN:VEVENT
+UID:foreign-owned-llc-form-5472-25000-penalty-2026-2@mfa-advisory.com
+DTSTAMP:20261208T011109Z
+DTSTART;VALUE=DATE:20271015
+DTEND;VALUE=DATE:20271016
+SUMMARY:Extended Form 5472 + pro forma Form 1120 due (foreign-owned US LL
+ C)
+DESCRIPTION:Only if Form 7004 was filed by April 15\, 2027.\n\nDetails: h
+ ttps://mfa-advisory.com/blog/foreign-owned-llc-form-5472-25000-penalty-20
+ 26/\nGeneral information\, not tax advice. Merchant Financial Advisory\, 
+ mfa-advisory.com
+URL:https://mfa-advisory.com/blog/foreign-owned-llc-form-5472-25000-penal
+ ty-2026/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Extended Form 5472 + pro forma Form 1120 due (foreign-owned U
+ S LLC)
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

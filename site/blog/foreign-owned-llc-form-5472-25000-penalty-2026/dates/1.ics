@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Merchant Financial Advisory//MFA Insights//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:foreign-owned-llc-form-5472-25000-penalty-2026-0@mfa-advisory.com
+DTSTAMP:20261208T011109Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Foreign-owned US LLC: last day of the 2026 tax year
+DESCRIPTION:Every 2026 transfer between you and your LLC (money in\, mone
+ y out\, costs you paid for it) goes on the 2026 Form 5472. Close your 202
+ 6 records.\n\nDetails: https://mfa-advisory.com/blog/foreign-owned-llc-fo
+ rm-5472-25000-penalty-2026/\nGeneral information\, not tax advice. Mercha
+ nt Financial Advisory\, mfa-advisory.com
+URL:https://mfa-advisory.com/blog/foreign-owned-llc-form-5472-25000-penal
+ ty-2026/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Foreign-owned US LLC: last day of the 2026 tax year
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+END:VCALENDAR
