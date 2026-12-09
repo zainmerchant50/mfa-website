@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Merchant Financial Advisory//MFA Insights//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:airbnb-income-tax-new-jersey-2026-0@mfa-advisory.com
+DTSTAMP:20261209T134120Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Airbnb hosts: last day of the 2026 tax year
+DESCRIPTION:Close your 2026 host records: payouts\, platform fees\, clean
+ ing\, supplies\, repairs and nights you stayed there yourself.\n\nDetails
+ : https://mfa-advisory.com/blog/airbnb-income-tax-new-jersey-2026/\nGener
+ al information\, not tax advice. Merchant Financial Advisory\, mfa-adviso
+ ry.com
+URL:https://mfa-advisory.com/blog/airbnb-income-tax-new-jersey-2026/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Airbnb hosts: last day of the 2026 tax year
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

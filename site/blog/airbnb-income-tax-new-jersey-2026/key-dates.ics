@@ -1,0 +1,86 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Merchant Financial Advisory//MFA Insights//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Do You Pay Tax on Airbnb Income in New Jersey? (2026)
+X-WR-TIMEZONE:America/New_York
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:airbnb-income-tax-new-jersey-2026-0@mfa-advisory.com
+DTSTAMP:20261209T134120Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Airbnb hosts: last day of the 2026 tax year
+DESCRIPTION:Close your 2026 host records: payouts\, platform fees\, clean
+ ing\, supplies\, repairs and nights you stayed there yourself.\n\nDetails
+ : https://mfa-advisory.com/blog/airbnb-income-tax-new-jersey-2026/\nGener
+ al information\, not tax advice. Merchant Financial Advisory\, mfa-adviso
+ ry.com
+URL:https://mfa-advisory.com/blog/airbnb-income-tax-new-jersey-2026/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Airbnb hosts: last day of the 2026 tax year
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:airbnb-income-tax-new-jersey-2026-1@mfa-advisory.com
+DTSTAMP:20261209T134120Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:Federal 1040-ES and NJ-1040-ES: last 2026 estimated payment
+DESCRIPTION:Airbnb doesn't withhold income tax from payouts. NJ estimates
+  apply if you expect to owe more than $400.\n\nDetails: https://mfa-advis
+ ory.com/blog/airbnb-income-tax-new-jersey-2026/\nGeneral information\, no
+ t tax advice. Merchant Financial Advisory\, mfa-advisory.com
+URL:https://mfa-advisory.com/blog/airbnb-income-tax-new-jersey-2026/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Federal 1040-ES and NJ-1040-ES: last 2026 estimated payment
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:airbnb-income-tax-new-jersey-2026-2@mfa-advisory.com
+DTSTAMP:20261209T134120Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Federal: file 2026 return and pay in full to skip the Jan. 15 est
+ imate
+DESCRIPTION:Only if you didn't make the January 15\, 2027 federal payment
+ .\n\nDetails: https://mfa-advisory.com/blog/airbnb-income-tax-new-jersey-
+ 2026/\nGeneral information\, not tax advice. Merchant Financial Advisory\
+ , mfa-advisory.com
+URL:https://mfa-advisory.com/blog/airbnb-income-tax-new-jersey-2026/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Federal: file 2026 return and pay in full to skip the Jan. 15
+  estimate
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:airbnb-income-tax-new-jersey-2026-3@mfa-advisory.com
+DTSTAMP:20261209T134120Z
+DTSTART;VALUE=DATE:20270215
+DTEND;VALUE=DATE:20270216
+SUMMARY:NJ: file 2026 NJ-1040 and pay in full to skip the Jan. 15 estimate
+DESCRIPTION:Only if you didn't make the January 15\, 2027 NJ-1040-ES paym
+ ent.\n\nDetails: https://mfa-advisory.com/blog/airbnb-income-tax-new-jers
+ ey-2026/\nGeneral information\, not tax advice. Merchant Financial Adviso
+ ry\, mfa-advisory.com
+URL:https://mfa-advisory.com/blog/airbnb-income-tax-new-jersey-2026/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:NJ: file 2026 NJ-1040 and pay in full to skip the Jan. 15 est
+ imate
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+END:VCALENDAR
