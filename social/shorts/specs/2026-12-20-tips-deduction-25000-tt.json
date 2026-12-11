@@ -1,0 +1,100 @@
+{
+  "date": "2026-12-20",
+  "slug": "tips-deduction-25000-tt",
+  "lane": "tips",
+  "title": "Earn tips? Up to $25,000 may be deductible on your 2026 return",
+  "type": "value",
+  "accent": "teal",
+  "theme": "paper",
+  "label": "Tips Check",
+  "checked": "December 11, 2026",
+  "series": "Tips Check",
+  "link": {
+    "path": "/tools/no-tax-on-tips-calculator/",
+    "label": "No tax on tips calculator (MFA)"
+  },
+  "hook": {
+    "text": "Earn *tips*? Up to $25,000 may be deductible.",
+    "sub": "On your 2026 return."
+  },
+  "beats": [
+    {
+      "type": "story",
+      "kicker": "Example",
+      "lines": [
+        "Jess tends bar.",
+        "She reports every tip she gets.",
+        "Those tips may be deductible."
+      ]
+    },
+    {
+      "type": "rows",
+      "kicker": "To qualify",
+      "items": [
+        {
+          "l": "Tipped job on the IRS list",
+          "r": "Yes",
+          "ok": true
+        },
+        {
+          "l": "Tips reported on W-2 or 1099",
+          "r": "Yes",
+          "ok": true
+        },
+        {
+          "l": "Cash tips never reported",
+          "r": "No",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "kicker": "Self-employed?",
+      "text": "Capped at your net profit",
+      "sub": "From that business."
+    }
+  ],
+  "cta": {
+    "big": "Link in *bio*",
+    "url": "mfa-advisory.com",
+    "sub": "Try our tips deduction calculator."
+  },
+  "captions": {
+    "comment_word": "TIPS",
+    "instagram": "Earn tips? For 2025 through 2028, qualified tips can be deducted, up to $25,000 per return.\n\n- The job has to be on the IRS list of tipped occupations\n- Tips must be reported on a W-2 or 1099\n- Self-employed? It's capped at your net profit from that business\n\nLink in bio for our tips deduction calculator.\n\nGeneral information, not advice for your situation.",
+    "hashtags": [
+      "#notaxontips",
+      "#tips",
+      "#bartender",
+      "#taxes2026",
+      "#taxtips"
+    ],
+    "youtube_hashtags": [
+      "#shorts",
+      "#tips",
+      "#taxes"
+    ],
+    "youtube_title": "No Tax on Tips: Up to $25,000 Deductible (2026 Return)",
+    "youtube_description": "For tax years 2025 through 2028, eligible workers can deduct up to $25,000 in qualified tips per return. Tips must be reported (W-2, 1099-NEC, 1099-MISC or 1099-K), the job must be on the IRS list of tipped occupations, and self-employed workers are capped at net income from that business. Source: IRS, What gig economy workers should know. General information, not advice for your situation.",
+    "pinterest_title": "No Tax on Tips: Up to $25,000 Deductible (2026 Return)",
+    "pinterest_description": "For tax years 2025 through 2028, eligible workers can deduct up to $25,000 in qualified tips per return. Tips must be reported (W-2, 1099-NEC, 1099-MISC or 1099-K), the job must be on the IRS list of tipped occupations, and self-employed workers are capped at net income from that business. Source: IRS, What gig economy workers should know. General information, not advice for your situation.",
+    "pinterest_alt": "Card: Earn tips? Up to $25,000 may be deductible on your 2026 return",
+    "pinterest_board": "Small Business Tax Tips"
+  },
+  "sync": {
+    "ads_keywords": [],
+    "pin_ids": []
+  },
+  "sources": [
+    {
+      "fact": "$25,000 per return, 2025-2028, reported tips, self-employed net income cap",
+      "url": "https://irs.gov/newsroom/the-one-big-beautiful-bill-what-gig-economy-workers-should-know"
+    }
+  ],
+  "thumb": {
+    "title": "Tips? *Up to $25,000.*",
+    "sub": "Deductible on your 2026 return."
+  },
+  "voice": "Earn tips? Up to twenty-five thousand dollars may be deductible on your 2026 return. Your job has to be on the IRS list, and your tips must be reported on a W-2 or 1099. Self-employed? It's capped at your profit. Link in bio."
+}

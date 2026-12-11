@@ -1494,5 +1494,169 @@
     "status": "scheduled",
     "lane": "1099",
     "link": "https://mfa-advisory.com/1099-filing/"
+  },
+  {
+    "date": "2026-12-17",
+    "time": "Thu Dec 17 2026 5:00 PM ET",
+    "platforms": [
+      "tiktok"
+    ],
+    "slug": "overtime-only-the-half-tt",
+    "title": "Worked overtime in 2026? Only the extra half is deductible",
+    "status": "scheduled",
+    "lane": "overtime",
+    "link": "https://mfa-advisory.com/year-end-tax-planning/",
+    "batch": 13
+  },
+  {
+    "date": "2026-12-18",
+    "time": "Fri Dec 18 2026 5:00 PM ET",
+    "platforms": [
+      "tiktok"
+    ],
+    "slug": "f1-fica-on-campus-tt",
+    "title": "F-1 and Social Security came out of your paycheck? Check it",
+    "status": "scheduled",
+    "lane": "students",
+    "link": "https://mfa-advisory.com/international-students/",
+    "batch": 13
+  },
+  {
+    "date": "2026-12-19",
+    "time": "Sat Dec 19 2026 5:00 PM ET",
+    "platforms": [
+      "tiktok"
+    ],
+    "slug": "irs-scam-text-check-tt",
+    "title": "Got a text from the IRS? Real IRS contact starts with a letter",
+    "status": "scheduled",
+    "lane": "irs-scams",
+    "link": "https://mfa-advisory.com/services/",
+    "batch": 13
+  },
+  {
+    "date": "2026-12-20",
+    "time": "Sun Dec 20 2026 5:00 PM ET",
+    "platforms": [
+      "tiktok"
+    ],
+    "slug": "tips-deduction-25000-tt",
+    "title": "Earn tips? Up to $25,000 may be deductible on your 2026 return",
+    "status": "scheduled",
+    "lane": "tips",
+    "link": "https://mfa-advisory.com/tools/no-tax-on-tips-calculator/",
+    "batch": 13
+  },
+  {
+    "date": "2026-12-22",
+    "time": "Tue Dec 22 2026 5:30 PM ET",
+    "platforms": [
+      "youtube"
+    ],
+    "slug": "late-filer-more-time-to-pay",
+    "title": "Owe the IRS and Can't Pay? File Anyway (More Time or a Payment Plan)",
+    "status": "scheduled",
+    "lane": "late",
+    "link": "https://mfa-advisory.com/late-tax-return/",
+    "batch": 13,
+    "url": "https://youtube.com/shorts/xp5ryLX-uvo"
+  },
+  {
+    "date": "2026-12-22",
+    "time": "Tue Dec 22 2026 6:00 PM ET",
+    "platforms": [
+      "instagram",
+      "facebook"
+    ],
+    "slug": "late-filer-more-time-to-pay",
+    "title": "Owe the IRS and can't pay it all? File anyway",
+    "status": "scheduled",
+    "lane": "late",
+    "link": "https://mfa-advisory.com/late-tax-return/",
+    "batch": 13
+  },
+  {
+    "date": "2026-12-23",
+    "time": "Wed Dec 23 2026 5:30 PM ET",
+    "platforms": [
+      "youtube"
+    ],
+    "slug": "trades-cash-zelle-income",
+    "title": "Paid Cash or Zelle on a Job? It's Still Income (Contractors, 2026)",
+    "status": "scheduled",
+    "lane": "trades",
+    "link": "https://mfa-advisory.com/bookkeeping/new-york-ny/",
+    "batch": 13,
+    "url": "https://youtube.com/shorts/VJcl27H9lvo"
+  },
+  {
+    "date": "2026-12-23",
+    "time": "Wed Dec 23 2026 6:00 PM ET",
+    "platforms": [
+      "instagram",
+      "facebook"
+    ],
+    "slug": "trades-cash-zelle-income",
+    "title": "Paid in cash or Zelle on a job? It's still income",
+    "status": "scheduled",
+    "lane": "trades",
+    "link": "https://mfa-advisory.com/bookkeeping/new-york-ny/",
+    "batch": 13
+  },
+  {
+    "date": "2026-12-24",
+    "time": "Thu Dec 24 2026 5:30 PM ET",
+    "platforms": [
+      "youtube"
+    ],
+    "slug": "jan15-last-estimate",
+    "title": "Self-Employed? Last 2026 Estimated Tax Payment Due Jan 15, 2027",
+    "status": "scheduled",
+    "lane": "estimates",
+    "link": "https://mfa-advisory.com/quarterly-estimated-taxes/",
+    "batch": 13,
+    "url": "https://youtube.com/shorts/rju7dRVvs6Y"
+  },
+  {
+    "date": "2026-12-24",
+    "time": "Thu Dec 24 2026 6:00 PM ET",
+    "platforms": [
+      "instagram",
+      "facebook"
+    ],
+    "slug": "jan15-last-estimate",
+    "title": "Self-employed? Jan 15, 2027 is your last 2026 estimate",
+    "status": "scheduled",
+    "lane": "estimates",
+    "link": "https://mfa-advisory.com/quarterly-estimated-taxes/",
+    "batch": 13
+  },
+  {
+    "date": "2026-12-25",
+    "time": "Fri Dec 25 2026 5:30 PM ET",
+    "platforms": [
+      "youtube"
+    ],
+    "slug": "sellers-1099k-20000",
+    "title": "Sold Online in 2026? The 1099-K Threshold Is $20,000 and 200 Sales",
+    "status": "scheduled",
+    "lane": "sellers",
+    "link": "https://mfa-advisory.com/answers/when-do-online-sellers-get-a-1099-k/",
+    "batch": 13,
+    "url": "https://youtube.com/shorts/_G8mU56Q3D4"
+  },
+  {
+    "date": "2026-12-25",
+    "time": "Fri Dec 25 2026 6:00 PM ET",
+    "platforms": [
+      "instagram",
+      "facebook"
+    ],
+    "slug": "sellers-1099k-20000",
+    "title": "Sold online in 2026? The 1099-K line is back to $20,000",
+    "status": "scheduled",
+    "lane": "sellers",
+    "link": "https://mfa-advisory.com/answers/when-do-online-sellers-get-a-1099-k/",
+    "batch": 13
   }
 ]

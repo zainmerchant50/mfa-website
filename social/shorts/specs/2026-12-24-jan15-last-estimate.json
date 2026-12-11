@@ -1,0 +1,105 @@
+{
+  "date": "2026-12-24",
+  "slug": "jan15-last-estimate",
+  "lane": "estimates",
+  "title": "Self-employed? Jan 15, 2027 is your last 2026 estimate",
+  "type": "value",
+  "accent": "amber",
+  "theme": "paper",
+  "label": "Estimated Tax Check",
+  "checked": "December 11, 2026",
+  "series": "Estimated Tax Check",
+  "link": {
+    "path": "/quarterly-estimated-taxes/",
+    "label": "Quarterly estimated taxes (MFA)"
+  },
+  "hook": {
+    "text": "Self-employed? *Jan 15* is your last 2026 payment.",
+    "sub": "Three weeks from today."
+  },
+  "beats": [
+    {
+      "type": "stat",
+      "kicker": "4th 2026 estimated payment",
+      "value": "Jan 15, 2027",
+      "sub": "Form 1040-ES"
+    },
+    {
+      "type": "rows",
+      "kicker": "Who usually pays estimates",
+      "items": [
+        {
+          "l": "Expect to owe $1,000+",
+          "r": "Yes",
+          "ok": true
+        },
+        {
+          "l": "No tax withheld on side income",
+          "r": "Yes",
+          "ok": true
+        },
+        {
+          "l": "File + pay in full by Feb 1, 2027",
+          "r": "Can skip Jan 15",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "kicker": "Do this now",
+      "items": [
+        {
+          "t": "Add up 2026 profit so far"
+        },
+        {
+          "t": "Set the Jan 15 payment aside"
+        },
+        {
+          "t": "Pay on IRS Direct Pay"
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "big": "Comment *ESTIMATE*",
+    "url": "mfa-advisory.com",
+    "sub": "Quarterly estimated tax help."
+  },
+  "captions": {
+    "comment_word": "ESTIMATE",
+    "instagram": "Self-employed or have side income? Your last 2026 estimated tax payment is due January 15, 2027.\n\n- If you expect to owe $1,000 or more, the IRS expects estimates during the year\n- You can skip the January payment if you file your 2026 return and pay everything you owe by February 1, 2027\n- Pay with IRS Direct Pay\n\nComment ESTIMATE and we'll send our estimated tax page.\n\nGeneral information, not advice for your situation.",
+    "hashtags": [
+      "#estimatedtaxes",
+      "#selfemployed",
+      "#smallbusiness",
+      "#freelancer",
+      "#taxtips"
+    ],
+    "youtube_hashtags": [
+      "#shorts",
+      "#selfemployed",
+      "#taxes"
+    ],
+    "youtube_title": "Self-Employed? Last 2026 Estimated Tax Payment Due Jan 15, 2027",
+    "youtube_description": "The 4th 2026 estimated tax payment (Form 1040-ES) is due January 15, 2027. You generally must pay estimates if you expect to owe at least $1,000. You don't have to make the January payment if you file your 2026 return by February 1, 2027 and pay the entire balance due. Source: IRS 2026 Form 1040-ES. General information, not advice for your situation.",
+    "pinterest_title": "Self-Employed? Last 2026 Estimated Tax Payment Due Jan 15, 2027",
+    "pinterest_description": "The 4th 2026 estimated tax payment (Form 1040-ES) is due January 15, 2027. You generally must pay estimates if you expect to owe at least $1,000. You don't have to make the January payment if you file your 2026 return by February 1, 2027 and pay the entire balance due. Source: IRS 2026 Form 1040-ES. General information, not advice for your situation.",
+    "pinterest_alt": "Card: Self-employed? Jan 15, 2027 is your last 2026 estimate",
+    "pinterest_board": "Small Business Tax Tips"
+  },
+  "sync": {
+    "ads_keywords": [],
+    "pin_ids": []
+  },
+  "sources": [
+    {
+      "fact": "Jan 15, 2027; $1,000; skip if filed + paid by Feb 1, 2027",
+      "url": "https://www.irs.gov/pub/irs-pdf/f1040es.pdf"
+    }
+  ],
+  "thumb": {
+    "title": "Last 2026 estimate: *Jan 15*",
+    "sub": "Self-employed? Mark it now."
+  }
+}

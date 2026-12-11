@@ -7,7 +7,7 @@
   "accent": "plum",
   "theme": "neon",
   "label": "Late Filer Check",
-  "checked": "December 7, 2026",
+  "checked": "December 11, 2026",
   "series": "Late Filer Check",
   "link": {
     "path": "/late-tax-return/",
@@ -96,7 +96,7 @@
   "sources": [
     {
       "fact": "File all returns due; 60-120 more days via OPA; installment agreements",
-      "url": "https://www.irs.gov/pub/irs-utl/oc-havent-filed-tax-return.pdf"
+      "url": "https://www.irs.gov/businesses/small-businesses-self-employed/filing-past-due-tax-returns"
     }
   ],
   "thumb": {

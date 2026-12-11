@@ -1,0 +1,109 @@
+{
+  "date": "2026-12-23",
+  "slug": "trades-cash-zelle-income",
+  "lane": "trades",
+  "title": "Paid in cash or Zelle on a job? It's still income",
+  "type": "value",
+  "accent": "slate",
+  "theme": "",
+  "label": "Trades Tax Check",
+  "checked": "December 11, 2026",
+  "series": "Trades Tax Check",
+  "link": {
+    "path": "/bookkeeping/new-york-ny/",
+    "label": "Bookkeeping in NYC and New Jersey (MFA)"
+  },
+  "hook": {
+    "text": "Paid in *cash* on a job?",
+    "sub": "It still counts as income."
+  },
+  "beats": [
+    {
+      "type": "story",
+      "kicker": "Example",
+      "lines": [
+        "Dave fixes a boiler for $800 cash.",
+        "No 1099 ever shows up.",
+        "The $800 still goes on his return."
+      ]
+    },
+    {
+      "type": "rows",
+      "kicker": "Does it count as income?",
+      "items": [
+        {
+          "l": "Cash from a customer",
+          "r": "Yes",
+          "ok": true
+        },
+        {
+          "l": "Zelle or Venmo",
+          "r": "Yes",
+          "ok": true
+        },
+        {
+          "l": "No 1099 at all",
+          "r": "Still yes",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "kicker": "Before Dec 31",
+      "items": [
+        {
+          "t": "Match deposits to jobs"
+        },
+        {
+          "t": "Log cash in your books"
+        },
+        {
+          "t": "Keep receipts for materials"
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "big": "Comment *BOOKS*",
+    "url": "mfa-advisory.com",
+    "sub": "Bookkeeping help in NYC and New Jersey."
+  },
+  "captions": {
+    "comment_word": "BOOKS",
+    "instagram": "Plumber, electrician or contractor paid in cash, Zelle or Venmo? It still counts as income, even if no 1099 ever shows up. The IRS says all income is taxable unless the law says it isn't.\n\n- Match every deposit to a job\n- Log cash payments in your books\n- Keep receipts for materials so you deduct what you spent\n\nComment BOOKS and we'll send our NYC and New Jersey bookkeeping page.\n\nGeneral information, not advice for your situation.",
+    "hashtags": [
+      "#contractor",
+      "#plumber",
+      "#electrician",
+      "#bookkeeping",
+      "#njsmallbusiness",
+      "#nycsmallbusiness"
+    ],
+    "youtube_hashtags": [
+      "#shorts",
+      "#contractor",
+      "#bookkeeping"
+    ],
+    "youtube_title": "Paid Cash or Zelle on a Job? It's Still Income (Contractors, 2026)",
+    "youtube_description": "Cash and payment-app income from jobs is taxable even if you never get a Form 1099. The IRS: all income, no matter the amount, is taxable unless the tax law says it isn't, even if you don't get a Form 1099-K. Log cash in your books and keep receipts for materials. Source: IRS Form 1099-K FAQs. General information, not advice for your situation.",
+    "pinterest_title": "Paid Cash or Zelle on a Job? It's Still Income (Contractors, 2026)",
+    "pinterest_description": "Cash and payment-app income from jobs is taxable even if you never get a Form 1099. The IRS: all income, no matter the amount, is taxable unless the tax law says it isn't, even if you don't get a Form 1099-K. Log cash in your books and keep receipts for materials. Source: IRS Form 1099-K FAQs. General information, not advice for your situation.",
+    "pinterest_alt": "Card: Paid in cash or Zelle on a job? It's still income",
+    "pinterest_board": "Small Business Tax Tips"
+  },
+  "sync": {
+    "ads_keywords": [],
+    "pin_ids": []
+  },
+  "sources": [
+    {
+      "fact": "All income taxable even without a 1099-K",
+      "url": "https://www.irs.gov/newsroom/form-1099-k-faqs-general-information"
+    }
+  ],
+  "thumb": {
+    "title": "Paid cash? *Still income.*",
+    "sub": "Contractors and trades."
+  }
+}

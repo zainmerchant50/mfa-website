@@ -1,0 +1,105 @@
+{
+  "date": "2026-12-25",
+  "slug": "sellers-1099k-20000",
+  "lane": "sellers",
+  "title": "Sold online in 2026? The 1099-K line is back to $20,000",
+  "type": "value",
+  "accent": "teal",
+  "theme": "neon",
+  "label": "Online Seller Check",
+  "checked": "December 11, 2026",
+  "series": "Online Seller Check",
+  "link": {
+    "path": "/answers/when-do-online-sellers-get-a-1099-k/",
+    "label": "When online sellers get a 1099-K (MFA)"
+  },
+  "hook": {
+    "text": "Sold online in 2026? The 1099-K line is *$20,000*.",
+    "sub": "And more than 200 sales."
+  },
+  "beats": [
+    {
+      "type": "rows",
+      "kicker": "2026 Form 1099-K, apps + marketplaces",
+      "items": [
+        {
+          "l": "Payments over $20,000",
+          "r": "And",
+          "ok": true
+        },
+        {
+          "l": "More than 200 transactions",
+          "r": "Both needed",
+          "ok": true
+        },
+        {
+          "l": "Your state's line",
+          "r": "Can be lower",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "kicker": "No 1099-K?",
+      "text": "Your sales still count",
+      "sub": "All income is taxable, form or not."
+    },
+    {
+      "type": "list",
+      "kicker": "Keep for 2026",
+      "items": [
+        {
+          "t": "Sales by platform"
+        },
+        {
+          "t": "Fees and shipping costs"
+        },
+        {
+          "t": "Cost of what you sold"
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "big": "Comment *SELLER*",
+    "url": "mfa-advisory.com",
+    "sub": "Help for online sellers."
+  },
+  "captions": {
+    "comment_word": "SELLER",
+    "instagram": "Sold on Etsy, eBay or another marketplace in 2026? Payment apps and marketplaces send a Form 1099-K when payments are over $20,000 and there are more than 200 transactions. Some states use lower lines.\n\nNo 1099-K doesn't mean no tax: the IRS says all income is taxable even without the form.\n\n- Track sales by platform\n- Keep fees and shipping costs\n- Keep the cost of what you sold\n\nComment SELLER and we'll send our 1099-K answer page.\n\nGeneral information, not advice for your situation.",
+    "hashtags": [
+      "#etsyseller",
+      "#onlineseller",
+      "#1099k",
+      "#reseller",
+      "#taxtips"
+    ],
+    "youtube_hashtags": [
+      "#shorts",
+      "#1099k",
+      "#etsyseller"
+    ],
+    "youtube_title": "Sold Online in 2026? The 1099-K Threshold Is $20,000 and 200 Sales",
+    "youtube_description": "Third-party settlement organizations (payment apps, online marketplaces) report on Form 1099-K when payments exceed $20,000 and there are more than 200 transactions; the One, Big, Beautiful Bill reinstated this threshold. States may set lower thresholds. All income is taxable even without a 1099-K. Source: IRS Form 1099-K FAQs. General information, not advice for your situation.",
+    "pinterest_title": "Sold Online in 2026? The 1099-K Threshold Is $20,000 and 200 Sales",
+    "pinterest_description": "Third-party settlement organizations (payment apps, online marketplaces) report on Form 1099-K when payments exceed $20,000 and there are more than 200 transactions; the One, Big, Beautiful Bill reinstated this threshold. States may set lower thresholds. All income is taxable even without a 1099-K. Source: IRS Form 1099-K FAQs. General information, not advice for your situation.",
+    "pinterest_alt": "Card: Sold online in 2026? The 1099-K line is back to $20,000",
+    "pinterest_board": "Small Business Tax Tips"
+  },
+  "sync": {
+    "ads_keywords": [],
+    "pin_ids": []
+  },
+  "sources": [
+    {
+      "fact": "$20,000 and 200 transactions; states lower; all income taxable",
+      "url": "https://www.irs.gov/newsroom/form-1099-k-faqs-general-information"
+    }
+  ],
+  "thumb": {
+    "title": "1099-K line: *$20,000*",
+    "sub": "And 200+ sales. Sold online in 2026?"
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "date": "2026-12-17",
+  "slug": "overtime-only-the-half-tt",
+  "lane": "overtime",
+  "title": "Worked overtime in 2026? Only the extra half is deductible",
+  "type": "value",
+  "accent": "amber",
+  "theme": "paper",
+  "label": "Overtime Check",
+  "checked": "December 11, 2026",
+  "series": "Overtime Check",
+  "link": {
+    "path": "/year-end-tax-planning/",
+    "label": "Year-end tax planning (MFA)"
+  },
+  "hook": {
+    "text": "Worked *overtime* in 2026?",
+    "sub": "Only part of it is deductible."
+  },
+  "beats": [
+    {
+      "type": "story",
+      "kicker": "Example",
+      "lines": [
+        "Maria earns $30 an hour.",
+        "Her overtime rate is $45.",
+        "Only the extra $15 counts."
+      ]
+    },
+    {
+      "type": "stat",
+      "kicker": "Max overtime deduction",
+      "value": "$12,500",
+      "sub": "$25,000 married filing jointly"
+    },
+    {
+      "type": "rows",
+      "kicker": "To claim it",
+      "items": [
+        {
+          "l": "Overtime required by the FLSA",
+          "r": "Yes",
+          "ok": true
+        },
+        {
+          "l": "Valid Social Security number",
+          "r": "Yes",
+          "ok": true
+        },
+        {
+          "l": "Married filing separately",
+          "r": "No",
+          "ok": false
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "big": "Link in *bio*",
+    "url": "mfa-advisory.com",
+    "sub": "Year-end tax planning help."
+  },
+  "captions": {
+    "comment_word": "OVERTIME",
+    "instagram": "Worked overtime in 2026? The new overtime deduction only covers the extra part above your regular rate, the \"half\" in time-and-a-half.\n\n- Up to $12,500, or $25,000 married filing jointly\n- The overtime must be required by the Fair Labor Standards Act\n- You need a valid SSN, and married couples must file jointly\n- You don't have to itemize\n\nLink in bio for year-end tax planning.\n\nGeneral information, not advice for your situation.",
+    "hashtags": [
+      "#overtime",
+      "#notaxonovertime",
+      "#taxes2026",
+      "#taxtips",
+      "#payroll"
+    ],
+    "youtube_hashtags": [
+      "#shorts",
+      "#overtime",
+      "#taxes"
+    ],
+    "youtube_title": "No Tax on Overtime: Only the Extra Half Counts (2026 Return)",
+    "youtube_description": "The qualified overtime deduction covers only pay above your regular rate (the half in time-and-a-half) for overtime required by the FLSA: up to $12,500, or $25,000 married filing jointly, phasing out above $150,000 MAGI ($300,000 joint). Valid SSN required; married must file jointly; no itemizing needed. Source: IRS, What to know about the No Tax on Overtime deduction, and the IRS overtime Q&A. General information, not advice for your situation.",
+    "pinterest_title": "No Tax on Overtime: Only the Extra Half Counts (2026 Return)",
+    "pinterest_description": "The qualified overtime deduction covers only pay above your regular rate (the half in time-and-a-half) for overtime required by the FLSA: up to $12,500, or $25,000 married filing jointly, phasing out above $150,000 MAGI ($300,000 joint). Valid SSN required; married must file jointly; no itemizing needed. Source: IRS, What to know about the No Tax on Overtime deduction, and the IRS overtime Q&A. General information, not advice for your situation.",
+    "pinterest_alt": "Card: Worked overtime in 2026? Only the extra half is deductible",
+    "pinterest_board": "Small Business Tax Tips"
+  },
+  "sync": {
+    "ads_keywords": [],
+    "pin_ids": []
+  },
+  "sources": [
+    {
+      "fact": "Premium portion only, FLSA section 7",
+      "url": "https://www.irs.gov/newsroom/questions-and-answers-about-the-new-deduction-for-qualified-overtime-compensation"
+    },
+    {
+      "fact": "$12,500/$25,000, phase-out $150k/$300k, SSN, joint",
+      "url": "https://www.irs.gov/newsroom/what-to-know-about-the-no-tax-on-overtime-deduction"
+    }
+  ],
+  "thumb": {
+    "title": "Overtime? *Only the half.*",
+    "sub": "The new deduction, explained."
+  },
+  "voice": "Worked overtime in 2026? Only the extra half is deductible. Maria earns thirty dollars an hour, and her overtime rate is forty-five, so fifteen dollars an hour counts. The cap is twelve thousand five hundred, or twenty-five thousand married filing jointly. Link in bio."
+}

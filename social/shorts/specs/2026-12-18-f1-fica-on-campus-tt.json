@@ -1,0 +1,103 @@
+{
+  "date": "2026-12-18",
+  "slug": "f1-fica-on-campus-tt",
+  "lane": "students",
+  "title": "F-1 and Social Security came out of your paycheck? Check it",
+  "type": "value",
+  "accent": "forest",
+  "theme": "",
+  "label": "F-1 Tax Check",
+  "checked": "December 11, 2026",
+  "series": "F-1 Tax Check",
+  "link": {
+    "path": "/international-students/",
+    "label": "Tax help for international students (MFA)"
+  },
+  "hook": {
+    "text": "F-1 and Social Security came out of your *paycheck*?",
+    "sub": "Check your pay stub."
+  },
+  "beats": [
+    {
+      "type": "rows",
+      "kicker": "Nonresident F-1, usually exempt",
+      "items": [
+        {
+          "l": "On-campus job",
+          "r": "Exempt",
+          "ok": true
+        },
+        {
+          "l": "OPT or CPT",
+          "r": "Exempt",
+          "ok": true
+        },
+        {
+          "l": "Became a resident alien",
+          "r": "Rules change",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "kicker": "On-campus limit",
+      "text": "Up to 20 hours a week",
+      "sub": "40 during summer break."
+    },
+    {
+      "type": "list",
+      "kicker": "If it was taken out",
+      "items": [
+        {
+          "t": "Ask your employer first"
+        },
+        {
+          "t": "Then Form 843 + Form 8316"
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "big": "Link in *bio*",
+    "url": "mfa-advisory.com",
+    "sub": "Tax help for international students."
+  },
+  "captions": {
+    "comment_word": "F1",
+    "instagram": "On F-1 and Social Security and Medicare came out of your paycheck? Nonresident F-1 students are generally exempt on work their visa allows.\n\n- On-campus jobs (up to 20 hours a week, 40 in summer break)\n- OPT and CPT\n- Not exempt once you become a resident alien\n\nIf it was withheld, ask your employer to pay it back first. If that doesn't work, the IRS process is Form 843 with Form 8316.\n\nLink in bio for our student tax page.\n\nTax information only, not immigration advice. General information, not advice for your situation.",
+    "hashtags": [
+      "#f1student",
+      "#internationalstudent",
+      "#studenttaxes",
+      "#opt",
+      "#taxtips"
+    ],
+    "youtube_hashtags": [
+      "#shorts",
+      "#f1student",
+      "#taxes"
+    ],
+    "youtube_title": "F-1 Students: Social Security Taken From Your Pay? You May Be Exempt",
+    "youtube_description": "F-1 students who are nonresident aliens are generally exempt from Social Security and Medicare taxes on work allowed by USCIS, including on-campus jobs and OPT/CPT. If withheld in error, ask the employer first, then Form 843 with Form 8316. Source: IRS. Tax information only. General information, not advice for your situation.",
+    "pinterest_title": "F-1 Students: Social Security Taken From Your Pay? You May Be Exempt",
+    "pinterest_description": "F-1 students who are nonresident aliens are generally exempt from Social Security and Medicare taxes on work allowed by USCIS, including on-campus jobs and OPT/CPT. If withheld in error, ask the employer first, then Form 843 with Form 8316. Source: IRS. Tax information only. General information, not advice for your situation.",
+    "pinterest_alt": "Card: F-1 and Social Security came out of your paycheck? Check it",
+    "pinterest_board": "Small Business Tax Tips"
+  },
+  "sync": {
+    "ads_keywords": [],
+    "pin_ids": []
+  },
+  "sources": [
+    {
+      "fact": "F-1 nonresident FICA exemption; on-campus 20/40 hrs; OPT/CPT; Form 843 + 8316",
+      "url": "https://www.irs.gov/individuals/international-taxpayers/foreign-student-liability-for-social-security-and-medicare-taxes"
+    }
+  ],
+  "thumb": {
+    "title": "F-1? *Check your pay stub.*",
+    "sub": "Social Security may not apply."
+  },
+  "voice": "On F-1 and Social Security came out of your paycheck? Nonresident F-1 students are usually exempt on on-campus jobs, OPT and CPT. If it was taken out, ask your employer to pay it back first, then use Form 843 with Form 8316. Link in bio."
+}

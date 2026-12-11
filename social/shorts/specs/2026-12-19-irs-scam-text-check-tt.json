@@ -1,0 +1,106 @@
+{
+  "date": "2026-12-19",
+  "slug": "irs-scam-text-check-tt",
+  "lane": "irs-scams",
+  "title": "Got a text from the IRS? Real IRS contact starts with a letter",
+  "type": "value",
+  "accent": "slate",
+  "theme": "neon",
+  "label": "IRS Scam Check",
+  "checked": "December 11, 2026",
+  "series": "IRS Scam Check",
+  "link": {
+    "path": "/services/",
+    "label": "Tax and bookkeeping help (MFA)"
+  },
+  "hook": {
+    "text": "\"IRS\" texted you about your *taxes*?",
+    "sub": "Real IRS contact starts with a letter."
+  },
+  "beats": [
+    {
+      "type": "rows",
+      "kicker": "Real IRS or scam?",
+      "items": [
+        {
+          "l": "Letter in the mail",
+          "r": "Real first step",
+          "ok": true
+        },
+        {
+          "l": "Surprise text or email",
+          "r": "Red flag",
+          "ok": false
+        },
+        {
+          "l": "Pay with a gift card",
+          "r": "Never the IRS",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "kicker": "How to check",
+      "text": "Log in to your IRS Online Account",
+      "sub": "See if the notice is really there."
+    },
+    {
+      "type": "list",
+      "kicker": "Before you reply",
+      "items": [
+        {
+          "t": "Skip the link in the message"
+        },
+        {
+          "t": "Don't share your SSN"
+        },
+        {
+          "t": "Check your IRS account"
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "big": "Link in *bio*",
+    "url": "mfa-advisory.com",
+    "sub": "Tax and bookkeeping help."
+  },
+  "captions": {
+    "comment_word": "SCAM",
+    "instagram": "Got a text or email from \"the IRS\"? The IRS says its first contact is usually a letter in the mail, it doesn't start contact by email or social media, and it never asks for payment by gift card.\n\n- Skip the link in the message\n- Don't share your SSN or bank details\n- Log in to your IRS Online Account to see if a notice is really there\n\nLink in bio for tax help.\n\nGeneral information, not advice for your situation.",
+    "hashtags": [
+      "#irsscam",
+      "#taxscam",
+      "#irs",
+      "#taxtips",
+      "#smallbusiness"
+    ],
+    "youtube_hashtags": [
+      "#shorts",
+      "#irs",
+      "#scam"
+    ],
+    "youtube_title": "Got a Text From the IRS? How to Tell If It's a Scam",
+    "youtube_description": "The IRS usually first contacts taxpayers by letter. It doesn't make initial contact by email or social media, only texts people who opted in, and never asks for payment by gift card. Check notices in your IRS Online Account. Source: IRS, Ways to tell if the IRS is reaching out or if it's a scammer. General information, not advice for your situation.",
+    "pinterest_title": "Got a Text From the IRS? How to Tell If It's a Scam",
+    "pinterest_description": "The IRS usually first contacts taxpayers by letter. It doesn't make initial contact by email or social media, only texts people who opted in, and never asks for payment by gift card. Check notices in your IRS Online Account. Source: IRS, Ways to tell if the IRS is reaching out or if it's a scammer. General information, not advice for your situation.",
+    "pinterest_alt": "Card: Got a text from the IRS? Real IRS contact starts with a letter",
+    "pinterest_board": "Small Business Tax Tips"
+  },
+  "sync": {
+    "ads_keywords": [],
+    "pin_ids": []
+  },
+  "sources": [
+    {
+      "fact": "Letter first; no initial email/social contact; no gift cards; check Online Account",
+      "url": "https://www.irs.gov/newsroom/ways-to-tell-if-the-irs-is-reaching-out-or-if-its-a-scammer"
+    }
+  ],
+  "thumb": {
+    "title": "IRS text? *Check first.*",
+    "sub": "Real IRS contact starts with a letter."
+  },
+  "voice": "Got a text from the IRS about your taxes? Real IRS contact usually starts with a letter in the mail, and the IRS never asks for gift cards. Skip the link in the message. Log in to your IRS online account to see if the notice is real. Link in bio."
+}
