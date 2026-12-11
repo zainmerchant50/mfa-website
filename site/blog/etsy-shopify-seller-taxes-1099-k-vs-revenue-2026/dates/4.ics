@@ -1,0 +1,28 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Merchant Financial Advisory//MFA Insights//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+ 5 estimate
+BEGIN:VEVENT
+UID:etsy-shopify-seller-taxes-1099-k-vs-revenue-2026-3@mfa-advisory.com
+DTSTAMP:20261211T124702Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Federal: file 2026 return and pay in full to skip the Jan. 15 est
+ imate
+DESCRIPTION:Only if you didn't make the January 15\, 2027 federal estimat
+ ed payment.\n\nDetails: https://mfa-advisory.com/blog/etsy-shopify-seller
+ -taxes-1099-k-vs-revenue-2026/\nGeneral information\, not tax advice. Mer
+ chant Financial Advisory\, mfa-advisory.com
+URL:https://mfa-advisory.com/blog/etsy-shopify-seller-taxes-1099-k-vs-rev
+ enue-2026/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Federal: file 2026 return and pay in full to skip the Jan. 15
+  estimate
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

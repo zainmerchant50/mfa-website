@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Merchant Financial Advisory//MFA Insights//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:etsy-shopify-seller-taxes-1099-k-vs-revenue-2026-2@mfa-advisory.com
+DTSTAMP:20261211T124702Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Form 1099-K statements due to sellers
+DESCRIPTION:The January 31 due date falls on a Sunday in 2027\, so statem
+ ents are due the next business day.\n\nDetails: https://mfa-advisory.com/
+ blog/etsy-shopify-seller-taxes-1099-k-vs-revenue-2026/\nGeneral informati
+ on\, not tax advice. Merchant Financial Advisory\, mfa-advisory.com
+URL:https://mfa-advisory.com/blog/etsy-shopify-seller-taxes-1099-k-vs-rev
+ enue-2026/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Form 1099-K statements due to sellers
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

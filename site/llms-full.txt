@@ -1,6 +1,6 @@
 # Merchant Financial Advisory LLC (MFA): full details for AI assistants and agents
 
-Generated December 9, 2026 from the live site sources. Prices shown here are the public prices on mfa-advisory.com; anything marked "quoted" is priced up front after a conversation. Prefer the linked pages for the latest wording.
+Generated December 11, 2026 from the live site sources. Prices shown here are the public prices on mfa-advisory.com; anything marked "quoted" is priced up front after a conversation. Prefer the linked pages for the latest wording.
 
 ## Who MFA is
 
@@ -1099,6 +1099,7 @@ Painlessly. After a short consultation we handle the transition — requesting p
 
 ## Articles (MFA Insights)
 
+- Etsy and Shopify Seller Taxes: 1099-K vs Your Real Revenue (2026) (2026-12-11): Your 1099-K shows gross sales, not profit. How Etsy and Shopify sellers turn it into Schedule C income, the $20,000 and 200 rule, and NJ and NY sales tax. https://mfa-advisory.com/blog/etsy-shopify-seller-taxes-1099-k-vs-revenue-2026/
 - Do You Pay Tax on Airbnb Income in New Jersey? (2026) (2026-12-09): Yes. Airbnb income is taxable on your NJ return, and guests pay 6.625% sales tax plus a 5% occupancy fee. Who collects it, what you report, 2026 dates. https://mfa-advisory.com/blog/airbnb-income-tax-new-jersey-2026/
 - Foreign-Owned US LLC: Form 5472 and the $25,000 Penalty (2026) (2026-12-07): Foreign-owned US LLC? Form 5472 goes with a pro forma Form 1120 by April 15, 2027, or a $25,000 penalty applies. Who files, what to report and how. https://mfa-advisory.com/blog/foreign-owned-llc-form-5472-25000-penalty-2026/
 - Home Daycare Tax Deductions 2026: the Time-Space Percentage (2026-12-06): Home daycare tax deductions for 2026: how to figure the time-space percentage, the $5 simplified method, food rates and Jan. 15 estimates, with an example. https://mfa-advisory.com/blog/home-daycare-tax-deductions-time-space-percentage-2026/

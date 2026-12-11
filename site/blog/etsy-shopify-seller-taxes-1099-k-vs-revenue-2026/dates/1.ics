@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Merchant Financial Advisory//MFA Insights//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:etsy-shopify-seller-taxes-1099-k-vs-revenue-2026-0@mfa-advisory.com
+DTSTAMP:20261211T124702Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Online sellers: last day of the 2026 tax year
+DESCRIPTION:Download your 2026 Etsy and Shopify sales\, refund\, fee and 
+ shipping reports\, and count inventory on hand.\n\nDetails: https://mfa-a
+ dvisory.com/blog/etsy-shopify-seller-taxes-1099-k-vs-revenue-2026/\nGener
+ al information\, not tax advice. Merchant Financial Advisory\, mfa-adviso
+ ry.com
+URL:https://mfa-advisory.com/blog/etsy-shopify-seller-taxes-1099-k-vs-rev
+ enue-2026/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Online sellers: last day of the 2026 tax year
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

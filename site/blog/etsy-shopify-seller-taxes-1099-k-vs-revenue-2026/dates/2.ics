@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Merchant Financial Advisory//MFA Insights//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:etsy-shopify-seller-taxes-1099-k-vs-revenue-2026-1@mfa-advisory.com
+DTSTAMP:20261211T124702Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:Federal 1040-ES: last 2026 estimated payment
+DESCRIPTION:Etsy and Shopify don't withhold income tax from payouts. Pay 
+ here if you'll owe on your 2026 profit.\n\nDetails: https://mfa-advisory.
+ com/blog/etsy-shopify-seller-taxes-1099-k-vs-revenue-2026/\nGeneral infor
+ mation\, not tax advice. Merchant Financial Advisory\, mfa-advisory.com
+URL:https://mfa-advisory.com/blog/etsy-shopify-seller-taxes-1099-k-vs-rev
+ enue-2026/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Federal 1040-ES: last 2026 estimated payment
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+END:VCALENDAR
