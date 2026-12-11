@@ -128,3 +128,13 @@
 /blog/which-tax-form-llc-corporation/MFA-Which-Tax-Form-Does-My-Business-File.png  /blog/which-tax-form-llc-corporation/cover.png  301
 /blog/year-end-tax-planning-2026-key-dates/MFA-Year-End-Tax-Calendar-2026.png  /blog/year-end-tax-planning-2026-key-dates/cover.png  301
 # END download-name redirects
+
+# Seen in Cloudflare 4xx (AI-SEO, Dec 11, 2026): old WordPress posts, categories, author and comment feeds still crawled
+# (Googlebot, Bytespider, Applebot, CCBot). Send them to the closest live page.
+/category/*                                  /blog/                      301
+/author/*                                    /authors/zain-merchant/     301
+/comments/feed                               /blog/feed.xml              301
+/comments/feed/                              /blog/feed.xml              301
+/why-business-growth-financial-planning-is-your-road-map-to-success/   /services/   301
+/debt-management-for-merchants-your-strategic-guide-to-fueling-growth-not-fears/   /services/   301
+/the-compass-for-your-aspiration-how-strategic-financial-advisory-plots-the-course-to-expansion/   /services/   301

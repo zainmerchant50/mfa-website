@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Builds /travel-nurse-taxes/, /truck-driver-taxes/ and /foreign-owned-llc/ (AI-SEO, 2026-12-08: sprint 2 niche, PAGE NEEDED since Nov 30)
+"""Builds /travel-nurse-taxes/, /truck-driver-taxes/, /foreign-owned-llc/ and /trades-taxes/ (AI-SEO, 2026-12-11: sprint 3 local trades, PAGE NEEDED since Dec 7),
+ (AI-SEO, 2026-12-08: sprint 2 niche, PAGE NEEDED since Nov 30)
 and originally (Hub, Zain 2026-11-29 01:06: "yes build the niche pages now").
 
 Rule 25 (Zain 2026-11-16): every niche gets its own page. Same layout as /rideshare-driver-taxes/ (build_rideshare.py).
@@ -282,6 +283,100 @@ FOREIGN = dict(
     ad_kw=["form 5472", "foreign owned llc", "non resident llc taxes", "pro forma 1120"],
 )
 
+TRADES = dict(
+    slug="trades-taxes",
+    checked="2026-12-11",
+    title="Taxes for Contractors and Trades: Cash, 1099s, Trucks | MFA",
+    desc=("Tax returns and bookkeeping for contractors, plumbers, electricians and other trades: cash and Zelle income, "
+          "1099s for subs, truck and tools."),
+    keywords=["contractor taxes", "taxes for tradesmen", "self-employed contractor tax preparer", "plumber taxes",
+              "electrician taxes", "handyman taxes", "contractor bookkeeping", "1099 for subcontractors",
+              "NJ contractor sales tax", "cash income taxes contractor"],
+    eyebrow="Contractors & local trades",
+    h1="Taxes for contractors and trades <em>with cash jobs, subs and your truck handled.</em>",
+    lede=("Schedule C or LLC returns, every cash, Zelle and card payment matched, 1099s sent to your subs, your truck and tools "
+          "written off the right way and quarterly taxes set, for plumbers, electricians, HVAC techs, painters, landscapers and "
+          "other trades. You see the price before we start."),
+    faq_btn="Contractor tax answers",
+    who_lede="If you get paid by the job, by cash, check, Zelle or card, and buy your own tools and materials, you're running a business. We start there.",
+    who=[("Solo tradespeople", "Plumbers, electricians, HVAC techs, carpenters, painters and handymen working for themselves."),
+         ("Contractors with subs", "Owners who pay helpers or subcontractors and need W-9s collected and 1099-NECs sent on time."),
+         ("Landscaping and cleaning crews", "Seasonal and route-based businesses paid a mix of cash, checks and app payments."),
+         ("Trades going LLC or S corp", "Busy one-truck businesses asking whether an LLC or an S corp makes sense yet.")],
+    services=[("Every tax season", "Contractor tax return", "Quoted", "up front, by return",
+               "Your Form 1040 with Schedule C and Schedule SE, or your LLC or S corp return, with every trade deduction checked.",
+               ["Cash, Zelle, check and card income matched", "Truck, tools and equipment depreciation planned",
+                "Materials, insurance and licenses deducted", "Self-employment tax worked out"],
+               "/book/", "Get a quote", True),
+              ("All year", "Bookkeeping for contractors", "From $300", "/ month",
+               "Monthly books by job, so you know what each job really made before tax time.",
+               ["Bank, card and payment apps reconciled", "Materials and receipts tagged by job",
+                "Subcontractor payments tracked for 1099s", "Year-end package ready for your return"],
+               "/services/#bookkeeping", "How bookkeeping works", False),
+              ("Every January", "1099s for your subs", "Planned", "with you",
+               "W-9s collected during the year and 1099-NECs sent to anyone you paid $2,000 or more in 2026.",
+               ["W-9 requests sent before you pay", "1099-NECs filed and sent by Feb. 1, 2027",
+                "Quarterly payment amounts and reminders"],
+               "/1099-filing/", "See 1099 filing", False)],
+    steps=[("Book a call", 'Pick a time on our <a href="/book/" data-conv="book">booking page</a> or call ' + TEL +
+            ". Tell us your trade, how customers pay you and whether you pay helpers or subs."),
+           ("Get your price", "You get a written quote before any work starts. Nothing is charged until you agree to it."),
+           ("We prepare and file", "We match every deposit to a job, set up depreciation for your truck and tools, prepare your return and walk you through it before we e-file.")],
+    cmp_h="Getting paid in cash or Zelle vs with a 1099: what changes?",
+    cmp_p="How a customer pays you changes the paperwork, not the tax. All of it is income on your return.",
+    cmp_cols=("Cash, check or Zelle from customers", "Paid by a company that sends a 1099"),
+    cmp_rows=[("Taxable?", "Yes, every dollar, even with no form", "Yes, the form only reports it"),
+              ("Form you get", "Usually none", "Form 1099-NEC if a business paid you $2,000 or more in 2026; Form 1099-K from a card processor or app over $20,000 and 200 payments"),
+              ("Proof you need", "Your own invoices, deposit records and a job log", "The 1099 plus your own records, since forms can be wrong"),
+              ("Where it goes", "Schedule C gross receipts", "Schedule C gross receipts"),
+              ("Self-employment tax", "15.3% on net profit of $400 or more", "15.3% on net profit of $400 or more")],
+    tools='Run your numbers: <a href="/tools/mileage-deduction-calculator/">mileage deduction calculator</a> · <a href="/tools/quarterly-estimated-tax-calculator/">quarterly estimated tax calculator</a> · <a href="/tools/w-9-request-email-template/">W-9 request email template</a> · <a href="/blog/section-179-bonus-depreciation-2026/">Section 179 and bonus depreciation for your truck</a>',
+    lead=("Contractor and trades taxes", "page-trades", "Get your contractor tax price.",
+          "Tell us your trade, how customers pay you and whether you pay subs, and we'll email a fixed quote within one business day.",
+          [("tax-return", "Tax return (Schedule C)"), ("late", "Late or unfiled returns"), ("bookkeeping", "Monthly bookkeeping"),
+           ("1099", "1099s for my subs"), ("question", "A quick question first")],
+          ["Cash, Zelle and card income matched", "1099s for your subs on time", "Price confirmed before any work starts"],
+          "For example: solo electrician in NJ, paid by Zelle and checks, one helper, bought a van in 2026"),
+    faq_h="Contractor and trades tax questions",
+    faq=[("Do I have to report cash and Zelle payments from customers?",
+          "Yes. All income from your business is taxable whether or not you get a tax form for it. Cash, checks, Zelle, Venmo and card "
+          "payments all go into gross receipts on Schedule C, so keep invoices and deposit records for every job."),
+         ("When do I have to send a 1099 to a subcontractor?",
+          "If your business pays a non-employee, such as a helper or a sub who isn't a corporation, $2,000 or more for work in 2026, you send "
+          "them Form 1099-NEC and file it with the IRS by February 1, 2027. Collect a Form W-9 before you pay so you have their name and tax ID."),
+         ("Can I write off my work truck or van?",
+          "Yes, by business use. You can use the standard mileage rate, 72.5 cents a mile for business miles from January 1 to June 30, 2026 "
+          "and 76 cents from July 1 to December 31, 2026, or deduct actual costs and depreciation. Section 179 and bonus depreciation can let "
+          "you deduct much or all of a work vehicle or equipment in the year you start using it. Either way, keep a mileage log."),
+         ("Do contractors pay self-employment tax?",
+          "Yes. On top of income tax you pay 15.3% self-employment tax (Social Security and Medicare) on net profit once it reaches $400. "
+          "Half of it is deductible when you work out your income tax."),
+         ("Do NJ contractors charge sales tax?",
+          "It depends on the job. For an exempt capital improvement, the contractor doesn't charge sales tax on the bill when the owner gives "
+          "Form ST-8, and the contractor pays sales tax on materials when buying them. For repairs and maintenance, the labor is generally taxable. "
+          "We check how your jobs are billed."),
+         ("Do contractors need to pay quarterly estimated taxes?",
+          'Usually, because no one withholds tax from what customers pay you. The last 2026 estimate is due January 15, 2027. See '
+          '<a href="/quarterly-estimated-taxes/">quarterly estimated taxes</a>.'),
+         ("I haven't filed in a year or two. Can you help?",
+          'Yes. We rebuild income from your bank deposits and payment apps and file the missing returns. See '
+          '<a href="/late-tax-return/">late tax returns</a>. We prepare federal returns for every state and state returns for every state '
+          "except Connecticut, Maryland and Oregon.")],
+    sources=[("IRS: Publication 334, Tax Guide for Small Business (all business income is taxable)", "https://www.irs.gov/publications/p334"),
+             ("IRS: Standard mileage rates (2026: 72.5 cents Jan. 1 to June 30, 76 cents July 1 to Dec. 31)", "https://www.irs.gov/tax-professionals/standard-mileage-rates"),
+             ("IRS: Topic 554, Self-employment tax", "https://www.irs.gov/taxtopics/tc554"),
+             ("IRS: Instructions for Forms 1099-MISC and 1099-NEC", "https://www.irs.gov/instructions/i1099mec"),
+             ("IRS: Estimated taxes", "https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes"),
+             ("NJ Division of Taxation: S&U-3, Contractors and New Jersey Taxes (PDF)", "https://www.nj.gov/treasury/taxation/pdf/pubs/sales/su3.pdf")],
+    cta=("Paid by the job? Let's get your taxes right.",
+         "Book a 30-minute call or phone " + TEL + ". Tell us your trade and how customers pay you, and we'll quote your return before any work starts."),
+    service=("Taxes and bookkeeping for contractors and trades",
+             "Tax preparation and bookkeeping for contractors and trades (Schedule C, cash and app income, 1099-NEC for subcontractors, vehicle and equipment depreciation, estimated taxes)",
+             "Self-employed contractors and local trades businesses"),
+    crumb="Contractor and trades taxes",
+    ad_kw=["contractor taxes", "taxes for tradesmen", "plumber taxes", "electrician taxes"],
+)
+
 
 def service_node(c):
     url = BASE + "/" + c["slug"] + "/"
@@ -349,7 +444,7 @@ def build_one(c):
 
 
 def build_all():
-    return [build_one(NURSE), build_one(TRUCK), build_one(FOREIGN)]
+    return [build_one(NURSE), build_one(TRUCK), build_one(FOREIGN), build_one(TRADES)]
 
 
 if __name__ == "__main__":

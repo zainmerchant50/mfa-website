@@ -60,7 +60,7 @@ const JUNK = new RegExp([
   "\\.php\\d?(?:/|$)",                                    // no PHP on this site
   "/\\.(?!well-known(?:/|$))[^/]+",                       // dotfiles and dot-dirs: /.env, /.git/, /.aws/credentials
   "(?:^|/)\\.\\.(?:/|$)|%2e%2e|/proc/self/|^/cgi-bin/",  // path traversal and server probes
-  "^/(?:portfolio|header)/",                              // old WordPress theme demo pages (pre-Oct 2026)
+  "^/(?:portfolio|header|footer)/",                       // old WordPress theme demo pages (pre-Oct 2026)
 ].join("|"), "i");
 
 export function junkPath(pathname) {
