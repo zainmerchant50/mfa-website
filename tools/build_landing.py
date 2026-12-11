@@ -415,7 +415,7 @@ def bookkeeping_page():
 <style>{CSS}{BK_CSS}{ui_kit.UI_CSS}</style></head><body>
 
 <header class="top"><div class="wrap">
-  <a href="/" class="brand" aria-label="Merchant Financial Advisory home"><img src="/apple-touch-icon.png" alt="" width="38" height="38"/><span><b>Merchant</b><i>Financial Advisory</i></span></a>
+  <a href="/" class="brand" aria-label="Merchant Financial Advisory home"><img src="/logo-hex.png" alt="" width="38" height="38" style="border-radius:0;box-shadow:none;object-fit:contain"/><span><b>Merchant</b><i>Financial Advisory</i></span></a>
   <div class="top-act">{call_top}<a href="#quote" class="btn btn-ink">Get a quote</a></div>
 </div></header>
 
@@ -530,7 +530,7 @@ page = f'''<!doctype html><html lang="en"><head>
 <style>{CSS}{ui_kit.UI_CSS}</style></head><body>
 
 <header class="top"><div class="wrap">
-  <a href="/" class="brand" aria-label="Merchant Financial Advisory home"><img src="/apple-touch-icon.png" alt="" width="38" height="38"/><span><b>Merchant</b><i>Financial Advisory</i></span></a>
+  <a href="/" class="brand" aria-label="Merchant Financial Advisory home"><img src="/logo-hex.png" alt="" width="38" height="38" style="border-radius:0;box-shadow:none;object-fit:contain"/><span><b>Merchant</b><i>Financial Advisory</i></span></a>
   <div class="top-act">{call_top}<a href="#book" class="btn btn-ink" data-conv="book">{cal_ico}Book a consultation</a></div>
 </div></header>
 

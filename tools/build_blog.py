@@ -149,7 +149,7 @@ def nav(active):
     """Site header: brand, links with dropdown menus (ui_kit.NAV, one source for the whole site), Contact Us and,
     on phones, a menu button that opens the same groups as expandable rows (ui_kit.mobile_sheet)."""
     return f'''<header class="bnav"><div class="wrap bnav-in">
-  <a href="/" class="brand" aria-label="Merchant Financial Advisory — home"><img src="/apple-touch-icon.png" alt="" width="44" height="44"/><span class="brand-txt"><b>Merchant</b><i>Financial Advisory</i></span></a>
+  <a href="/" class="brand" aria-label="Merchant Financial Advisory — home"><img src="/logo-hex.png" alt="" width="44" height="44" style="border-radius:0;box-shadow:none;object-fit:contain"/><span class="brand-txt"><b>Merchant</b><i>Financial Advisory</i></span></a>
   <nav class="bnav-links" aria-label="Main navigation">{ui_kit.nav_links(active)}<a href="/#contact" class="cta">{MAIL_ICON}<span>Contact Us</span></a>{ui_kit.BURGER_BTN}</nav>
 </div></header>{ui_kit.mobile_sheet(active)}'''
 

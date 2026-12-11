@@ -181,6 +181,8 @@ body.scrolled .nav{
 }
 .brand:hover .brand-tile{transform:scale(1.06) rotate(-3deg)}
 body.scrolled .brand-tile{width:44px;height:44px}
+.brand-tile.hex-inv{filter:invert(1);transition:filter .5s,transform .55s var(--ease),width .5s var(--ease),height .5s var(--ease)}
+body.scrolled .brand-tile.hex-inv{filter:none}
 .brand-txt{display:flex;flex-direction:column;line-height:1;gap:6px}
 .brand-txt b{
   font-family:'Cormorant Garamond',serif;font-weight:500;font-size:24px;
@@ -812,7 +814,7 @@ body.scrolled .nav .dd-t{color:var(--ink)}
 <nav class="nav" id="nav" aria-label="Main navigation">
   <div class="wrap nav-in">
     <a href="#top" class="brand" aria-label="Merchant Financial Advisory — home">
-      <img src="/apple-touch-icon.png" alt="" class="brand-tile" width="52" height="52"/>
+      <img src="/logo-hex.png" alt="" class="brand-tile hex-inv" width="52" height="52" style="border-radius:0;box-shadow:none;object-fit:contain"/>
       <span class="brand-txt"><b>Merchant</b><i>Financial Advisory</i></span>
     </a>
     <div class="nav-links" id="navLinks">
@@ -1360,7 +1362,7 @@ body.scrolled .nav .dd-t{color:var(--ink)}
   <div class="wrap foot-grid">
     <div class="foot-brand">
       <a href="#top" class="brand" aria-label="Merchant Financial Advisory">
-        <img src="/apple-touch-icon.png" alt="" class="brand-tile" width="48" height="48" style="width:48px;height:48px"/>
+        <img src="/logo-hex.png" alt="" class="brand-tile" width="48" height="48" style="width:48px;height:48px;border-radius:0;box-shadow:none;object-fit:contain"/>
         <span class="brand-txt"><b>Merchant</b><i>Financial Advisory</i></span>
       </a>
       <p>Accounting, tax and business solutions for owners who want clarity, dependable numbers, and a financial partner who actually knows their business.</p>
