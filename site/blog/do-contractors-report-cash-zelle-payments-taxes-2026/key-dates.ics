@@ -1,0 +1,92 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Merchant Financial Advisory//MFA Insights//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Do Contractors Have to Report Cash and Zelle Payments? (2026)
+X-WR-TIMEZONE:America/New_York
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:do-contractors-report-cash-zelle-payments-taxes-2026-0@mfa-advisory.c
+ om
+DTSTAMP:20261213T124158Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Contractors: last day of the 2026 tax year
+DESCRIPTION:Total your 2026 cash\, check\, card and app deposits and matc
+ h them to your invoices.\n\nDetails: https://mfa-advisory.com/blog/do-con
+ tractors-report-cash-zelle-payments-taxes-2026/\nGeneral information\, no
+ t tax advice. Merchant Financial Advisory\, mfa-advisory.com
+URL:https://mfa-advisory.com/blog/do-contractors-report-cash-zelle-paymen
+ ts-taxes-2026/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Contractors: last day of the 2026 tax year
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:do-contractors-report-cash-zelle-payments-taxes-2026-1@mfa-advisory.c
+ om
+DTSTAMP:20261213T124158Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:Federal 1040-ES: last 2026 estimated payment
+DESCRIPTION:No one withholds tax from customer payments. Pay here if you'
+ ll owe on your 2026 profit.\n\nDetails: https://mfa-advisory.com/blog/do-
+ contractors-report-cash-zelle-payments-taxes-2026/\nGeneral information\,
+  not tax advice. Merchant Financial Advisory\, mfa-advisory.com
+URL:https://mfa-advisory.com/blog/do-contractors-report-cash-zelle-paymen
+ ts-taxes-2026/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Federal 1040-ES: last 2026 estimated payment
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:do-contractors-report-cash-zelle-payments-taxes-2026-2@mfa-advisory.c
+ om
+DTSTAMP:20261213T124158Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Send 1099-NEC to subcontractors paid $2\,000 or more in 2026
+DESCRIPTION:The January 31 due date falls on a Sunday in 2027\, so forms 
+ are due the next business day. Also file them with the IRS.\n\nDetails: h
+ ttps://mfa-advisory.com/blog/do-contractors-report-cash-zelle-payments-ta
+ xes-2026/\nGeneral information\, not tax advice. Merchant Financial Advis
+ ory\, mfa-advisory.com
+URL:https://mfa-advisory.com/blog/do-contractors-report-cash-zelle-paymen
+ ts-taxes-2026/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Send 1099-NEC to subcontractors paid $2\,000 or more in 2026
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:do-contractors-report-cash-zelle-payments-taxes-2026-3@mfa-advisory.c
+ om
+DTSTAMP:20261213T124158Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Form 8300 written statements due to 2026 cash payers
+DESCRIPTION:If you filed a Form 8300 for cash over $10\,000 in 2026\, the
+  payer gets a written statement by January 31\; it moves to February 1 in
+  2027.\n\nDetails: https://mfa-advisory.com/blog/do-contractors-report-ca
+ sh-zelle-payments-taxes-2026/\nGeneral information\, not tax advice. Merc
+ hant Financial Advisory\, mfa-advisory.com
+URL:https://mfa-advisory.com/blog/do-contractors-report-cash-zelle-paymen
+ ts-taxes-2026/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Form 8300 written statements due to 2026 cash payers
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

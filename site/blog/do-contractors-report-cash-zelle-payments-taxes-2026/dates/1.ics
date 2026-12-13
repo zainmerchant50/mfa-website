@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Merchant Financial Advisory//MFA Insights//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:do-contractors-report-cash-zelle-payments-taxes-2026-0@mfa-advisory.c
+ om
+DTSTAMP:20261213T124158Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Contractors: last day of the 2026 tax year
+DESCRIPTION:Total your 2026 cash\, check\, card and app deposits and matc
+ h them to your invoices.\n\nDetails: https://mfa-advisory.com/blog/do-con
+ tractors-report-cash-zelle-payments-taxes-2026/\nGeneral information\, no
+ t tax advice. Merchant Financial Advisory\, mfa-advisory.com
+URL:https://mfa-advisory.com/blog/do-contractors-report-cash-zelle-paymen
+ ts-taxes-2026/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Contractors: last day of the 2026 tax year
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

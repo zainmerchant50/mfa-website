@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Merchant Financial Advisory//MFA Insights//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:do-contractors-report-cash-zelle-payments-taxes-2026-2@mfa-advisory.c
+ om
+DTSTAMP:20261213T124158Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Send 1099-NEC to subcontractors paid $2\,000 or more in 2026
+DESCRIPTION:The January 31 due date falls on a Sunday in 2027\, so forms 
+ are due the next business day. Also file them with the IRS.\n\nDetails: h
+ ttps://mfa-advisory.com/blog/do-contractors-report-cash-zelle-payments-ta
+ xes-2026/\nGeneral information\, not tax advice. Merchant Financial Advis
+ ory\, mfa-advisory.com
+URL:https://mfa-advisory.com/blog/do-contractors-report-cash-zelle-paymen
+ ts-taxes-2026/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Send 1099-NEC to subcontractors paid $2\,000 or more in 2026
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+END:VCALENDAR
