@@ -184,7 +184,7 @@ h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;line-hei
 /* top bar */
 .top{position:sticky;top:0;z-index:20;background:rgba(253,253,252,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--hair)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:12px}
-.brand{display:flex;align-items:center;gap:10px}.brand img{width:38px;height:38px}
+.brand{display:flex;align-items:center;gap:10px}.brand img{width:50px;height:50px}
 .brand b{display:block;font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;line-height:1}.brand i{font-style:normal;font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
 .top-act{display:flex;gap:10px;align-items:center}.top-act .tel{display:flex;gap:8px;align-items:center;font-weight:600;font-size:15px;color:var(--navy)}
 .top-act .btn{padding:12px 20px}
@@ -415,7 +415,7 @@ def bookkeeping_page():
 <style>{CSS}{BK_CSS}{ui_kit.UI_CSS}</style></head><body>
 
 <header class="top"><div class="wrap">
-  <a href="/" class="brand" aria-label="Merchant Financial Advisory home"><img src="/logo-hex.png" alt="" width="38" height="38" style="border-radius:0;box-shadow:none;object-fit:contain"/><span><b>Merchant</b><i>Financial Advisory</i></span></a>
+  <a href="/" class="brand" aria-label="Merchant Financial Advisory home"><img src="/logo-hex.png" alt="" width="50" height="50" style="border-radius:0;box-shadow:none;object-fit:contain"/><span><b>Merchant</b><i>Financial Advisory</i></span></a>
   <div class="top-act">{call_top}<a href="#quote" class="btn btn-ink">Get a quote</a></div>
 </div></header>
 
@@ -530,7 +530,7 @@ page = f'''<!doctype html><html lang="en"><head>
 <style>{CSS}{ui_kit.UI_CSS}</style></head><body>
 
 <header class="top"><div class="wrap">
-  <a href="/" class="brand" aria-label="Merchant Financial Advisory home"><img src="/logo-hex.png" alt="" width="38" height="38" style="border-radius:0;box-shadow:none;object-fit:contain"/><span><b>Merchant</b><i>Financial Advisory</i></span></a>
+  <a href="/" class="brand" aria-label="Merchant Financial Advisory home"><img src="/logo-hex.png" alt="" width="50" height="50" style="border-radius:0;box-shadow:none;object-fit:contain"/><span><b>Merchant</b><i>Financial Advisory</i></span></a>
   <div class="top-act">{call_top}<a href="#book" class="btn btn-ink" data-conv="book">{cal_ico}Book a consultation</a></div>
 </div></header>
 

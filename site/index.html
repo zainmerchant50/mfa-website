@@ -175,12 +175,12 @@ body.scrolled .nav{
 /* Logo lockup — tile + stacked wordmark */
 .brand{display:flex;align-items:center;gap:14px}
 .brand-tile{
-  width:52px;height:52px;border-radius:13px;flex-shrink:0;
+  width:66px;height:66px;border-radius:13px;flex-shrink:0;
   box-shadow:0 6px 22px rgba(0,0,0,.28);
   transition:transform .55s var(--ease),width .5s var(--ease),height .5s var(--ease);
 }
 .brand:hover .brand-tile{transform:scale(1.06) rotate(-3deg)}
-body.scrolled .brand-tile{width:44px;height:44px}
+body.scrolled .brand-tile{width:54px;height:54px}
 .brand-tile.hex-inv{filter:invert(1);transition:filter .5s,transform .55s var(--ease),width .5s var(--ease),height .5s var(--ease)}
 body.scrolled .brand-tile.hex-inv{filter:none}
 .brand-txt{display:flex;flex-direction:column;line-height:1;gap:6px}
@@ -594,7 +594,7 @@ body.scrolled .burger{color:var(--ink)}
   .f-grid{grid-template-columns:1fr}
   .foot-grid{grid-template-columns:1fr}
   .hero-stats{gap:14px}
-  .brand-tile{width:44px;height:44px}
+  .brand-tile{width:52px;height:52px}
   .brand-txt b{font-size:20px}
   .tb-mail span{display:none}
 }
@@ -814,7 +814,7 @@ body.scrolled .nav .dd-t{color:var(--ink)}
 <nav class="nav" id="nav" aria-label="Main navigation">
   <div class="wrap nav-in">
     <a href="#top" class="brand" aria-label="Merchant Financial Advisory — home">
-      <img src="/logo-hex.png" alt="" class="brand-tile hex-inv" width="52" height="52" style="border-radius:0;box-shadow:none;object-fit:contain"/>
+      <img src="/logo-hex.png" alt="" class="brand-tile hex-inv" width="66" height="66" style="border-radius:0;box-shadow:none;object-fit:contain"/>
       <span class="brand-txt"><b>Merchant</b><i>Financial Advisory</i></span>
     </a>
     <div class="nav-links" id="navLinks">
