@@ -15,6 +15,6 @@ body{font-family:Inter,sans-serif;background:var(--navy);color:#fff;-webkit-font
 .eyebrow{font-size:15px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--gold-b)}
 .frame{position:absolute;inset:28px;border:1px solid rgba(216,183,105,.35);border-radius:22px;pointer-events:none}
 .brandline{display:flex;align-items:center;gap:14px}
-.brandline img{width:46px;height:46px;border-radius:11px}
+.brandline img{width:52px;height:46px;border-radius:0;object-fit:contain}
 .brandline b{font-family:Cormorant,serif;font-weight:500;font-size:26px;display:block;line-height:1}
 .brandline i{font-style:normal;font-size:10px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.6)}
