@@ -123,6 +123,13 @@ async function publicPage(ctx) {
   return res;
 }
 
+// Paths a partner (read-only My leads view) may load. Everything else on the hub is 403 for them.
+const PARTNER_OK = /^\/(?:hub\/my-leads\/?(?:index\.html)?|hub\/hub\.css|hub\/my-leads\/my-leads\.js|api\/hub\/myleads|blog\/blog\.css|favicon\.png|favicon\.ico|apple-touch-icon\.png)$/;
+export function partnerPathOk(pathname) {
+  if (typeof pathname !== "string" || /%|\\|\.\./.test(pathname)) return false; // no encoded or traversal tricks
+  return PARTNER_OK.test(pathname.replace(/\/+/g, "/"));
+}
+
 export async function onRequest(ctx) {
   const { request, env } = ctx;
   const url = new URL(request.url);
@@ -136,6 +143,14 @@ export async function onRequest(ctx) {
     const res = await verifyAccessJwt(request.headers.get("Cf-Access-Jwt-Assertion"), env);
     if (!res.ok) return deny(ctx, onHubHost);
     ctx.data.hubEmail = res.email;
+    ctx.data.hubRole = res.role;
+    if (res.role === "partner") {
+      ctx.data.hubPartner = res.partner;
+      if (url.pathname === "/" || url.pathname === "" || /^\/hub\/?$/i.test(url.pathname)) {
+        return new Response(null, { status: 302, headers: { ...PRIVATE, Location: "/hub/my-leads/" } });
+      }
+      if (!partnerPathOk(url.pathname)) return deny(ctx, onHubHost);
+    }
     if (onHubHost && (url.pathname === "/" || url.pathname === "")) {
       return new Response(null, { status: 302, headers: { ...PRIVATE, Location: "/hub/" } });
     }

@@ -1,5 +1,6 @@
 // Helpers for /api/hub/* (MFA Hub). The site middleware has already verified the Access JWT and
 // set ctx.data.hubEmail; every handler checks it again so a routing mistake can't open the API.
+import { PARTNERS } from "./hub_auth.js";
 export const PAGES = ["home", "board", "calendar", "ads", "finance", "leads", "tasks", "log", "all"];
 
 export function json(obj, status = 200) {
@@ -9,8 +10,16 @@ export function json(obj, status = 200) {
   });
 }
 
+// Owner (Zain) only. Partners never pass this, so every existing /api/hub/* endpoint stays Zain-only.
 export function authed(ctx) {
-  return typeof ctx.data?.hubEmail === "string" && ctx.data.hubEmail.length > 3;
+  const e = ctx.data?.hubEmail;
+  return typeof e === "string" && e.length > 3 && ctx.data.hubRole !== "partner" && !Object.prototype.hasOwnProperty.call(PARTNERS, e.toLowerCase());
+}
+
+// Partner name (e.g. "Bilal") for the read-only My leads view, or null.
+export function partnerOf(ctx) {
+  const n = ctx.data?.hubRole === "partner" ? ctx.data.hubPartner : null;
+  return typeof n === "string" && /^[A-Za-z]{2,30}$/.test(n) ? n : null;
 }
 
 // CSRF: the browser must say this POST comes from this same origin, as JSON, with our header.

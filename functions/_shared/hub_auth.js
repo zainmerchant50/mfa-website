@@ -5,6 +5,10 @@
 //   HUB_ALLOWED_EMAIL   the one email allowed in (zainmerchant@mfa-advisory.com)
 // Anything missing or unexpected -> not ok (fail closed).
 
+// Partners (Zain 2026-12-14): read-only "My leads" view, only leads whose handler names them.
+// Fixed here on purpose (not an env var) so nobody can widen it without a reviewed code change.
+export const PARTNERS = { "bilalmalik@mfa-advisory.com": "Bilal" };
+
 const LEEWAY = 60; // seconds of clock skew allowed
 const certCache = new Map(); // team host -> { keys, fetchedAt }
 
@@ -78,8 +82,9 @@ export async function verifyAccessJwt(token, env, opts = {}) {
     if (typeof payload.iat === "number" && payload.iat - LEEWAY > now) return fail("issued in future");
     if (payload.type !== undefined && payload.type !== "app") return fail("bad type");
     const email = String(payload.email || "").trim().toLowerCase();
-    if (!email || email !== allowed) return fail("email not allowed");
-    return { ok: true, email, payload };
+    if (email && email === allowed) return { ok: true, email, role: "owner", payload };
+    if (email && Object.prototype.hasOwnProperty.call(PARTNERS, email)) return { ok: true, email, role: "partner", partner: PARTNERS[email], payload };
+    return fail("email not allowed");
   } catch (e) {
     return fail("error");
   }

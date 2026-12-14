@@ -11,6 +11,7 @@ import { onRequestPost as answerPost } from "../functions/api/hub/answer.js";
 import { onRequestPost as requestPost } from "../functions/api/hub/request.js";
 import { onRequestGet as logGet } from "../functions/api/hub/log.js";
 import { onRequestPost as statusPost } from "../functions/api/hub/status.js";
+import { onRequestGet as myLeadsGet } from "../functions/api/hub/myleads.js";
 
 let pass = 0, fail = 0;
 const t = async (name, fn) => { try { await fn(); pass++; console.log("ok   ", name); } catch (e) { fail++; console.log("FAIL ", name, "-", e.message); } };
@@ -563,6 +564,36 @@ await t("render: calendar Totals by period sums daily account rows and shows cov
   eq(rows.length, 2, "Facebook has no data in the last 14 days"); eq(rows[0].textContent.includes("Google Search"), true); eq(rows[0].textContent.includes("700"), true); eq(rows[0].textContent.includes("14"), true);
   eq(tot.querySelector("tr.total").textContent.includes("770"), true);
   eq(P.$("totBar").querySelectorAll("a.ev-chip").length, 8); eq(P.$("totBar").querySelector("a.on").textContent, "Last 7 days");
+});
+
+// ---------- partner (Bilal) read-only My leads view ----------
+_clearCertCache();
+const BJWT = await sign({ ...base(), email: "bilalmalik@mfa-advisory.com" });
+await t("partner token accepted as partner", async () => { const r = await V(BJWT); eq(r.ok, true); eq(r.role, "partner"); eq(r.partner, "Bilal"); });
+await t("owner token role = owner", async () => { const r = await V(await sign(base())); eq(r.role, "owner"); });
+for (const p of ["/hub/my-leads/", "/hub/my-leads/my-leads.js", "/api/hub/myleads", "/hub/hub.css", "/blog/blog.css", "/favicon.png", "/apple-touch-icon.png"]) {
+  await t(`partner may load ${p}`, async () => { const r = await run("https://hub.mfa-advisory.com" + p, { jwt: BJWT }); eq(r.res.status, 200); eq(r.called, true); eq(r.data.hubRole, "partner"); });
+}
+for (const p of ["/hub/leads/", "/hub/finance/", "/hub/all/", "/hub/hub.js", "/api/hub/data?page=leads", "/api/hub/data?page=finance", "/api/hub/status", "/api/hub/comment", "/hub/my-leads/../leads/", "/hub/my-leads/%2e%2e/leads/", "/hub//leads/", "/anything", "/hub/board/"]) {
+  await t(`partner blocked from ${p}`, async () => { const r = await run("https://hub.mfa-advisory.com" + p, { jwt: BJWT }); eq(r.res.status, 403); eq(r.called, false); });
+}
+await t("partner on public host /hub/leads -> 404", async () => { const r = await run("https://mfa-advisory.com/hub/leads/", { jwt: BJWT }); eq(r.res.status, 404); eq(r.called, false); });
+await t("partner / and /hub/ redirect to My leads", async () => { for (const p of ["/", "/hub/", "/hub"]) { const r = await run("https://hub.mfa-advisory.com" + p, { jwt: BJWT }); eq(r.res.status, 302); eq(r.res.headers.get("Location"), "/hub/my-leads/"); } });
+await t("partner POST to status blocked by middleware", async () => { const r = await run("https://hub.mfa-advisory.com/api/hub/status", { jwt: BJWT, method: "POST" }); eq(r.res.status, 403); });
+await t("partner can't use owner APIs even if routed (authed = owner only)", async () => {
+  const r = await dataGet({ request: new Request("https://hub.mfa-advisory.com/api/hub/data?page=leads"), env: { HUB_DB: fakeDb() }, data: { hubEmail: "bilalmalik@mfa-advisory.com", hubRole: "partner", hubPartner: "Bilal" } }); eq(r.status, 403);
+});
+await t("myleads: partner gets only rows filtered by their name, no notes/drafts", async () => {
+  let sql = "", bound = [];
+  const db = { prepare: (q) => { sql = q; return { bind: (...a) => { bound = a; return { all: async () => ({ results: [{ id: "x", full_name: "T W", handler: "Zain · Bilal" }] }) }; } }; } };
+  const r = await myLeadsGet({ request: new Request("https://hub.mfa-advisory.com/api/hub/myleads?as=Zain"), env: { HUB_DB: db }, data: { hubEmail: "bilalmalik@mfa-advisory.com", hubRole: "partner", hubPartner: "Bilal" } });
+  eq(r.status, 200); eq(bound[0], "Bilal", "?as is ignored for partners"); eq(/note|draft/i.test(sql), false); eq(sql.includes("instr(lower(COALESCE(handler,''))"), true);
+});
+await t("myleads: no role -> 403", async () => { const r = await myLeadsGet({ request: new Request("https://hub.mfa-advisory.com/api/hub/myleads"), env: { HUB_DB: {} }, data: {} }); eq(r.status, 403); });
+await t("myleads: returns the partner's own email for their Gmail links", async () => { const db = { prepare: () => ({ bind: () => ({ all: async () => ({ results: [] }) }) }) }; const r = await myLeadsGet({ request: new Request("https://hub.mfa-advisory.com/api/hub/myleads"), env: { HUB_DB: db }, data: { hubEmail: "bilalmalik@mfa-advisory.com", hubRole: "partner", hubPartner: "Bilal" } }); eq((await r.json()).partnerEmail, "bilalmalik@mfa-advisory.com"); });
+await t("myleads: owner preview as Bilal works", async () => {
+  let bound = []; const db = { prepare: () => ({ bind: (...a) => { bound = a; return { all: async () => ({ results: [] }) }; } }) };
+  const r = await myLeadsGet({ request: new Request("https://hub.mfa-advisory.com/api/hub/myleads?as=Bilal"), env: { HUB_DB: db }, data: { hubEmail: EMAIL, hubRole: "owner" } }); eq(r.status, 200); eq(bound[0], "Bilal");
 });
 
 console.log(`\n${pass} passed, ${fail} failed`);
