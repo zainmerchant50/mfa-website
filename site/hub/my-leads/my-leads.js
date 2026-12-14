@@ -98,7 +98,7 @@
           var ctx = [Lx.work || Lx.topic || "", STAGE[Lx.status] ? STAGE[Lx.status].toLowerCase() : "", ELs[Lx.el_status] || ""].filter(Boolean).join(" · ");
           add(li, add(el("span", "due-w"), el("b", "due-d", new Date(i.due + "T12:00:00Z").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })), el("small", late ? "bad" : n <= 3 ? "soon" : "muted", rel)),
             add(el("span"), el("span", "ty " + ty[1], ty[0])),
-            add(el("span", "due-cl"), nm, ctx ? el("small", "muted", ctx) : null),
+            add(el("span", "due-cl"), nm),
             add(el("span", "due-x"), el("span", "", i.title), Lx.next_step ? el("small", "muted", "Next step: " + Lx.next_step) : null),
             el("span", team ? "" : "muted", who)); ul2.appendChild(li); }); du2.appendChild(ul2); } }
     // drafts ready to send (for Bilal's leads)
