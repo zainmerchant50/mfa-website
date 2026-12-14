@@ -125,6 +125,8 @@ ON CONFLICT(id) DO UPDATE SET status=excluded.status, reminder_at=excluded.remin
 -- handler: who is on it, e.g. "Zain · Bilal", "Leads agent · Zain sends", "Bilal".
 -- last_in_at = time of the lead's latest email/message to us; last_out_at = time of our latest SENT email (not drafts);
 --   last_followup_at = our latest follow-up sent. UTC ISO from Gmail. The hub works out "last communicated" and "days no response".
+-- draft_url / draft_at / draft_label (v7b): the Gmail viewUrl of the LATEST unsent draft to this lead (from create_draft or list_drafts), its time and a
+--   2-4 word label (e.g. 'Quote reply (from hello@)'). Set it whenever you create a draft; set all three to NULL once it is sent or deleted.
 -- Every Hub keeper / Leads run: refresh last_in_at / last_out_at / last_followup_at for every OPEN lead from Gmail (search by the lead's email).
 ```
 Finance question (Finance only; never overwrites Zain's answer). **Always set `kind`** (?6):

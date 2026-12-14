@@ -6,7 +6,7 @@ const sugg = (rows) => rows.map((r) => ({ ...r, suggestions: parseSuggestions(r.
 
 const Q = {
   kpis: "SELECT key, label, value, unit, as_of, source, note FROM kpis ORDER BY key",
-  leads: "SELECT id, received_at, first_name, email_domain, topic, source, status, reminder_at, note, updated_at, full_name, email, work, handler, drive_url, last_in_at, last_out_at, last_followup_at, state FROM leads ORDER BY received_at DESC LIMIT 500",
+  leads: "SELECT id, received_at, first_name, email_domain, topic, source, status, reminder_at, note, updated_at, full_name, email, work, handler, drive_url, last_in_at, last_out_at, last_followup_at, state, draft_url, draft_at, draft_label FROM leads ORDER BY received_at DESC LIMIT 500",
   ads: "SELECT date, platform, campaign, window_days, impressions, clicks, spend, conversions, source, updated_at FROM ads_metrics WHERE date >= date('now','-60 days') ORDER BY date DESC, platform LIMIT 3000",
   needs: "SELECT id, created_at, source, agent, title, detail, ref, suggestions, status, answer, answered_at, agent_note FROM needs WHERE status <> 'done' OR answered_at >= datetime('now','-3 days') ORDER BY CASE status WHEN 'open' THEN 0 WHEN 'new' THEN 1 WHEN 'seen' THEN 2 ELSE 3 END, created_at DESC LIMIT 300",
   finance: "SELECT id, created_at, question, suggested_answer, suggestions, status, zain_answer, answered_at, agent_note, kind, confidence, auto_posted_at FROM finance_questions ORDER BY CASE status WHEN 'open' THEN 0 WHEN 'new' THEN 1 WHEN 'seen' THEN 2 ELSE 3 END, created_at DESC, id LIMIT 1000",

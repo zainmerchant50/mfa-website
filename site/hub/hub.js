@@ -1242,6 +1242,7 @@
         { k: "state", l: "Open / closed", cls: "nw", get: function (x) { return isOpen(x) ? "open" : "closed"; }, cell: function (x) { return add(el("div", "st-cell"), el("span", "pill " + (isOpen(x) ? "g-open" : "g-closed"), isOpen(x) ? "Open" : "Closed"), toggle(x)); } },
         { k: "work", l: "Work they need", cls: "ww", get: function (x) { return x.work || x.topic || ""; }, cell: function (x) { return clip(x.work || x.topic || ""); } },
         { k: "status", l: "Stage", cls: "nw", cell: function (x) { return statusCell("lead", x.id, x.status); } },
+        { k: "draft_at", l: "Latest draft", cls: "nw", cell: function (x) { if (!x.draft_url) return "—"; var w = el("div"), a = link(x.draft_url, "Open draft ↗"); if (a) { a.className = "ext b"; add(w, a); } add(w, el("div", "muted", (x.draft_label ? x.draft_label + " · " : "") + fmtD(x.draft_at, true))); return w; } },
         { k: "handler", l: "Handled by", cls: "nw" },
         { k: "lc", l: "Last communicated", cls: "nw", get: function (x) { return lastContact(x) || 0; }, cell: function (x) { var t = lastContact(x); if (t === null) return "—"; var w = el("div"); add(w, el("div", "", dd(Math.floor((now - t) / DAY)) + (dd(Math.floor((now - t) / DAY)) === "today" ? "" : " ago")), el("div", "muted", (ballInOurCourt(x) ? "they wrote · " : "we wrote · ") + fmtD(new Date(t).toISOString(), true))); return w; } },
         { k: "wd", l: "Days no response", cls: "nw", num: true, get: function (x) { var w = waitDays(x); return w === null ? -1 : w; }, cell: function (x) { var w = waitDays(x); if (w === null) return ballInOurCourt(x) ? el("span", "pill g-waiting", "Our move") : "—"; return el("span", w >= 2 ? "bad" : "", dd(w)); } },
@@ -1256,8 +1257,8 @@
     if (!H.lead) { hideDetail(); return; }
     if (!x) { showDetail({ title: "Lead not found", close: close }); return; }
     showDetail({ title: nm(x), sub: (x.email || "") + " · received " + fmtD(x.received_at, true), close: close,
-      links: [link(HL.gmailSearch(x.email || x.first_name), "Find in Gmail ↗"), link(x.drive_url, "Drive folder ↗"), docTag("Lead Engine")],
-      fields: [["Open / closed", add(el("div", "st-cell"), el("span", "pill " + (isOpen(x) ? "g-open" : "g-closed"), isOpen(x) ? "Open" : "Closed"), toggle(x))], ["Work they need", x.work || x.topic], ["Stage", statusCell("lead", x.id, x.status)], ["Handled by", x.handler],
+      links: [link(x.draft_url, "Open latest draft ↗"), link(HL.gmailSearch(x.email || x.first_name), "Find in Gmail ↗"), link(x.drive_url, "Drive folder ↗"), docTag("Lead Engine")],
+      fields: [["Open / closed", add(el("div", "st-cell"), el("span", "pill " + (isOpen(x) ? "g-open" : "g-closed"), isOpen(x) ? "Open" : "Closed"), toggle(x))], ["Work they need", x.work || x.topic], ["Stage", statusCell("lead", x.id, x.status)], ["Handled by", x.handler], ["Latest draft", x.draft_url ? (x.draft_label || "Draft") + " · " + fmtD(x.draft_at, true) : "No draft waiting"],
         ["Last message from them", x.last_in_at ? fmtD(x.last_in_at, true) : "—"], ["Last message from us", x.last_out_at ? fmtD(x.last_out_at, true) : "—"], ["Days no response", waitDays(x) === null ? "—" : dd(waitDays(x))],
         ["Last follow-up", x.last_followup_at ? fmtD(x.last_followup_at, true) : "—"], ["Source", x.source], ["Note", x.note], ["Updated", fmtD(x.updated_at, true)]],
       ref: "lead:" + x.id });

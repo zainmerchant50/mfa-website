@@ -9,3 +9,4 @@ ALTER TABLE leads ADD COLUMN last_in_at TEXT;       -- last message FROM the lea
 ALTER TABLE leads ADD COLUMN last_out_at TEXT;      -- last message FROM us (sent, not drafted)
 ALTER TABLE leads ADD COLUMN last_followup_at TEXT; -- last follow-up we sent
 ALTER TABLE leads ADD COLUMN state TEXT NOT NULL DEFAULT 'open'; -- 'open' | 'closed' (Zain's Close/Reopen button)
+ALTER TABLE leads ADD COLUMN draft_url TEXT; ALTER TABLE leads ADD COLUMN draft_at TEXT; ALTER TABLE leads ADD COLUMN draft_label TEXT; -- v7b 2026-12-14: latest unsent Gmail draft per lead
