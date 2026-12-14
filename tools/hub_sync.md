@@ -38,6 +38,17 @@ Finance answers (`finance_questions.status='new'`): post in QuickBooks, mirror o
 UPDATE finance_questions SET status = 'done', agent_note = ?2 WHERE id = ?1;
 ```
 
+### 2b. Shared lead threads (Zain + Bilal, v7c 2026-12-14)
+Comments with `kind = 'shared'` on `lead:<id>` are a thread that BOTH Zain and Bilal see (Bilal on /hub/my-leads/, Zain in the lead's detail panel).
+`author` says who wrote it ('Zain' or 'Bilal'). Every Hub keeper run:
+```sql
+SELECT id, created_at, item_ref, author, body FROM comments WHERE kind = 'shared' AND status = 'new' ORDER BY id;
+```
+For each: do what it asks if it is in scope (look up the lead, Gmail, Drive, drafts), then answer IN THE THREAD so both see it:
+`UPDATE comments SET status = 'done', agent_note = '<short plain answer, what you did or what Zain must decide>' WHERE id = ?;`
+If Bilal asks for a decision (fee, scope, sending something), write "Asked Zain" in agent_note and message Zain right away with the question.
+Never put another client's details, Zain's private notes or drafts' contents in agent_note: Bilal reads it. Also keep `leads.next_step` / `next_due` current (one line, who + what, and a YYYY-MM-DD date).
+
 ## 3. suggestions — anything you need Zain to decide goes in `needs` with one-click answers
 ```sql
 INSERT INTO needs (id, source, agent, title, detail, ref, suggestions) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)

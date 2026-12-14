@@ -456,3 +456,13 @@ body[data-page="myleads"] #leads td.ww{min-width:240px}
 body[data-page="myleads"] #leads .muted{font-size:11.5px;color:var(--muted)}
 body[data-page="myleads"] #leads span.bad{color:var(--h-bad);font-weight:700}
 body[data-page="myleads"] #leads tr.muted td{opacity:.6}
+/* Shared lead thread (Zain + Bilal + Hub) */
+.thread{max-width:720px}
+.thread .th-list{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:8px}
+.thread .th-list li{background:#faf8f4;border:1px solid var(--h-line);border-radius:6px;padding:7px 10px}
+.thread .th-h{font-size:11px;font-weight:600;color:var(--muted);margin-bottom:2px}
+.thread .th-b{white-space:pre-wrap;font-size:13px}
+.thread .th-a{margin-top:5px;padding-left:8px;border-left:2px solid var(--gold-b);font-size:12.5px;color:var(--navy)}
+.thread textarea{width:100%;font:13px Inter,sans-serif;border:1px solid var(--h-line);border-radius:6px;padding:6px 8px;resize:vertical}
+.thread .th-f{display:flex;align-items:center;gap:8px;margin-top:6px}
+body[data-page="myleads"] tr.th-row td{background:#fdfcf9}

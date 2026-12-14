@@ -1203,6 +1203,22 @@
     var ga = $("finAsk"); if (ga) { clear(ga).appendChild(commentBox("finance:general", "question", "Ask Finance anything (not tied to a row)")); }
   };
 
+  // Shared lead thread (Zain + Bilal + agents). kind 'shared' comments; POST /api/hub/thread.
+  function threadBox(lead, list) {
+    var box = el("div", "thread"), ul = el("ul", "th-list");
+    var draw = function () { clear(ul); if (!list.length) ul.appendChild(el("li", "muted", "No messages yet.")); list.forEach(function (c) {
+      var li = el("li"); add(li, el("div", "th-h", (c.author || "Zain") + " · " + fmtD(c.created_at, true)), el("div", "th-b", c.body));
+      if (c.agent_note) add(li, el("div", "th-a", "Hub reply: " + c.agent_note)); else if (c.status === "new") add(li, el("div", "muted", "Waiting for the Hub to pick it up"));
+      ul.appendChild(li); }); };
+    var ta = el("textarea", "fld"); ta.rows = 2; ta.placeholder = "Message the thread (Bilal and the Hub see this)…"; ta.setAttribute("aria-label", "Message the thread");
+    var msg = el("span", "st-msg"), b = btn("btn-s", "Send", function () {
+      var v = ta.value.trim(); if (!v) return; b.disabled = true; msg.textContent = "Sending…";
+      post("/api/hub/thread", { lead_id: String(lead.id), body: v }).then(function (j) { list.push(j.comment); ta.value = ""; draw(); msg.className = "st-msg ok-msg"; msg.textContent = "Sent ✓"; })
+        .catch(function (e) { msg.className = "st-msg err-msg"; msg.textContent = "Not sent (" + e.message + ")"; }).then(function () { b.disabled = false; });
+    });
+    draw(); add(box, ul, ta, add(el("div", "th-f"), b, msg)); return box;
+  }
+
   R.leads = function (d) {
     // Lead tracker (Zain 2026-12-14): name, open/closed, work needed, who handles it, Drive folder,
     // last contact, days waiting on them, last follow-up, and a Close / Reopen button.
@@ -1245,6 +1261,7 @@
         { k: "work", l: "Work they need", cls: "ww", get: function (x) { return x.work || x.topic || ""; }, cell: function (x) { return clip(x.work || x.topic || ""); } },
         { k: "status", l: "Stage", cls: "nw", cell: function (x) { return statusCell("lead", x.id, x.status); } },
         { k: "draft_at", l: "Latest draft", cls: "nw", cell: function (x) { if (!x.draft_url) return "—"; var w = el("div"), a = link(x.draft_url, "Open draft ↗"); if (a) { a.className = "ext b"; add(w, a); } add(w, el("div", "muted", (x.draft_label ? x.draft_label + " · " : "") + fmtD(x.draft_at, true))); return w; } },
+        { k: "next_due", l: "Next step", cls: "ww", cell: function (x) { if (!x.next_step) return "—"; var w = el("div"); add(w, el("div", "", x.next_step)); if (x.next_due) add(w, el("div", x.next_due < ymdET(new Date()) ? "muted bad" : "muted", "by " + fmtD(x.next_due))); return w; } },
         { k: "handler", l: "Handled by", cls: "nw" },
         { k: "lc", l: "Last communicated", cls: "nw", get: function (x) { return lastContact(x) || 0; }, cell: function (x) { var t = lastContact(x); if (t === null) return "—"; var w = el("div"), n = calDays(t); add(w, el("div", "", n === 0 ? "today" : n === 1 ? "yesterday" : dd(n) + " ago"), el("div", "muted", (ballInOurCourt(x) ? "they wrote · " : "we wrote · ") + fmtD(new Date(t).toISOString(), true))); return w; } },
         { k: "wd", l: "Days no response", cls: "nw", num: true, get: function (x) { var w = waitDays(x); return w === null ? -1 : w; }, cell: function (x) { var w = waitDays(x); if (w === null) return ballInOurCourt(x) ? el("span", "pill g-waiting", "Our move") : "—"; return el("span", w >= 2 ? "bad" : "", dd(w)); } },
@@ -1260,7 +1277,8 @@
     if (!x) { showDetail({ title: "Lead not found", close: close }); return; }
     showDetail({ title: nm(x), sub: (x.email || "") + " · received " + fmtD(x.received_at, true), close: close,
       links: [link(x.draft_url, "Open latest draft ↗"), link(HL.gmailSearch(x.email || x.first_name), "Find in Gmail ↗"), link(x.drive_url, "Drive folder ↗"), docTag("Lead Engine")],
-      fields: [["Open / closed", add(el("div", "st-cell"), el("span", "pill " + (isOpen(x) ? "g-open" : "g-closed"), isOpen(x) ? "Open" : "Closed"), toggle(x))], ["Work they need", x.work || x.topic], ["Stage", statusCell("lead", x.id, x.status)], ["Handled by", x.handler], ["Latest draft", x.draft_url ? (x.draft_label || "Draft") + " · " + fmtD(x.draft_at, true) : "No draft waiting"],
+      fields: [["Open / closed", add(el("div", "st-cell"), el("span", "pill " + (isOpen(x) ? "g-open" : "g-closed"), isOpen(x) ? "Open" : "Closed"), toggle(x))], ["Work they need", x.work || x.topic], ["Stage", statusCell("lead", x.id, x.status)], ["Handled by", x.handler], ["Next step", x.next_step ? x.next_step + (x.next_due ? " (by " + fmtD(x.next_due) + ")" : "") : "—"],
+        ["Thread with Bilal", /bilal/i.test(x.handler || "") ? threadBox(x, (d.comments || []).filter(function (c) { return c.kind === "shared" && c.item_ref === "lead:" + x.id; }).sort(function (a, b) { return a.id - b.id; })) : "Add \"Bilal\" to Handled by to share this lead with him"], ["Latest draft", x.draft_url ? (x.draft_label || "Draft") + " · " + fmtD(x.draft_at, true) : "No draft waiting"],
         ["Last message from them", x.last_in_at ? fmtD(x.last_in_at, true) : "—"], ["Last message from us", x.last_out_at ? fmtD(x.last_out_at, true) : "—"], ["Days no response", waitDays(x) === null ? "—" : dd(waitDays(x))],
         ["Last follow-up", x.last_followup_at ? fmtD(x.last_followup_at, true) : "—"], ["Source", x.source], ["Note", x.note], ["Updated", fmtD(x.updated_at, true)]],
       ref: "lead:" + x.id });

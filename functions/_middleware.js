@@ -124,7 +124,7 @@ async function publicPage(ctx) {
 }
 
 // Paths a partner (read-only My leads view) may load. Everything else on the hub is 403 for them.
-const PARTNER_OK = /^\/(?:hub\/my-leads\/?(?:index\.html)?|hub\/hub\.css|hub\/my-leads\/my-leads\.js|api\/hub\/myleads|blog\/blog\.css|favicon\.png|favicon\.ico|apple-touch-icon\.png)$/;
+const PARTNER_OK = /^\/(?:hub\/my-leads\/?(?:index\.html)?|hub\/hub\.css|hub\/my-leads\/my-leads\.js|api\/hub\/myleads|api\/hub\/thread|blog\/blog\.css|favicon\.png|favicon\.ico|apple-touch-icon\.png)$/;
 export function partnerPathOk(pathname) {
   if (typeof pathname !== "string" || /%|\\|\.\./.test(pathname)) return false; // no encoded or traversal tricks
   return PARTNER_OK.test(pathname.replace(/\/+/g, "/"));

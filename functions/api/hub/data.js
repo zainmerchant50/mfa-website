@@ -6,7 +6,7 @@ const sugg = (rows) => rows.map((r) => ({ ...r, suggestions: parseSuggestions(r.
 
 const Q = {
   kpis: "SELECT key, label, value, unit, as_of, source, note FROM kpis ORDER BY key",
-  leads: "SELECT id, received_at, first_name, email_domain, topic, source, status, reminder_at, note, updated_at, full_name, email, work, handler, drive_url, last_in_at, last_out_at, last_followup_at, state, draft_url, draft_at, draft_label FROM leads ORDER BY received_at DESC LIMIT 500",
+  leads: "SELECT id, received_at, first_name, email_domain, topic, source, status, reminder_at, note, updated_at, full_name, email, work, handler, drive_url, last_in_at, last_out_at, last_followup_at, state, draft_url, draft_at, draft_label, next_step, next_due FROM leads ORDER BY received_at DESC LIMIT 500",
   ads: "SELECT date, platform, campaign, window_days, impressions, clicks, spend, conversions, source, updated_at FROM ads_metrics WHERE date >= date('now','-60 days') ORDER BY date DESC, platform LIMIT 3000",
   needs: "SELECT id, created_at, source, agent, title, detail, ref, suggestions, status, answer, answered_at, agent_note FROM needs WHERE status <> 'done' OR answered_at >= datetime('now','-3 days') ORDER BY CASE status WHEN 'open' THEN 0 WHEN 'new' THEN 1 WHEN 'seen' THEN 2 ELSE 3 END, created_at DESC LIMIT 300",
   finance: "SELECT id, created_at, question, suggested_answer, suggestions, status, zain_answer, answered_at, agent_note, kind, confidence, auto_posted_at FROM finance_questions ORDER BY CASE status WHEN 'open' THEN 0 WHEN 'new' THEN 1 WHEN 'seen' THEN 2 ELSE 3 END, created_at DESC, id LIMIT 1000",
@@ -57,7 +57,7 @@ export async function onRequestGet(ctx) {
   const stmts = want.map((k) => db.prepare(Q[k]));
   stmts.push(page === "all"
     ? db.prepare("SELECT id, created_at, item_ref, body, kind, status, agent_note FROM comments ORDER BY id DESC LIMIT 1500")
-    : db.prepare("SELECT id, created_at, item_ref, body, kind, status, agent_note FROM comments WHERE page = ?1 ORDER BY id DESC LIMIT 1000").bind(page));
+    : db.prepare("SELECT id, created_at, item_ref, body, kind, status, agent_note, author FROM comments WHERE page = ?1 ORDER BY id DESC LIMIT 1000").bind(page));
   const res = await db.batch(stmts);
   const out = { ok: true, page, now: new Date().toISOString() };
   want.forEach((k, i) => { out[k] = res[i].results || []; });

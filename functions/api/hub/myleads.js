@@ -3,7 +3,7 @@
 import { json, partnerOf } from "../../_shared/hub_api.js";
 import { PARTNERS } from "../../_shared/hub_auth.js";
 
-const COLS = "id, received_at, full_name, first_name, email, work, topic, status, handler, drive_url, last_in_at, last_out_at, last_followup_at, state";
+const COLS = "id, received_at, full_name, first_name, email, work, topic, status, handler, drive_url, last_in_at, last_out_at, last_followup_at, state, next_step, next_due";
 
 export async function onRequestGet(ctx) {
   let name = partnerOf(ctx);
@@ -15,8 +15,15 @@ export async function onRequestGet(ctx) {
   const db = ctx.env.HUB_DB;
   if (!db) return json({ ok: false, error: "database not bound" }, 503);
   const r = await db.prepare(`SELECT ${COLS} FROM leads WHERE instr(lower(COALESCE(handler,'')), lower(?1)) > 0 ORDER BY received_at DESC LIMIT 300`).bind(name).all();
+  const leads = r.results || [];
+  let thread = [];
+  if (leads.length) {
+    const refs = leads.map((l) => "lead:" + l.id);
+    const q = `SELECT id, created_at, item_ref, body, author, status, agent_note FROM comments WHERE kind = 'shared' AND item_ref IN (${refs.map((_, i) => "?" + (i + 1)).join(",")}) ORDER BY id LIMIT 2000`;
+    thread = (await db.prepare(q).bind(...refs).all()).results || [];
+  }
   const partnerEmail = Object.keys(PARTNERS).find((k) => PARTNERS[k] === name) || "";
-  return json({ ok: true, partner: name, partnerEmail, now: new Date().toISOString(), leads: r.results || [] });
+  return json({ ok: true, partner: name, partnerEmail, now: new Date().toISOString(), leads, thread });
 }
 
 export function onRequest() {

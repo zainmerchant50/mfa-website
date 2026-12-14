@@ -12,6 +12,7 @@ import { onRequestPost as requestPost } from "../functions/api/hub/request.js";
 import { onRequestGet as logGet } from "../functions/api/hub/log.js";
 import { onRequestPost as statusPost } from "../functions/api/hub/status.js";
 import { onRequestGet as myLeadsGet } from "../functions/api/hub/myleads.js";
+import { onRequestPost as threadPost } from "../functions/api/hub/thread.js";
 
 let pass = 0, fail = 0;
 const t = async (name, fn) => { try { await fn(); pass++; console.log("ok   ", name); } catch (e) { fail++; console.log("FAIL ", name, "-", e.message); } };
@@ -585,7 +586,7 @@ await t("partner can't use owner APIs even if routed (authed = owner only)", asy
 });
 await t("myleads: partner gets only rows filtered by their name, no notes/drafts", async () => {
   let sql = "", bound = [];
-  const db = { prepare: (q) => { sql = q; return { bind: (...a) => { bound = a; return { all: async () => ({ results: [{ id: "x", full_name: "T W", handler: "Zain · Bilal" }] }) }; } }; } };
+  const db = { prepare: (q) => { if (!sql) sql = q; return { bind: (...a) => { if (!bound.length) bound = a; return { all: async () => ({ results: /FROM leads/.test(q) ? [{ id: "x", full_name: "T W", handler: "Zain · Bilal" }] : [] }) }; } }; } };
   const r = await myLeadsGet({ request: new Request("https://hub.mfa-advisory.com/api/hub/myleads?as=Zain"), env: { HUB_DB: db }, data: { hubEmail: "bilalmalik@mfa-advisory.com", hubRole: "partner", hubPartner: "Bilal" } });
   eq(r.status, 200); eq(bound[0], "Bilal", "?as is ignored for partners"); eq(/note|draft/i.test(sql), false); eq(sql.includes("instr(lower(COALESCE(handler,''))"), true);
 });
@@ -595,6 +596,16 @@ await t("myleads: owner preview as Bilal works", async () => {
   let bound = []; const db = { prepare: () => ({ bind: (...a) => { bound = a; return { all: async () => ({ results: [] }) }; } }) };
   const r = await myLeadsGet({ request: new Request("https://hub.mfa-advisory.com/api/hub/myleads?as=Bilal"), env: { HUB_DB: db }, data: { hubEmail: EMAIL, hubRole: "owner" } }); eq(r.status, 200); eq(bound[0], "Bilal");
 });
+
+// ---------- shared lead thread ----------
+const tReq = (body, hdr = {}) => new Request("https://hub.mfa-advisory.com/api/hub/thread", { method: "POST", headers: { Origin: "https://hub.mfa-advisory.com", "Content-Type": "application/json", "X-MFA-Hub": "1", ...hdr }, body: JSON.stringify(body) });
+const tDb = (owned) => { const calls = []; return { calls, prepare: (q) => ({ bind: (...a) => { calls.push([q, a]); return { first: async () => (/^SELECT/.test(q) ? (owned ? { id: a[0] } : null) : { id: 7, created_at: "x", status: "new" }), run: async () => ({}) }; } }) }; };
+const BIL = { hubEmail: "bilalmalik@mfa-advisory.com", hubRole: "partner", hubPartner: "Bilal" };
+await t("thread: partner posts on own lead, author Bilal, kind shared", async () => { const db = tDb(true); const r = await threadPost({ request: tReq({ lead_id: "lead-x", body: "hi" }), env: { HUB_DB: db }, data: BIL }); eq(r.status, 200); const ins = db.calls.find((c) => /INSERT INTO comments/.test(c[0])); eq(ins[1][2], "Bilal"); eq(/'shared'/.test(ins[0]), true); });
+await t("thread: partner on a lead not handled by him -> 404", async () => { const r = await threadPost({ request: tReq({ lead_id: "lead-y", body: "hi" }), env: { HUB_DB: tDb(false) }, data: BIL }); eq(r.status, 404); });
+await t("thread: cross-origin -> 403", async () => { const r = await threadPost({ request: tReq({ lead_id: "lead-x", body: "hi" }, { Origin: "https://evil.com" }), env: { HUB_DB: tDb(true) }, data: BIL }); eq(r.status, 403); });
+await t("thread: no role -> 403; owner -> author Zain", async () => { eq((await threadPost({ request: tReq({ lead_id: "lead-x", body: "hi" }), env: { HUB_DB: tDb(true) }, data: {} })).status, 403); const db = tDb(true); const r = await threadPost({ request: tReq({ lead_id: "lead-x", body: "hi" }), env: { HUB_DB: db }, data: { hubEmail: EMAIL, hubRole: "owner" } }); eq(r.status, 200); eq(db.calls.find((c) => /INSERT INTO comments/.test(c[0]))[1][2], "Zain"); });
+await t("partner may POST /api/hub/thread through the middleware", async () => { const r = await run("https://hub.mfa-advisory.com/api/hub/thread", { jwt: BJWT, method: "POST" }); eq(r.called, true); });
 
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
