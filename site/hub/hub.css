@@ -466,3 +466,23 @@ body[data-page="myleads"] #leads tr.muted td{opacity:.6}
 .thread textarea{width:100%;font:13px Inter,sans-serif;border:1px solid var(--h-line);border-radius:6px;padding:6px 8px;resize:vertical}
 .thread .th-f{display:flex;align-items:center;gap:8px;margin-top:6px}
 body[data-page="myleads"] tr.th-row td{background:#fdfcf9}
+/* Compact cards: leads (Bilal) + drafts (both), no horizontal scroll (Zain Dec 14) */
+.ml-grid,.dr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:10px;padding:10px}
+.ml-card,.dr{background:#fff;border:1px solid var(--h-line);border-radius:8px;padding:10px 12px;display:grid;gap:5px;align-content:start;min-width:0;overflow-wrap:anywhere;font-size:13px}
+.ml-card.closed{opacity:.6}
+.ml-h,.dr-h{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.ml-h b,.dr-h b{font-size:14px;color:var(--navy)}
+.ml-f{display:flex;flex-wrap:wrap;gap:3px 14px}
+.ml-f .mi,.ml-w{display:inline-flex;gap:6px;align-items:baseline}
+.ml-card .ml,.ml-w .ml{font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);flex:none}
+.ml-act,.dr-a{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:2px}
+.ml-links{display:inline-flex;gap:12px}
+.ml-s,.dr-s{font-weight:600}
+.dr-l{font-size:12px;color:var(--navy)}
+.dr.sent{opacity:.7}
+.dr-body{white-space:pre-wrap;background:#faf8f4;border:1px solid var(--h-line);border-radius:6px;padding:8px 10px;font-size:12.5px;max-height:320px;overflow:auto}
+.ml-card .bad,.dr .bad{color:var(--h-bad);font-weight:700}
+.muted{color:var(--muted)}
+#leads .cards{grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:10px;padding:10px}
+#leads .card{padding:10px 12px;gap:6px;font-size:13px}
+@media (max-width:600px){.ml-grid,.dr-grid,#leads .cards{grid-template-columns:1fr;padding:6px}}

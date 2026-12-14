@@ -49,6 +49,25 @@ For each: do what it asks if it is in scope (look up the lead, Gmail, Drive, dra
 If Bilal asks for a decision (fee, scope, sending something), write "Asked Zain" in agent_note and message Zain right away with the question.
 Never put another client's details, Zain's private notes or drafts' contents in agent_note: Bilal reads it. Also keep `leads.next_step` / `next_due` current (one line, who + what, and a YYYY-MM-DD date).
 
+### 2c. Drafts in the Hub + email alerts to Bilal (v7d, Zain 2026-12-14)
+**Every Gmail draft you write for a lead also goes in `hub_drafts`** (both Zain and Bilal can send it from the Hub):
+```sql
+INSERT INTO hub_drafts (lead_id, gmail_draft_id, gmail_url, from_addr, to_addr, cc_addr, subject, body_text, label)
+VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9);  -- body_text = the plain message only: no signature, no quoted thread, no typed sign-off
+```
+Also set `leads.draft_url/draft_at/draft_label`. Zain opens his Gmail draft from the Hub; Bilal's "Send from my Gmail" opens a pre-filled email in
+HIS Gmail (his signature, CC Zain). Opening only sets status 'opened' (a lock) — it is NOT sent.
+**Mark 'sent' ONLY after you find the sent email in Gmail** (Zain, Dec 14: "only after confirming it HAS BEEN ACTUALLY SENT and not just clicked"). Every run, for each hub_drafts row with status ready/opened:
+- Zain sent it: the Gmail draft id no longer exists AND `in:sent to:<to_addr> after:<created date>` shows a message with that subject → `status='sent', sent_by='Zain', sent_at=<Gmail time>, sent_check='gmail sent <message id>'`.
+- Bilal sent it: Zain's mailbox has a message `from:bilalmalik@mfa-advisory.com to:<to_addr>` (he CCs Zain) after created_at → `sent_by='Bilal'`, and tell Zain his own Gmail copy of the draft can be deleted (do not delete it yourself).
+- Draft deleted and nothing sent → `status='discarded'`. Then update leads.last_out_at and clear leads.draft_* if no other draft is waiting.
+**Email alerts to Bilal (Zain approved Dec 14 15:20, standing):** send a short email (from zainmerchant@, To bilalmalik@mfa-advisory.com, subject "MFA Hub: <what>") when:
+1. a lead gets "Bilal" added to its handler ("New lead for you: <name> – <work>"),
+2. a new hub_drafts row is created on one of his leads ("Draft ready to send: <name>"),
+3. the Hub answers his thread message ("Hub reply on <name>").
+One email per run (batch them), body = plain list + the link https://hub.mfa-advisory.com/hub/my-leads/ . Never put another client's details in it.
+Log each alert in `log` (action 'alert'). No alerts for leads he isn't on.
+
 ## 3. suggestions — anything you need Zain to decide goes in `needs` with one-click answers
 ```sql
 INSERT INTO needs (id, source, agent, title, detail, ref, suggestions) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)

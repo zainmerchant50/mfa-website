@@ -29,6 +29,7 @@ const Q = {
   // v3 shell (Zain 2026-11-20: "i dont see everything... not easily navigatable"): sidebar badges + the Everything page
   counts: "SELECT (SELECT COUNT(*) FROM needs WHERE status IN ('open','new')) AS needs, (SELECT COUNT(*) FROM deadlines WHERE status = 'open' AND due < date('now','-5 hours')) AS late, (SELECT COUNT(*) FROM deadlines WHERE status = 'open' AND due <= date('now','+7 days')) AS due7, (SELECT COUNT(*) FROM leads WHERE state = 'open') AS leads, (SELECT COUNT(*) FROM requests WHERE status <> 'done') AS reqs, (SELECT COUNT(*) FROM calendar_items WHERE date >= date('now','-5 hours') AND date <= date('now','+6 days')) AS posts7",
   deadlinesAll: "SELECT id, due, title, area, owner, status, link, note, updated_at FROM deadlines WHERE status = 'open' OR updated_at >= datetime('now','-30 days') ORDER BY CASE status WHEN 'open' THEN 0 ELSE 1 END, due, id LIMIT 500",
+  drafts: "SELECT id, lead_id, gmail_draft_id, gmail_url, from_addr, to_addr, cc_addr, subject, body_text, label, created_at, status, opened_by, opened_at, sent_by, sent_at, sent_check FROM hub_drafts WHERE status IN ('ready','opened') OR updated_at >= datetime('now','-7 days') ORDER BY created_at DESC LIMIT 200",
   leadsAll: "SELECT id, received_at, first_name, email_domain, topic, source, status, reminder_at, note, updated_at FROM leads ORDER BY received_at DESC LIMIT 200",
   // daily account totals per platform (window_days = 1) for "Totals by period" on the calendar
   metricsDaily: "SELECT date, platform, campaign, impressions, clicks FROM ads_metrics WHERE window_days = 1 AND date >= date('now','-400 days') ORDER BY date LIMIT 5000",
@@ -48,7 +49,7 @@ export async function onRequestGet(ctx) {
     calendar: ["calendar", "calSince", "metricsDaily", "links"],
     ads: ["ads", "kpis", "links"],
     finance: ["finance", "needs", "links"],
-    leads: ["leads", "links"],
+    leads: ["leads", "drafts", "links"],
     tasks: ["requests", "allComments", "needs", "links"],
     log: ["log"],
     all: ["deadlinesAll", "leadsAll", "needsAll", "requests", "calNext", "agents", "ideas", "links"],

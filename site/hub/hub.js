@@ -1203,6 +1203,36 @@
     var ga = $("finAsk"); if (ga) { clear(ga).appendChild(commentBox("finance:general", "question", "Ask Finance anything (not tied to a row)")); }
   };
 
+  // Drafts ready to send (Zain + Bilal). Opening marks it 'opened' (soft lock); the Hub sync marks 'sent' only after it finds the email in Gmail.
+  function draftsPanel(host, list, leadsById) {
+    clear(host);
+    var live = list.filter(function (x) { return x.status === "ready" || x.status === "opened"; }), done = list.filter(function (x) { return x.status === "sent" || x.status === "discarded"; });
+    if (!list.length) { host.appendChild(el("div", "empty", "No drafts waiting. New Gmail drafts the agents write for a lead show up here.")); return; }
+    var grid = el("div", "dr-grid");
+    live.concat(done).forEach(function (x) {
+      var L = leadsById[x.lead_id] || {}, c = el("article", "dr" + (x.status === "sent" ? " sent" : ""));
+      var st = x.status === "sent" ? "Sent by " + (x.sent_by || "?") + " · confirmed in Gmail " + fmtD(x.sent_at, true) : x.status === "discarded" ? "Discarded" : x.status === "opened" ? "Opened to send by " + x.opened_by + " · " + fmtD(x.opened_at, true) + " (not confirmed sent yet)" : "Ready to send";
+      add(c, add(el("div", "dr-h"), el("b", "", L.full_name || L.first_name || x.lead_id), el("span", "pill " + (x.status === "sent" ? "g-done" : x.status === "opened" ? "g-waiting" : "g-open"), x.status === "ready" ? "Ready" : x.status)),
+        el("div", "dr-s", x.subject), el("div", "muted", "To " + x.to_addr + (x.cc_addr ? " · CC " + x.cc_addr : "") + (x.from_addr ? " · from " + x.from_addr : "")),
+        x.label ? el("div", "dr-l", x.label) : null, el("div", "muted", st));
+      var pre = el("div", "dr-body", x.body_text); pre.hidden = true;
+      var tog = btn("btn-s line", "Preview", function () { pre.hidden = !pre.hidden; tog.textContent = pre.hidden ? "Preview" : "Hide"; });
+      var acts = el("div", "dr-a"); acts.appendChild(tog);
+      if (x.status === "sent" && x.sent_by && x.sent_by !== "Zain" && x.gmail_url) acts.appendChild(el("span", "muted bad", "Your Gmail still has this draft: delete it there."));
+      if ((x.status === "ready" || x.status === "opened") && x.gmail_url) {
+        var msg = el("span", "st-msg");
+        var go = btn("btn-s gold", "Open in my Gmail", function () {
+          var w = window.open("about:blank", "_blank");
+          post("/api/hub/draftopen", { id: x.id }).then(function () { if (w) w.location = x.gmail_url; x.status = "opened"; x.opened_by = "Zain"; msg.textContent = "Opened. Send it in Gmail; the Hub confirms once it's sent."; })
+            .catch(function (e) { if (w) w.close(); msg.className = "st-msg err-msg"; msg.textContent = e.message; });
+        });
+        add(acts, go, msg);
+      }
+      add(c, acts, pre); grid.appendChild(c);
+    });
+    host.appendChild(grid);
+  }
+
   // Shared lead thread (Zain + Bilal + agents). kind 'shared' comments; POST /api/hub/thread.
   function threadBox(lead, list) {
     var box = el("div", "thread"), ul = el("ul", "th-list");
@@ -1254,9 +1284,9 @@
       return b2;
     };
     table(host, {
-      rows: rows, sort: { k: "lc", dir: "desc" }, selects: [{ l: "Handler", k: "handler" }, { l: "Stage", k: "status" }],
+      rows: rows, cards: true, sort: { k: "lc", dir: "desc" }, selects: [{ l: "Handler", k: "handler" }, { l: "Stage", k: "status" }],
       cols: [
-        { k: "name", l: "Name", cls: "nw", get: nm, cell: function (x) { var w = el("div"); add(w, hl(nm(x), LR(merge(H, { lead: x.id })), "b")); if (x.email) add(w, el("div", "muted", x.email)); return w; } },
+        { k: "name", l: "Name", cls: "nw", card: "head", get: nm, cell: function (x) { var w = el("div"); add(w, hl(nm(x), LR(merge(H, { lead: x.id })), "b")); if (x.email) add(w, el("div", "muted", x.email)); return w; } },
         { k: "state", l: "Open / closed", cls: "nw", get: function (x) { return isOpen(x) ? "open" : "closed"; }, cell: function (x) { return add(el("div", "st-cell"), el("span", "pill " + (isOpen(x) ? "g-open" : "g-closed"), isOpen(x) ? "Open" : "Closed"), toggle(x)); } },
         { k: "work", l: "Work they need", cls: "ww", get: function (x) { return x.work || x.topic || ""; }, cell: function (x) { return clip(x.work || x.topic || ""); } },
         { k: "status", l: "Stage", cls: "nw", cell: function (x) { return statusCell("lead", x.id, x.status); } },
@@ -1272,6 +1302,7 @@
       ], ref: function (x) { return "lead:" + x.id; }, reply: { label: "Note", head: "Your note" }, empty: show === "closed" ? "No closed leads." : "No open leads."
     });
     host.insertBefore(bar, host.firstChild);
+    var dh = $("drafts"), byId = {}; L.forEach(function (l) { byId[l.id] = l; }); if (dh) draftsPanel(dh, d.drafts || [], byId);
     var x = H.lead && L.filter(function (l) { return l.id === H.lead; })[0], close = merge(H, {}); delete close.lead;
     if (!H.lead) { hideDetail(); return; }
     if (!x) { showDetail({ title: "Lead not found", close: close }); return; }

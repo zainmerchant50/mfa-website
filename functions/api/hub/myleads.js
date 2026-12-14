@@ -22,8 +22,14 @@ export async function onRequestGet(ctx) {
     const q = `SELECT id, created_at, item_ref, body, author, status, agent_note FROM comments WHERE kind = 'shared' AND item_ref IN (${refs.map((_, i) => "?" + (i + 1)).join(",")}) ORDER BY id LIMIT 2000`;
     thread = (await db.prepare(q).bind(...refs).all()).results || [];
   }
+  let drafts = [];
+  if (leads.length) {
+    const ids = leads.map((l) => l.id);
+    const q = `SELECT id, lead_id, to_addr, cc_addr, subject, body_text, label, created_at, status, opened_by, opened_at, sent_by, sent_at FROM hub_drafts WHERE lead_id IN (${ids.map((_, i) => "?" + (i + 1)).join(",")}) AND (status IN ('ready','opened') OR updated_at >= datetime('now','-7 days')) ORDER BY created_at DESC LIMIT 200`;
+    drafts = (await db.prepare(q).bind(...ids).all()).results || [];
+  }
   const partnerEmail = Object.keys(PARTNERS).find((k) => PARTNERS[k] === name) || "";
-  return json({ ok: true, partner: name, partnerEmail, now: new Date().toISOString(), leads, thread });
+  return json({ ok: true, partner: name, partnerEmail, now: new Date().toISOString(), leads, thread, drafts });
 }
 
 export function onRequest() {

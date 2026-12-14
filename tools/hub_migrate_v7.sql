@@ -14,3 +14,4 @@ ALTER TABLE leads ADD COLUMN draft_url TEXT; ALTER TABLE leads ADD COLUMN draft_
 ALTER TABLE comments ADD COLUMN author TEXT;
 ALTER TABLE leads ADD COLUMN next_step TEXT;
 ALTER TABLE leads ADD COLUMN next_due TEXT;
+-- v7d 2026-12-14: hub_drafts (see live D1 schema)

@@ -43,31 +43,59 @@
     [["Open leads", open.length, (L.length - open.length) + " closed"], ["Waiting on them 2+ days", open.filter(function (x) { var w = wait(x); return w !== null && w >= 2; }).length, "no reply since our last email"], ["Our move", open.filter(theyLast).length, "they wrote last"]]
       .forEach(function (v) { var b = el("div", "kpi"); add(b, el("div", "l", v[0]), el("div", "v", v[1]), el("div", "s", v[2])); k.appendChild(b); });
     var host = $("leads"); host.textContent = "";
-    if (!L.length) { host.appendChild(el("p", "muted", "No leads assigned to you right now.")); return; }
-    var wrap = el("div", "tw"), t = el("table"), th = el("thead"), tr = el("tr"), tb = el("tbody");
-    ["Name", "Open / closed", "Work they need", "Stage", "Next step", "Thread", "Handled by", "Last communicated", "Days no response", "Last follow-up", "Drive folder", "Emails"].forEach(function (h) { tr.appendChild(el("th", "", h)); });
-    th.appendChild(tr); t.appendChild(th);
+    if (!L.length) { host.appendChild(el("p", "muted", "No leads assigned to you right now.")); }
+    var grid = el("div", "ml-grid");
     L.slice().sort(function (a, b) { var oa = (a.state || "open") !== "closed", ob = (b.state || "open") !== "closed"; if (oa !== ob) return oa ? -1 : 1; return (lastC(b) || 0) - (lastC(a) || 0); }).forEach(function (x) {
-      var r = el("tr"), isOpen = (x.state || "open") !== "closed", lc = lastC(x), w = wait(x), du = safe(x.drive_url);
-      var n = el("td", "nw"); add(n, el("b", "", x.full_name || x.first_name || "(no name)")); if (x.email) add(n, el("div", "muted", x.email));
-      var lcd = el("td", "nw"); if (lc === null) lcd.textContent = "—"; else add(lcd, el("div", "", ago(cal(lc))), el("div", "muted", (theyLast(x) ? "they wrote · " : "we wrote · ") + fmt(lc)));
-      var wd = el("td", "nw"); if (w === null) { if (theyLast(x)) wd.appendChild(el("span", "pill g-waiting", "Our move")); else wd.textContent = "—"; } else { var s = el("span", w >= 2 ? "bad" : "", dd(w)); wd.appendChild(s); }
-      var dr = el("td", "nw"); if (du) { var a = el("a", "ext", "Folder ↗"); a.href = du; a.target = "_blank"; a.rel = "noopener noreferrer"; dr.appendChild(a); } else dr.textContent = "—";
-      var gm = el("td", "nw"), pe = String(d.partnerEmail || "");
-      if (x.email && /^[^@\s]+@[^@\s]+$/.test(pe)) { var g = el("a", "ext", "Gmail ↗"); g.href = "https://mail.google.com/mail/?authuser=" + encodeURIComponent(pe) + "#search/" + encodeURIComponent("from:" + x.email + " OR to:" + x.email + " OR cc:" + x.email); g.target = "_blank"; g.rel = "noopener noreferrer"; g.title = "Opens these emails in your own Gmail (" + pe + ")"; gm.appendChild(g); } else gm.textContent = "—";
-      var ns = el("td", "ww"); if (x.next_step) { add(ns, el("div", "", x.next_step)); if (x.next_due) add(ns, el("div", "muted", "by " + new Date(x.next_due + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric" }))); } else ns.textContent = "—";
-      var TH = (d.thread || []).filter(function (c) { return c.item_ref === "lead:" + x.id; }), tcell = el("td", "nw"), tbtn = el("button", "btn-s line", ""); tbtn.type = "button";
-      var setCount = function (k) { tbtn.textContent = k ? "💬 " + k : "💬 Message"; }; setCount(TH.length);
-      var trow = el("tr", "th-row"), tcol = el("td"); tcol.colSpan = 12; trow.hidden = true; trow.appendChild(tcol);
-      tbtn.addEventListener("click", function () { if (!tcol.firstChild) tcol.appendChild(thread(x, TH, setCount)); trow.hidden = !trow.hidden; });
-      tcell.appendChild(tbtn);
-      add(r, n, add(el("td", "nw"), el("span", "pill " + (isOpen ? "g-open" : "g-closed"), isOpen ? "Open" : "Closed")), el("td", "ww", x.work || x.topic || ""),
-        add(el("td", "nw"), el("span", "pill", STAGE[x.status] || String(x.status || "—").replace(/_/g, " "))), ns, tcell, el("td", "nw", x.handler || ""), lcd, wd,
-        el("td", "nw", x.last_followup_at ? fmt(ms(x.last_followup_at)) : "—"), dr, gm);
-      if (!isOpen) r.className = "muted";
-      tb.appendChild(r); tb.appendChild(trow);
+      var isOpen = (x.state || "open") !== "closed", lc = lastC(x), w = wait(x), du = safe(x.drive_url), pe = String(d.partnerEmail || "");
+      var c = el("article", "ml-card" + (isOpen ? "" : " closed"));
+      var head = el("div", "ml-h"); add(head, el("b", "", x.full_name || x.first_name || "(no name)"), el("span", "pill " + (isOpen ? "g-open" : "g-closed"), isOpen ? "Open" : "Closed"), el("span", "pill", STAGE[x.status] || String(x.status || "—").replace(/_/g, " ")));
+      if (x.email) head.appendChild(el("span", "muted", x.email));
+      var facts = el("div", "ml-f");
+      var fact = function (l, v) { if (v === null || v === undefined || v === "") return; var f = el("span", "mi"); add(f, el("span", "ml", l), v instanceof Node ? v : el("span", "", String(v))); facts.appendChild(f); };
+      fact("Last contact", lc === null ? "—" : ago(cal(lc)) + (theyLast(x) ? " · they wrote" : " · we wrote"));
+      fact("No reply", w === null ? (theyLast(x) ? el("span", "pill g-waiting", "Our move") : "—") : el("span", w >= 2 ? "bad" : "", dd(w)));
+      fact("Follow-up", x.last_followup_at ? fmt(ms(x.last_followup_at)) : "—");
+      fact("Handled by", x.handler || "");
+      var links = el("span", "ml-links");
+      if (du) { var a = el("a", "ext", "Drive folder ↗"); a.href = du; a.target = "_blank"; a.rel = "noopener noreferrer"; links.appendChild(a); }
+      if (x.email && /^[^@\s]+@[^@\s]+$/.test(pe)) { var g = el("a", "ext", "Emails in my Gmail ↗"); g.href = "https://mail.google.com/mail/?authuser=" + encodeURIComponent(pe) + "#search/" + encodeURIComponent("from:" + x.email + " OR to:" + x.email + " OR cc:" + x.email); g.target = "_blank"; g.rel = "noopener noreferrer"; links.appendChild(g); }
+      var work = el("div", "ml-w"); add(work, el("span", "ml", "Work"), el("span", "", x.work || x.topic || "—"));
+      var ns = el("div", "ml-w"); add(ns, el("span", "ml", "Next step"), el("span", "", x.next_step ? x.next_step + (x.next_due ? " · by " + new Date(x.next_due + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric" }) : "") : "—"));
+      var TH = (d.thread || []).filter(function (t) { return t.item_ref === "lead:" + x.id; }), tb = el("button", "btn-s line", ""), tw = el("div", "ml-t"); tb.type = "button"; tw.hidden = true;
+      var setCount = function (k) { tb.textContent = k ? "💬 Thread (" + k + ")" : "💬 Message Zain + Hub"; }; setCount(TH.length);
+      tb.addEventListener("click", function () { if (!tw.firstChild) tw.appendChild(thread(x, TH, setCount)); tw.hidden = !tw.hidden; });
+      add(c, head, work, ns, facts, add(el("div", "ml-act"), tb, links), tw);
+      grid.appendChild(c);
     });
-    t.appendChild(tb); wrap.appendChild(t); host.appendChild(wrap);
+    host.appendChild(grid);
+    // drafts ready to send (for Bilal's leads)
+    var dh = $("drafts"); dh.textContent = ""; var D = d.drafts || [], byId = {}; L.forEach(function (l) { byId[l.id] = l; });
+    if (!D.length) dh.appendChild(el("p", "muted", "No drafts waiting on your leads."));
+    var dg = el("div", "ml-grid");
+    D.forEach(function (x) {
+      var Ld = byId[x.lead_id] || {}, c = el("article", "ml-card");
+      var st = x.status === "sent" ? "Sent by " + (x.sent_by || "?") + " · confirmed " + fmt(ms(x.sent_at)) : x.status === "discarded" ? "Discarded" : x.status === "opened" ? "Opened to send by " + x.opened_by + " · " + fmt(ms(x.opened_at)) + " (not confirmed yet)" : "Ready to send";
+      add(c, add(el("div", "ml-h"), el("b", "", Ld.full_name || Ld.first_name || x.lead_id), el("span", "pill " + (x.status === "sent" ? "g-done" : x.status === "opened" ? "g-waiting" : "g-open"), x.status === "ready" ? "Ready" : x.status)),
+        el("div", "ml-s", x.subject), el("div", "muted", "To " + x.to_addr + (x.label ? " · " + x.label : "")), el("div", "muted", st));
+      var pre = el("div", "dr-body", x.body_text); pre.hidden = true;
+      var tog = el("button", "btn-s line", "Preview"); tog.type = "button"; tog.addEventListener("click", function () { pre.hidden = !pre.hidden; tog.textContent = pre.hidden ? "Preview" : "Hide"; });
+      var act = el("div", "ml-act"); act.appendChild(tog);
+      if ((x.status === "ready" || x.status === "opened") && /^[^@\s]+@[^@\s]+$/.test(String(d.partnerEmail || ""))) {
+        var me = String(d.partnerEmail).toLowerCase(), cc = String(x.cc_addr || "").split(/[,;\s]+/).filter(function (a) { return a && a.toLowerCase() !== me; });
+        if (cc.map(function (a) { return a.toLowerCase(); }).indexOf("zainmerchant@mfa-advisory.com") < 0) cc.push("zainmerchant@mfa-advisory.com");
+        var url = "https://mail.google.com/mail/?authuser=" + encodeURIComponent(me) + "&view=cm&fs=1&to=" + encodeURIComponent(x.to_addr) + "&cc=" + encodeURIComponent(cc.join(",")) + "&su=" + encodeURIComponent(x.subject) + "&body=" + encodeURIComponent(x.body_text + "\n\n");
+        var msg = el("span", "st-msg"), send = el("button", "btn-s gold", "Send from my Gmail"); send.type = "button";
+        var go = function (force) {
+          var wnd = window.open("about:blank", "_blank");
+          post("/api/hub/draftopen", { id: x.id, force: !!force }).then(function () { if (wnd) wnd.location = url; msg.textContent = "Opened in your Gmail with your signature. Press Send there; the Hub confirms once it's sent."; })
+            .catch(function (e) { if (wnd) wnd.close(); msg.textContent = e.message; if (/opened this/.test(e.message)) { var f = el("button", "btn-s line", "Send anyway"); f.type = "button"; f.addEventListener("click", function () { go(true); }); act.appendChild(f); } });
+        };
+        send.addEventListener("click", function () { go(false); });
+        add(act, send, msg);
+      }
+      add(c, act, pre); dg.appendChild(c);
+    });
+    dh.appendChild(dg);
   }
   function load() {
     var s = $("hubStatus"); s.textContent = "Loading…";

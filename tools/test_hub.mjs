@@ -13,6 +13,7 @@ import { onRequestGet as logGet } from "../functions/api/hub/log.js";
 import { onRequestPost as statusPost } from "../functions/api/hub/status.js";
 import { onRequestGet as myLeadsGet } from "../functions/api/hub/myleads.js";
 import { onRequestPost as threadPost } from "../functions/api/hub/thread.js";
+import { onRequestPost as draftOpen } from "../functions/api/hub/draftopen.js";
 
 let pass = 0, fail = 0;
 const t = async (name, fn) => { try { await fn(); pass++; console.log("ok   ", name); } catch (e) { fail++; console.log("FAIL ", name, "-", e.message); } };
@@ -606,6 +607,15 @@ await t("thread: partner on a lead not handled by him -> 404", async () => { con
 await t("thread: cross-origin -> 403", async () => { const r = await threadPost({ request: tReq({ lead_id: "lead-x", body: "hi" }, { Origin: "https://evil.com" }), env: { HUB_DB: tDb(true) }, data: BIL }); eq(r.status, 403); });
 await t("thread: no role -> 403; owner -> author Zain", async () => { eq((await threadPost({ request: tReq({ lead_id: "lead-x", body: "hi" }), env: { HUB_DB: tDb(true) }, data: {} })).status, 403); const db = tDb(true); const r = await threadPost({ request: tReq({ lead_id: "lead-x", body: "hi" }), env: { HUB_DB: db }, data: { hubEmail: EMAIL, hubRole: "owner" } }); eq(r.status, 200); eq(db.calls.find((c) => /INSERT INTO comments/.test(c[0]))[1][2], "Zain"); });
 await t("partner may POST /api/hub/thread through the middleware", async () => { const r = await run("https://hub.mfa-advisory.com/api/hub/thread", { jwt: BJWT, method: "POST" }); eq(r.called, true); });
+
+// ---------- drafts: open-to-send lock ----------
+const dReq = (body) => new Request("https://hub.mfa-advisory.com/api/hub/draftopen", { method: "POST", headers: { Origin: "https://hub.mfa-advisory.com", "Content-Type": "application/json", "X-MFA-Hub": "1" }, body: JSON.stringify(body) });
+const dDb = (row) => { const calls = []; return { calls, prepare: (q) => ({ bind: (...a) => { calls.push([q, a]); return { first: async () => row }; } }), batch: async (st) => { calls.push(["batch", st.length]); return []; } }; };
+await t("draftopen: Bilal opens a ready draft on his lead", async () => { const db = dDb({ id: 1, lead_id: "l", status: "ready" }); const r = await draftOpen({ request: dReq({ id: 1 }), env: { HUB_DB: db }, data: BIL }); eq(r.status, 200); eq((await r.json()).opened_by, "Bilal"); eq(/instr\(lower/.test(db.calls[0][0]), true); });
+await t("draftopen: Bilal can't open a draft on someone else's lead -> 404", async () => { const r = await draftOpen({ request: dReq({ id: 1 }), env: { HUB_DB: dDb(null) }, data: BIL }); eq(r.status, 404); });
+await t("draftopen: opened by Zain an hour ago -> 409 for Bilal unless force", async () => { const row = { id: 1, lead_id: "l", status: "opened", opened_by: "Zain", opened_at: new Date(Date.now() - 3600e3).toISOString() }; eq((await draftOpen({ request: dReq({ id: 1 }), env: { HUB_DB: dDb(row) }, data: BIL })).status, 409); eq((await draftOpen({ request: dReq({ id: 1, force: true }), env: { HUB_DB: dDb(row) }, data: BIL })).status, 200); });
+await t("draftopen: sent draft can't be reopened", async () => { eq((await draftOpen({ request: dReq({ id: 1 }), env: { HUB_DB: dDb({ id: 1, status: "sent", sent_by: "Zain" }) }, data: { hubEmail: EMAIL, hubRole: "owner" } })).status, 409); });
+await t("partner may POST /api/hub/draftopen through the middleware", async () => { const r = await run("https://hub.mfa-advisory.com/api/hub/draftopen", { jwt: BJWT, method: "POST" }); eq(r.called, true); });
 
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
