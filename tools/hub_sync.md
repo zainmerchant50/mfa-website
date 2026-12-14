@@ -109,12 +109,23 @@ KPI tiles (`as_of` = when you read it; tiles older than 36 h show "as of"):
 INSERT OR REPLACE INTO kpis (key, label, value, unit, as_of, source, note) VALUES (?1, ?2, NULLIF(?3,''), ?4, ?5, ?6, ?7);
 -- keys used on Home: newsletter_active, fiverr_orders_30d, fiverr_sales_30d ($), etsy_orders_mtd, gumroad_orders_mtd, upwork_orders_mtd, revenue_mtd ($)
 ```
-Leads (first name + email domain only; never the full email, phone or message):
+Leads = the LEAD TRACKER (v7, Zain 2026-12-14: name, open/closed, work needed, who handles it, Drive folder, last contact, days with no reply, last follow-up). The hub is private (Cloudflare Access), so full name + email are OK; never phone numbers, SSNs, IDs or the message body.
 ```sql
-INSERT INTO leads (id, received_at, first_name, email_domain, topic, source, status, reminder_at, note, updated_at)
-VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, NULLIF(?8,''), NULLIF(?9,''), strftime('%Y-%m-%dT%H:%M:%SZ','now'))
-ON CONFLICT(id) DO UPDATE SET status=excluded.status, reminder_at=excluded.reminder_at, note=excluded.note, updated_at=excluded.updated_at;
--- status: new | drafted | sent | won | lost
+INSERT INTO leads (id, received_at, first_name, email_domain, topic, source, status, reminder_at, note, updated_at,
+  full_name, email, work, handler, drive_url, last_in_at, last_out_at, last_followup_at, state)
+VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, NULLIF(?8,''), NULLIF(?9,''), strftime('%Y-%m-%dT%H:%M:%SZ','now'),
+  ?10, ?11, ?12, ?13, NULLIF(?14,''), NULLIF(?15,''), NULLIF(?16,''), NULLIF(?17,''), 'open')
+ON CONFLICT(id) DO UPDATE SET status=excluded.status, reminder_at=excluded.reminder_at, note=excluded.note, updated_at=excluded.updated_at,
+  full_name=COALESCE(excluded.full_name, full_name), email=COALESCE(excluded.email, email), work=COALESCE(excluded.work, work),
+  handler=COALESCE(excluded.handler, handler), drive_url=COALESCE(excluded.drive_url, drive_url),
+  last_in_at=COALESCE(excluded.last_in_at, last_in_at), last_out_at=COALESCE(excluded.last_out_at, last_out_at),
+  last_followup_at=COALESCE(excluded.last_followup_at, last_followup_at);
+-- status (stage): new | drafted | sent | won | lost.  state: open | closed — ZAIN OWNS state (Close/Reopen button); agents never change it
+--   except a brand-new lead starts 'open'. If a closed lead writes again, tell Zain; don't reopen it yourself.
+-- handler: who is on it, e.g. "Zain · Bilal", "Leads agent · Zain sends", "Bilal".
+-- last_in_at = time of the lead's latest email/message to us; last_out_at = time of our latest SENT email (not drafts);
+--   last_followup_at = our latest follow-up sent. UTC ISO from Gmail. The hub works out "last communicated" and "days no response".
+-- Every Hub keeper / Leads run: refresh last_in_at / last_out_at / last_followup_at for every OPEN lead from Gmail (search by the lead's email).
 ```
 Finance question (Finance only; never overwrites Zain's answer). **Always set `kind`** (?6):
 - `'txn'` = tied to ONE bank/card transaction. Write the question as `<Payee>: $<amount> <spend|deposit> on <YYYY-MM-DD>, <Account ••1234> (bank text: …) Note: <the question>`

@@ -104,3 +104,5 @@ CREATE TABLE IF NOT EXISTS deadlines (
   status TEXT NOT NULL DEFAULT 'open' CHECK (status IN ('open','done','dropped')),
   link TEXT, note TEXT, updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now')));
 CREATE INDEX IF NOT EXISTS deadlines_due ON deadlines(due);
+-- v7 (2026-12-14): lead tracker columns, see tools/hub_migrate_v7.sql
+-- ALTER TABLE leads ADD COLUMN full_name/email/work/handler/drive_url/last_in_at/last_out_at/last_followup_at TEXT; state TEXT NOT NULL DEFAULT 'open'
