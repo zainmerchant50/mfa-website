@@ -84,14 +84,14 @@
         var me = String(d.partnerEmail).toLowerCase(), cc = String(x.cc_addr || "").split(/[,;\s]+/).filter(function (a) { return a && a.toLowerCase() !== me; });
         if (cc.map(function (a) { return a.toLowerCase(); }).indexOf("zainmerchant@mfa-advisory.com") < 0) cc.push("zainmerchant@mfa-advisory.com");
         var url = "https://mail.google.com/mail/?authuser=" + encodeURIComponent(me) + "&view=cm&fs=1&to=" + encodeURIComponent(x.to_addr) + "&cc=" + encodeURIComponent(cc.join(",")) + "&su=" + encodeURIComponent(x.subject) + "&body=" + encodeURIComponent(x.body_text + "\n\n");
-        var msg = el("span", "st-msg"), send = el("button", "btn-s gold", "Send from my Gmail"); send.type = "button";
+        var msg = el("span", "st-msg"), send = el("button", "btn-s gold", "Open in my Gmail to send ↗"); send.title = "Opens a pre-filled email in your Gmail. Nothing is sent until you press Send there."; send.type = "button";
         var go = function (force) {
           var wnd = window.open("about:blank", "_blank");
           post("/api/hub/draftopen", { id: x.id, force: !!force }).then(function () { if (wnd) wnd.location = url; msg.textContent = "Opened in your Gmail with your signature. Press Send there; the Hub confirms once it's sent."; })
             .catch(function (e) { if (wnd) wnd.close(); msg.textContent = e.message; if (/opened this/.test(e.message)) { var f = el("button", "btn-s line", "Send anyway"); f.type = "button"; f.addEventListener("click", function () { go(true); }); act.appendChild(f); } });
         };
         send.addEventListener("click", function () { go(false); });
-        add(act, send, msg);
+        add(act, send, msg); act.appendChild(el("span", "muted", "Nothing sends until you press Send in Gmail."));
       }
       add(c, act, pre); dg.appendChild(c);
     });

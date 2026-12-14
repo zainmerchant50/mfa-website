@@ -1221,7 +1221,7 @@
       if (x.status === "sent" && x.sent_by && x.sent_by !== "Zain" && x.gmail_url) acts.appendChild(el("span", "muted bad", "Your Gmail still has this draft: delete it there."));
       if ((x.status === "ready" || x.status === "opened") && x.gmail_url) {
         var msg = el("span", "st-msg");
-        var go = btn("btn-s gold", "Open in my Gmail", function () {
+        var go = btn("btn-s gold", "Open in my Gmail to send ↗", function () {
           var w = window.open("about:blank", "_blank");
           post("/api/hub/draftopen", { id: x.id }).then(function () { if (w) w.location = x.gmail_url; x.status = "opened"; x.opened_by = "Zain"; msg.textContent = "Opened. Send it in Gmail; the Hub confirms once it's sent."; })
             .catch(function (e) { if (w) w.close(); msg.className = "st-msg err-msg"; msg.textContent = e.message; });
