@@ -104,15 +104,21 @@
       if ((x.status === "ready" || x.status === "opened") && /^[^@\s]+@[^@\s]+$/.test(String(d.partnerEmail || ""))) {
         var me = String(d.partnerEmail).toLowerCase(), cc = String(x.cc_addr || "").split(/[,;\s]+/).filter(function (a) { return a && a.toLowerCase() !== me; });
         if (cc.map(function (a) { return a.toLowerCase(); }).indexOf("zainmerchant@mfa-advisory.com") < 0) cc.push("zainmerchant@mfa-advisory.com");
-        var url = "https://mail.google.com/mail/?authuser=" + encodeURIComponent(me) + "&view=cm&fs=1&to=" + encodeURIComponent(x.to_addr) + "&cc=" + encodeURIComponent(cc.join(",")) + "&su=" + encodeURIComponent(x.subject) + "&body=" + encodeURIComponent(x.body_text + "\n\n");
+        var url = "https://mail.google.com/mail/?authuser=" + encodeURIComponent(me) + "&view=cm&fs=1&to=" + encodeURIComponent(x.to_addr) + "&cc=" + encodeURIComponent(cc.join(",")) + "&su=" + encodeURIComponent(x.subject);
         var msg = el("span", "st-msg"), send = el("button", "btn-s gold", "Open in my Gmail to send ↗"); send.title = "Opens a pre-filled email in your Gmail. Nothing is sent until you press Send there."; send.type = "button";
+        var copyBody = function () {
+          var t = String(x.body_text || "") + "\n\n", h = t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\n/g, "<br>");
+          try { if (window.ClipboardItem) return navigator.clipboard.write([new ClipboardItem({ "text/plain": new Blob([t], { type: "text/plain" }), "text/html": new Blob([h], { type: "text/html" }) })]); return navigator.clipboard.writeText(t); } catch (e) { return Promise.reject(e); }
+        };
         var go = function (force) {
+          var cp = copyBody();
           var wnd = window.open("about:blank", "_blank");
-          post("/api/hub/draftopen", { id: x.id, force: !!force }).then(function () { if (wnd) wnd.location = url; msg.textContent = "Opened in your Gmail with your signature. Press Send there; the Hub confirms once it's sent."; })
+          post("/api/hub/draftopen", { id: x.id, force: !!force }).then(function () { if (wnd) wnd.location = url; Promise.resolve(cp).then(function () { msg.textContent = "Opened in your Gmail with your signature. The email text is copied: click above your signature, paste (Ctrl+V or \u2318V), then Send."; }, function () { msg.textContent = "Opened in your Gmail with your signature. Use Preview to copy the email text above your signature, then Send."; });
+            if (!act.querySelector(".cp-again")) { var again = el("button", "btn-s line cp-again", "Copy text again"); again.type = "button"; again.addEventListener("click", function () { copyBody().then(function () { again.textContent = "Copied"; }); }); act.insertBefore(again, msg); } })
             .catch(function (e) { if (wnd) wnd.close(); msg.textContent = e.message; if (/opened this/.test(e.message)) { var f = el("button", "btn-s line", "Send anyway"); f.type = "button"; f.addEventListener("click", function () { go(true); }); act.appendChild(f); } });
         };
         send.addEventListener("click", function () { go(false); });
-        add(act, send, msg); act.appendChild(el("span", "muted", "Nothing sends until you press Send in Gmail."));
+        add(act, send, msg);
       }
       add(c, act, pre); dg.appendChild(c);
     });
