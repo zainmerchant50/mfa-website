@@ -1658,5 +1658,26 @@
     "lane": "sellers",
     "link": "https://mfa-advisory.com/answers/when-do-online-sellers-get-a-1099-k/",
     "batch": 13
+  },
+  {
+    "date": "2026-12-14",
+    "slug": "Late-Filing-500-A-Month",
+    "title": "Owe $10,000 and didn't file? That's $500 a month",
+    "lane": "late",
+    "format": "image",
+    "status": "scheduled",
+    "platforms": [
+      "linkedin"
+    ],
+    "time": "Tue Dec 15 2026 6:00 PM ET",
+    "times": {
+      "linkedin": "Tue Dec 15, 6:00 PM ET (Typefully draft 12662059, first comment = UTM link; quota 4/10 used)",
+      "instagram": "not posted: IG+FB photo slot dropped; reel brief sent to Reel studio"
+    },
+    "link": "https://mfa-advisory.com/late-tax-return/?utm_source=linkedin&utm_medium=social&utm_campaign=late&utm_content=late-filing-500-a-month",
+    "cta": "LATE",
+    "file": "social/posts/2026-12-14-late-filing-500-a-month.json",
+    "folder": "Ready to Post/2026-12-14 Mon - Late Filing 500 a Month",
+    "agent": "Social"
   }
 ]
