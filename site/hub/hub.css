@@ -486,3 +486,36 @@ body[data-page="myleads"] tr.th-row td{background:#fdfcf9}
 #leads .cards{grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:10px;padding:10px}
 #leads .card{padding:10px 12px;gap:6px;font-size:13px}
 @media (max-width:600px){.ml-grid,.dr-grid,#leads .cards{grid-template-columns:1fr;padding:6px}}
+/* Client work (Dec 14): engagement letter, docs, deliverables, deadlines */
+.cw-box{display:grid;gap:5px;justify-items:start}
+.cw-list{list-style:none;margin:0;padding:0;display:grid;gap:4px;width:100%}
+.cw-list li{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;font-size:12.5px}
+.cw-list li.done{opacity:.55;text-decoration:line-through}
+.cw-list .k{font-size:9.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.cw-list .due{font-size:11.5px;color:var(--navy);font-weight:600}
+.cw-list .due.bad,.due-list .late .due-d{color:var(--h-bad)}
+.tick{width:18px;height:18px;flex:none;border:1.5px solid var(--gold);border-radius:4px;background:#fff;color:var(--navy);font:700 12px/14px Inter,sans-serif;padding:0;cursor:pointer;text-align:center;align-self:center}
+.tick.ro{cursor:default;display:inline-block}
+.due-list{list-style:none;margin:0;padding:10px;display:grid;gap:6px}
+.due-list li{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-size:13px;padding:6px 10px;background:#fff;border:1px solid var(--h-line);border-radius:6px}
+.due-d{font-weight:700;color:var(--navy);min-width:120px}
+/* Bilal card layout v2 (Dec 14): aligned label/value rows, red = on us, green = on them */
+.ml-card{gap:8px;padding:12px 14px}
+.ml-top{display:grid;gap:2px}
+.ml-name{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ml-name b{font-size:15px;color:var(--navy)}
+.ml-mail{font-size:12px;color:var(--muted)}
+.ml-stage{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--navy)}
+.ml-dl{display:grid;grid-template-columns:92px minmax(0,1fr);gap:5px 10px;margin:0;font-size:13px;line-height:1.4}
+.ml-dl dt{font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding-top:2px}
+.ml-dl dd{margin:0;min-width:0}
+.ml-act{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding-top:6px;border-top:1px solid var(--h-line)}
+.pill.g-ours{background:#fde8e6;color:#b3261e}
+.wait-them{color:#1e7a3c;font-weight:600}
+#leads .wait-them{color:#1e7a3c;font-weight:600}
+.act-list{list-style:none;margin:0;padding:8px 10px;display:grid;gap:4px;background:#faf8f4;border:1px solid var(--h-line);border-radius:6px;font-size:12.5px}
+.act-list li{display:flex;flex-wrap:wrap;gap:4px 8px}
+.act-t{color:var(--muted);min-width:110px;font-variant-numeric:tabular-nums}
+.act-box{display:grid;gap:6px;justify-items:start}
+#leads .pill.g-waiting{background:#e3f4e8;color:#1e7a3c}
+.pill.g-pending{background:#fdf1d8;color:#8a5a00}

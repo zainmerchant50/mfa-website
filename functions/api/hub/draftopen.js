@@ -27,6 +27,7 @@ export async function onRequestPost(ctx) {
   await db.batch([
     db.prepare("UPDATE hub_drafts SET status = 'opened', opened_by = ?2, opened_at = strftime('%Y-%m-%dT%H:%M:%SZ','now'), updated_at = strftime('%Y-%m-%dT%H:%M:%SZ','now') WHERE id = ?1").bind(id, who),
     db.prepare("INSERT INTO log (agent, action, detail) VALUES (?1, 'draft', ?2)").bind(who + " (hub)", `opened draft ${id} (${row.lead_id}) to send`),
+    db.prepare("INSERT INTO lead_events (lead_id, who, what) VALUES (?1, ?2, ?3)").bind(row.lead_id, who, "Opened draft to send: " + String(row.label || row.subject || "").slice(0, 100)),
   ]);
   return json({ ok: true, id, opened_by: who });
 }

@@ -600,7 +600,7 @@ await t("myleads: owner preview as Bilal works", async () => {
 
 // ---------- shared lead thread ----------
 const tReq = (body, hdr = {}) => new Request("https://hub.mfa-advisory.com/api/hub/thread", { method: "POST", headers: { Origin: "https://hub.mfa-advisory.com", "Content-Type": "application/json", "X-MFA-Hub": "1", ...hdr }, body: JSON.stringify(body) });
-const tDb = (owned) => { const calls = []; return { calls, prepare: (q) => ({ bind: (...a) => { calls.push([q, a]); return { first: async () => (/^SELECT/.test(q) ? (owned ? { id: a[0] } : null) : { id: 7, created_at: "x", status: "new" }), run: async () => ({}) }; } }) }; };
+const tDb = (owned) => { const calls = []; return { calls, batch: async (st) => [], prepare: (q) => ({ bind: (...a) => { calls.push([q, a]); return { first: async () => (/^SELECT/.test(q) ? (owned ? { id: a[0] } : null) : { id: 7, created_at: "x", status: "new" }), run: async () => ({}) }; } }) }; };
 const BIL = { hubEmail: "bilalmalik@mfa-advisory.com", hubRole: "partner", hubPartner: "Bilal" };
 await t("thread: partner posts on own lead, author Bilal, kind shared", async () => { const db = tDb(true); const r = await threadPost({ request: tReq({ lead_id: "lead-x", body: "hi" }), env: { HUB_DB: db }, data: BIL }); eq(r.status, 200); const ins = db.calls.find((c) => /INSERT INTO comments/.test(c[0])); eq(ins[1][2], "Bilal"); eq(/'shared'/.test(ins[0]), true); });
 await t("thread: partner on a lead not handled by him -> 404", async () => { const r = await threadPost({ request: tReq({ lead_id: "lead-y", body: "hi" }), env: { HUB_DB: tDb(false) }, data: BIL }); eq(r.status, 404); });

@@ -15,3 +15,4 @@ ALTER TABLE comments ADD COLUMN author TEXT;
 ALTER TABLE leads ADD COLUMN next_step TEXT;
 ALTER TABLE leads ADD COLUMN next_due TEXT;
 -- v7d 2026-12-14: hub_drafts (see live D1 schema)
+-- v7e 2026-12-14: leads.el_status, lead_items, lead_events (see live D1)

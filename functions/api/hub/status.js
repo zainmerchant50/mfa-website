@@ -30,6 +30,7 @@ export async function onRequestPost(ctx) {
 
   const db = ctx.env.HUB_DB, ref = t.ref(id), stmts = [];
   if (status !== null) stmts.push(db.prepare(t.sql).bind(id, status));
+  if (status !== null && (b.type === "lead" || b.type === "leadstate")) stmts.push(db.prepare("INSERT INTO lead_events (lead_id, who, what) VALUES (?1, 'Zain', ?2)").bind(id, b.type === "leadstate" ? (status === "closed" ? "Closed the lead" : "Reopened the lead") : "Stage → " + status));
   if (note) stmts.push(db.prepare("INSERT INTO comments (page, item_ref, body, kind) VALUES (?1, ?2, ?3, 'comment')").bind(t.page, ref, (status ? "[status → " + status + "] " : "") + note));
   else if (status !== null) stmts.push(db.prepare("INSERT INTO comments (page, item_ref, body, kind, status) VALUES (?1, ?2, ?3, 'comment', 'done')").bind(t.page, ref, "[status → " + status + "] set by Zain in the hub"));
   stmts.push(logStmt(db, "status", `${b.type} ${id}${status ? " → " + status : ""}${note ? ": " + note.slice(0, 140) : ""}`));

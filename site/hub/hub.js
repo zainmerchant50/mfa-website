@@ -1206,8 +1206,8 @@
   // Drafts ready to send (Zain + Bilal). Opening marks it 'opened' (soft lock); the Hub sync marks 'sent' only after it finds the email in Gmail.
   function draftsPanel(host, list, leadsById) {
     clear(host);
-    var live = list.filter(function (x) { return x.status === "ready" || x.status === "opened"; }), done = list.filter(function (x) { return x.status === "sent" || x.status === "discarded"; });
-    if (!list.length) { host.appendChild(el("div", "empty", "No drafts waiting. New Gmail drafts the agents write for a lead show up here.")); return; }
+    var live = list.filter(function (x) { return x.status === "ready" || x.status === "opened"; }), done = [];
+    if (!live.length) { host.appendChild(el("div", "empty", "No drafts waiting. Sent emails show in each lead’s Activity.")); return; }
     var grid = el("div", "dr-grid");
     live.concat(done).forEach(function (x) {
       var L = leadsById[x.lead_id] || {}, c = el("article", "dr" + (x.status === "sent" ? " sent" : ""));
@@ -1266,9 +1266,38 @@
     var nm = function (x) { return x.full_name || x.first_name || "(no name)"; };
     var dd = function (n) { return n === null ? "—" : n === 0 ? "today" : n + (n === 1 ? " day" : " days"); };
     var show = H.state === "closed" ? "closed" : H.state === "all" ? "all" : "open";
+    var ITEMS = d.leadItems || [], EL = { draft: "Engagement letter drafted", sent: "Engagement letter sent · not signed", signed: "Engagement letter signed" };
+    var KIND = { doc: "Docs needed", deliverable: "To deliver", deadline: "Deadline" };
+    var workBox = function (x) {
+      var its = ITEMS.filter(function (i) { return i.lead_id === x.id; }); if (!x.el_status && !its.length) return "";
+      var w = el("div", "cw-box"); if (x.el_status) w.appendChild(el("span", "pill " + (x.el_status === "signed" ? "g-done" : "g-pending"), EL[x.el_status] || x.el_status));
+      var ul = el("ul", "cw-list"); its.forEach(function (i) {
+        var li = el("li", i.status === "done" ? "done" : ""), late = i.status === "open" && i.due && i.due < ymdET(new Date());
+        var tick = btn("tick", i.status === "done" ? "✓" : "", function () { var ns = i.status === "done" ? "open" : "done"; tick.disabled = true; post("/api/hub/leaditem", { id: i.id, status: ns }).then(function () { i.status = ns; R.leads(d); }).catch(function (e) { tick.disabled = false; tick.title = e.message; }); });
+        tick.title = i.status === "done" ? "Mark not done" : "Mark done"; tick.setAttribute("aria-label", tick.title);
+        add(li, tick, el("span", "k", KIND[i.kind] || i.kind), el("span", "", i.title), i.due ? el("span", late ? "due bad" : "due", (late ? "overdue · " : "") + fmtD(i.due)) : null, i.owner ? el("span", "muted", i.owner) : null);
+        ul.appendChild(li); });
+      w.appendChild(ul); return w;
+    };
+    var EVS = d.leadEvents || [];
+    var actBox = function (x) {
+      var ev = EVS.filter(function (e) { return e.lead_id === x.id; }); if (!ev.length) return "";
+      var w = el("div", "act-box"), ul = el("ul", "act-list"), more = null;
+      ev.forEach(function (e, i) { var li = el("li"); if (i >= 4) li.hidden = true; add(li, el("span", "act-t", fmtD(e.at, true)), el("b", "", e.who || ""), el("span", "", e.what)); ul.appendChild(li); });
+      w.appendChild(ul);
+      if (ev.length > 4) { more = btn("btn-s line", "Show all " + ev.length, function () { [].forEach.call(ul.children, function (li) { li.hidden = false; }); more.remove(); }); w.appendChild(more); }
+      return w;
+    };
+    var loopBtn = function (x) {
+      var on = /(^|·)\s*bilal\s*($|·)/i.test(x.handler || "");
+      var b2 = btn("btn-s" + (on ? " line" : ""), on ? "Remove Bilal" : "Loop in Bilal", function () {
+        b2.disabled = true; post("/api/hub/loopin", { lead_id: String(x.id), on: !on }).then(function (j) { x.handler = j.handler; R.leads(d); }).catch(function (e) { b2.disabled = false; b2.textContent = "Not saved (" + e.message + ")"; });
+      });
+      b2.title = on ? "Bilal stops seeing this lead" : "Bilal sees this lead in his view and gets an email at the next Hub sync"; return b2;
+    };
     var open = L.filter(isOpen), stale = open.filter(function (x) { var w = waitDays(x); return w !== null && w >= 2; }), ours = open.filter(ballInOurCourt);
     kpi(strip, "Open leads", String(open.length), (L.length - open.length) + " closed", { href: LR({ state: "open" }) });
-    kpi(strip, "Waiting on them 2+ days", String(stale.length), "no reply since our last email", { bad: stale.length > 0, href: LR({ state: "open" }) });
+    kpi(strip, "Waiting on them 2+ days", String(stale.length), "no reply since our last email", { href: LR({ state: "open" }) });
     kpi(strip, "Our move", String(ours.length), "they wrote last", { bad: ours.length > 0, href: LR({ state: "open" }) });
     kpi(strip, "Gmail", "Inbox ↗", "lead emails arrive here", { ext: HL.platformLink("Gmail", LINKS) });
     var rows = show === "all" ? L : L.filter(function (x) { return show === "closed" ? !isOpen(x) : isOpen(x); });
@@ -1294,9 +1323,12 @@
         { k: "next_due", l: "Next step", cls: "ww", cell: function (x) { if (!x.next_step) return "—"; var w = el("div"); add(w, el("div", "", x.next_step)); if (x.next_due) add(w, el("div", x.next_due < ymdET(new Date()) ? "muted bad" : "muted", "by " + fmtD(x.next_due))); return w; } },
         { k: "handler", l: "Handled by", cls: "nw" },
         { k: "lc", l: "Last communicated", cls: "nw", get: function (x) { return lastContact(x) || 0; }, cell: function (x) { var t = lastContact(x); if (t === null) return "—"; var w = el("div"), n = calDays(t); add(w, el("div", "", n === 0 ? "today" : n === 1 ? "yesterday" : dd(n) + " ago"), el("div", "muted", (ballInOurCourt(x) ? "they wrote · " : "we wrote · ") + fmtD(new Date(t).toISOString(), true))); return w; } },
-        { k: "wd", l: "Days no response", cls: "nw", num: true, get: function (x) { var w = waitDays(x); return w === null ? -1 : w; }, cell: function (x) { var w = waitDays(x); if (w === null) return ballInOurCourt(x) ? el("span", "pill g-waiting", "Our move") : "—"; return el("span", w >= 2 ? "bad" : "", dd(w)); } },
+        { k: "wd", l: "Days no response", cls: "nw", num: true, get: function (x) { var w = waitDays(x); return w === null ? -1 : w; }, cell: function (x) { var w = waitDays(x); if (w === null) return ballInOurCourt(x) ? el("span", "pill g-ours", "Our move") : "—"; return el("span", "wait-them", dd(w)); } },
         { k: "last_followup_at", l: "Last follow-up", cls: "nw", cell: function (x) { return x.last_followup_at ? fmtD(x.last_followup_at, true) : "—"; } },
         { k: "drive", l: "Drive folder", cls: "nw", get: function (x) { return x.drive_url ? 1 : 0; }, cell: function (x) { return link(x.drive_url, "Folder ↗") || "—"; } },
+        { k: "cw", l: "Client work", cls: "ww", get: function () { return ""; }, cell: workBox },
+        { k: "act", l: "Activity", cls: "ww", get: function () { return ""; }, cell: actBox },
+        { k: "loop", l: "", card: "act", get: function () { return ""; }, cell: loopBtn },
         { k: "note", l: "Note", cls: "ww", cell: function (x) { return clip(x.note || ""); } },
         { k: "gm", l: "Email", cls: "nw", get: function () { return ""; }, cell: function (x) { return link(HL.gmailSearch(x.email || x.first_name), "Gmail ↗") || ""; } }
       ], ref: function (x) { return "lead:" + x.id; }, reply: { label: "Note", head: "Your note" }, empty: show === "closed" ? "No closed leads." : "No open leads."

@@ -48,28 +48,49 @@
     L.slice().sort(function (a, b) { var oa = (a.state || "open") !== "closed", ob = (b.state || "open") !== "closed"; if (oa !== ob) return oa ? -1 : 1; return (lastC(b) || 0) - (lastC(a) || 0); }).forEach(function (x) {
       var isOpen = (x.state || "open") !== "closed", lc = lastC(x), w = wait(x), du = safe(x.drive_url), pe = String(d.partnerEmail || "");
       var c = el("article", "ml-card" + (isOpen ? "" : " closed"));
-      var head = el("div", "ml-h"); add(head, el("b", "", x.full_name || x.first_name || "(no name)"), el("span", "pill " + (isOpen ? "g-open" : "g-closed"), isOpen ? "Open" : "Closed"), el("span", "pill", STAGE[x.status] || String(x.status || "—").replace(/_/g, " ")));
-      if (x.email) head.appendChild(el("span", "muted", x.email));
-      var facts = el("div", "ml-f");
-      var fact = function (l, v) { if (v === null || v === undefined || v === "") return; var f = el("span", "mi"); add(f, el("span", "ml", l), v instanceof Node ? v : el("span", "", String(v))); facts.appendChild(f); };
-      fact("Last contact", lc === null ? "—" : ago(cal(lc)) + (theyLast(x) ? " · they wrote" : " · we wrote"));
-      fact("No reply", w === null ? (theyLast(x) ? el("span", "pill g-waiting", "Our move") : "—") : el("span", w >= 2 ? "bad" : "", dd(w)));
-      fact("Follow-up", x.last_followup_at ? fmt(ms(x.last_followup_at)) : "—");
-      fact("Handled by", x.handler || "");
-      var links = el("span", "ml-links");
-      if (du) { var a = el("a", "ext", "Drive folder ↗"); a.href = du; a.target = "_blank"; a.rel = "noopener noreferrer"; links.appendChild(a); }
-      if (x.email && /^[^@\s]+@[^@\s]+$/.test(pe)) { var g = el("a", "ext", "Emails in my Gmail ↗"); g.href = "https://mail.google.com/mail/?authuser=" + encodeURIComponent(pe) + "#search/" + encodeURIComponent("from:" + x.email + " OR to:" + x.email + " OR cc:" + x.email); g.target = "_blank"; g.rel = "noopener noreferrer"; links.appendChild(g); }
-      var work = el("div", "ml-w"); add(work, el("span", "ml", "Work"), el("span", "", x.work || x.topic || "—"));
-      var ns = el("div", "ml-w"); add(ns, el("span", "ml", "Next step"), el("span", "", x.next_step ? x.next_step + (x.next_due ? " · by " + new Date(x.next_due + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric" }) : "") : "—"));
+      // header: name + open/closed, then email, then stage
+      var head = el("div", "ml-top"), nm = el("div", "ml-name");
+      add(nm, el("b", "", x.full_name || x.first_name || "(no name)"), el("span", "pill " + (isOpen ? "g-open" : "g-closed"), isOpen ? "Open" : "Closed"));
+      add(head, nm, x.email ? el("div", "ml-mail", x.email) : null, el("div", "ml-stage", STAGE[x.status] || String(x.status || "—").replace(/_/g, " ")));
+      // details: one label/value row each, aligned
+      var dl = el("dl", "ml-dl");
+      var row = function (l, v) { if (v === null || v === undefined || v === "") return; add(dl, el("dt", "", l), add(el("dd"), v instanceof Node ? v : document.createTextNode(String(v)))); };
+      row("Work", x.work || x.topic || "—");
+      row("Next step", x.next_step ? x.next_step + (x.next_due ? " · by " + new Date(x.next_due + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric" }) : "") : "—");
+      var its = (d.items || []).filter(function (i) { return i.lead_id === x.id; });
+      if (x.el_status || its.length) {
+        var cw = el("div", "cw-box"), EL = { draft: "Engagement letter drafted", sent: "Engagement letter sent · not signed", signed: "Engagement letter signed" }, KIND = { doc: "Docs", deliverable: "Deliver", deadline: "Deadline" };
+        if (x.el_status) cw.appendChild(el("span", "pill " + (x.el_status === "signed" ? "g-done" : "g-pending"), EL[x.el_status] || x.el_status));
+        var ul = el("ul", "cw-list"); its.forEach(function (i) { var late = i.status === "open" && i.due && i.due < ymd(Date.now()); var li = el("li", i.status === "done" ? "done" : "");
+          add(li, el("span", "tick ro", i.status === "done" ? "✓" : ""), el("span", "k", KIND[i.kind] || i.kind), el("span", "t", i.title), i.due ? el("span", late ? "due bad" : "due", (late ? "overdue · " : "") + new Date(i.due + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric" })) : null); ul.appendChild(li); });
+        cw.appendChild(ul); row("Client work", cw);
+      }
+      row("Last contact", lc === null ? "—" : ago(cal(lc)) + (theyLast(x) ? " · they wrote last" : " · we wrote last"));
+      row("Waiting", w === null ? (theyLast(x) ? el("span", "pill g-ours", "On us · reply needed") : "—") : el("span", "wait-them", "On them · " + dd(w)));
+      row("Follow-up", x.last_followup_at ? fmt(ms(x.last_followup_at)) : "—");
+      row("Handled by", x.handler || "—");
+      // actions
       var TH = (d.thread || []).filter(function (t) { return t.item_ref === "lead:" + x.id; }), tb = el("button", "btn-s line", ""), tw = el("div", "ml-t"); tb.type = "button"; tw.hidden = true;
-      var setCount = function (k) { tb.textContent = k ? "💬 Thread (" + k + ")" : "💬 Message Zain + Hub"; }; setCount(TH.length);
+      var setCount = function (k) { tb.textContent = k ? "💬 Thread (" + k + ")" : "💬 Message"; }; setCount(TH.length);
       tb.addEventListener("click", function () { if (!tw.firstChild) tw.appendChild(thread(x, TH, setCount)); tw.hidden = !tw.hidden; });
-      add(c, head, work, ns, facts, add(el("div", "ml-act"), tb, links), tw);
+      var ev = (d.events || []).filter(function (e) { return e.lead_id === x.id; }), ab = null, aw = null;
+      if (ev.length) { aw = el("ul", "act-list"); aw.hidden = true; ev.forEach(function (e) { add(aw.appendChild(el("li")), el("span", "act-t", fmt(ms(e.at))), el("b", "", e.who || ""), el("span", "", e.what)); });
+        ab = el("button", "btn-s line", "Activity (" + ev.length + ")"); ab.type = "button"; ab.addEventListener("click", function () { aw.hidden = !aw.hidden; }); }
+      var acts = el("div", "ml-act"); add(acts, tb, ab);
+      if (du) { var a = el("a", "ext", "Drive ↗"); a.href = du; a.target = "_blank"; a.rel = "noopener noreferrer"; acts.appendChild(a); }
+      if (x.email && /^[^@\s]+@[^@\s]+$/.test(pe)) { var g = el("a", "ext", "Gmail ↗"); g.href = "https://mail.google.com/mail/?authuser=" + encodeURIComponent(pe) + "#search/" + encodeURIComponent("from:" + x.email + " OR to:" + x.email + " OR cc:" + x.email); g.target = "_blank"; g.rel = "noopener noreferrer"; g.title = "Emails with this client in your Gmail"; acts.appendChild(g); }
+      add(c, head, dl, acts, tw, aw);
       grid.appendChild(c);
     });
     host.appendChild(grid);
+    // upcoming dates on his clients (next 45 days + overdue)
+    var du2 = $("due"); if (du2) { du2.textContent = ""; var today = ymd(Date.now()), lim = ymd(Date.now() + 45 * DAY), byL = {}; L.forEach(function (l) { byL[l.id] = l; });
+      var up = (d.items || []).filter(function (i) { return i.status === "open" && i.due && i.due <= lim; }).sort(function (a, b) { return a.due < b.due ? -1 : 1; });
+      if (!up.length) du2.appendChild(el("p", "muted", "Nothing due in the next 45 days."));
+      else { var ul2 = el("ul", "due-list"); up.forEach(function (i) { var late = i.due < today, Lx = byL[i.lead_id] || {}; var li = el("li", late ? "late" : "");
+        add(li, el("span", "due-d", (late ? "Overdue · " : "") + new Date(i.due + "T12:00:00Z").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })), el("b", "", Lx.full_name || Lx.first_name || ""), el("span", "", i.title), i.owner ? el("span", "muted", i.owner) : null); ul2.appendChild(li); }); du2.appendChild(ul2); } }
     // drafts ready to send (for Bilal's leads)
-    var dh = $("drafts"); dh.textContent = ""; var D = d.drafts || [], byId = {}; L.forEach(function (l) { byId[l.id] = l; });
+    var dh = $("drafts"); dh.textContent = ""; var D = (d.drafts || []).filter(function (x) { return x.status === "ready" || x.status === "opened"; }), byId = {}; L.forEach(function (l) { byId[l.id] = l; });
     if (!D.length) dh.appendChild(el("p", "muted", "No drafts waiting on your leads."));
     var dg = el("div", "ml-grid");
     D.forEach(function (x) {

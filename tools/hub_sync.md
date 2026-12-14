@@ -68,6 +68,14 @@ HIS Gmail (his signature, CC Zain). Opening only sets status 'opened' (a lock) �
 One email per run (batch them), body = plain list + the link https://hub.mfa-advisory.com/hub/my-leads/ . Never put another client's details in it.
 Log each alert in `log` (action 'alert'). No alerts for leads he isn't on.
 
+### 2d. Client work, activity, loop-in (v7e, Zain 2026-12-14)
+- `leads.el_status`: NULL | draft | sent | signed (engagement letter). Keep it current.
+- `lead_items` (lead_id, kind doc|deliverable|deadline, title, due YYYY-MM-DD, owner, status open|done|dropped): docs still needed, what we deliver, client deadlines. Add them when a client signs; tick done when finished.
+  **Reminders:** each run, for open items due within 3 days whose lead has Bilal in handler and `reminded_at` is NULL → include in Bilal's alert email ("Due <date>: <title> – <client>") and set `reminded_at`.
+- `lead_events` (lead_id, at, who, what, private 0/1): the lead's activity log, shown to Zain and (private = 0) to Bilal. Write one row whenever something happens: email sent (only once confirmed in Gmail), email/docs received, call booked/held, draft created, letter signed, invoice paid. The Hub writes its own rows for thread messages, drafts opened, loop-in, items done and status changes. Use private = 1 for anything Bilal must not see.
+- Loop-in: a log row with action 'loopin' (Zain pressed "Loop in Bilal") = send Bilal the "New lead for you" alert this run.
+- Drafts list shows only unsent drafts; once a draft is confirmed sent, write a lead_events row instead.
+
 ## 3. suggestions — anything you need Zain to decide goes in `needs` with one-click answers
 ```sql
 INSERT INTO needs (id, source, agent, title, detail, ref, suggestions) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)

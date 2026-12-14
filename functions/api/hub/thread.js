@@ -20,7 +20,10 @@ export async function onRequestPost(ctx) {
   const author = partner || "Zain";
   const row = await db.prepare("INSERT INTO comments (page, item_ref, body, kind, author) VALUES ('leads', ?1, ?2, 'shared', ?3) RETURNING id, created_at, status")
     .bind("lead:" + id, body, author).first();
-  await db.prepare("INSERT INTO log (agent, action, detail) VALUES (?1, 'thread', ?2)").bind(author + " (hub)", `lead ${id}: ${body.slice(0, 160)}`).run();
+  await db.batch([
+    db.prepare("INSERT INTO log (agent, action, detail) VALUES (?1, 'thread', ?2)").bind(author + " (hub)", `lead ${id}: ${body.slice(0, 160)}`),
+    db.prepare("INSERT INTO lead_events (lead_id, who, what) VALUES (?1, ?2, ?3)").bind(id, author, "Thread: " + body.slice(0, 120)),
+  ]);
   return json({ ok: true, comment: { ...row, item_ref: "lead:" + id, body, author, kind: "shared", agent_note: null } });
 }
 
