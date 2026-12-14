@@ -47,7 +47,7 @@
     var grid = el("div", "ml-grid ml-rows");
     L.slice().sort(function (a, b) { var oa = (a.state || "open") !== "closed", ob = (b.state || "open") !== "closed"; if (oa !== ob) return oa ? -1 : 1; return (lastC(b) || 0) - (lastC(a) || 0); }).forEach(function (x) {
       var isOpen = (x.state || "open") !== "closed", lc = lastC(x), w = wait(x), du = safe(x.drive_url), pe = String(d.partnerEmail || "");
-      var c = el("article", "ml-card wide" + (isOpen ? "" : " closed"));
+      var c = el("article", "ml-card wide" + (isOpen ? "" : " closed")); c.id = "lead-" + x.id;
       // header: name + open/closed, then email, then stage
       var head = el("div", "ml-top"), nm = el("div", "ml-name");
       add(nm, el("b", "", x.full_name || x.first_name || "(no name)"), el("span", "pill " + (isOpen ? "g-open" : "g-closed"), isOpen ? "Open" : "Closed"));
@@ -88,8 +88,19 @@
     var du2 = $("due"); if (du2) { du2.textContent = ""; var today = ymd(Date.now()), lim = ymd(Date.now() + 45 * DAY), byL = {}; L.forEach(function (l) { byL[l.id] = l; });
       var up = (d.items || []).filter(function (i) { return i.status === "open" && i.due && i.due <= lim; }).sort(function (a, b) { return a.due < b.due ? -1 : 1; });
       if (!up.length) du2.appendChild(el("p", "muted", "Nothing due in the next 45 days."));
-      else { var ul2 = el("ul", "due-list"); up.forEach(function (i) { var late = i.due < today, Lx = byL[i.lead_id] || {}; var li = el("li", late ? "late" : "");
-        add(li, el("span", "due-d", (late ? "Overdue · " : "") + new Date(i.due + "T12:00:00Z").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })), el("b", "", Lx.full_name || Lx.first_name || ""), el("span", "", i.title), i.owner ? el("span", "muted", i.owner) : null); ul2.appendChild(li); }); du2.appendChild(ul2); } }
+      else { var ul2 = el("ul", "due-list due-t"), TY = { deliverable: ["We deliver", "ty-us"], doc: ["Docs from client", "ty-them"], deadline: ["Deadline", "ty-dl"] }, ELs = { draft: "engagement letter drafted", sent: "engagement letter sent, not signed", signed: "engagement letter signed" };
+        add(ul2.appendChild(el("li", "due-hd")), el("span", "", "When"), el("span", "", "Type"), el("span", "", "Client"), el("span", "", "What's due"), el("span", "", "Who"));
+        up.forEach(function (i) { var late = i.due < today, Lx = byL[i.lead_id] || {}, li = el("li", late ? "late" : ""), n = Math.round((Date.parse(i.due + "T12:00:00Z") - Date.parse(today + "T12:00:00Z")) / DAY);
+          var rel = n < 0 ? (-n) + (n === -1 ? " day" : " days") + " overdue" : n === 0 ? "today" : n === 1 ? "tomorrow" : "in " + n + " days";
+          var ty = TY[i.kind] || [i.kind || "", ""], own = String(i.owner || ""), team = /^(zain|bilal)( · (zain|bilal))?$/i.test(own);
+          var who = own ? (team ? own : "Client (" + own + ")") : "—";
+          var nm = el("a", "due-c", Lx.full_name || Lx.first_name || ""); nm.href = "#lead-" + Lx.id;
+          var ctx = [Lx.work || Lx.topic || "", STAGE[Lx.status] ? STAGE[Lx.status].toLowerCase() : "", ELs[Lx.el_status] || ""].filter(Boolean).join(" · ");
+          add(li, add(el("span", "due-w"), el("b", "due-d", new Date(i.due + "T12:00:00Z").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })), el("small", late ? "bad" : n <= 3 ? "soon" : "muted", rel)),
+            add(el("span"), el("span", "ty " + ty[1], ty[0])),
+            add(el("span", "due-cl"), nm, ctx ? el("small", "muted", ctx) : null),
+            add(el("span", "due-x"), el("span", "", i.title), Lx.next_step ? el("small", "muted", "Next step: " + Lx.next_step) : null),
+            el("span", team ? "" : "muted", who)); ul2.appendChild(li); }); du2.appendChild(ul2); } }
     // drafts ready to send (for Bilal's leads)
     var dh = $("drafts"); dh.textContent = ""; var D = (d.drafts || []).filter(function (x) { return x.status === "ready" || x.status === "opened"; }), byId = {}; L.forEach(function (l) { byId[l.id] = l; });
     if (!D.length) dh.appendChild(el("p", "muted", "No drafts waiting on your leads."));
