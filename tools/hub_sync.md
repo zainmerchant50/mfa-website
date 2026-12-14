@@ -122,7 +122,8 @@ ON CONFLICT(id) DO UPDATE SET status=excluded.status, reminder_at=excluded.remin
   last_followup_at=COALESCE(excluded.last_followup_at, last_followup_at);
 -- status (stage): new | drafted | sent | won | lost.  state: open | closed — ZAIN OWNS state (Close/Reopen button); agents never change it
 --   except a brand-new lead starts 'open'. If a closed lead writes again, tell Zain; don't reopen it yourself.
--- handler: who is on it, e.g. "Zain · Bilal", "Leads agent · Zain sends", "Bilal".
+-- handler: who is on it, e.g. "Zain · Bilal", "Leads agent · Zain sends", "Bilal". IMPORTANT: Bilal can sign in to the hub and sees ONLY leads whose
+--   handler contains "Bilal" (/hub/my-leads/, read-only, no notes/drafts). Put "Bilal" in handler only when Zain has looped him in (he is CC'd / helping).
 -- last_in_at = time of the lead's latest email/message to us; last_out_at = time of our latest SENT email (not drafts);
 --   last_followup_at = our latest follow-up sent. UTC ISO from Gmail. The hub works out "last communicated" and "days no response".
 -- draft_url / draft_at / draft_label (v7b): the Gmail viewUrl of the LATEST unsent draft to this lead (from create_draft or list_drafts), its time and a
