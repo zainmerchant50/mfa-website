@@ -1,0 +1,99 @@
+{
+  "date": "2026-12-27",
+  "slug": "f1-opt-1040nr-no-standard-deduction",
+  "lane": "students",
+  "title": "F-1 on OPT? You file 1040-NR, not the regular 1040",
+  "type": "value",
+  "accent": "forest",
+  "theme": "paper",
+  "label": "F-1 Tax Check",
+  "checked": "December 14, 2026",
+  "series": "F-1 Tax Check",
+  "link": {
+    "path": "/international-students/",
+    "label": "Tax help for international students (MFA)"
+  },
+  "hook": {
+    "text": "Priya made *$40,000* on OPT.",
+    "sub": "Which tax form does she file?"
+  },
+  "beats": [
+    {
+      "type": "story",
+      "kicker": "Example",
+      "lines": [
+        "Priya is on F-1 OPT, in her 3rd year.",
+        "She earned $40,000 on a W-2.",
+        "She is still a nonresident for tax."
+      ]
+    },
+    {
+      "type": "rows",
+      "kicker": "Nonresident F-1 student",
+      "items": [
+        {
+          "l": "Form 1040-NR",
+          "r": "Yes",
+          "ok": true
+        },
+        {
+          "l": "Regular Form 1040",
+          "r": "No",
+          "ok": false
+        },
+        {
+          "l": "Standard deduction",
+          "r": "Not allowed",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "kicker": "One exception",
+      "text": "Students from India",
+      "sub": "Treaty Article 21(2) allows it."
+    }
+  ],
+  "cta": {
+    "big": "Comment *F1*",
+    "url": "mfa-advisory.com",
+    "sub": "Tax help for international students."
+  },
+  "captions": {
+    "comment_word": "F1",
+    "instagram": "F-1 student on OPT? If you're still a nonresident for tax (usually your first 5 calendar years), you file Form 1040-NR, not the regular 1040, and you generally can't take the standard deduction. Students from India can, under treaty Article 21(2).\n\n- Check your residency years first\n- Use the 1040-NR software or a preparer who handles it\n- Keep your W-2 and I-20 handy\n\nComment F1 and we'll send our international students page.\n\nGeneral information, not advice for your situation.",
+    "hashtags": [
+      "#f1student",
+      "#opt",
+      "#internationalstudents",
+      "#1040nr",
+      "#studenttaxes"
+    ],
+    "youtube_hashtags": [
+      "#shorts",
+      "#f1student",
+      "#opt"
+    ],
+    "youtube_title": "F-1 on OPT? File 1040-NR, Not 1040 (2026 Tax Return)",
+    "youtube_description": "Nonresident F-1 students file Form 1040-NR and generally can't use the standard deduction; students eligible under Article 21(2) of the US-India treaty can. F-1 students are usually exempt from the substantial presence test for 5 calendar years. Source: IRS Publication 519. General information, not advice for your situation.",
+    "pinterest_title": "F-1 on OPT? File 1040-NR, Not 1040 (2026 Tax Return)",
+    "pinterest_description": "Nonresident F-1 students file Form 1040-NR and generally can't use the standard deduction; students eligible under Article 21(2) of the US-India treaty can. F-1 students are usually exempt from the substantial presence test for 5 calendar years. Source: IRS Publication 519. General information, not advice for your situation.",
+    "pinterest_alt": "Card: F-1 on OPT? You file 1040-NR, not the regular 1040",
+    "pinterest_board": "Small Business Tax Tips"
+  },
+  "sync": {
+    "ads_keywords": [],
+    "pin_ids": []
+  },
+  "sources": [
+    {
+      "fact": "1040-NR, no standard deduction, India Art. 21(2), 5-year exempt rule",
+      "url": "https://www.irs.gov/publications/p519"
+    }
+  ],
+  "thumb": {
+    "title": "F-1 on OPT? *1040-NR*",
+    "sub": "Not the regular 1040."
+  }
+}

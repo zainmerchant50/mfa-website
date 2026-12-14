@@ -1,0 +1,100 @@
+{
+  "date": "2026-12-21",
+  "slug": "etsy-payout-vs-sales-tt",
+  "lane": "sellers",
+  "title": "Etsy deposits $3,000 but you sold $3,600? Book the $3,600",
+  "type": "value",
+  "accent": "amber",
+  "theme": "paper",
+  "label": "Seller Books",
+  "checked": "December 14, 2026",
+  "series": "Seller Books",
+  "link": {
+    "path": "/bookkeeping/new-york-ny/",
+    "label": "Bookkeeping in NYC and New Jersey (MFA)"
+  },
+  "hook": {
+    "text": "Mia sold *$3,600* on Etsy.",
+    "sub": "Her bank only got $3,000."
+  },
+  "beats": [
+    {
+      "type": "story",
+      "kicker": "Example",
+      "lines": [
+        "Mia sells candles on Etsy.",
+        "Sales: $3,600. Deposits: $3,000.",
+        "The gap is fees, labels and returns."
+      ]
+    },
+    {
+      "type": "rows",
+      "kicker": "How to book it",
+      "items": [
+        {
+          "l": "Sales",
+          "r": "Full amount",
+          "ok": true
+        },
+        {
+          "l": "Fees, labels, returns",
+          "r": "Expenses",
+          "ok": true
+        },
+        {
+          "l": "Just the deposit",
+          "r": "Wrong",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "kicker": "Why it matters",
+      "text": "Your 1099-K shows gross",
+      "sub": "Before fees and returns."
+    }
+  ],
+  "cta": {
+    "big": "Link in *bio*",
+    "url": "mfa-advisory.com",
+    "sub": "Bookkeeping for online sellers."
+  },
+  "captions": {
+    "comment_word": "BOOKS",
+    "instagram": "Etsy or Shopify seller? Your bank deposits are not your sales.\n\n- Book the full sale amount as income\n- Book fees, shipping labels and returns as their own lines\n- Your 1099-K reports the gross amount, before fees and returns\n\nLink in bio for bookkeeping help for online sellers.\n\nGeneral information, not advice for your situation.",
+    "hashtags": [
+      "#etsyseller",
+      "#shopifyseller",
+      "#bookkeeping",
+      "#smallbusiness",
+      "#onlineseller"
+    ],
+    "youtube_hashtags": [
+      "#shorts",
+      "#etsyseller",
+      "#bookkeeping"
+    ],
+    "youtube_title": "Etsy Deposits Less Than Your Sales? How to Book It (2026)",
+    "youtube_description": "Your payout is sales minus fees, labels and returns. Record the gross sale as income and each fee as an expense. Form 1099-K box 1a reports the gross amount without adjustment for fees, returns, credits or discounts. Source: IRS Instructions for Form 1099-K. General information, not advice for your situation.",
+    "pinterest_title": "Etsy Deposits Less Than Your Sales? How to Book It (2026)",
+    "pinterest_description": "Your payout is sales minus fees, labels and returns. Record the gross sale as income and each fee as an expense. Form 1099-K box 1a reports the gross amount without adjustment for fees, returns, credits or discounts. Source: IRS Instructions for Form 1099-K. General information, not advice for your situation.",
+    "pinterest_alt": "Card: Etsy deposits $3,000 but you sold $3,600? Book the $3,600",
+    "pinterest_board": "Small Business Tax Tips"
+  },
+  "sync": {
+    "ads_keywords": [],
+    "pin_ids": []
+  },
+  "sources": [
+    {
+      "fact": "1099-K box 1a is gross, no adjustment for fees or refunds",
+      "url": "https://www.irs.gov/pub/irs-pdf/i1099k.pdf"
+    }
+  ],
+  "thumb": {
+    "title": "Payout is not *sales*",
+    "sub": "Book the full amount."
+  },
+  "voice": "Mia sold thirty-six hundred dollars on Etsy, but her bank only got three thousand. Don't book the deposit. Book the full sales as income, then fees, labels and returns as expenses. Your 1099-K shows the gross amount. Link in bio."
+}

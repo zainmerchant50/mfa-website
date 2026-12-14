@@ -1,0 +1,109 @@
+{
+  "date": "2026-12-22",
+  "slug": "pay-your-kids-family-business-tt",
+  "lane": "general",
+  "title": "Hire your kid in your sole proprietorship? No Social Security or Medicare under 18",
+  "type": "value",
+  "accent": "forest",
+  "theme": "",
+  "label": "Family Business",
+  "checked": "December 14, 2026",
+  "series": "Family Business",
+  "link": {
+    "path": "/year-end-tax-planning/",
+    "label": "Year-end tax planning (MFA)"
+  },
+  "hook": {
+    "text": "Paid your son *$4,000* for real work?",
+    "sub": "Here's how the payroll taxes work."
+  },
+  "beats": [
+    {
+      "type": "story",
+      "kicker": "Example",
+      "lines": [
+        "Sam runs a sole proprietorship.",
+        "His 16-year-old files and scans receipts.",
+        "Sam pays him $4,000 for the year."
+      ]
+    },
+    {
+      "type": "rows",
+      "kicker": "Child under 18, parent's sole prop",
+      "items": [
+        {
+          "l": "Social Security + Medicare",
+          "r": "Not owed",
+          "ok": true
+        },
+        {
+          "l": "FUTA (under 21)",
+          "r": "Not owed",
+          "ok": true
+        },
+        {
+          "l": "Business is a corporation",
+          "r": "All apply",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "kicker": "Keep it real",
+      "items": [
+        {
+          "t": "Real work, reasonable pay"
+        },
+        {
+          "t": "Timesheets and records"
+        },
+        {
+          "t": "Pay from the business account"
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "big": "Link in *bio*",
+    "url": "mfa-advisory.com",
+    "sub": "Year-end planning for small businesses."
+  },
+  "captions": {
+    "comment_word": "KIDS",
+    "instagram": "Own a sole proprietorship and hire your child? Per the IRS, pay to a child under 18 isn't subject to Social Security and Medicare tax, and under 21 isn't subject to FUTA. If your business is a corporation, all of those apply.\n\n- The work has to be real\n- Keep timesheets\n- Pay from the business account\n\nLink in bio for year-end planning.\n\nGeneral information, not advice for your situation.",
+    "hashtags": [
+      "#familybusiness",
+      "#smallbusinesstaxes",
+      "#selfemployed",
+      "#soleproprietor",
+      "#payroll"
+    ],
+    "youtube_hashtags": [
+      "#shorts",
+      "#smallbusiness",
+      "#taxes"
+    ],
+    "youtube_title": "Paying Your Kids in Your Business: Payroll Tax Rules (2026)",
+    "youtube_description": "Sole proprietorship or a partnership where each partner is a parent: pay to a child under 18 is not subject to Social Security and Medicare, and under 21 is not subject to FUTA. Corporations: all apply regardless of age. Income tax withholding still applies. Source: IRS Family employees. General information, not advice for your situation.",
+    "pinterest_title": "Paying Your Kids in Your Business: Payroll Tax Rules (2026)",
+    "pinterest_description": "Sole proprietorship or a partnership where each partner is a parent: pay to a child under 18 is not subject to Social Security and Medicare, and under 21 is not subject to FUTA. Corporations: all apply regardless of age. Income tax withholding still applies. Source: IRS Family employees. General information, not advice for your situation.",
+    "pinterest_alt": "Card: Hire your kid in your sole proprietorship? No Social Security or Medicare under 18",
+    "pinterest_board": "Small Business Tax Tips"
+  },
+  "sync": {
+    "ads_keywords": [],
+    "pin_ids": []
+  },
+  "sources": [
+    {
+      "fact": "Child under 18 / under 21 rules, sole prop vs corporation",
+      "url": "https://www.irs.gov/businesses/small-businesses-self-employed/family-employees"
+    }
+  ],
+  "thumb": {
+    "title": "Hire your *kid*?",
+    "sub": "Payroll tax rules."
+  },
+  "voice": "Paid your son four thousand dollars for real work in your business? If you're a sole proprietor and he's under eighteen, the IRS says no Social Security or Medicare tax on that pay. If your business is a corporation, those taxes apply. Keep timesheets. Link in bio."
+}

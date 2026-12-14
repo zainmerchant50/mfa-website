@@ -1,0 +1,99 @@
+{
+  "date": "2026-12-28",
+  "slug": "trades-placed-in-service-dec31",
+  "lane": "trades",
+  "title": "Bought a work truck or tools in December? It has to be in service by Dec 31",
+  "type": "value",
+  "accent": "amber",
+  "theme": "neon",
+  "label": "Trades Tax Check",
+  "checked": "December 14, 2026",
+  "series": "Trades Tax Check",
+  "link": {
+    "path": "/trades-taxes/",
+    "label": "Taxes for contractors and local trades (MFA)"
+  },
+  "hook": {
+    "text": "Mike buys a *$45,000* work truck Dec 30.",
+    "sub": "Does it count for 2026?"
+  },
+  "beats": [
+    {
+      "type": "story",
+      "kicker": "Example",
+      "lines": [
+        "Mike is an electrician.",
+        "He buys a work truck on Dec 30.",
+        "He starts using it for jobs Dec 31."
+      ]
+    },
+    {
+      "type": "rows",
+      "kicker": "Counts for 2026?",
+      "items": [
+        {
+          "l": "Ready for work by Dec 31",
+          "r": "Yes",
+          "ok": true
+        },
+        {
+          "l": "Ordered, arrives Jan 5",
+          "r": "2027",
+          "ok": false
+        },
+        {
+          "l": "Paid, still at the dealer",
+          "r": "Not yet",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "kicker": "The IRS rule",
+      "text": "Depreciation starts when it's placed in service",
+      "sub": "Ready and available for its use."
+    }
+  ],
+  "cta": {
+    "big": "Comment *TRADES*",
+    "url": "mfa-advisory.com",
+    "sub": "Tax help for contractors and trades."
+  },
+  "captions": {
+    "comment_word": "TRADES",
+    "instagram": "Electrician, plumber or contractor buying a truck or tools in December? The IRS says depreciation begins when property is placed in service, meaning ready and available for its use. Ordered but not delivered by Dec 31 usually means 2027.\n\n- Take delivery by Dec 31\n- Keep the bill of sale and delivery date\n- Log business use from day one\n\nComment TRADES and we'll send our contractors page.\n\nGeneral information, not advice for your situation.",
+    "hashtags": [
+      "#contractor",
+      "#electrician",
+      "#plumber",
+      "#smallbusinesstaxes",
+      "#tradesman"
+    ],
+    "youtube_hashtags": [
+      "#shorts",
+      "#contractor",
+      "#taxes"
+    ],
+    "youtube_title": "Bought a Work Truck in December? Placed in Service by Dec 31 (2026)",
+    "youtube_description": "You begin to depreciate property when you place it in service: when it is ready and available for a specific use, even if you aren't using it yet. A truck ordered but delivered in January is placed in service in 2027. Source: IRS Publication 946. General information, not advice for your situation.",
+    "pinterest_title": "Bought a Work Truck in December? Placed in Service by Dec 31 (2026)",
+    "pinterest_description": "You begin to depreciate property when you place it in service: when it is ready and available for a specific use, even if you aren't using it yet. A truck ordered but delivered in January is placed in service in 2027. Source: IRS Publication 946. General information, not advice for your situation.",
+    "pinterest_alt": "Card: Bought a work truck or tools in December? It has to be in service by Dec 31",
+    "pinterest_board": "Small Business Tax Tips"
+  },
+  "sync": {
+    "ads_keywords": [],
+    "pin_ids": []
+  },
+  "sources": [
+    {
+      "fact": "Placed in service = ready and available; depreciation begins then",
+      "url": "https://www.irs.gov/publications/p946"
+    }
+  ],
+  "thumb": {
+    "title": "Truck by *Dec 31*?",
+    "sub": "Placed in service rule."
+  }
+}

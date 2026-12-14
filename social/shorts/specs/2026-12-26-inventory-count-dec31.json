@@ -1,0 +1,103 @@
+{
+  "date": "2026-12-26",
+  "slug": "inventory-count-dec31",
+  "lane": "sellers",
+  "title": "Sell products? Count your inventory on Dec 31",
+  "type": "value",
+  "accent": "slate",
+  "theme": "",
+  "label": "Seller Books",
+  "checked": "December 14, 2026",
+  "series": "Seller Books",
+  "link": {
+    "path": "/bookkeeping/new-york-ny/",
+    "label": "Bookkeeping in NYC and New Jersey (MFA)"
+  },
+  "hook": {
+    "text": "*$8,000* of stock on your shelf Dec 31?",
+    "sub": "It changes your cost of goods sold."
+  },
+  "beats": [
+    {
+      "type": "story",
+      "kicker": "Example",
+      "lines": [
+        "Nina sells skincare on Shopify.",
+        "She bought $30,000 of product this year.",
+        "$8,000 is still on the shelf Dec 31."
+      ]
+    },
+    {
+      "type": "list",
+      "kicker": "Cost of goods sold",
+      "items": [
+        {
+          "t": "Start: Jan 1 inventory"
+        },
+        {
+          "t": "Plus: what you bought"
+        },
+        {
+          "t": "Minus: Dec 31 inventory"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "kicker": "On Dec 31",
+      "items": [
+        {
+          "t": "Count every item"
+        },
+        {
+          "t": "Value it at your cost"
+        },
+        {
+          "t": "Save the count sheet"
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "big": "Comment *BOOKS*",
+    "url": "mfa-advisory.com",
+    "sub": "Bookkeeping for online sellers."
+  },
+  "captions": {
+    "comment_word": "BOOKS",
+    "instagram": "Sell physical products on Etsy, Shopify or Amazon? The IRS says you must value your inventory at the beginning and end of each tax year. Your Dec 31 count is part of your cost of goods sold.\n\n- Count every item on Dec 31\n- Value it at your cost\n- Save the count sheet with your records\n\nComment BOOKS and we'll send our bookkeeping page.\n\nGeneral information, not advice for your situation.",
+    "hashtags": [
+      "#shopifyseller",
+      "#etsyseller",
+      "#amazonseller",
+      "#inventory",
+      "#bookkeeping",
+      "#smallbusiness"
+    ],
+    "youtube_hashtags": [
+      "#shorts",
+      "#bookkeeping",
+      "#inventory"
+    ],
+    "youtube_title": "Sell Products? Count Your Inventory on Dec 31 (2026)",
+    "youtube_description": "Cost of goods sold = beginning inventory + purchases and costs - ending inventory. The IRS says you must value your inventory at the beginning and end of each tax year, so count and value stock on Dec 31. Source: IRS Publication 334, How to figure cost of goods sold. General information, not advice for your situation.",
+    "pinterest_title": "Sell Products? Count Your Inventory on Dec 31 (2026)",
+    "pinterest_description": "Cost of goods sold = beginning inventory + purchases and costs - ending inventory. The IRS says you must value your inventory at the beginning and end of each tax year, so count and value stock on Dec 31. Source: IRS Publication 334, How to figure cost of goods sold. General information, not advice for your situation.",
+    "pinterest_alt": "Card: Sell products? Count your inventory on Dec 31",
+    "pinterest_board": "Small Business Tax Tips"
+  },
+  "sync": {
+    "ads_keywords": [],
+    "pin_ids": []
+  },
+  "sources": [
+    {
+      "fact": "Value inventory at beginning and end of each tax year; COGS formula",
+      "url": "https://taxmap.irs.gov/taxmap/pubs/p334-018.htm"
+    }
+  ],
+  "thumb": {
+    "title": "Count stock *Dec 31*",
+    "sub": "Online sellers."
+  }
+}

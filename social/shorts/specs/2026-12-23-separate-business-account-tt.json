@@ -1,0 +1,94 @@
+{
+  "date": "2026-12-23",
+  "slug": "separate-business-account-tt",
+  "lane": "bookkeeping",
+  "title": "One account for business and personal? Split it before January",
+  "type": "value",
+  "accent": "plum",
+  "theme": "neon",
+  "label": "Books Check",
+  "checked": "December 14, 2026",
+  "series": "Books Check",
+  "link": {
+    "path": "/bookkeeping-cleanup/",
+    "label": "Bookkeeping cleanup (MFA)"
+  },
+  "hook": {
+    "text": "Jay's *$62,000* in sales sits in his personal account.",
+    "sub": "Untangling it takes hours."
+  },
+  "beats": [
+    {
+      "type": "story",
+      "kicker": "Example",
+      "lines": [
+        "Jay runs a Shopify store.",
+        "Sales, groceries and rent all hit one account.",
+        "Tax time: he sorts 900 lines by hand."
+      ]
+    },
+    {
+      "type": "list",
+      "kicker": "Fix it this week",
+      "items": [
+        {
+          "t": "Open a business checking account"
+        },
+        {
+          "t": "Get a business card"
+        },
+        {
+          "t": "Pay yourself by transfer"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "kicker": "The IRS says",
+      "text": "Keep records that show income and expenses",
+      "sub": "A separate account makes that easy."
+    }
+  ],
+  "cta": {
+    "big": "Link in *bio*",
+    "url": "mfa-advisory.com",
+    "sub": "Bookkeeping cleanup before tax season."
+  },
+  "captions": {
+    "comment_word": "BOOKS",
+    "instagram": "Running your business through your personal account? Your records have to show your business income and expenses, and mixing accounts makes that hard.\n\n- Open a business checking account\n- Use one card for business only\n- Pay yourself with a transfer\n\nLink in bio for bookkeeping cleanup.\n\nGeneral information, not advice for your situation.",
+    "hashtags": [
+      "#bookkeeping",
+      "#shopifyseller",
+      "#smallbusiness",
+      "#selfemployed",
+      "#businessbanking"
+    ],
+    "youtube_hashtags": [
+      "#shorts",
+      "#bookkeeping",
+      "#smallbusiness"
+    ],
+    "youtube_title": "One Bank Account for Business + Personal? Split It Before 2027",
+    "youtube_description": "Your records must show your gross receipts and expenses. Mixing business and personal in one account makes that slow and error-prone. Open business checking, use one card for business, and pay yourself by transfer. Source: IRS Recordkeeping. General information, not advice for your situation.",
+    "pinterest_title": "One Bank Account for Business + Personal? Split It Before 2027",
+    "pinterest_description": "Your records must show your gross receipts and expenses. Mixing business and personal in one account makes that slow and error-prone. Open business checking, use one card for business, and pay yourself by transfer. Source: IRS Recordkeeping. General information, not advice for your situation.",
+    "pinterest_alt": "Card: One account for business and personal? Split it before January",
+    "pinterest_board": "Small Business Tax Tips"
+  },
+  "sync": {
+    "ads_keywords": [],
+    "pin_ids": []
+  },
+  "sources": [
+    {
+      "fact": "Records must show income and expenses",
+      "url": "https://www.irs.gov/businesses/small-businesses-self-employed/recordkeeping"
+    }
+  ],
+  "thumb": {
+    "title": "One account? *Split it.*",
+    "sub": "Before tax season."
+  },
+  "voice": "Jay has sixty-two thousand dollars in sales sitting in his personal account, mixed with groceries and rent. Fix it this week: open a business checking account, use one card for business, and pay yourself by transfer. Link in bio."
+}
