@@ -543,3 +543,35 @@ body[data-page="myleads"] tr.th-row td{background:#fdfcf9}
 .ty.ty-us{background:#fbf1dc;color:#7a5200}.ty.ty-them{background:#e6f2ea;color:#1e7a3c}.ty.ty-dl{background:#fde8e8;color:#a32020}
 .ml-card.wide{scroll-margin-top:80px}
 @media (max-width:900px){.due-t li{grid-template-columns:1fr 1fr}.due-t li.due-hd{display:none}.due-t li>.due-cl,.due-t li>.due-x{grid-column:1/-1}}
+
+/* Drafts: one full-width row each, actions on the right (Dec 14) */
+.dr-rows{grid-template-columns:1fr}
+.dr-row{grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:24px;row-gap:8px}
+.dr-row>.dr-info{display:grid;gap:4px;min-width:0}
+.dr-row>.ml-act,.dr-row>.dr-a{justify-content:flex-end;margin:0;max-width:480px;border:0;padding:0}
+.dr-row .st-msg{flex-basis:100%;text-align:right}
+.dr-row>.dr-body{grid-column:1/-1}
+@media (max-width:760px){.dr-row{grid-template-columns:1fr}.dr-row>.ml-act,.dr-row>.dr-a{justify-content:flex-start;max-width:none}.dr-row .st-msg{text-align:left}}
+
+/* Motion across the Hub (Dec 14): entrances, hover lift, smooth reveals */
+html{scroll-behavior:smooth}
+@keyframes hubIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes hubReveal{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@keyframes hubFlash{0%{box-shadow:0 0 0 0 rgba(201,162,74,.0)}25%{box-shadow:0 0 0 4px rgba(201,162,74,.45)}100%{box-shadow:0 0 0 0 rgba(201,162,74,0)}}
+.pn,.kpi,.ml-card,.dr,.due-list li,.ml-grid>*,.dr-grid>*{animation:hubIn .42s cubic-bezier(.2,.8,.2,1) both}
+.kpi:nth-child(2),.pn:nth-of-type(2),.ml-grid>:nth-child(2),.dr-grid>:nth-child(2),.due-list li:nth-child(2){animation-delay:.05s}
+.kpi:nth-child(3),.pn:nth-of-type(3),.ml-grid>:nth-child(3),.dr-grid>:nth-child(3),.due-list li:nth-child(3){animation-delay:.1s}
+.kpi:nth-child(4),.pn:nth-of-type(4),.ml-grid>:nth-child(4),.dr-grid>:nth-child(4),.due-list li:nth-child(4){animation-delay:.15s}
+.kpi:nth-child(n+5),.pn:nth-of-type(n+5),.ml-grid>:nth-child(n+5),.dr-grid>:nth-child(n+5),.due-list li:nth-child(n+5){animation-delay:.2s}
+.ml-card,.dr,.kpi,.due-list li:not(.due-hd){transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease,opacity .2s ease}
+.ml-card:hover,.dr:hover,.due-list li:not(.due-hd):hover{transform:translateY(-2px);box-shadow:0 10px 24px -14px rgba(16,35,63,.28);border-color:#d9cfb8}
+.kpi:hover{transform:translateY(-1px);box-shadow:0 6px 18px -12px rgba(16,35,63,.25)}
+.btn-s,.chip,.tick,.pill,.ty,a,.ext{transition:background-color .18s ease,color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .12s ease,opacity .18s ease}
+.btn-s:hover{box-shadow:0 3px 10px -4px rgba(16,35,63,.35);transform:translateY(-1px)}
+.btn-s:active,.tick:active{transform:scale(.96)}
+.btn-s.gold:hover{filter:brightness(1.05)}
+.ml-t:not([hidden]),.act-list:not([hidden]),.dr-body:not([hidden]),.thread:not([hidden]),.lead-detail:not([hidden]){animation:hubReveal .24s ease both}
+.st-msg:not(:empty){animation:hubReveal .24s ease both}
+.ml-card:target{animation:hubFlash 1.6s ease 1}
+.hs-nav a,.hs-nav button,nav a{transition:background-color .18s ease,color .18s ease,padding-left .18s ease}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

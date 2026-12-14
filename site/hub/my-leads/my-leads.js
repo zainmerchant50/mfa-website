@@ -104,12 +104,12 @@
     // drafts ready to send (for Bilal's leads)
     var dh = $("drafts"); dh.textContent = ""; var D = (d.drafts || []).filter(function (x) { return x.status === "ready" || x.status === "opened"; }), byId = {}; L.forEach(function (l) { byId[l.id] = l; });
     if (!D.length) dh.appendChild(el("p", "muted", "No drafts waiting on your leads."));
-    var dg = el("div", "ml-grid");
+    var dg = el("div", "ml-grid dr-rows");
     D.forEach(function (x) {
-      var Ld = byId[x.lead_id] || {}, c = el("article", "ml-card");
+      var Ld = byId[x.lead_id] || {}, c = el("article", "ml-card dr-row");
       var st = x.status === "sent" ? "Sent by " + (x.sent_by || "?") + " · confirmed " + fmt(ms(x.sent_at)) : x.status === "discarded" ? "Discarded" : x.status === "opened" ? "Opened to send by " + x.opened_by + " · " + fmt(ms(x.opened_at)) + " (not confirmed yet)" : "Ready to send";
-      add(c, add(el("div", "ml-h"), el("b", "", Ld.full_name || Ld.first_name || x.lead_id), el("span", "pill " + (x.status === "sent" ? "g-done" : x.status === "opened" ? "g-waiting" : "g-open"), x.status === "ready" ? "Ready" : x.status)),
-        el("div", "ml-s", x.subject), el("div", "muted", "To " + x.to_addr + (x.label ? " · " + x.label : "")), el("div", "muted", st));
+      add(c, add(el("div", "dr-info"), add(el("div", "ml-h"), el("b", "", Ld.full_name || Ld.first_name || x.lead_id), el("span", "pill " + (x.status === "sent" ? "g-done" : x.status === "opened" ? "g-waiting" : "g-open"), x.status === "ready" ? "Ready" : x.status)),
+        el("div", "ml-s", x.subject), el("div", "muted", "To " + x.to_addr + (x.label ? " · " + x.label : "")), el("div", "muted", st)));
       var pre = el("div", "dr-body", x.body_text); pre.hidden = true;
       var tog = el("button", "btn-s line", "Preview"); tog.type = "button"; tog.addEventListener("click", function () { pre.hidden = !pre.hidden; tog.textContent = pre.hidden ? "Preview" : "Hide"; });
       var act = el("div", "ml-act"); act.appendChild(tog);

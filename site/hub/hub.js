@@ -1208,13 +1208,13 @@
     clear(host);
     var live = list.filter(function (x) { return x.status === "ready" || x.status === "opened"; }), done = [];
     if (!live.length) { host.appendChild(el("div", "empty", "No drafts waiting. Sent emails show in each lead’s Activity.")); return; }
-    var grid = el("div", "dr-grid");
+    var grid = el("div", "dr-grid dr-rows");
     live.concat(done).forEach(function (x) {
-      var L = leadsById[x.lead_id] || {}, c = el("article", "dr" + (x.status === "sent" ? " sent" : ""));
+      var L = leadsById[x.lead_id] || {}, c = el("article", "dr dr-row" + (x.status === "sent" ? " sent" : ""));
       var st = x.status === "sent" ? "Sent by " + (x.sent_by || "?") + " · confirmed in Gmail " + fmtD(x.sent_at, true) : x.status === "discarded" ? "Discarded" : x.status === "opened" ? "Opened to send by " + x.opened_by + " · " + fmtD(x.opened_at, true) + " (not confirmed sent yet)" : "Ready to send";
-      add(c, add(el("div", "dr-h"), el("b", "", L.full_name || L.first_name || x.lead_id), el("span", "pill " + (x.status === "sent" ? "g-done" : x.status === "opened" ? "g-waiting" : "g-open"), x.status === "ready" ? "Ready" : x.status)),
+      add(c, add(el("div", "dr-info"), add(el("div", "dr-h"), el("b", "", L.full_name || L.first_name || x.lead_id), el("span", "pill " + (x.status === "sent" ? "g-done" : x.status === "opened" ? "g-waiting" : "g-open"), x.status === "ready" ? "Ready" : x.status)),
         el("div", "dr-s", x.subject), el("div", "muted", "To " + x.to_addr + (x.cc_addr ? " · CC " + x.cc_addr : "") + (x.from_addr ? " · from " + x.from_addr : "")),
-        x.label ? el("div", "dr-l", x.label) : null, el("div", "muted", st));
+        x.label ? el("div", "dr-l", x.label) : null, el("div", "muted", st)));
       var pre = el("div", "dr-body", x.body_text); pre.hidden = true;
       var tog = btn("btn-s line", "Preview", function () { pre.hidden = !pre.hidden; tog.textContent = pre.hidden ? "Preview" : "Hide"; });
       var acts = el("div", "dr-a"); acts.appendChild(tog);
