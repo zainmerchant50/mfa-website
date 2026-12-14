@@ -1209,10 +1209,12 @@
     var L = d.leads || [], strip = clear($("kpis")), LR = function (p) { return HL.route("leads", p); };
     var DAY = 864e5, now = Date.now();
     var ms = function (v) { var t = v ? Date.parse(v) : NaN; return isNaN(t) ? null : t; };
-    var daysSince = function (v) { var t = ms(v); return t === null ? null : Math.max(0, Math.floor((now - t) / DAY)); };
+    // calendar days in ET (yesterday 9 PM = 1 day ago, not "today")
+    var calDays = function (t) { return Math.max(0, Math.round((Date.parse(ymdET(new Date(now).toISOString())) - Date.parse(ymdET(new Date(t).toISOString()))) / DAY)); };
+    var daysSince = function (v) { var t = ms(v); return t === null ? null : calDays(t); };
     var lastContact = function (x) { var a = ms(x.last_in_at), o = ms(x.last_out_at); return a === null ? o : (o === null ? a : Math.max(a, o)); };
     // waiting on them = our last message is newer than theirs (or they never replied)
-    var waitDays = function (x) { var a = ms(x.last_in_at), o = ms(x.last_out_at); if (o === null || (a !== null && a >= o)) return null; return Math.floor((now - o) / DAY); };
+    var waitDays = function (x) { var a = ms(x.last_in_at), o = ms(x.last_out_at); if (o === null || (a !== null && a >= o)) return null; return calDays(o); };
     var ballInOurCourt = function (x) { var a = ms(x.last_in_at), o = ms(x.last_out_at); return a !== null && (o === null || a > o); };
     var isOpen = function (x) { return (x.state || "open") !== "closed"; };
     var nm = function (x) { return x.full_name || x.first_name || "(no name)"; };
@@ -1244,7 +1246,7 @@
         { k: "status", l: "Stage", cls: "nw", cell: function (x) { return statusCell("lead", x.id, x.status); } },
         { k: "draft_at", l: "Latest draft", cls: "nw", cell: function (x) { if (!x.draft_url) return "—"; var w = el("div"), a = link(x.draft_url, "Open draft ↗"); if (a) { a.className = "ext b"; add(w, a); } add(w, el("div", "muted", (x.draft_label ? x.draft_label + " · " : "") + fmtD(x.draft_at, true))); return w; } },
         { k: "handler", l: "Handled by", cls: "nw" },
-        { k: "lc", l: "Last communicated", cls: "nw", get: function (x) { return lastContact(x) || 0; }, cell: function (x) { var t = lastContact(x); if (t === null) return "—"; var w = el("div"); add(w, el("div", "", dd(Math.floor((now - t) / DAY)) + (dd(Math.floor((now - t) / DAY)) === "today" ? "" : " ago")), el("div", "muted", (ballInOurCourt(x) ? "they wrote · " : "we wrote · ") + fmtD(new Date(t).toISOString(), true))); return w; } },
+        { k: "lc", l: "Last communicated", cls: "nw", get: function (x) { return lastContact(x) || 0; }, cell: function (x) { var t = lastContact(x); if (t === null) return "—"; var w = el("div"), n = calDays(t); add(w, el("div", "", n === 0 ? "today" : n === 1 ? "yesterday" : dd(n) + " ago"), el("div", "muted", (ballInOurCourt(x) ? "they wrote · " : "we wrote · ") + fmtD(new Date(t).toISOString(), true))); return w; } },
         { k: "wd", l: "Days no response", cls: "nw", num: true, get: function (x) { var w = waitDays(x); return w === null ? -1 : w; }, cell: function (x) { var w = waitDays(x); if (w === null) return ballInOurCourt(x) ? el("span", "pill g-waiting", "Our move") : "—"; return el("span", w >= 2 ? "bad" : "", dd(w)); } },
         { k: "last_followup_at", l: "Last follow-up", cls: "nw", cell: function (x) { return x.last_followup_at ? fmtD(x.last_followup_at, true) : "—"; } },
         { k: "drive", l: "Drive folder", cls: "nw", get: function (x) { return x.drive_url ? 1 : 0; }, cell: function (x) { return link(x.drive_url, "Folder ↗") || "—"; } },
