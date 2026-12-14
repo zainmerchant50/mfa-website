@@ -519,3 +519,14 @@ body[data-page="myleads"] tr.th-row td{background:#fdfcf9}
 .act-box{display:grid;gap:6px;justify-items:start}
 #leads .pill.g-waiting{background:#e3f4e8;color:#1e7a3c}
 .pill.g-pending{background:#fdf1d8;color:#8a5a00}
+
+/* Bilal leads: one full-width box per lead, three columns across */
+.ml-rows{grid-template-columns:1fr}
+.ml-card.wide{grid-template-columns:minmax(0,1.25fr) minmax(0,1.35fr) minmax(0,1fr);gap:8px 18px;padding:12px 14px}
+.ml-card.wide>.ml-col{min-width:0;display:grid;gap:6px;align-content:start}
+.ml-card.wide>.ml-col+.ml-col{border-left:1px solid var(--h-line);padding-left:16px}
+.ml-card.wide>.ml-act,.ml-card.wide>.ml-t,.ml-card.wide>.act-list{grid-column:1/-1}
+.ml-card.wide>.ml-act{border-top:1px solid var(--h-line);padding-top:8px}
+.ml-card.wide .cw-list li{display:grid;grid-template-columns:18px 60px minmax(0,1fr) auto;gap:6px;align-items:baseline}
+.ml-card.wide .cw-list li .due{white-space:nowrap}
+@media (max-width:900px){.ml-card.wide{grid-template-columns:1fr}.ml-card.wide>.ml-col+.ml-col{border-left:0;padding-left:0;border-top:1px solid var(--h-line);padding-top:8px}}

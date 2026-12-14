@@ -44,16 +44,16 @@
       .forEach(function (v) { var b = el("div", "kpi"); add(b, el("div", "l", v[0]), el("div", "v", v[1]), el("div", "s", v[2])); k.appendChild(b); });
     var host = $("leads"); host.textContent = "";
     if (!L.length) { host.appendChild(el("p", "muted", "No leads assigned to you right now.")); }
-    var grid = el("div", "ml-grid");
+    var grid = el("div", "ml-grid ml-rows");
     L.slice().sort(function (a, b) { var oa = (a.state || "open") !== "closed", ob = (b.state || "open") !== "closed"; if (oa !== ob) return oa ? -1 : 1; return (lastC(b) || 0) - (lastC(a) || 0); }).forEach(function (x) {
       var isOpen = (x.state || "open") !== "closed", lc = lastC(x), w = wait(x), du = safe(x.drive_url), pe = String(d.partnerEmail || "");
-      var c = el("article", "ml-card" + (isOpen ? "" : " closed"));
+      var c = el("article", "ml-card wide" + (isOpen ? "" : " closed"));
       // header: name + open/closed, then email, then stage
       var head = el("div", "ml-top"), nm = el("div", "ml-name");
       add(nm, el("b", "", x.full_name || x.first_name || "(no name)"), el("span", "pill " + (isOpen ? "g-open" : "g-closed"), isOpen ? "Open" : "Closed"));
       add(head, nm, x.email ? el("div", "ml-mail", x.email) : null, el("div", "ml-stage", STAGE[x.status] || String(x.status || "—").replace(/_/g, " ")));
       // details: one label/value row each, aligned
-      var dl = el("dl", "ml-dl");
+      var dlA = el("dl", "ml-dl"), dlB = el("dl", "ml-dl"), dl = dlA, cwCol = null;
       var row = function (l, v) { if (v === null || v === undefined || v === "") return; add(dl, el("dt", "", l), add(el("dd"), v instanceof Node ? v : document.createTextNode(String(v)))); };
       row("Work", x.work || x.topic || "—");
       row("Next step", x.next_step ? x.next_step + (x.next_due ? " · by " + new Date(x.next_due + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric" }) : "") : "—");
@@ -63,8 +63,9 @@
         if (x.el_status) cw.appendChild(el("span", "pill " + (x.el_status === "signed" ? "g-done" : "g-pending"), EL[x.el_status] || x.el_status));
         var ul = el("ul", "cw-list"); its.forEach(function (i) { var late = i.status === "open" && i.due && i.due < ymd(Date.now()); var li = el("li", i.status === "done" ? "done" : "");
           add(li, el("span", "tick ro", i.status === "done" ? "✓" : ""), el("span", "k", KIND[i.kind] || i.kind), el("span", "t", i.title), i.due ? el("span", late ? "due bad" : "due", (late ? "overdue · " : "") + new Date(i.due + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric" })) : null); ul.appendChild(li); });
-        cw.appendChild(ul); row("Client work", cw);
+        cw.appendChild(ul); cwCol = add(el("div", "ml-col"), el("div", "ml", "Client work"), cw);
       }
+      dl = dlB;
       row("Last contact", lc === null ? "—" : ago(cal(lc)) + (theyLast(x) ? " · they wrote last" : " · we wrote last"));
       row("Waiting", w === null ? (theyLast(x) ? el("span", "pill g-ours", "On us · reply needed") : "—") : el("span", "wait-them", "On them · " + dd(w)));
       row("Follow-up", x.last_followup_at ? fmt(ms(x.last_followup_at)) : "—");
@@ -79,7 +80,7 @@
       var acts = el("div", "ml-act"); add(acts, tb, ab);
       if (du) { var a = el("a", "ext", "Drive ↗"); a.href = du; a.target = "_blank"; a.rel = "noopener noreferrer"; acts.appendChild(a); }
       if (x.email && /^[^@\s]+@[^@\s]+$/.test(pe)) { var g = el("a", "ext", "Gmail ↗"); g.href = "https://mail.google.com/mail/?authuser=" + encodeURIComponent(pe) + "#search/" + encodeURIComponent("from:" + x.email + " OR to:" + x.email + " OR cc:" + x.email); g.target = "_blank"; g.rel = "noopener noreferrer"; g.title = "Emails with this client in your Gmail"; acts.appendChild(g); }
-      add(c, head, dl, acts, tw, aw);
+      add(c, add(el("div", "ml-col"), head, dlA), cwCol || add(el("div", "ml-col"), el("div", "ml", "Client work"), el("div", "muted", "Nothing listed yet")), add(el("div", "ml-col"), dlB), acts, tw, aw);
       grid.appendChild(c);
     });
     host.appendChild(grid);
