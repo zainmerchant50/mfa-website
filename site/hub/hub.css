@@ -440,3 +440,10 @@ body.hub.v3{--sw:236px;background:#f5f3ee;font-size:13.5px;color:#1d2433}
 .v3 .st-msg{font-size:11.5px}
 .v3 .tot-bar{padding:10px 16px 0}
 .v3 .up{color:var(--h-ok);font-weight:600}.v3 .down{color:#b3261e;font-weight:600}
+/* Lead tracker (Dec 14) */
+#leads .chips{margin:0 0 10px}
+#leads a.chip{text-decoration:none}
+#leads a.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+#leads .st-cell .btn-s{margin-left:6px}
+#leads span.bad{color:var(--h-bad);font-weight:700}
+#leads .muted{font-size:11.5px}

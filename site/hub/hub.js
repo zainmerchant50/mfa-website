@@ -1204,38 +1204,62 @@
   };
 
   R.leads = function (d) {
-    var L = d.leads || [], t = today(), strip = clear($("kpis")), LR = function (p) { return HL.route("leads", p); }, w = WIN(), rl = RL(), all = H.range === "all";
-    rangeBar({ all: true, note: "drives the tiles and the list" });
-    var wait = function (x) { return x.status === "new" || x.status === "drafted"; }, inW = function (x) { return inWin(ymdET(x.received_at), w); }, inP = function (x) { return inPrior(ymdET(x.received_at), w); };
-    var lc = L.filter(inW).length, lp = L.filter(inP).length;
-    kpi(strip, "Leads · " + rl, String(lc), "prior " + lp + " · website forms", { delta: delta(lc, lp), href: LR({ range: RK() }) });
-    kpi(strip, "Waiting for a reply", String(L.filter(wait).length), "draft or not started (all time)", { bad: L.some(wait), href: LR({ status: "waiting", range: "all" }) });
-    kpi(strip, "Replied · " + rl, String(L.filter(function (x) { return inW(x) && (x.status === "sent" || x.status === "won"); }).length), "", { href: LR({ status: "sent", range: RK() }) });
+    // Lead tracker (Zain 2026-12-14): name, open/closed, work needed, who handles it, Drive folder,
+    // last contact, days waiting on them, last follow-up, and a Close / Reopen button.
+    var L = d.leads || [], strip = clear($("kpis")), LR = function (p) { return HL.route("leads", p); };
+    var DAY = 864e5, now = Date.now();
+    var ms = function (v) { var t = v ? Date.parse(v) : NaN; return isNaN(t) ? null : t; };
+    var daysSince = function (v) { var t = ms(v); return t === null ? null : Math.max(0, Math.floor((now - t) / DAY)); };
+    var lastContact = function (x) { var a = ms(x.last_in_at), o = ms(x.last_out_at); return a === null ? o : (o === null ? a : Math.max(a, o)); };
+    // waiting on them = our last message is newer than theirs (or they never replied)
+    var waitDays = function (x) { var a = ms(x.last_in_at), o = ms(x.last_out_at); if (o === null || (a !== null && a >= o)) return null; return Math.floor((now - o) / DAY); };
+    var ballInOurCourt = function (x) { var a = ms(x.last_in_at), o = ms(x.last_out_at); return a !== null && (o === null || a > o); };
+    var isOpen = function (x) { return (x.state || "open") !== "closed"; };
+    var nm = function (x) { return x.full_name || x.first_name || "(no name)"; };
+    var dd = function (n) { return n === null ? "—" : n === 0 ? "today" : n + (n === 1 ? " day" : " days"); };
+    var show = H.state === "closed" ? "closed" : H.state === "all" ? "all" : "open";
+    var open = L.filter(isOpen), stale = open.filter(function (x) { var w = waitDays(x); return w !== null && w >= 2; }), ours = open.filter(ballInOurCourt);
+    kpi(strip, "Open leads", String(open.length), (L.length - open.length) + " closed", { href: LR({ state: "open" }) });
+    kpi(strip, "Waiting on them 2+ days", String(stale.length), "no reply since our last email", { bad: stale.length > 0, href: LR({ state: "open" }) });
+    kpi(strip, "Our move", String(ours.length), "they wrote last", { bad: ours.length > 0, href: LR({ state: "open" }) });
     kpi(strip, "Gmail", "Inbox ↗", "lead emails arrive here", { ext: HL.platformLink("Gmail", LINKS) });
-    var rows = L, why = "";
-    if (YMD.test(H.date || "")) { rows = rows.filter(function (x) { return ymdET(x.received_at) === H.date; }); why = "received " + fmtD(H.date); }
-    else if (!all) { rows = rows.filter(inW); why = RK() === "today" ? "today" : "last " + RN() + " days"; }
-    if (H.status === "waiting") { rows = rows.filter(wait); why = (why ? why + " · " : "") + "waiting for a reply"; }
-    var host = $("leads");
+    var rows = show === "all" ? L : L.filter(function (x) { return show === "closed" ? !isOpen(x) : isOpen(x); });
+    var host = $("leads"), bar = el("div", "chips");
+    [["open", "Open"], ["closed", "Closed"], ["all", "All"]].forEach(function (o) { var c = hl(o[1] + " (" + (o[0] === "all" ? L.length : o[0] === "open" ? open.length : L.length - open.length) + ")", LR({ state: o[0] }), "chip" + (show === o[0] ? " on" : "")); bar.appendChild(c); });
+    var toggle = function (x) {
+      var st = isOpen(x) ? "closed" : "open";
+      var b2 = btn("btn-s" + (st === "closed" ? " line" : " gold"), st === "closed" ? "Close" : "Reopen", function () {
+        b2.disabled = true; b2.textContent = "Saving…";
+        post("/api/hub/status", { type: "leadstate", id: String(x.id), status: st }).then(function () { x.state = st; R.leads(d); })
+          .catch(function (e) { b2.disabled = false; b2.textContent = "Not saved (" + e.message + ")"; });
+      });
+      return b2;
+    };
     table(host, {
-      rows: rows, sort: { k: "received_at", dir: "desc" }, selects: [{ l: "Status", k: "status", value: H.status && H.status !== "waiting" ? H.status : "" }, { l: "Source", k: "source" }],
+      rows: rows, sort: { k: "lc", dir: "desc" }, selects: [{ l: "Handler", k: "handler" }, { l: "Stage", k: "status" }],
       cols: [
-        { k: "received_at", l: "Received (ET)", cls: "nw", cell: function (x) { return hl(fmtD(x.received_at, true), LR(merge(H, { lead: x.id }))); } },
-        { k: "first_name", l: "Name", cls: "nw", cell: function (x) { return hl(x.first_name || "(no name)", LR(merge(H, { lead: x.id })), "b"); } }, { k: "email_domain", l: "Email domain", cls: "nw" },
-        { k: "topic", l: "Topic", cls: "w", cell: function (x) { return clip(x.topic || ""); } }, { k: "source", l: "Source", cls: "nw" },
-        { k: "status", l: "Status", cls: "nw", cell: function (x) { return statusCell("lead", x.id, x.status); } },
-        { k: "reminder_at", l: "Reminder", cls: "nw", cell: function (x) { return fmtD(x.reminder_at, true); } },
+        { k: "name", l: "Name", cls: "nw", get: nm, cell: function (x) { var w = el("div"); add(w, hl(nm(x), LR(merge(H, { lead: x.id })), "b")); if (x.email) add(w, el("div", "muted", x.email)); return w; } },
+        { k: "state", l: "Open / closed", cls: "nw", get: function (x) { return isOpen(x) ? "open" : "closed"; }, cell: function (x) { return add(el("div", "st-cell"), el("span", "pill " + (isOpen(x) ? "g-open" : "g-closed"), isOpen(x) ? "Open" : "Closed"), toggle(x)); } },
+        { k: "work", l: "Work they need", cls: "ww", get: function (x) { return x.work || x.topic || ""; }, cell: function (x) { return clip(x.work || x.topic || ""); } },
+        { k: "status", l: "Stage", cls: "nw", cell: function (x) { return statusCell("lead", x.id, x.status); } },
+        { k: "handler", l: "Handled by", cls: "nw" },
+        { k: "lc", l: "Last communicated", cls: "nw", get: function (x) { return lastContact(x) || 0; }, cell: function (x) { var t = lastContact(x); if (t === null) return "—"; var w = el("div"); add(w, el("div", "", dd(Math.floor((now - t) / DAY)) + (dd(Math.floor((now - t) / DAY)) === "today" ? "" : " ago")), el("div", "muted", (ballInOurCourt(x) ? "they wrote · " : "we wrote · ") + fmtD(new Date(t).toISOString(), true))); return w; } },
+        { k: "wd", l: "Days no response", cls: "nw", num: true, get: function (x) { var w = waitDays(x); return w === null ? -1 : w; }, cell: function (x) { var w = waitDays(x); if (w === null) return ballInOurCourt(x) ? el("span", "pill g-waiting", "Our move") : "—"; return el("span", w >= 2 ? "bad" : "", dd(w)); } },
+        { k: "last_followup_at", l: "Last follow-up", cls: "nw", cell: function (x) { return x.last_followup_at ? fmtD(x.last_followup_at, true) : "—"; } },
+        { k: "drive", l: "Drive folder", cls: "nw", get: function (x) { return x.drive_url ? 1 : 0; }, cell: function (x) { return link(x.drive_url, "Folder ↗") || "—"; } },
         { k: "note", l: "Note", cls: "ww", cell: function (x) { return clip(x.note || ""); } },
-        { k: "gm", l: "Open", cls: "nw", get: function () { return ""; }, cell: function (x) { return link(HL.gmailSearch(x.first_name), "Gmail ↗") || ""; } }
-      ], ref: function (x) { return "lead:" + x.id; }, reply: { label: "Note", head: "Your note" }, empty: why ? "No leads for " + why + "." : "No leads logged yet."
+        { k: "gm", l: "Email", cls: "nw", get: function () { return ""; }, cell: function (x) { return link(HL.gmailSearch(x.email || x.first_name), "Gmail ↗") || ""; } }
+      ], ref: function (x) { return "lead:" + x.id; }, reply: { label: "Note", head: "Your note" }, empty: show === "closed" ? "No closed leads." : "No open leads."
     });
-    if (why) host.insertBefore(filterChip("Leads: " + why, LR({ range: "all" })), host.firstChild);
+    host.insertBefore(bar, host.firstChild);
     var x = H.lead && L.filter(function (l) { return l.id === H.lead; })[0], close = merge(H, {}); delete close.lead;
     if (!H.lead) { hideDetail(); return; }
     if (!x) { showDetail({ title: "Lead not found", close: close }); return; }
-    showDetail({ title: (x.first_name || "Lead") + " · " + (x.email_domain || ""), sub: fmtD(x.received_at, true), close: close,
-      links: [link(HL.gmailSearch(x.first_name), "Find in Gmail ↗"), docTag("Lead Engine")],
-      fields: [["Topic", x.topic], ["Source", x.source], ["Status", statusCell("lead", x.id, x.status)], ["Reminder", fmtD(x.reminder_at, true)], ["Note", x.note], ["Updated", fmtD(x.updated_at, true)]],
+    showDetail({ title: nm(x), sub: (x.email || "") + " · received " + fmtD(x.received_at, true), close: close,
+      links: [link(HL.gmailSearch(x.email || x.first_name), "Find in Gmail ↗"), link(x.drive_url, "Drive folder ↗"), docTag("Lead Engine")],
+      fields: [["Open / closed", add(el("div", "st-cell"), el("span", "pill " + (isOpen(x) ? "g-open" : "g-closed"), isOpen(x) ? "Open" : "Closed"), toggle(x))], ["Work they need", x.work || x.topic], ["Stage", statusCell("lead", x.id, x.status)], ["Handled by", x.handler],
+        ["Last message from them", x.last_in_at ? fmtD(x.last_in_at, true) : "—"], ["Last message from us", x.last_out_at ? fmtD(x.last_out_at, true) : "—"], ["Days no response", waitDays(x) === null ? "—" : dd(waitDays(x))],
+        ["Last follow-up", x.last_followup_at ? fmtD(x.last_followup_at, true) : "—"], ["Source", x.source], ["Note", x.note], ["Updated", fmtD(x.updated_at, true)]],
       ref: "lead:" + x.id });
   };
 
