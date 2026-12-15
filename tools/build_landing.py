@@ -75,8 +75,8 @@ tel = "+1" + "".join(c for c in PHONE if c.isdigit())[-10:] if PHONE else ""
 
 VARIANTS = {
     "default": {
-        "h1": "Bookkeeping, Accounting &amp; Tax Preparation in §CITY§, §ST§",
-        "lead": "One team for your books and your taxes. Small businesses, self-employed professionals and households in §REGION§ get clean monthly books, accurate returns and a clear quote before we start: a flat monthly fee or hourly, whichever suits you.",
+        "h1": "Bookkeeper, Accountant &amp; Tax Preparer in §CITY§, §ST§",
+        "lead": "Looking for a bookkeeper or tax preparer near §CITY§? One team handles your books and your taxes. Small businesses, self-employed professionals and households in §REGION§ get clean monthly books, accurate returns and a clear quote before we start: a flat monthly fee or hourly, whichever suits you.",
         "svc": "",
     },
     "bookkeeping": {
@@ -163,7 +163,7 @@ else:
     LOCAL_AREAS = [{"@type": "City", "name": c, "containedInPlace": {"@type": "State", "name": STATE}} for c in AREA]
 LOCAL_AREAS.append({"@type": "State", "name": STATE})
 LOCAL_DESC = "Bookkeeping, accounting and tax preparation in §CITY§, §ST§. QuickBooks ProAdvisor, Big Four trained, quoted up front. Book a 30-minute consultation."
-ld = seo.graph(URL, "Bookkeeping & Tax Preparation in §CITY§, §ST§", LOCAL_DESC,
+ld = seo.graph(URL, "Bookkeeper & Tax Preparer in §CITY§, §ST§", LOCAL_DESC,
                {"@type": "FAQPage", "@id": URL + "#faq", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]},
                kind="WebPage", full_org=True, areas=LOCAL_AREAS, crumb=[("Home", "https://mfa-advisory.com/"), ("§CITY§, §ST§", URL)])
 
@@ -513,15 +513,15 @@ def bookkeeping_page():
 
 page = f'''<!doctype html><html lang="en"><head>
 <meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Bookkeeping &amp; Tax Preparation in §CITY§, §ST§ | MFA</title>
+<title>Bookkeeper &amp; Tax Preparer in §CITY§, §ST§ | MFA</title>
 <meta name="description" content="{LOCAL_DESC}"/>
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"/>
 <link rel="canonical" href="{URL}"/>
 <meta property="og:type" content="website"/><meta property="og:site_name" content="Merchant Financial Advisory"/><meta property="og:locale" content="en_US"/>
-<meta property="og:title" content="Bookkeeping &amp; Tax Preparation in §CITY§, §ST§"/>
+<meta property="og:title" content="Bookkeeper &amp; Tax Preparer in §CITY§, §ST§"/>
 <meta property="og:description" content="Clean monthly books and accurate tax returns for small businesses and households in §REGION§. 30-minute consultation, clear quote up front."/>
 <meta property="og:url" content="{URL}"/><meta property="og:image" content="https://mfa-advisory.com/apple-touch-icon.png"/>
-<meta name="twitter:card" content="summary"/><meta name="twitter:title" content="Bookkeeping &amp; Tax Preparation in §CITY§, §ST§"/><meta name="twitter:description" content="{LOCAL_DESC}"/>
+<meta name="twitter:card" content="summary"/><meta name="twitter:title" content="Bookkeeper &amp; Tax Preparer in §CITY§, §ST§"/><meta name="twitter:description" content="{LOCAL_DESC}"/>
 <link rel="icon" href="/favicon.png"/><link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
