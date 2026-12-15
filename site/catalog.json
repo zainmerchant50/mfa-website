@@ -5988,9 +5988,9 @@
    "dateModified": "2026-12-15",
    "item": {
     "@type": "WebApplication",
-    "name": "Mileage Deduction Calculator 2026 (IRS Standard Rates)",
+    "name": "2026 IRS Mileage Rate: 72.5¢ and 76¢ Calculator",
     "url": "https://mfa-advisory.com/tools/mileage-deduction-calculator/",
-    "description": "Calculate your 2026 business mileage deduction with the IRS standard rates, including the split between the January to June and July to December rates.",
+    "description": "The 2026 IRS business mileage rate is 72.5 cents per mile through June 30 and 76 cents from July 1. Enter your miles to get your deduction.",
     "applicationCategory": "BusinessApplication",
     "operatingSystem": "Any",
     "provider": {

@@ -542,8 +542,9 @@ def build_mileage():
 <li><strong>Choosing the method.</strong> If you want to use the standard rate for a car you own, you generally have to use it in the first year the car is used for business. Ask us before you choose.</li></ul>
 <p>Mileage reduces the profit you pay tax on. See the effect in the <a href="/tools/1099-tax-calculator/">1099 tax calculator</a>.</p>
 <p>Parking, tolls, travel and meals have their own rules. <a href="/tools/is-it-deductible/#mileage">Check other expenses →</a></p>"""
-    return build_page(slug, "Mileage Deduction Calculator 2026 (IRS Standard Rates)",
-                      "Calculate your 2026 business mileage deduction with the IRS standard rates, including the split between the January to June and July to December rates.",
+    # AI-SEO Dec 15: the page ranks ~2-3 for "mileage rate 2026" / "irs mileage rate 2026" with 0 clicks in 28d (797 impr), so lead with the rate itself.
+    return build_page(slug, f"2026 IRS Mileage Rate: {cents(m['r1'])}\u00a2 and {cents(m['r2'])}\u00a2 Calculator",
+                      f"The 2026 IRS business mileage rate is {cents(m['r1'])} cents per mile through June 30 and {cents(m['r2'])} cents from July 1. Enter your miles to get your deduction.",
                       "Mileage calculator", "Mileage deduction calculator",
                       "Business miles times the 2026 IRS standard rate, split at the July 1 rate change.",
                       grid + res, below, info, {"mileage": m}, "mileage", f, "Want your deductions checked?",
