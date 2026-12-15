@@ -824,6 +824,8 @@ PAGE_KEYWORDS = {
 
 _LLC_GUIDES = ["which-tax-form-llc-corporation", "schedule-c-guide-single-member-llc", "llc-taxed-as-s-corp-guide"]
 PAGE_GUIDES = {
+    "/": ["nj-sales-tax-st50-filing-guide", "schedule-c-guide-single-member-llc", "hiring-overseas-contractors-taxes-w8ben",
+          "form-1065-guide-llc", "2027-tax-calendar"],   # Dec 15: page-2 posts with the most impressions (GSC 28d)
     "/services/": ["2027-tax-calendar", "which-tax-form-llc-corporation", "small-business-tax-write-offs-2026", "form-1099-preparation-guide-2026"],
     "/1099-filing/": ["form-1099-preparation-guide-2026", "1099-income-filing-threshold", "hiring-overseas-contractors-taxes-w8ben"],
     "/late-tax-return/": ["filing-taxes-late-2025-return", "october-15-2026-tax-extension-deadline"],
