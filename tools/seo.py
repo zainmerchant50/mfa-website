@@ -898,6 +898,29 @@ def guides_html(slugs, titles):
             f'<span class="mg-k">Guides on this topic</span>{li}</div></nav>')
 
 
+NICHE_MARK = ("<!-- BEGIN niche links (tools/seo.py) -->", "<!-- END niche links -->")
+# Internal-link map (Dec 15): every buying-intent service page gets links from the home, city and blog index pages.
+NICHES = [("/rideshare-driver-taxes/", "Rideshare and delivery drivers"), ("/travel-nurse-taxes/", "Travel nurses"),
+          ("/truck-driver-taxes/", "Owner-operator truckers"), ("/trades-taxes/", "Contractors and trades"),
+          ("/content-creator-taxes/", "Content creators"), ("/booth-renters/", "Salon booth renters"),
+          ("/artists/", "Artists"), ("/rental-property-taxes/", "Rental property owners"),
+          ("/international-students/", "F-1 and OPT students"), ("/foreign-owned-llc/", "Foreign-owned LLCs"),
+          ("/llc-annual-report/", "LLC annual reports")]
+CITY_BOOKS = {"/princeton-nj/": "/bookkeeping/princeton-nj/", "/new-york-ny/": "/bookkeeping/new-york-ny/",
+              "/union-city-nj/": "/bookkeeping/union-city-nj/", "/bergen-county-nj/": "/bookkeeping/bergen-county-nj/",
+              "/san-francisco-ca/": "/bookkeeping/san-francisco-ca/"}
+NICHE_PAGES = {"/", "/blog/", *CITY_BOOKS}
+
+
+def niche_html(path):
+    links = [(u, t) for u, t in NICHES if u != path]
+    if path in CITY_BOOKS:
+        links.insert(0, (CITY_BOOKS[path], "Monthly bookkeeping here"))
+    li = "".join(f'<a href="{u}">{_html.escape(t)}</a>' for u, t in links)
+    return (f'<nav class="mfa-guides" aria-label="Who we help"><div class="mg-in">'
+            f'<span class="mg-k">Who we help</span>{li}</div></nav>')
+
+
 def _set_block(s, mark, block, anchor_re, before=True):
     """Replace the marked block, or insert it at the anchor (before/after the last match). Returns the new text."""
     full = mark[0] + block + mark[1] if block else ""
@@ -930,6 +953,11 @@ def decorate_pages(posts):
         g = page_guides(path)
         if g:
             t = _set_block(t, GUIDES_MARK, guides_html(g, titles), r"</main>", before=False)
+        if path in NICHE_PAGES:
+            blk = niche_html(path)
+            if GUIDES_CSS not in t:
+                blk = GUIDES_CSS + blk
+            t = _set_block(t, NICHE_MARK, blk, r"</main>", before=False)
         if t != s:
             f.write_text(t, encoding="utf-8")
             n += 1

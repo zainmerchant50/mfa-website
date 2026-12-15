@@ -270,6 +270,11 @@ SERVICE_LABELS = {
     "/year-end-tax-planning/": "Year-end tax planning session", "/llc-formation/": "LLC formation in all 50 states",
     "/services/#tax-preparation": "Tax preparation and filing", "/services/#tax-planning": "Tax planning and strategy",
     "/services/#bookkeeping": "Bookkeeping and accounting", "/princeton-nj/": "Bookkeeping and tax preparation in Princeton, NJ",
+    # Niche service pages (Dec 15: internal-link map, so buying-intent pages get links from matching posts)
+    "/rideshare-driver-taxes/": "Rideshare and delivery driver taxes", "/travel-nurse-taxes/": "Travel nurse taxes",
+    "/truck-driver-taxes/": "Owner-operator truck driver taxes", "/content-creator-taxes/": "Content creator taxes",
+    "/trades-taxes/": "Taxes for contractors and trades", "/booth-renters/": "Taxes for salon booth renters",
+    "/foreign-owned-llc/": "Foreign-owned LLC filings (Form 5472)", "/rental-property-taxes/": "Rental property taxes",
 }
 SERVICE_FOR = {
     "1099-income-filing-threshold": "/quarterly-estimated-taxes/", "2027-tax-calendar": "/quarterly-estimated-taxes/",
@@ -287,6 +292,16 @@ SERVICE_FOR = {
     "business-tax-return-deadline-late": "/late-tax-return/",
     "rental-property-repairs-vs-improvements-2026": "/services/#tax-preparation",
     "is-it-safe-to-use-ai-for-taxes-2026": "/services/#tax-preparation",
+    "uber-lyft-doordash-taxes-mileage-vs-actual-expenses-2026": "/rideshare-driver-taxes/",
+    "travel-nurse-taxes-tax-home-stipends-2026": "/travel-nurse-taxes/",
+    "owner-operator-truck-driver-taxes-per-diem-form-2290-2026": "/truck-driver-taxes/",
+    "influencer-taxes-brand-deals-gifted-products-1099-k-2026": "/content-creator-taxes/",
+    "gta-vi-streamer-taxes-2026": "/content-creator-taxes/",
+    "do-contractors-report-cash-zelle-payments-taxes-2026": "/trades-taxes/",
+    "booth-rent-tax-deductions-salon-booth-renters-2026": "/booth-renters/",
+    "no-tax-on-tips-barbers-stylists-nail-techs-2026": "/booth-renters/",
+    "foreign-owned-llc-form-5472-25000-penalty-2026": "/foreign-owned-llc/",
+    "rental-loss-offset-w2-income-25000-allowance-2026": "/rental-property-taxes/",
 }
 SERVICE_BY_CATEGORY = {"Tax Planning": "/services/#tax-planning", "Tax Deadlines": "/services/#tax-preparation",
                        "Bookkeeping": "/services/#bookkeeping"}
