@@ -76,6 +76,14 @@ Log each alert in `log` (action 'alert'). No alerts for leads he isn't on.
 - Loop-in: a log row with action 'loopin' (Zain pressed "Loop in Bilal") = send Bilal the "New lead for you" alert this run.
 - Drafts list shows only unsent drafts; once a draft is confirmed sent, write a lead_events row instead.
 
+### 2e. Business health evidence (Zain 2026-12-15)
+The /hub/health/ page marks each weekly control On track / Off track from the newest D1 log row per agent. Agents that report in project docs don't write to D1, so each sync, for each doc that is newer than that agent's last log row, INSERT one log row (agent, action 'evidence', detail = one line from the doc, link = doc path):
+- Ads: newest claude/ads/run-YYYY-MM-DD.md → agent 'Ads'
+- Finance: newest claude/finance/run-YYYY-MM-DD.md → agent 'Finance'
+- Visibility: claude/site/ai-visibility-log.md (newest dated entry) → agent 'Visibility'
+- Social: claude/site/social-comments-log.md (newest entry) or newest claude/site/social-metrics-*.md → agent 'Social comments' / 'Social'
+Never back-date a row; use the doc's own timestamp in detail and now() as ts.
+
 ## 3. suggestions — anything you need Zain to decide goes in `needs` with one-click answers
 ```sql
 INSERT INTO needs (id, source, agent, title, detail, ref, suggestions) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)

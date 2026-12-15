@@ -13,7 +13,7 @@ SITE = Path(__file__).resolve().parent.parent / "site"
 # knock off"): grouped left sidebar with live counts, one search box, every external board in one place, an
 # Everything page that lists all items from every table. Finance stays reachable (Money group) but out of the way.
 NAV_GROUPS = [
-    ("Start here", [("", "Today", "home", None), ("all/", "Everything", "all", None)]),
+    ("Start here", [("", "Today", "home", None), ("health/", "Business health", "controls", None), ("all/", "Everything", "all", None)]),
     ("Clients", [("leads/", "Leads", "leads", "leads"), ("all/#type=deadline", "Deadlines", "-", "due7"), ("tasks/", "Requests", "tasks", "reqs")]),
     ("Marketing", [("calendar/", "Content calendar", "calendar", "posts7"), ("ads/", "Ads", "ads", None)]),
     ("Team", [("board/", "Agents", "board", "needs"), ("log/", "Live log", "log", None)]),
@@ -28,7 +28,8 @@ NAV = [(path, label) for _, items in NAV_GROUPS for path, label, _, _ in items] 
 BLURB = {"home": "What needs you, what's due and what's going out.", "all": "Every deadline, lead, request, decision and post in one list.",
          "board": "What each agent is doing, what's blocked, and ideas waiting for you.", "calendar": "Every scheduled and published post, by channel.",
          "ads": "Paid and organic numbers, today and the last 7 days.", "finance": "Questions the Finance agent needs you to answer.",
-         "leads": "Every lead, its stage and the next follow-up.", "tasks": "Ask the agents for something and see their replies.",
+         "leads": "Every lead: open or closed, the work they need, who has it, last contact and days with no reply.",
+         "controls": "Scorecard, weekly controls, approval rules and open issues: how the business is running.", "tasks": "Ask the agents for something and see their replies.",
          "log": "Everything the agents did, newest first."}
 
 HEAD = """<!doctype html><html lang="en"><head>
@@ -38,10 +39,10 @@ HEAD = """<!doctype html><html lang="en"><head>
 <link rel="icon" href="/favicon.png"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="/blog/blog.css"/><link rel="stylesheet" href="/hub/hub.css?v=14"/>
+<link rel="stylesheet" href="/blog/blog.css"/><link rel="stylesheet" href="/hub/hub.css?v=26"/>
 </head><body class="hub v3" data-page="{page}">
 <aside class="hs" id="hubSide" aria-label="Hub menu">
-<a class="hs-brand" href="/hub/"><img src="/apple-touch-icon.png" alt=""/><span><b>MFA Hub</b><i>Private workspace</i></span></a>
+<a class="hs-brand" href="/hub/"><img src="/hub/hub-logo.png" alt=""/><span><b>MFA Hub</b><i>Private workspace</i></span></a>
 <form class="hs-search" action="/hub/all/" method="get" role="search"><input type="search" name="q" id="hubQ" placeholder="Search everything…" aria-label="Search everything" autocomplete="off"/></form>
 <nav class="hs-nav">{nav}</nav>
 <div class="hs-grp"><span class="hs-gl">Boards</span>{boards}</div>
@@ -57,7 +58,7 @@ HEAD = """<!doctype html><html lang="en"><head>
 """
 FOOT = """</main></div>
 <script src="/hub/hub_links.js?v=11"></script>
-<script src="/hub/hub.js?v=14"></script>
+<script src="/hub/hub.js?v=24"></script>
 </body></html>
 """
 
@@ -104,8 +105,13 @@ PAGES = {
 <div id="finFilter" hidden></div><div class="confwrap" id="finConf" hidden></div>
 {pn("Transaction questions", "finTxn", "bank/card items: date, payee, amount, account")}
 {pn("Other finance questions", "finOther", "decisions and setup not tied to one transaction")}"""),
-    "leads": ("leads/", "Leads", f"""<div class="rbar" id="rbar"></div><div class="kpis" id="kpis"></div>
-{pn("Leads", "leads", "names masked to first name + email domain")}"""),
+    "leads": ("leads/", "Lead tracker", f"""<div class="rbar" id="rbar"></div><div class="kpis" id="kpis"></div>
+{pn("Drafts ready to send", "drafts", "open in your Gmail · marked sent only after Gmail confirms", np=False)}
+{pn("Leads", "leads", "private: Cloudflare Access only")}"""),
+    "controls": ("health/", "Business health", f"""<div class="kpis" id="kpis"></div>
+{pn("Scorecard", "score", "this month vs target · green on target, red off target")}
+<div class="g2">{pn("Weekly controls", "ctl", "each check, its owner and when it last ran")}{pn("Open issues", "issues", "what's off track, who owns it, what to do")}</div>
+{pn("Who approves what", "dao", "agents prepare; these need a yes first")}"""),
     "tasks": ("tasks/", "Tasks", f"""{pn("New request", "reqForm", "the agents pick it up on their next run", np=False)}
 {pn("Requests", "reqs")}
 {pn("Everything you sent from the hub", "inputs", "comments and answers, with the agents' replies")}"""),

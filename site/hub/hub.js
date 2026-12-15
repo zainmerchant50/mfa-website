@@ -1358,6 +1358,94 @@
     });
     add(host, add(el("div", "cbox"), ta, add(el("div", "row-acts"), area, send, msg)));
   }
+  R.controls = function (d) {
+    // Business health (Zain 2026-12-15: "build the hub for a small business ... with the proper things and controls set in place").
+    // Scorecard with targets, weekly controls with evidence from the log, open issues, and who approves what.
+    var DAY = 864e5, now = Date.now(), today = ymdET(new Date());
+    var ms = function (v) { var t = v ? Date.parse(v) : NaN; return isNaN(t) ? null : t; };
+    var L = d.leads || [], IT = d.leadItems || [], DL = d.deadlines || [], NE = (d.needs || []).filter(function (n) { return n.status === "open" || n.status === "new"; });
+    var FO = d.financeOpen || [], DR = d.drafts || [], RUN = {}; (d.agentRuns || []).forEach(function (r) { RUN[r.agent] = r; });
+    var open = L.filter(function (x) { return (x.state || "open") !== "closed"; });
+    var onUs = open.filter(function (x) { var a = ms(x.last_in_at), o = ms(x.last_out_at); return a !== null && (o === null || a > o); });
+    var onUsLate = onUs.filter(function (x) { return now - ms(x.last_in_at) > DAY; });
+    var d30 = L.filter(function (x) { var t = ms(x.received_at); return t !== null && now - t <= 30 * DAY; });
+    var won30 = d30.filter(function (x) { return x.status === "won" || x.el_status === "signed"; });
+    var overItems = IT.filter(function (i) { return i.status === "open" && i.due && i.due < today; });
+    var overDl = DL.filter(function (x) { return x.status === "open" && x.due && x.due < today; });
+    var soon = IT.filter(function (i) { return i.status === "open" && i.due && i.due >= today && Date.parse(i.due) - Date.parse(today) <= 14 * DAY; }).length
+      + DL.filter(function (x) { return x.status === "open" && x.due >= today && Date.parse(x.due) - Date.parse(today) <= 14 * DAY; }).length;
+    var oldNeeds = NE.filter(function (n) { return now - ms(n.created_at) > 3 * DAY; });
+    var noBilal = DR.filter(function (x) { return !/bilalmalik@mfa-advisory\.com/i.test(x.cc_addr || ""); });
+    var ago = function (t) { if (t === null) return "never"; var h = (now - t) / 36e5; return h < 1 ? "under 1 h ago" : h < 48 ? Math.round(h) + " h ago" : Math.round(h / 24) + " days ago"; };
+    var dot = function (ok) { return el("span", "pill " + (ok === null ? "g-pending" : ok ? "g-done" : "g-ours"), ok === null ? "No evidence" : ok ? "On track" : "Off track"); };
+
+    // KPI strip
+    var k = clear($("kpis"));
+    kpi(k, "Open leads", open.length, onUs.length + " waiting on us", { bad: onUsLate.length > 0, scrollTo: "issues" });
+    kpi(k, "New leads · 30 days", d30.length, won30.length + " signed");
+    kpi(k, "Overdue", overItems.length + overDl.length, "client work + deadlines", { bad: overItems.length + overDl.length > 0, scrollTo: "issues" });
+    kpi(k, "Decisions waiting on you", NE.length + FO.length, oldNeeds.length + " older than 3 days", { bad: oldNeeds.length > 0, href: "/hub/board/" });
+
+    // Scorecard: measure, target, actual, status
+    var conv = d30.length ? Math.round(100 * won30.length / d30.length) : null;
+    var SC = [
+      ["Sales", "New leads in the last 30 days", "8+", d30.length, d30.length >= 8],
+      ["Sales", "Leads that became clients (30 days)", "25%+", conv === null ? "—" : conv + "%", conv === null ? null : conv >= 25],
+      ["Clients", "Leads waiting on our reply over 1 day", "0", onUsLate.length, onUsLate.length === 0],
+      ["Clients", "Overdue client work and deadlines", "0", overItems.length + overDl.length, overItems.length + overDl.length === 0],
+      ["Clients", "Client deadlines in the next 14 days", "tracked", soon, true],
+      ["Owner", "Decisions waiting on Zain over 3 days", "0", oldNeeds.length, oldNeeds.length === 0],
+      ["Controls", "Drafts missing the Bilal CC", "0", noBilal.length, noBilal.length === 0]
+    ];
+    var t = el("table", "ctl-t"), th = el("thead"), hr = el("tr"); ["Area", "Measure", "Target", "Actual", "Status"].forEach(function (h) { hr.appendChild(el("th", "", h)); }); add(t, add(th, hr));
+    var tb = el("tbody"); SC.forEach(function (r) { var tr = el("tr"); add(tr, el("td", "muted", r[0]), el("td", "", r[1]), el("td", "num", r[2]), el("td", "num b", String(r[3])), add(el("td"), dot(r[4]))); tb.appendChild(tr); }); t.appendChild(tb);
+    add(clear($("score")), add(el("div", "tw"), t));
+
+    // Weekly controls: evidence = latest log row from the owning agent
+    var lastOf = function (names) { var best = null; names.forEach(function (n) { var r = RUN[n]; var v = r ? ms(r.last) : null; if (v !== null && (best === null || v > best)) best = v; }); return best; };
+    var CT = [
+      ["Lead inbox and bookings checked", "Hub keeper", "Every 4 h (7 AM–11 PM)", ["Hub keeper"], 10],
+      ["Google Ads reviewed", "Ads", "Daily", ["Ads", "Ads analytics"], 1.5],
+      ["Books updated in QuickBooks", "Finance", "Every 2 weeks", ["Finance"], 14],
+      ["AI and search visibility checked", "Visibility agent", "Mon + Thu", ["AI-SEO", "Visibility"], 4],
+      ["Social posts and comments", "Social", "Weekdays", ["Social", "Social comments", "Pinterest", "Reel studio"], 3],
+      ["Site checks before every push", "Site", "Each change", ["Site", "Hub"], 7]
+    ];
+    var t2 = el("table", "ctl-t"), h2 = el("tr"); ["Control", "Owner", "How often", "Last evidence", "Status"].forEach(function (h) { h2.appendChild(el("th", "", h)); }); add(t2, add(el("thead"), h2));
+    var b2 = el("tbody"), stale = [];
+    CT.forEach(function (c) { var last = lastOf(c[3]); var ok = last === null ? null : (now - last) <= c[4] * DAY; if (ok !== true) stale.push(c); var tr = el("tr"); add(tr, el("td", "", c[0]), el("td", "muted", c[1]), el("td", "muted", c[2]), el("td", "", ago(last)), add(el("td"), dot(ok))); b2.appendChild(tr); });
+    t2.appendChild(b2); add(clear($("ctl")), add(el("div", "tw"), t2));
+    $("ctlSub").textContent = (CT.length - stale.length) + " of " + CT.length + " on track · evidence = the agent's last log entry";
+
+    // Open issues: one line each, owner + next action
+    var IS = [];
+    onUsLate.forEach(function (x) { IS.push(["Reply to " + (x.full_name || x.first_name || "lead"), "Zain", "They wrote " + ago(ms(x.last_in_at)) + ". Draft is in Lead tracker.", "/hub/leads/"]); });
+    overItems.forEach(function (i) { var x = L.filter(function (l) { return l.id === i.lead_id; })[0] || {}; IS.push(["Overdue: " + i.title, i.owner || "Zain", (x.full_name || x.first_name || "") + " · was due " + i.due, "/hub/leads/"]); });
+    overDl.forEach(function (x) { IS.push(["Overdue deadline: " + x.title, x.owner || "Zain", "Was due " + x.due, "/hub/all/#type=deadline"]); });
+    oldNeeds.forEach(function (n) { IS.push(["Decision: " + n.title, "Zain", (n.agent || "Agent") + " asked " + ago(ms(n.created_at)), "/hub/board/"]); });
+    noBilal.forEach(function (x) { IS.push(["Add Bilal to CC: " + x.subject, "Hub", "Every client draft copies Bilal", "/hub/leads/"]); });
+    stale.forEach(function (c) { IS.push(["No recent evidence: " + c[0], c[1], "Expected " + c[2].toLowerCase() + ". Check the agent's last run.", "/hub/board/"]); });
+    var host = clear($("issues"));
+    if (!IS.length) host.appendChild(el("p", "muted pad", "Nothing off track."));
+    else { var ul = el("ul", "iss-list"); IS.forEach(function (r) { var li = el("li"), a = el("a", "", r[0]); a.href = r[3]; add(li, add(el("div", "iss-h"), a, el("span", "iss-o", r[1])), el("div", "muted", r[2])); ul.appendChild(li); }); host.appendChild(ul); }
+    $("issuesSub").textContent = IS.length + " open · owner shown on the right";
+
+    // Who approves what (standing rules)
+    var DA = [
+      ["Send any email to a client or lead", "Zain (Bilal for his leads)", "Agents draft only; CC Bilal; hello@ inquiries go from MFA Team"],
+      ["Prices, quotes, discounts, engagement letters", "Zain", "Bilal agrees fee on tax work he handles"],
+      ["Ad budgets, new campaigns, paid tools or subscriptions", "Zain", "Competitor-name negatives are pre-approved"],
+      ["Public posts and comments", "Agents", "No prices, no banned words, never CPA; new claims need Zain"],
+      ["Changes to client books (QuickBooks, Double)", "Zain", "Agents prepare and flag; Zain posts"],
+      ["New accounts, logins, access, passwords", "Zain", "Agents never enter passwords or codes"],
+      ["Deleting files", "Zain", "Agents move files to \"To be deleted by Zain\""],
+      ["Upwork time entries", "Zain asks", "Agent logs only what Zain states"]
+    ];
+    var t3 = el("table", "ctl-t"), h3 = el("tr"); ["Action", "Approves", "Rule"].forEach(function (h) { h3.appendChild(el("th", "", h)); }); add(t3, add(el("thead"), h3));
+    var b3 = el("tbody"); DA.forEach(function (r) { var tr = el("tr"); add(tr, el("td", "", r[0]), el("td", "b", r[1]), el("td", "muted", r[2])); b3.appendChild(tr); }); t3.appendChild(b3);
+    add(clear($("dao")), add(el("div", "tw"), t3));
+  };
+
   R.tasks = function (d) {
     tasksForm($("reqForm"));
     table($("reqs"), {

@@ -20,6 +20,7 @@ const Q = {
   logMin: "SELECT MIN(ts) AS min_ts FROM log",
   calendar: "SELECT * FROM calendar_items WHERE date >= date('now','-90 days') ORDER BY date, time LIMIT 3000",
   log: "SELECT id, ts, agent, action, detail, link FROM log ORDER BY ts DESC, id DESC LIMIT 100",
+  agentRuns: "SELECT agent, MAX(ts) AS last, SUM(CASE WHEN ts >= datetime('now','-7 days') THEN 1 ELSE 0 END) AS n7 FROM log WHERE ts >= datetime('now','-60 days') GROUP BY agent",
   requests: "SELECT id, created_at, area, body, status, agent_note, updated_at FROM requests ORDER BY CASE status WHEN 'done' THEN 1 ELSE 0 END, id DESC LIMIT 500",
   allComments: "SELECT id, created_at, page, item_ref, body, kind, status, agent_note FROM comments ORDER BY id DESC LIMIT 500",
   links: "SELECT key, label, url FROM links ORDER BY key LIMIT 500",
@@ -54,6 +55,7 @@ export async function onRequestGet(ctx) {
     leads: ["leads", "drafts", "leadItems", "leadEvents", "links"],
     tasks: ["requests", "allComments", "needs", "links"],
     log: ["log"],
+    controls: ["leads", "leadItems", "deadlines", "needs", "financeOpen", "drafts", "agentRuns", "links"],
     all: ["deadlinesAll", "leadsAll", "needsAll", "requests", "calNext", "agents", "ideas", "links"],
   }[page];
   want.push("counts");
