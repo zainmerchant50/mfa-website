@@ -58,7 +58,7 @@ HEAD = """<!doctype html><html lang="en"><head>
 """
 FOOT = """</main></div>
 <script src="/hub/hub_links.js?v=11"></script>
-<script src="/hub/hub.js?v=24"></script>
+<script src="/hub/hub.js?v=25"></script>
 </body></html>
 """
 

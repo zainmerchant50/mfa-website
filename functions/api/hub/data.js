@@ -33,7 +33,7 @@ const Q = {
   drafts: "SELECT id, lead_id, gmail_draft_id, gmail_url, from_addr, to_addr, cc_addr, subject, body_text, label, created_at, status, opened_by, opened_at, sent_by, sent_at, sent_check FROM hub_drafts WHERE status IN ('ready','opened') ORDER BY created_at DESC LIMIT 200",
   leadItems: "SELECT id, lead_id, kind, title, due, owner, status, note, updated_at FROM lead_items WHERE status = 'open' OR updated_at >= datetime('now','-14 days') ORDER BY CASE status WHEN 'open' THEN 0 ELSE 1 END, due LIMIT 500",
   leadEvents: "SELECT id, lead_id, at, who, what, private FROM lead_events WHERE at >= datetime('now','-120 days') ORDER BY at DESC LIMIT 2000",
-  leadsAll: "SELECT id, received_at, first_name, email_domain, topic, source, status, reminder_at, note, updated_at FROM leads ORDER BY received_at DESC LIMIT 200",
+  leadsAll: "SELECT id, received_at, first_name, full_name, email_domain, topic, source, status, state, reminder_at, note, updated_at FROM leads ORDER BY received_at DESC LIMIT 200",
   // daily account totals per platform (window_days = 1) for "Totals by period" on the calendar
   metricsDaily: "SELECT date, platform, campaign, impressions, clicks FROM ads_metrics WHERE window_days = 1 AND date >= date('now','-400 days') ORDER BY date LIMIT 5000",
   needsAll: "SELECT id, created_at, source, agent, title, detail, ref, suggestions, status, answer, answered_at, agent_note FROM needs ORDER BY CASE WHEN status IN ('open','new') THEN 0 ELSE 1 END, id DESC LIMIT 300",

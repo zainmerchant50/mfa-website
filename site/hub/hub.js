@@ -1475,7 +1475,7 @@
       rows.push({ type: type, id: id, when: when || "", title: title || "", status: status || "", shown: shown || "", grp: sgroup(type, shown), owner: owner || "", note: note || "", href: href, ext: ext, ref: ref });
     }
     (d.deadlinesAll || []).forEach(function (r) { push("deadline", r.id, r.due, r.title, r.status, r.owner || r.area, r.note, HL.route("home"), r.link, "deadline:" + r.id); });
-    (d.leadsAll || []).forEach(function (r) { push("lead", r.id, (r.received_at || "").slice(0, 10), (r.first_name || "Lead") + (r.topic ? " · " + r.topic : ""), r.status, r.source, (r.note || "") + (r.reminder_at ? " · next: " + r.reminder_at : ""), HL.route("leads", { lead: r.id, range: "all" }), null, "lead:" + r.id); });
+    (d.leadsAll || []).forEach(function (r) { push("lead", r.id, (r.received_at || "").slice(0, 10), (r.full_name || r.first_name || "Lead") + (r.topic ? " · " + r.topic : ""), r.state === "closed" ? "closed" : r.status, r.source, (r.note || "") + (r.reminder_at ? " · next: " + r.reminder_at : ""), HL.route("leads", { lead: r.id, range: "all" }), null, "lead:" + r.id); });
     (d.needsAll || []).forEach(function (r) { push("decision", r.id, (r.created_at || "").slice(0, 10), r.title, r.status === "new" || r.status === "seen" ? "done" : r.status, r.agent, r.agent_note || r.detail, HL.route("board"), null, "need:" + r.id); });
     (d.requests || []).forEach(function (r) { push("request", r.id, (r.created_at || "").slice(0, 10), r.body, r.status, r.area, r.agent_note, HL.route("tasks"), null, "request:" + r.id); });
     (d.calNext || []).forEach(function (r) { push("post", r.id, r.date + (r.time ? " " + r.time : ""), r.title, r.status, r.platform, r.note, HL.route("calendar", { item: r.id }), r.link, r.id); });

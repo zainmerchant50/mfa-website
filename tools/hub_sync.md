@@ -84,6 +84,15 @@ The /hub/health/ page marks each weekly control On track / Off track from the ne
 - Social: claude/site/social-comments-log.md (newest entry) or newest claude/site/social-metrics-*.md → agent 'Social comments' / 'Social'
 Never back-date a row; use the doc's own timestamp in detail and now() as ts.
 
+### 2f. Keep the Hub clean (Zain 2026-12-15: "you need to have a clean hub view for me")
+Every sync, before logging:
+- needs: set status 'done' (agent_note says why) when the thing was handled: draft sent, lead closed/lost, newer need on the same item, or the agent has since run successfully.
+- deadlines: past due and handled → 'done'; past due by 7+ days with no evidence it still matters → 'dropped' with a note; still real → re-date it and tell Zain.
+- requests: 'done' once delivered.
+- board agents: update each agent row's now / next_run / needs_zain from its latest run; clear needs_zain once answered; status 'Paused' for agents with no run in 30 days.
+- leads: state 'closed' when lost, declined or gone quiet after the final follow-up (tell Zain in the same message).
+Closed, done and dropped items stay in D1 for the record but never show in Zain's default views.
+
 ## 3. suggestions — anything you need Zain to decide goes in `needs` with one-click answers
 ```sql
 INSERT INTO needs (id, source, agent, title, detail, ref, suggestions) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)
