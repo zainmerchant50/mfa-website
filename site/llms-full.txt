@@ -1100,6 +1100,7 @@ Painlessly. After a short consultation we handle the transition — requesting p
 
 ## Articles (MFA Insights)
 
+- Stripe Payouts vs Revenue: How SaaS Founders Book Stripe (2026) (2026-12-14): Your Stripe payout isn't your revenue. How SaaS founders book gross charges, fees, refunds and annual plans, plus the 1099-K rule and NJ vs NY SaaS sales tax. https://mfa-advisory.com/blog/stripe-payouts-vs-revenue-saas-bookkeeping-2026/
 - Do Contractors Have to Report Cash and Zelle Payments? (2026) (2026-12-13): Do contractors have to report cash and Zelle payments? Yes, with or without a 1099. The $20,000 1099-K rule, Form 8300 over $10,000, and 2027 dates. https://mfa-advisory.com/blog/do-contractors-report-cash-zelle-payments-taxes-2026/
 - Etsy and Shopify Seller Taxes: 1099-K vs Your Real Revenue (2026) (2026-12-11): Your 1099-K shows gross sales, not profit. How Etsy and Shopify sellers turn it into Schedule C income, the $20,000 and 200 rule, and NJ and NY sales tax. https://mfa-advisory.com/blog/etsy-shopify-seller-taxes-1099-k-vs-revenue-2026/
 - Do You Pay Tax on Airbnb Income in New Jersey? (2026) (2026-12-09): Yes. Airbnb income is taxable on your NJ return, and guests pay 6.625% sales tax plus a 5% occupancy fee. Who collects it, what you report, 2026 dates. https://mfa-advisory.com/blog/airbnb-income-tax-new-jersey-2026/

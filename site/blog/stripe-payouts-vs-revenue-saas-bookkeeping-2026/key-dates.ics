@@ -1,0 +1,90 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Merchant Financial Advisory//MFA Insights//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Stripe Payouts vs Revenue: How SaaS Founders Book Stripe (20
+ 26)
+X-WR-TIMEZONE:America/New_York
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:stripe-payouts-vs-revenue-saas-bookkeeping-2026-0@mfa-advisory.com
+DTSTAMP:20261215T011625Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:SaaS founders: last day of the 2026 tax year
+DESCRIPTION:Export Stripe's 2026 balance and payout reports so your books
+  match gross charges\, refunds\, fees and disputes.\n\nDetails: https://m
+ fa-advisory.com/blog/stripe-payouts-vs-revenue-saas-bookkeeping-2026/\nGe
+ neral information\, not tax advice. Merchant Financial Advisory\, mfa-adv
+ isory.com
+URL:https://mfa-advisory.com/blog/stripe-payouts-vs-revenue-saas-bookkeep
+ ing-2026/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:SaaS founders: last day of the 2026 tax year
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:stripe-payouts-vs-revenue-saas-bookkeeping-2026-1@mfa-advisory.com
+DTSTAMP:20261215T011625Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:Federal 1040-ES: last 2026 estimated payment
+DESCRIPTION:Stripe doesn't withhold income tax from payouts. Pay here if 
+ you'll owe on your 2026 profit.\n\nDetails: https://mfa-advisory.com/blog
+ /stripe-payouts-vs-revenue-saas-bookkeeping-2026/\nGeneral information\, 
+ not tax advice. Merchant Financial Advisory\, mfa-advisory.com
+URL:https://mfa-advisory.com/blog/stripe-payouts-vs-revenue-saas-bookkeep
+ ing-2026/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Federal 1040-ES: last 2026 estimated payment
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:stripe-payouts-vs-revenue-saas-bookkeeping-2026-2@mfa-advisory.com
+DTSTAMP:20261215T011625Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Form 1099-K statements due to payees
+DESCRIPTION:The January 31 due date falls on a Sunday in 2027\, so statem
+ ents are due the next business day.\n\nDetails: https://mfa-advisory.com/
+ blog/stripe-payouts-vs-revenue-saas-bookkeeping-2026/\nGeneral informatio
+ n\, not tax advice. Merchant Financial Advisory\, mfa-advisory.com
+URL:https://mfa-advisory.com/blog/stripe-payouts-vs-revenue-saas-bookkeep
+ ing-2026/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Form 1099-K statements due to payees
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:stripe-payouts-vs-revenue-saas-bookkeeping-2026-3@mfa-advisory.com
+DTSTAMP:20261215T011625Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Federal: file 2026 return and pay in full to skip the Jan. 15 est
+ imate
+DESCRIPTION:Only if you didn't make the January 15\, 2027 federal estimat
+ ed payment.\n\nDetails: https://mfa-advisory.com/blog/stripe-payouts-vs-r
+ evenue-saas-bookkeeping-2026/\nGeneral information\, not tax advice. Merc
+ hant Financial Advisory\, mfa-advisory.com
+URL:https://mfa-advisory.com/blog/stripe-payouts-vs-revenue-saas-bookkeep
+ ing-2026/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Federal: file 2026 return and pay in full to skip the Jan. 15
+  estimate
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

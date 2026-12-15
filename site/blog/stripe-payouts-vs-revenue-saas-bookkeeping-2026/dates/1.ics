@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Merchant Financial Advisory//MFA Insights//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:stripe-payouts-vs-revenue-saas-bookkeeping-2026-0@mfa-advisory.com
+DTSTAMP:20261215T011625Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:SaaS founders: last day of the 2026 tax year
+DESCRIPTION:Export Stripe's 2026 balance and payout reports so your books
+  match gross charges\, refunds\, fees and disputes.\n\nDetails: https://m
+ fa-advisory.com/blog/stripe-payouts-vs-revenue-saas-bookkeeping-2026/\nGe
+ neral information\, not tax advice. Merchant Financial Advisory\, mfa-adv
+ isory.com
+URL:https://mfa-advisory.com/blog/stripe-payouts-vs-revenue-saas-bookkeep
+ ing-2026/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:SaaS founders: last day of the 2026 tax year
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

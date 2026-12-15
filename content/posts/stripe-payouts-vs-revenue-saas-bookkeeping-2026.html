@@ -1,0 +1,144 @@
+<!--meta
+{
+  "title": "Stripe Payouts vs Revenue: How SaaS Founders Book Stripe (2026)",
+  "seoTitle": "Stripe Payouts vs Revenue: SaaS Bookkeeping 2026",
+  "slug": "stripe-payouts-vs-revenue-saas-bookkeeping-2026",
+  "date": "2026-12-14",
+  "time": "20:07",
+  "factsAsOf": "2026-12-14",
+  "category": "Bookkeeping",
+  "service": "/bookkeeping-cleanup/",
+  "description": "Your Stripe payout isn't your revenue. How SaaS founders book gross charges, fees, refunds and annual plans, plus the 1099-K rule and NJ vs NY SaaS sales tax.",
+  "dek": "The deposit that lands in your bank is what's left after Stripe takes fees, refunds and disputes. Your revenue is the bigger number. Here's how subscription founders record Stripe correctly, handle annual plans, and check sales tax in New Jersey and New York.",
+  "emailIntro": "If you run a SaaS or app business on Stripe, your bank deposits are smaller than your sales, and that's how it should be. The mistake is booking the payout as revenue. We show the right entries with a worked example, how annual plans affect your books and your taxes, and why New York and New Jersey treat SaaS sales tax so differently.",
+  "keywords": [
+    "Stripe payouts vs revenue",
+    "how to record Stripe payouts in QuickBooks",
+    "are Stripe fees tax deductible",
+    "how to book annual SaaS subscriptions",
+    "does Stripe send a 1099-K",
+    "is SaaS taxable in New York",
+    "is SaaS taxable in New Jersey",
+    "can I deduct software development costs in 2026"
+  ],
+  "cover": "cover.png",
+  "coverAlt": "Stripe payouts vs revenue sheet for SaaS founders, 2026. A Stripe payout is gross charges minus refunds, processing fees and disputes, so record gross sales as revenue, refunds and chargebacks as reductions of sales, and fees as an expense. Example: $20,000 charges, $600 refunds, $700 fees, $65 dispute, $18,635 payout. Stripe standard US card fee 2.9% plus 30 cents; dispute fee $15. Annual plans: books recognize revenue monthly; for tax, cash method counts it when received, accrual method can defer to the next year only. 1099-K box 1a is gross with no threshold for card payments. SaaS sales tax: taxable in New York, generally not taxable in New Jersey. Last 2026 estimate due January 15, 2027.",
+  "og": "og.png",
+  "keyDates": [
+    {"date": "2026-12-31", "title": "SaaS founders: last day of the 2026 tax year", "note": "Export Stripe's 2026 balance and payout reports so your books match gross charges, refunds, fees and disputes."},
+    {"date": "2027-01-15", "title": "Federal 1040-ES: last 2026 estimated payment", "note": "Stripe doesn't withhold income tax from payouts. Pay here if you'll owe on your 2026 profit."},
+    {"date": "2027-02-01", "title": "Form 1099-K statements due to payees", "note": "The January 31 due date falls on a Sunday in 2027, so statements are due the next business day."},
+    {"date": "2027-02-01", "title": "Federal: file 2026 return and pay in full to skip the Jan. 15 estimate", "note": "Only if you didn't make the January 15, 2027 federal estimated payment."}
+  ],
+  "ctaHeadline": "Running a SaaS on Stripe? Let's get your books matching your payouts.",
+  "ctaTopic": "SaaS or app founder bookkeeping: Stripe payout reconciliation, gross revenue, fees, refunds and disputes, annual-plan deferred revenue, 1099-K, NY and NJ SaaS sales tax, and software development costs",
+  "sources": [
+    {"title": "IRS: Form 1099-K FAQs, General Information", "url": "https://www.irs.gov/newsroom/form-1099-k-faqs-general-information"},
+    {"title": "IRS: FAQs on the Form 1099-K threshold under the One, Big, Beautiful Bill (IR-2025-107)", "url": "https://www.irs.gov/newsroom/irs-issues-faqs-on-form-1099-k-threshold-under-the-one-big-beautiful-bill-dollar-limit-reverts-to-20000"},
+    {"title": "IRS: Instructions for Form 1099-K", "url": "https://www.irs.gov/instructions/i1099k"},
+    {"title": "IRS: Publication 1099, General Instructions for Certain Information Returns", "url": "https://www.irs.gov/publications/p1099"},
+    {"title": "IRS: Publication 538, Accounting Periods and Methods", "url": "https://www.irs.gov/publications/p538"},
+    {"title": "IRS: Topic 554, Self-Employment Tax", "url": "https://www.irs.gov/taxtopics/tc554"},
+    {"title": "IRS: 2026 Form 1040-ES", "url": "https://www.irs.gov/pub/irs-pdf/f1040es.pdf"},
+    {"title": "26 U.S.C. 174A, Domestic research or experimental expenditures", "url": "https://uscode.house.gov/us/usc/119-118/t26/s174A"},
+    {"title": "NY Department of Taxation and Finance: Computer Software (TB-ST-128)", "url": "https://www.tax.ny.gov/pubs_and_bulls/tg_bulletins/st/computer_software.htm"},
+    {"title": "NJ Division of Taxation: TB-72, Sales Tax on Cloud Computing", "url": "https://nj.gov/treasury/taxation/pdf/pubs/tb/tb72.pdf"},
+    {"title": "Stripe: Payments pricing (US)", "url": "https://stripe.com/us/payments/pricing"}
+  ]
+}
+-->
+<div class="tldr">
+  <h2>Executive summary</h2>
+  <ul>
+    <li><strong>A Stripe payout is not revenue.</strong> It's gross charges minus refunds, fees and disputes. Book the gross as sales and the fees as an expense.</li>
+    <li><strong>Stripe's standard US card fee is 2.9% + 30&cent;</strong>, and a dispute costs $15. Both are business expenses.</li>
+    <li><strong>Annual plans split two ways.</strong> Your books spread them over 12 months. For tax, a cash-method business counts the cash when received.</li>
+    <li><strong>SaaS is taxable in New York and generally not in New Jersey.</strong> The last 2026 estimate is due January 15, 2027.</li>
+  </ul>
+  <p class="bottom-line"><strong>Bottom line:</strong> Reconcile every payout back to gross charges each month, so your revenue, your 1099-K and your tax return all agree.</p>
+</div>
+
+<p><strong>Stripe payouts vs revenue comes down to one rule: the deposit in your bank is net, and your revenue is gross. A payout is your customers' charges minus refunds, Stripe fees and disputes. Record the full charges as sales, refunds and chargebacks as reductions of sales, and fees as an expense. Then the payout matches your bank.</strong></p>
+
+<figure class="figure">
+  <img src="cover.png" alt="Stripe payouts vs revenue sheet for SaaS founders, 2026: payout math with a worked example, Stripe fees, how annual plans are booked and taxed, the 1099-K rule, and New York vs New Jersey SaaS sales tax." width="1200" height="820"/>
+  <figcaption>Save this one-page sheet. <a class="dl" href="stripe-payouts-vs-revenue-saas-bookkeeping-2026.pdf" download="MFA-Stripe-Payouts-vs-Revenue-2026.pdf">Download the PDF</a> or <a class="dl" href="cover.png" download="MFA-Stripe-Payouts-vs-Revenue-2026.png">the image</a></figcaption>
+</figure>
+
+<h2>Why is my Stripe payout less than my revenue?</h2>
+<p>Because Stripe pays you after taking its cut. Fees, refunds and lost disputes all come out before the money moves to your bank.</p>
+<p>If you book only the payout, you understate revenue and lose the fee deduction trail. Your books also won't tie to a 1099-K, which shows gross.</p>
+<p>Here is one month for a $50-a-month app with 400 charges. The numbers are an example, not a benchmark.</p>
+<table class="tbl">
+  <thead><tr><th>Line</th><th>How to book it</th><th>Example</th></tr></thead>
+  <tbody>
+    <tr><td>Gross charges (400 &times; $50)</td><td>Subscription revenue</td><td>$20,000</td></tr>
+    <tr><td>Refunds (12 &times; $50)</td><td>Refunds, a reduction of sales</td><td>&minus;$600</td></tr>
+    <tr><td>Processing fees (2.9% + 30&cent; &times; 400)</td><td>Merchant fees expense</td><td>&minus;$700</td></tr>
+    <tr><td>One lost dispute ($50 charge + $15 fee)</td><td>Chargeback + merchant fees</td><td>&minus;$65</td></tr>
+    <tr><td><strong>Payout to your bank</strong></td><td><strong>Matches the bank deposit</strong></td><td><strong>$18,635</strong></td></tr>
+  </tbody>
+</table>
+<p>The fee math: 2.9% of $20,000 is $580, plus 400 &times; 30&cent; is $120. Stripe also says you get the $15 dispute fee back for disputes you win.</p>
+
+<h2>How to record Stripe payouts in QuickBooks</h2>
+<ol>
+  <li>Treat Stripe as its own clearing account, like a bank account between your customers and your real bank.</li>
+  <li>Record gross charges into that account as revenue, by product or plan if you track MRR.</li>
+  <li>Record refunds, disputes and fees out of it, each to its own account.</li>
+  <li>Record each payout as a transfer from the Stripe account to your bank.</li>
+  <li>At month-end, the Stripe account should equal your Stripe balance. If it doesn't, something was missed.</li>
+</ol>
+<p>That last check is the heart of a <a href="/blog/month-end-close-checklist-small-business/">month-end close</a>. Selling physical products too? See our <a href="/blog/etsy-shopify-seller-taxes-1099-k-vs-revenue-2026/">Etsy and Shopify 1099-K guide</a>.</p>
+
+<aside class="helpbox helpbox-mid" aria-label="Stripe bookkeeping help from MFA">
+  <p class="hb-h">Stripe deposits and your books don't match?</p>
+  <p class="hb-p">We set up the Stripe clearing account, reconcile payouts to gross charges, and clean up past months. See <a href="/bookkeeping-cleanup/">bookkeeping cleanup with MFA</a>, or check your margins with the <a href="/tools/profit-margin-calculator/">profit margin calculator</a>.</p>
+  <div class="hb-btns"><a class="btn btn-gold" href="/bookkeeping-cleanup/">Get my books fixed</a><a class="btn btn-line" href="/tools/profit-margin-calculator/">Check my margin</a></div>
+</aside>
+
+<h2>How to book annual SaaS subscriptions</h2>
+<p>Say a customer pays $1,200 on December 1, 2026 for a 12-month plan.</p>
+<table class="tbl">
+  <thead><tr><th>View</th><th>December 2026</th><th>Rest of the plan</th></tr></thead>
+  <tbody>
+    <tr><td>Accrual books (investor-ready)</td><td>$100 revenue</td><td>$1,100 deferred revenue, earned monthly</td></tr>
+    <tr><td>Tax, cash method</td><td>$1,200 income in 2026</td><td>Nothing left for 2027</td></tr>
+    <tr><td>Tax, accrual method with the deferral election</td><td>$100 income in 2026</td><td>$1,100 can wait until 2027, but no later</td></tr>
+  </tbody>
+</table>
+<p>Under the cash method, the IRS says income is received when it is credited to your account or made available to you. A December charge that pays out in January is generally still December income.</p>
+<p>IRS Publication 538 lets an accrual-method business postpone an advance payment to the next tax year. It can't postpone it beyond that year.</p>
+
+<h2>Does Stripe send a 1099-K?</h2>
+<p>Card payments follow the payment card rules. The IRS says there is no threshold to receive a 1099-K for payment card transactions.</p>
+<p>Payment apps and online marketplaces are different. They file only when your payments exceed $20,000 and your transactions exceed 200, after the One, Big, Beautiful Bill restored that rule.</p>
+<p>Box 1a is gross. The IRS says it doesn't include adjustments for fees, credits, refunds, shipping or discounts. You deduct those on your return.</p>
+<p>The form is due to you by January 31. In 2027 that's a Sunday, so it moves to February 1, 2027.</p>
+
+<h2>Is SaaS taxable in New York and New Jersey?</h2>
+<table class="tbl">
+  <thead><tr><th>Question</th><th>New York</th><th>New Jersey</th></tr></thead>
+  <tbody>
+    <tr><td>Is SaaS taxable?</td><td>Yes. A license to remotely access software is taxable</td><td>Generally no. Most SaaS charges aren't taxable</td></tr>
+    <tr><td>Exception</td><td>Tax follows where the customer uses the software</td><td>SaaS that is an information service is taxable</td></tr>
+    <tr><td>Guidance</td><td>TB-ST-128</td><td>TB-72</td></tr>
+  </tbody>
+</table>
+<p>Is SaaS taxable in New Jersey? Generally no, unless it is an information service. A New Jersey founder with New York customers may still have a New York sales tax question.</p>
+
+<h2>Can I deduct software development costs in 2026?</h2>
+<p>Yes, for US work. Section 174A lets you deduct domestic research or experimental costs in the year paid or incurred. It treats software development as one of them. It applies to tax years beginning after December 31, 2024.</p>
+<p>Stripe doesn't withhold income tax. If your profit is $400 or more, self-employment tax applies too: 12.4% for Social Security plus 2.9% for Medicare. Size the January 15, 2027 payment with our <a href="/tools/quarterly-estimated-tax-calculator/">quarterly estimated tax calculator</a>.</p>
+
+<h2>FAQs</h2>
+<h3>Are Stripe fees tax deductible?</h3>
+<p>Yes. Processing and dispute fees are ordinary business expenses. Book them separately so the deduction is easy to show.</p>
+<h3>Should I record Stripe payouts as income?</h3>
+<p>No. Record gross charges as income and the payout as a transfer to your bank. Booking the payout as income understates revenue and hides your fees.</p>
+<h3>Do I pay tax on my whole 1099-K?</h3>
+<p>No. Report the gross, then subtract refunds and business expenses, including Stripe fees. Tax is on your profit.</p>
+<h3>Can I use the cash method for my SaaS?</h3>
+<p>Many small businesses can. Your investors may still want accrual-basis reports, so many founders keep accrual books and file on the method they qualify for.</p>
+
+<p>Merchant Financial Advisory (MFA), an accounting, tax and business solutions provider in Princeton, New Jersey, keeps books for SaaS and app founders in New Jersey, New York and nationwide. See <a href="/bookkeeping-cleanup/">bookkeeping cleanup with MFA</a>, or read <a href="/answers/is-my-1099-k-amount-my-income/">is my 1099-K amount my income?</a></p>

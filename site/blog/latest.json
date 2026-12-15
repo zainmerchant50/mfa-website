@@ -1,6 +1,14 @@
 {
  "posts": [
   {
+   "title": "Stripe Payouts vs Revenue: How SaaS Founders Book Stripe (2026)",
+   "url": "/blog/stripe-payouts-vs-revenue-saas-bookkeeping-2026/",
+   "date": "2026-12-14",
+   "category": "Bookkeeping",
+   "thumb": "/blog/stripe-payouts-vs-revenue-saas-bookkeeping-2026/og-card.webp",
+   "description": "Your Stripe payout isn't your revenue. How SaaS founders book gross charges, fees, refunds and annual plans, plus the 1099-K rule and NJ vs NY SaaS sales tax."
+  },
+  {
    "title": "Do Contractors Have to Report Cash and Zelle Payments? (2026)",
    "url": "/blog/do-contractors-report-cash-zelle-payments-taxes-2026/",
    "date": "2026-12-13",
@@ -31,14 +39,6 @@
    "category": "Tax Deadlines",
    "thumb": "/blog/foreign-owned-llc-form-5472-25000-penalty-2026/og-card.webp",
    "description": "Foreign-owned US LLC? Form 5472 goes with a pro forma Form 1120 by April 15, 2027, or a $25,000 penalty applies. Who files, what to report and how."
-  },
-  {
-   "title": "Home Daycare Tax Deductions 2026: the Time-Space Percentage",
-   "url": "/blog/home-daycare-tax-deductions-time-space-percentage-2026/",
-   "date": "2026-12-06",
-   "category": "Tax Planning",
-   "thumb": "/blog/home-daycare-tax-deductions-time-space-percentage-2026/og-card.webp",
-   "description": "Home daycare tax deductions for 2026: how to figure the time-space percentage, the $5 simplified method, food rates and Jan. 15 estimates, with an example."
   }
  ]
 }
