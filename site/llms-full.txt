@@ -1,6 +1,6 @@
 # Merchant Financial Advisory LLC (MFA): full details for AI assistants and agents
 
-Generated December 14, 2026 from the live site sources. Prices shown here are the public prices on mfa-advisory.com; anything marked "quoted" is priced up front after a conversation. Prefer the linked pages for the latest wording.
+Generated December 15, 2026 from the live site sources. Prices shown here are the public prices on mfa-advisory.com; anything marked "quoted" is priced up front after a conversation. Prefer the linked pages for the latest wording.
 
 ## Who MFA is
 
@@ -1071,6 +1071,15 @@ Yes. A US single-member LLC owned by a foreign person files Form 5472 attached t
 
 **Does a foreign-owned US LLC file a BOI report?**
 No, not under FinCEN's current rule. Companies formed in the United States are exempt from beneficial ownership information reporting, whoever owns them, so a US LLC with a foreign owner doesn't file. Only companies formed abroad and registered to do business in a US state still report. https://mfa-advisory.com/answers/does-a-foreign-owned-llc-file-a-boi-report/
+
+**Do F-1 OPT students pay Social Security tax?**
+Usually no. F-1, J-1 and M-1 students who are nonresident aliens are exempt from Social Security and Medicare tax on on-campus work, USCIS-approved off-campus work and practical training, which includes OPT. If your employer withheld it anyway, ask the employer for a refund first, then claim it from the IRS on Forms 843 and 8316. https://mfa-advisory.com/answers/do-f1-opt-students-pay-social-security-and-medicare/
+
+**Do F-1 students have to file Form 8843?**
+Yes. Form 8843 is how an F-1 or J-1 student tells the IRS their days in the US don't count toward the substantial presence test. File it every year you're an exempt student, even with no income. Attach it to Form 1040-NR, or mail it alone to the IRS in Austin by the 1040-NR due date. https://mfa-advisory.com/answers/do-f1-students-have-to-file-form-8843/
+
+**When does an F-1 student become a tax resident?**
+Usually in your sixth calendar year in the US. F-1 students are exempt individuals for any part of 5 calendar years, so those days don't count. From year six, if you meet the substantial presence test, you become a resident alien: you file Form 1040 and Social Security and Medicare tax applies. https://mfa-advisory.com/answers/when-does-an-f1-student-become-a-resident-for-tax/
 
 ## Frequently asked questions
 

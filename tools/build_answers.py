@@ -26,6 +26,12 @@ TIPLIST = ("IRS: Occupations that customarily and regularly received tips",
            "https://www.irs.gov/forms-pubs/occupations-that-customarily-and-regularly-received-tips-on-or-before-dec-31-2024")
 S1A = ("IRS: Schedule 1-A (Form 1040), Additional Deductions", "https://www.irs.gov/pub/irs-pdf/f1040s1a.pdf")
 ES = ("IRS: Form 1040-ES, Estimated Tax for Individuals (2026)", "https://www.irs.gov/pub/irs-pdf/f1040es.pdf")
+FSTU = ("IRS: Foreign student liability for Social Security and Medicare taxes",
+        "https://www.irs.gov/individuals/international-taxpayers/foreign-student-liability-for-social-security-and-medicare-taxes")
+F843 = ("IRS: Form 843, Claim for Refund and Request for Abatement", "https://www.irs.gov/forms-pubs/about-form-843")
+F8316 = ("IRS: Form 8316 (Social Security tax withheld in error, nonresident students)", "https://www.irs.gov/pub/irs-pdf/f8316.pdf")
+F8843 = ("IRS: Form 8843, Statement for Exempt Individuals", "https://www.irs.gov/pub/irs-pdf/f8843.pdf")
+P519 = ("IRS: Publication 519, U.S. Tax Guide for Aliens", "https://www.irs.gov/publications/p519")
 T425 = ("IRS: Topic 425, Passive activities, losses and credits", "https://www.irs.gov/taxtopics/tc425")
 
 I2553 = ("IRS: Instructions for Form 2553", "https://www.irs.gov/instructions/i2553")
@@ -45,7 +51,13 @@ LANES = [("booth", "Booth renters and beauty pros", "/booth-renters/", "Booth re
          ("landlord", "Landlords and real estate investors", "/rental-property-taxes/", "Rental property taxes"),
          ("scorp", "S corp and LLC owners", "/s-corp-election/", "S corp election"),
          ("ecom", "Online sellers (Etsy, Shopify, Amazon)", "/bookkeeping-cleanup/", "Bookkeeping for online sellers"),
-         ("foreign", "Foreign-owned US LLCs", "/foreign-owned-llc/", "Foreign-owned US LLC taxes")]
+         ("foreign", "Foreign-owned US LLCs", "/foreign-owned-llc/", "Foreign-owned US LLC taxes"),
+         ("intl", "F-1, J-1 and OPT students", "/international-students/", "International student taxes")]
+
+# Pages added later carry their own checked date (default CHECKED).
+CHECKED_BY = {"do-f1-opt-students-pay-social-security-and-medicare": "2026-12-15",
+              "do-f1-students-have-to-file-form-8843": "2026-12-15",
+              "when-does-an-f1-student-become-a-resident-for-tax": "2026-12-15"}
 
 # slug, lane, question, answer (40-60 words, plain text), facts [(k, v)], detail html, tool (href, label) or None, sources
 ANSWERS = [
@@ -232,10 +244,47 @@ ANSWERS = [
      "<p>BOI rules have changed several times since 2024. The IRS filings don't change with them, so a foreign-owned LLC still files "
      "Form 5472 every year it has transactions with its owner.</p>",
      None, [BOI, I5472]),
+    ("do-f1-opt-students-pay-social-security-and-medicare", "intl", "Do F-1 OPT students pay Social Security tax?",
+     "Usually no. F-1, J-1 and M-1 students who are nonresident aliens are exempt from Social Security and Medicare tax on on-campus "
+     "work, USCIS-approved off-campus work and practical training, which includes OPT. If your employer withheld it anyway, ask "
+     "the employer for a refund first, then claim it from the IRS on Forms 843 and 8316.",
+     [("Who is exempt", "F-1, J-1 and M-1 students who are nonresident aliens"),
+      ("Covered work", "On-campus jobs, USCIS-approved off-campus work, practical training (CPT and OPT)"),
+      ("Ends when", "You become a resident alien for tax, usually after 5 calendar years in student status"),
+      ("Step 1", "Ask the employer to refund the Social Security and Medicare withheld"),
+      ("Step 2", "If the employer won't or can't, file Form 843 with Form 8316 and supporting documents")],
+     "<p>Check your pay stubs or Form W-2 (boxes 4 and 6). The combined rate is 7.65% of wages, so on $50,000 of OPT pay that is "
+     "about $3,825. The exemption covers only work USCIS allows for your status, and it stops once you pass the substantial presence "
+     "test as a resident alien. Keep copies of your visa, I-94, I-20 and EAD card: the IRS asks for supporting documents with the claim.</p>",
+     None, [FSTU, F843, F8316]),
+    ("do-f1-students-have-to-file-form-8843", "intl", "Do F-1 students have to file Form 8843?",
+     "Yes. Form 8843 is how an F-1 or J-1 student tells the IRS their days in the US don't count toward the substantial presence "
+     "test. File it every year you're an exempt student, even with no income. Attach it to Form 1040-NR, or mail it alone to "
+     "the IRS in Austin by the 1040-NR due date.",
+     [("Who files", "F-1, J-1, M-1 and Q students (and dependents) who are exempt individuals"),
+      ("With income", "Attach to Form 1040-NR"),
+      ("No return needed", "Mail Form 8843 alone to the IRS, Austin, TX 73301-0215"),
+      ("Due", "The Form 1040-NR due date: April 15 if you had US wages, otherwise June 15")],
+     "<p>Form 8843 is a statement, not a tax return, so it never comes with a bill. Skipping it can make the IRS count your days in "
+     "the US, which can turn you into a resident for tax and change which return you file. After more than 5 calendar years as a "
+     "student you can only keep excluding days if you show you don't intend to live in the US permanently.</p>",
+     None, [F8843, P519]),
+    ("when-does-an-f1-student-become-a-resident-for-tax", "intl", "When does an F-1 student become a tax resident?",
+     "Usually in your sixth calendar year in the US. F-1 students are exempt individuals for any part of 5 calendar years, so those "
+     "days don't count. From year six, if you meet the substantial presence test, you become a resident alien: you file Form 1040 "
+     "and Social Security and Medicare tax applies.",
+     [("Exempt period", "Any part of 5 calendar years as a student (a few weeks in a year counts as a year)"),
+      ("Then", "Substantial presence test: 31 days this year and 183 weighted days over 3 years"),
+      ("Return", "Nonresident: Form 1040-NR. Resident: Form 1040"),
+      ("FICA", "Exemption ends once you are a resident alien")],
+     "<p>Count calendar years, not years since you arrived: arriving in August 2022 uses up 2022 as a full year, so 2027 is year six. "
+     "The year you switch can be a dual-status year with special rules. Filing Form 1040 while still a nonresident is a common "
+     "mistake, and it can claim credits you aren't allowed and miss treaty benefits you are.</p>",
+     None, [P519, F8843]),
 ]
 
 
-PRICE = {"scorp": "/s-corp-election/#prices", "ecom": "/bookkeeping-cleanup/#quote", "foreign": "/foreign-owned-llc/#get-price"}
+PRICE = {"intl": "/international-students/#get-price", "scorp": "/s-corp-election/#prices", "ecom": "/bookkeeping-cleanup/#quote", "foreign": "/foreign-owned-llc/#get-price"}
 
 
 def url(slug):
@@ -359,7 +408,8 @@ def build():
     for a in ANSWERS:
         n = len(a[3].split())
         assert 40 <= n <= 62, f"{a[0]}: answer is {n} words (want 40-60)"
-    return [build_index(nice)] + [build_one(a, nice) for a in ANSWERS]
+    fmt = lambda d: date.fromisoformat(d).strftime("%B %-d, %Y")
+    return [build_index(nice)] + [build_one(a, fmt(CHECKED_BY.get(a[0], CHECKED))) for a in ANSWERS]
 
 
 if __name__ == "__main__":

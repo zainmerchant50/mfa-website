@@ -294,7 +294,8 @@ def build():
 <p class="is-note">State returns are not available for {STATES_OUT}. Not sure if you're a resident or a nonresident for tax? See <a href="#is-2">the FAQ on residency</a>.</p></section>
 <section class="wrap llc-sec" id="opt-refund" aria-labelledby="fica-h"><div class="sec-hd"><span class="eyebrow eb-dark">OPT and campus jobs</span><h2 id="fica-h">Social Security taken from your OPT or CPT pay? Here's how to get it back.</h2>
 <p>F-1, J-1 and M-1 students who are nonresidents for tax generally don't owe Social Security or Medicare on wages for permitted work. If your employer took it anyway, it can usually be claimed back.</p></div>
-<div class="is-steps">{fica}</div></section>
+<div class="is-steps">{fica}</div>
+<p class="is-note">Quick answers: <a href="/answers/do-f1-opt-students-pay-social-security-and-medicare/">Do F-1 OPT students pay Social Security tax?</a> · <a href="/answers/do-f1-students-have-to-file-form-8843/">Do F-1 students have to file Form 8843?</a> · <a href="/answers/when-does-an-f1-student-become-a-resident-for-tax/">When does an F-1 student become a tax resident?</a></p></section>
 {qbox}
 <section class="wrap llc-sec" id="savings" aria-labelledby="sv-h"><div class="sec-hd"><span class="eyebrow eb-dark">Tax savings</span><h2 id="sv-h">Tax savings for international students: what's real.</h2>
 <p>Three ways students on F-1 and J-1 visas legitimately pay less or get money back. What you get depends on your income, withholding, visa and treaty, so we never promise an amount.</p></div>
