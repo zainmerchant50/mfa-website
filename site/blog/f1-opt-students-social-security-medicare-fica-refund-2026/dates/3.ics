@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Merchant Financial Advisory//MFA Insights//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:f1-opt-students-social-security-medicare-fica-refund-2026-2@mfa-advis
+ ory.com
+DTSTAMP:20261216T134645Z
+DTSTART;VALUE=DATE:20270615
+DTEND;VALUE=DATE:20270616
+SUMMARY:Federal: Form 8843 due if no wages (or 1040-NR without wages)
+DESCRIPTION:Students with no US wages still file Form 8843 to exclude the
+ ir days of presence.\n\nDetails: https://mfa-advisory.com/blog/f1-opt-stu
+ dents-social-security-medicare-fica-refund-2026/\nGeneral information\, n
+ ot tax advice. Merchant Financial Advisory\, mfa-advisory.com
+URL:https://mfa-advisory.com/blog/f1-opt-students-social-security-medicar
+ e-fica-refund-2026/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Federal: Form 8843 due if no wages (or 1040-NR without wages)
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

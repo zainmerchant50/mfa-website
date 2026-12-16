@@ -1,6 +1,14 @@
 {
  "posts": [
   {
+   "title": "Do F-1 OPT Students Pay Social Security and Medicare? (2026)",
+   "url": "/blog/f1-opt-students-social-security-medicare-fica-refund-2026/",
+   "date": "2026-12-16",
+   "category": "Tax Planning",
+   "thumb": "/blog/f1-opt-students-social-security-medicare-fica-refund-2026/og-card.webp",
+   "description": "Most F-1 students on OPT don't owe Social Security or Medicare tax for their first 5 years. If your employer withheld it, here's how to get the 7.65% back."
+  },
+  {
    "title": "Stripe Payouts vs Revenue: How SaaS Founders Book Stripe (2026)",
    "url": "/blog/stripe-payouts-vs-revenue-saas-bookkeeping-2026/",
    "date": "2026-12-14",
@@ -31,14 +39,6 @@
    "category": "Tax Planning",
    "thumb": "/blog/airbnb-income-tax-new-jersey-2026/og-card.webp",
    "description": "Yes. Airbnb income is taxable on your NJ return, and guests pay 6.625% sales tax plus a 5% occupancy fee. Who collects it, what you report, 2026 dates."
-  },
-  {
-   "title": "Foreign-Owned US LLC: Form 5472 and the $25,000 Penalty (2026)",
-   "url": "/blog/foreign-owned-llc-form-5472-25000-penalty-2026/",
-   "date": "2026-12-07",
-   "category": "Tax Deadlines",
-   "thumb": "/blog/foreign-owned-llc-form-5472-25000-penalty-2026/og-card.webp",
-   "description": "Foreign-owned US LLC? Form 5472 goes with a pro forma Form 1120 by April 15, 2027, or a $25,000 penalty applies. Who files, what to report and how."
   }
  ]
 }

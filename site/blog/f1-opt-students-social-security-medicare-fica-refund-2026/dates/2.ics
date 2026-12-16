@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Merchant Financial Advisory//MFA Insights//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:f1-opt-students-social-security-medicare-fica-refund-2026-1@mfa-advis
+ ory.com
+DTSTAMP:20261216T134645Z
+DTSTART;VALUE=DATE:20270415
+DTEND;VALUE=DATE:20270416
+SUMMARY:Federal: Form 1040-NR and Form 8843 due (2026 wages)
+DESCRIPTION:Due date for nonresident aliens who received wages subject to
+  US income tax withholding. Attach Form 8843.\n\nDetails: https://mfa-adv
+ isory.com/blog/f1-opt-students-social-security-medicare-fica-refund-2026/
+ \nGeneral information\, not tax advice. Merchant Financial Advisory\, mfa
+ -advisory.com
+URL:https://mfa-advisory.com/blog/f1-opt-students-social-security-medicar
+ e-fica-refund-2026/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Federal: Form 1040-NR and Form 8843 due (2026 wages)
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,74 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Merchant Financial Advisory//MFA Insights//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Do F-1 OPT Students Pay Social Security and Medicare? (2026)
+X-WR-TIMEZONE:America/New_York
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:f1-opt-students-social-security-medicare-fica-refund-2026-0@mfa-advis
+ ory.com
+DTSTAMP:20261216T134645Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:F-1/OPT: check your last 2026 pay stub for Social Security and Me
+ dicare
+DESCRIPTION:If you are still a nonresident alien\, these taxes generally 
+ shouldn't be withheld. Ask your employer to fix it before W-2s go out.\n\
+ nDetails: https://mfa-advisory.com/blog/f1-opt-students-social-security-m
+ edicare-fica-refund-2026/\nGeneral information\, not tax advice. Merchant
+  Financial Advisory\, mfa-advisory.com
+URL:https://mfa-advisory.com/blog/f1-opt-students-social-security-medicar
+ e-fica-refund-2026/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:F-1/OPT: check your last 2026 pay stub for Social Security an
+ d Medicare
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-opt-students-social-security-medicare-fica-refund-2026-1@mfa-advis
+ ory.com
+DTSTAMP:20261216T134645Z
+DTSTART;VALUE=DATE:20270415
+DTEND;VALUE=DATE:20270416
+SUMMARY:Federal: Form 1040-NR and Form 8843 due (2026 wages)
+DESCRIPTION:Due date for nonresident aliens who received wages subject to
+  US income tax withholding. Attach Form 8843.\n\nDetails: https://mfa-adv
+ isory.com/blog/f1-opt-students-social-security-medicare-fica-refund-2026/
+ \nGeneral information\, not tax advice. Merchant Financial Advisory\, mfa
+ -advisory.com
+URL:https://mfa-advisory.com/blog/f1-opt-students-social-security-medicar
+ e-fica-refund-2026/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Federal: Form 1040-NR and Form 8843 due (2026 wages)
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-opt-students-social-security-medicare-fica-refund-2026-2@mfa-advis
+ ory.com
+DTSTAMP:20261216T134645Z
+DTSTART;VALUE=DATE:20270615
+DTEND;VALUE=DATE:20270616
+SUMMARY:Federal: Form 8843 due if no wages (or 1040-NR without wages)
+DESCRIPTION:Students with no US wages still file Form 8843 to exclude the
+ ir days of presence.\n\nDetails: https://mfa-advisory.com/blog/f1-opt-stu
+ dents-social-security-medicare-fica-refund-2026/\nGeneral information\, n
+ ot tax advice. Merchant Financial Advisory\, mfa-advisory.com
+URL:https://mfa-advisory.com/blog/f1-opt-students-social-security-medicar
+ e-fica-refund-2026/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Federal: Form 8843 due if no wages (or 1040-NR without wages)
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+END:VCALENDAR
