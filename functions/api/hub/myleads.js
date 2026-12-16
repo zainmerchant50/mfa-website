@@ -3,7 +3,7 @@
 import { json, partnerOf } from "../../_shared/hub_api.js";
 import { PARTNERS } from "../../_shared/hub_auth.js";
 
-const COLS = "id, received_at, full_name, first_name, email, work, topic, status, handler, drive_url, last_in_at, last_out_at, last_followup_at, state, next_step, next_due, el_status";
+const COLS = "id, received_at, full_name, first_name, email, work, topic, status, handler, drive_url, last_in_at, last_out_at, last_followup_at, state, next_step, next_due, el_status, el_url, el_label";
 
 export async function onRequestGet(ctx) {
   let name = partnerOf(ctx);

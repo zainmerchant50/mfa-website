@@ -36,9 +36,9 @@
     return "open";
   }
   function gpill(type, s) { var g = sgroup(type, s), p = el("span", "pill g-" + g.replace(/ /g, "_"), SG_LABEL[g]); p.title = "Status: " + String(s || "—").replace(/_/g, " "); return p; }
-  var EDIT_ST = { deadline: ["open", "done", "dropped"], lead: ["new", "drafted", "sent", "won", "lost", "closed"], decision: ["open", "done"], request: ["new", "in_progress", "done"],
+  var EDIT_ST = { deadline: ["open", "done", "dropped"], lead: ["new", "drafted", "sent", "reviewing", "won", "lost", "closed"], decision: ["open", "done"], request: ["new", "in_progress", "done"],
     post: ["planned", "draft", "scheduled", "published", "missed"], idea: ["proposed", "approved", "in_progress", "live", "done", "declined"] };
-  var ST_NICE = { open: "Open", done: "Done", dropped: "Closed (dropped)", new: "New", drafted: "Reply drafted", sent: "Sent · waiting on them", won: "Won (client)", lost: "Lost", closed: "Closed",
+  var ST_NICE = { open: "Open", done: "Done", dropped: "Closed (dropped)", new: "New", drafted: "Reply drafted", sent: "Sent · waiting on them", reviewing: "With us · reviewing", won: "Won (client)", lost: "Lost", closed: "Closed",
     in_progress: "In progress", planned: "Planned", draft: "Draft", scheduled: "Scheduled", published: "Published", missed: "Missed", proposed: "Proposed", approved: "Approved", live: "Live", declined: "Declined" };
   // <select> that saves the new status right away (POST /api/hub/status); onSaved(newStatus) lets the caller refresh its row
   function statusEdit(type, id, cur, onSaved) {
@@ -1260,8 +1260,8 @@
     var daysSince = function (v) { var t = ms(v); return t === null ? null : calDays(t); };
     var lastContact = function (x) { var a = ms(x.last_in_at), o = ms(x.last_out_at); return a === null ? o : (o === null ? a : Math.max(a, o)); };
     // waiting on them = our last message is newer than theirs (or they never replied)
-    var waitDays = function (x) { var a = ms(x.last_in_at), o = ms(x.last_out_at); if (o === null || (a !== null && a >= o)) return null; return calDays(o); };
-    var ballInOurCourt = function (x) { var a = ms(x.last_in_at), o = ms(x.last_out_at); return a !== null && (o === null || a > o); };
+    var waitDays = function (x) { if (x.status === "reviewing" || x.status === "won") return null; var a = ms(x.last_in_at), o = ms(x.last_out_at); if (o === null || (a !== null && a >= o)) return null; return calDays(o); };
+    var ballInOurCourt = function (x) { if (x.status === "reviewing") return true; var a = ms(x.last_in_at), o = ms(x.last_out_at); return a !== null && (o === null || a > o); };
     var isOpen = function (x) { return (x.state || "open") !== "closed"; };
     var nm = function (x) { return x.full_name || x.first_name || "(no name)"; };
     var dd = function (n) { return n === null ? "—" : n === 0 ? "today" : n + (n === 1 ? " day" : " days"); };
@@ -1269,8 +1269,8 @@
     var ITEMS = d.leadItems || [], EL = { draft: "Engagement letter drafted", sent: "Engagement letter sent · not signed", signed: "Engagement letter signed" };
     var KIND = { doc: "Docs needed", deliverable: "To deliver", deadline: "Deadline" };
     var workBox = function (x) {
-      var its = ITEMS.filter(function (i) { return i.lead_id === x.id; }); if (!x.el_status && !its.length) return "";
-      var w = el("div", "cw-box"); if (x.el_status) w.appendChild(el("span", "pill " + (x.el_status === "signed" ? "g-done" : "g-pending"), EL[x.el_status] || x.el_status));
+      var its = ITEMS.filter(function (i) { return i.lead_id === x.id; }); if (!x.el_status && !x.el_url && !its.length) return "";
+      var w = el("div", "cw-box"); if (x.el_status) w.appendChild(el("span", "pill " + (x.el_status === "signed" ? "g-done" : "g-pending"), EL[x.el_status] || x.el_status)); if (x.el_url) w.appendChild(link(x.el_url, " Open engagement letter" + (x.el_label ? " (" + x.el_label + ")" : "") + " ↗"));
       var ul = el("ul", "cw-list"); its.forEach(function (i) {
         var li = el("li", i.status === "done" ? "done" : ""), late = i.status === "open" && i.due && i.due < ymdET(new Date());
         var tick = btn("tick", i.status === "done" ? "✓" : "", function () { var ns = i.status === "done" ? "open" : "done"; tick.disabled = true; post("/api/hub/leaditem", { id: i.id, status: ns }).then(function () { i.status = ns; R.leads(d); }).catch(function (e) { tick.disabled = false; tick.title = e.message; }); });
@@ -1339,7 +1339,7 @@
     if (!H.lead) { hideDetail(); return; }
     if (!x) { showDetail({ title: "Lead not found", close: close }); return; }
     showDetail({ title: nm(x), sub: (x.email || "") + " · received " + fmtD(x.received_at, true), close: close,
-      links: [link(x.draft_url, "Open latest draft ↗"), link(HL.gmailSearch(x.email || x.first_name), "Find in Gmail ↗"), link(x.drive_url, "Drive folder ↗"), docTag("Lead Engine")],
+      links: [link(x.draft_url, "Open latest draft ↗"), link(HL.gmailSearch(x.email || x.first_name), "Find in Gmail ↗"), link(x.drive_url, "Drive folder ↗"), link(x.el_url, "Engagement letter ↗"), docTag("Lead Engine")],
       fields: [["Open / closed", add(el("div", "st-cell"), el("span", "pill " + (isOpen(x) ? "g-open" : "g-closed"), isOpen(x) ? "Open" : "Closed"), toggle(x))], ["Work they need", x.work || x.topic], ["Stage", statusCell("lead", x.id, x.status)], ["Handled by", x.handler], ["Next step", x.next_step ? x.next_step + (x.next_due ? " (by " + fmtD(x.next_due) + ")" : "") : "—"],
         ["Thread with Bilal", /bilal/i.test(x.handler || "") ? threadBox(x, (d.comments || []).filter(function (c) { return c.kind === "shared" && c.item_ref === "lead:" + x.id; }).sort(function (a, b) { return a.id - b.id; })) : "Add \"Bilal\" to Handled by to share this lead with him"], ["Latest draft", x.draft_url ? (x.draft_label || "Draft") + " · " + fmtD(x.draft_at, true) : "No draft waiting"],
         ["Last message from them", x.last_in_at ? fmtD(x.last_in_at, true) : "—"], ["Last message from us", x.last_out_at ? fmtD(x.last_out_at, true) : "—"], ["Days no response", waitDays(x) === null ? "—" : dd(waitDays(x))],

@@ -6,7 +6,7 @@ import { guardPost, json, readJson, cleanText, logStmt, REF_RE } from "../../_sh
 const NOW = "strftime('%Y-%m-%dT%H:%M:%SZ','now')";
 const T = {
   deadline: { sql: `UPDATE deadlines SET status = ?2, updated_at = ${NOW} WHERE id = ?1`, st: ["open", "done", "dropped"], page: "home", ref: (id) => "deadline:" + id },
-  lead: { sql: `UPDATE leads SET status = ?2, updated_at = ${NOW} WHERE id = ?1`, st: ["new", "drafted", "sent", "won", "lost", "closed"], page: "leads", ref: (id) => "lead:" + id },
+  lead: { sql: `UPDATE leads SET status = ?2, updated_at = ${NOW} WHERE id = ?1`, st: ["new", "drafted", "sent", "reviewing", "won", "lost", "closed"], page: "leads", ref: (id) => "lead:" + id },
   leadstate: { sql: `UPDATE leads SET state = ?2, updated_at = ${NOW} WHERE id = ?1`, st: ["open", "closed"], page: "leads", ref: (id) => "lead:" + id },
   decision: { sql: "UPDATE needs SET status = ?2 WHERE id = ?1", st: ["open", "done"], page: "board", ref: (id) => "need:" + id },
   request: { sql: `UPDATE requests SET status = ?2, updated_at = ${NOW} WHERE id = ?1`, st: ["new", "in_progress", "done"], page: "tasks", ref: (id) => "request:" + id },

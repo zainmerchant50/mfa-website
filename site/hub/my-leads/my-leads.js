@@ -29,7 +29,7 @@
         .catch(function (e) { msg.textContent = "Not sent (" + e.message + ")"; }).then(function () { b.disabled = false; }); });
     draw(); add(box, ul, ta, add(el("div", "th-f"), b, msg)); return box;
   }
-  var STAGE = { new: "New", drafted: "Reply drafted", sent: "Sent · waiting on them", won: "Client", lost: "Lost", closed: "Closed", "docs-requested": "Documents requested" };
+  var STAGE = { new: "New", drafted: "Reply drafted", sent: "Sent · waiting on them", reviewing: "With us · reviewing", won: "Client", lost: "Lost", closed: "Closed", "docs-requested": "Documents requested" };
 
   function render(d) {
     var L = d.leads || [], now = Date.now();
@@ -38,7 +38,7 @@
     var c = $("cnt"); c.textContent = String(open.length); c.hidden = false;
     var lastC = function (x) { var a = ms(x.last_in_at), o = ms(x.last_out_at); return a === null ? o : o === null ? a : Math.max(a, o); };
     var theyLast = function (x) { var a = ms(x.last_in_at), o = ms(x.last_out_at); return a !== null && (o === null || a > o); };
-    var wait = function (x) { var a = ms(x.last_in_at), o = ms(x.last_out_at); return o === null || (a !== null && a >= o) ? null : cal(o); };
+    var wait = function (x) { if (x.status === "reviewing" || x.status === "won") return null; var a = ms(x.last_in_at), o = ms(x.last_out_at); return o === null || (a !== null && a >= o) ? null : cal(o); };
     var k = $("kpis"); k.textContent = "";
     [["Open leads", open.length, (L.length - open.length) + " closed"], ["Waiting on them 2+ days", open.filter(function (x) { var w = wait(x); return w !== null && w >= 2; }).length, "no reply since our last email"], ["Our move", open.filter(theyLast).length, "they wrote last"]]
       .forEach(function (v) { var b = el("div", "kpi"); add(b, el("div", "l", v[0]), el("div", "v", v[1]), el("div", "s", v[2])); k.appendChild(b); });
@@ -58,16 +58,16 @@
       row("Work", x.work || x.topic || "—");
       row("Next step", x.next_step ? x.next_step + (x.next_due ? " · by " + new Date(x.next_due + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric" }) : "") : "—");
       var its = (d.items || []).filter(function (i) { return i.lead_id === x.id; });
-      if (x.el_status || its.length) {
+      if (x.el_status || x.el_url || its.length) {
         var cw = el("div", "cw-box"), EL = { draft: "Engagement letter drafted", sent: "Engagement letter sent · not signed", signed: "Engagement letter signed" }, KIND = { doc: "Docs", deliverable: "Deliver", deadline: "Deadline" };
-        if (x.el_status) cw.appendChild(el("span", "pill " + (x.el_status === "signed" ? "g-done" : "g-pending"), EL[x.el_status] || x.el_status));
+        if (x.el_status) cw.appendChild(el("span", "pill " + (x.el_status === "signed" ? "g-done" : "g-pending"), EL[x.el_status] || x.el_status)); var elu = safe(x.el_url); if (elu) { var ea = el("a", "el-link", " Open engagement letter" + (x.el_label ? " (" + x.el_label + ")" : "") + " ↗"); ea.href = elu; ea.target = "_blank"; ea.rel = "noopener"; cw.appendChild(ea); }
         var ul = el("ul", "cw-list"); its.forEach(function (i) { var late = i.status === "open" && i.due && i.due < ymd(Date.now()); var li = el("li", i.status === "done" ? "done" : "");
           add(li, el("span", "tick ro", i.status === "done" ? "✓" : ""), el("span", "k", KIND[i.kind] || i.kind), el("span", "t", i.title), i.due ? el("span", late ? "due bad" : "due", (late ? "overdue · " : "") + new Date(i.due + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric" })) : null); ul.appendChild(li); });
         cw.appendChild(ul); cwCol = add(el("div", "ml-col"), el("div", "ml", "Client work"), cw);
       }
       dl = dlB;
       row("Last contact", lc === null ? "—" : ago(cal(lc)) + (theyLast(x) ? " · they wrote last" : " · we wrote last"));
-      row("Waiting", w === null ? (theyLast(x) ? el("span", "pill g-ours", "On us · reply needed") : "—") : el("span", "wait-them", "On them · " + dd(w)));
+      row("Waiting", w === null ? (x.status === "reviewing" ? el("span", "pill g-ours", "On us · reviewing their documents") : theyLast(x) ? el("span", "pill g-ours", "On us · reply needed") : "—") : el("span", "wait-them", "On them · " + dd(w)));
       row("Follow-up", x.last_followup_at ? fmt(ms(x.last_followup_at)) : "—");
       row("Handled by", x.handler || "—");
       // actions
