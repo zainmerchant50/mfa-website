@@ -1,6 +1,14 @@
 {
  "posts": [
   {
+   "title": "Haven't Filed Taxes in Years? How Far Back the IRS Wants Returns (2026)",
+   "url": "/blog/havent-filed-taxes-in-years-how-far-back-irs-2026/",
+   "date": "2026-12-20",
+   "category": "Tax Deadlines",
+   "thumb": "/blog/havent-filed-taxes-in-years-how-far-back-irs-2026/og-card.webp",
+   "description": "Haven't filed taxes in years? The IRS generally looks back six years, and refunds expire after three. What to file first, plus the 2023 refund deadline."
+  },
+  {
    "title": "Do F-1 OPT Students Pay Social Security and Medicare? (2026)",
    "url": "/blog/f1-opt-students-social-security-medicare-fica-refund-2026/",
    "date": "2026-12-16",
@@ -31,14 +39,6 @@
    "category": "Tax Planning",
    "thumb": "/blog/etsy-shopify-seller-taxes-1099-k-vs-revenue-2026/og-card.webp",
    "description": "Your 1099-K shows gross sales, not profit. How Etsy and Shopify sellers turn it into Schedule C income, the $20,000 and 200 rule, and NJ and NY sales tax."
-  },
-  {
-   "title": "Do You Pay Tax on Airbnb Income in New Jersey? (2026)",
-   "url": "/blog/airbnb-income-tax-new-jersey-2026/",
-   "date": "2026-12-09",
-   "category": "Tax Planning",
-   "thumb": "/blog/airbnb-income-tax-new-jersey-2026/og-card.webp",
-   "description": "Yes. Airbnb income is taxable on your NJ return, and guests pay 6.625% sales tax plus a 5% occupancy fee. Who collects it, what you report, 2026 dates."
   }
  ]
 }

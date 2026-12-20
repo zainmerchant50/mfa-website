@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Merchant Financial Advisory//MFA Insights//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:havent-filed-taxes-in-years-how-far-back-irs-2026-0@mfa-advisory.com
+DTSTAMP:20261220T124706Z
+DTSTART;VALUE=DATE:20270415
+DTEND;VALUE=DATE:20270416
+SUMMARY:Federal: last day to claim a refund on an unfiled 2023 return
+DESCRIPTION:Refunds are generally claimable for 3 years from the return d
+ ue date. A 2023 return was due April 15\, 2024. After this date\, the ref
+ und goes to the U.S. Treasury.\n\nDetails: https://mfa-advisory.com/blog/
+ havent-filed-taxes-in-years-how-far-back-irs-2026/\nGeneral information\,
+  not tax advice. Merchant Financial Advisory\, mfa-advisory.com
+URL:https://mfa-advisory.com/blog/havent-filed-taxes-in-years-how-far-bac
+ k-irs-2026/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Federal: last day to claim a refund on an unfiled 2023 return
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

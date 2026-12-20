@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Merchant Financial Advisory//MFA Insights//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:havent-filed-taxes-in-years-how-far-back-irs-2026-1@mfa-advisory.com
+DTSTAMP:20261220T124706Z
+DTSTART;VALUE=DATE:20270415
+DTEND;VALUE=DATE:20270416
+SUMMARY:Federal: 2026 individual returns due (Form 1040)
+DESCRIPTION:File the current year on time too\, so a new late year doesn'
+ t start.\n\nDetails: https://mfa-advisory.com/blog/havent-filed-taxes-in-
+ years-how-far-back-irs-2026/\nGeneral information\, not tax advice. Merch
+ ant Financial Advisory\, mfa-advisory.com
+URL:https://mfa-advisory.com/blog/havent-filed-taxes-in-years-how-far-bac
+ k-irs-2026/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Federal: 2026 individual returns due (Form 1040)
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+END:VCALENDAR
