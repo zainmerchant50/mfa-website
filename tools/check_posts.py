@@ -8,6 +8,7 @@ Fails a post that:
   - has an H2 section that doesn't open with a short direct answer (<p> of 70 words or fewer)
   - overlaps an older post's topic too closely (keyword cannibalization)
   - has no factsAsOf date
+Also fails the batch if more than 1 post is dated the same day or more than 5 fall in any 7 days.
 Usage: python3 tools/check_posts.py [--since YYYY-MM-DD]   (default: last 21 days)
 """
 import datetime, json, re, sys
@@ -67,6 +68,16 @@ def main():
             other = kw(m2)
             if mine and other and len(mine & other) / len(mine | other) >= 0.6:
                 errs.append(f"{name}: overlaps older post {m2.get('slug')} (update that one instead)")
+    # Publishing pace (Zain, Dec 20 2026, after the "Google banned my Claude SEO site" reel):
+    # no bulk publishing. Max 1 post a day and 5 in any 7 days (plan is 4 a week).
+    live = sorted(datetime.date.fromisoformat(m["date"][:10]) for _, m, _ in posts
+                  if m.get("status") != "draft" and m.get("date", "") >= since)
+    for d in sorted(set(live)):
+        if live.count(d) > 1:
+            errs.append(f"pace: {live.count(d)} posts dated {d} (max 1 a day)")
+        week = sum(1 for x in live if 0 <= (x - d).days < 7)
+        if week > 5:
+            errs.append(f"pace: {week} posts in the 7 days from {d} (max 5)")
     for e in errs:
         print("FAIL", e)
     print(f"check_posts: {len(errs)} issue(s) in posts since {since}")
