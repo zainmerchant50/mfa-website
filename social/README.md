@@ -103,6 +103,11 @@ Why: since Nov 4, 20 of 21 TikToks reached 0–2 people (Windsor), avg watch ~2.
   then 16 hashtags (8 general, 8 specific) on two lines.
 - LinkedIn caption: 120–200 words, flat opening statement, numbered list when it really is a list, no emojis, CTA
   "Comment WORD and we will send it, or see <link>", 3–5 hashtags.
+- LinkedIn first words = the search phrase (from Zain's Dec 21 reel; `.claude/skills/ai-seo/references/linkedin-ai-citations.md`).
+  LinkedIn builds the post's URL from its first words, so open with the phrase people type, then the hook: "Unfiled tax
+  returns: owe $10,000 and didn't file? ...", not "Owe $10,000 and didn't file? ...". One phrase, once, in a natural
+  sentence; no state names, no keyword lists, no "best accountant" claims about MFA. Applies to new posts only; leave
+  posts that are already scheduled as they are. LinkedIn articles need Zain's yes first.
 - Image: headline ≤ 9 words (one gold *italic* accent word or number), kicker ≤ 6 words, label like "1099 SEASON / TRACKER".
   Footer, logo and "General information, not tax advice. Facts checked <date>." are added by the renderer.
 
