@@ -30,7 +30,7 @@
   "date": "2026-10-28",
   "slug": "Jan-15-Estimates",
   "type": "value",
-  "topic": "Last 2026 estimated tax payment due Jan 15, 2027 (nov-push \u2192 /quarterly-estimated-taxes/)",
+  "topic": "Last 2026 estimated tax payment due Jan 15, 2027 (nov-push → /quarterly-estimated-taxes/)",
   "product": null,
   "cta": "ESTIMATE",
   "folder": "2026-10-28 Wed - Jan 15 Estimates"
@@ -39,7 +39,7 @@
   "date": "2026-10-29",
   "slug": "OPT-FICA-Check",
   "type": "service",
-  "topic": "F-1/OPT students: Social Security + Medicare (7.65%) withheld in error, employer first then Form 843 + 8316 (nov-push \u2192 /international-students/ $49 claim)",
+  "topic": "F-1/OPT students: Social Security + Medicare (7.65%) withheld in error, employer first then Form 843 + 8316 (nov-push → /international-students/ $49 claim)",
   "product": null,
   "cta": "FICA",
   "folder": "2026-10-29 Thu - OPT FICA Check",
@@ -1790,5 +1790,42 @@
   "agent": "Reel studio",
   "batch": 14,
   "note": "YouTube not scheduled: Studio 'no permission' for the MFA channel on the PC Chrome account"
+ },
+ {
+  "date": "2026-12-29",
+  "slug": "contractor-no-w9-2400-tt",
+  "title": "Paid a contractor $2,400 with no W-9? Get it before Feb 1",
+  "lane": "1099",
+  "format": "reel",
+  "status": "scheduled",
+  "platforms": [
+   "tiktok"
+  ],
+  "time": "Tue Dec 29 2026 5:00 PM ET",
+  "link": "https://mfa-advisory.com/1099-filing/",
+  "cta": "Link in bio",
+  "file": "social/shorts/specs/2026-12-29-contractor-no-w9-2400-tt.json",
+  "agent": "Reel studio",
+  "batch": 15,
+  "note": "Data: Ads analytics act_next (Feb 1 1099-NEC, named owner + dollar); YouTube not available (Studio no permission)"
+ },
+ {
+  "date": "2027-01-01",
+  "slug": "dont-shred-2023-receipts",
+  "title": "Shredding 2023 receipts on Jan 1? Wait until the 3 years are up",
+  "lane": "bookkeeping",
+  "format": "reel",
+  "status": "scheduled",
+  "platforms": [
+   "instagram",
+   "facebook"
+  ],
+  "time": "Fri Jan 1 2027 6:00 PM ET",
+  "link": "https://mfa-advisory.com/bookkeeping-cleanup/",
+  "cta": "BOOKS",
+  "file": "social/shorts/specs/2027-01-01-dont-shred-2023-receipts.json",
+  "agent": "Reel studio",
+  "batch": 15,
+  "note": "Data: Ads analytics act_next (Feb 1 1099-NEC, named owner + dollar); YouTube not available (Studio no permission)"
  }
 ]

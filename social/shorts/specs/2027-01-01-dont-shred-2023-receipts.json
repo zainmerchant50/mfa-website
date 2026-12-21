@@ -1,0 +1,98 @@
+{
+  "date": "2027-01-01",
+  "slug": "dont-shred-2023-receipts",
+  "lane": "bookkeeping",
+  "title": "Shredding 2023 receipts on Jan 1? Wait until the 3 years are up",
+  "type": "value",
+  "accent": "burgundy",
+  "label": "Bookkeeping Basics",
+  "checked": "December 21, 2026",
+  "series": "Bookkeeping Basics",
+  "link": {
+    "path": "/bookkeeping-cleanup/",
+    "label": "Bookkeeping cleanup and catch-up (MFA)"
+  },
+  "hook": {
+    "text": "Rosa is shredding her *2023* receipts.",
+    "sub": "They back up $8,000 of expenses."
+  },
+  "beats": [
+    {
+      "type": "story",
+      "kicker": "Example",
+      "lines": [
+        "Rosa runs a small shop.",
+        "She filed her 2023 return April 15, 2024.",
+        "The IRS says: keep records 3 years."
+      ]
+    },
+    {
+      "type": "stat",
+      "kicker": "Keep them until at least",
+      "value": "Apr 15, 2027",
+      "sub": "3 years from the filing date"
+    },
+    {
+      "type": "rows",
+      "kicker": "Some records stay longer",
+      "items": [
+        {
+          "l": "Payroll tax records",
+          "r": "4 years",
+          "ok": true
+        },
+        {
+          "l": "Bad debt claim",
+          "r": "7 years",
+          "ok": true
+        },
+        {
+          "l": "Never filed that year",
+          "r": "No end date",
+          "ok": false
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "big": "Comment *BOOKS*",
+    "url": "mfa-advisory.com",
+    "sub": "Bookkeeping cleanup for small businesses."
+  },
+  "captions": {
+    "comment_word": "BOOKS",
+    "instagram": "Clearing out the office for the new year? Check the dates before you shred.\n\n- Income tax records: at least 3 years from the date you filed\n- Payroll tax records: at least 4 years\n- Bad debt or worthless securities claim: 7 years\n- Left off a large share of your income: 6 years\n- Equipment and property: until the limit runs out for the year you sell it\n\nA return filed April 15, 2024 is still inside the 3 years on January 1, 2027.\n\nComment BOOKS and we'll send our bookkeeping cleanup page.\n\nGeneral information, not advice for your situation.",
+    "hashtags": [
+      "#bookkeeping",
+      "#smallbusiness",
+      "#recordkeeping",
+      "#receipts",
+      "#etsyseller"
+    ],
+    "youtube_hashtags": [
+      "#shorts",
+      "#bookkeeping",
+      "#smallbusiness"
+    ],
+    "youtube_title": "Don't Shred 2023 Receipts Yet: How Long to Keep Tax Records (2027)",
+    "youtube_description": "Keep income tax records at least 3 years from the date you filed, 6 years if more than 25% of gross income was left off, 7 years for a bad debt or worthless securities claim, and employment tax records at least 4 years. Keep property records until the limit runs out for the year you sell. Source: IRS, How long should I keep records. General information, not advice for your situation.",
+    "pinterest_title": "Don't Shred 2023 Receipts Yet: How Long to Keep Tax Records (2027)",
+    "pinterest_description": "Keep income tax records at least 3 years from the date you filed, 6 years if more than 25% of gross income was left off, 7 years for a bad debt or worthless securities claim, and employment tax records at least 4 years. Keep property records until the limit runs out for the year you sell. Source: IRS, How long should I keep records. General information, not advice for your situation.",
+    "pinterest_alt": "Card: Shredding 2023 receipts on Jan 1? Wait until the 3 years are up",
+    "pinterest_board": "Small Business Tax Tips"
+  },
+  "sync": {
+    "ads_keywords": [],
+    "pin_ids": []
+  },
+  "sources": [
+    {
+      "fact": "3, 4, 6, 7 year and indefinite record periods; property records",
+      "url": "https://www.irs.gov/businesses/small-businesses-self-employed/how-long-should-i-keep-records"
+    }
+  ],
+  "thumb": {
+    "title": "Don't shred *2023* yet",
+    "sub": "How long to keep records."
+  }
+}
