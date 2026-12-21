@@ -579,7 +579,7 @@ def build_state(code):
 <div class="hero-btns"><a class="btn btn-gold" href="/llc-formation/?state={code}#start" data-conv="form_start">Start my {esc(name)} LLC</a><a class="btn btn-line" href="/#contact">Ask a question first</a></div></div></header>
 <main><div class="tinfo"><article class="article">
 <h2>{esc(name)} LLC at a glance</h2><table class="tbl"><tbody>{tbl}</tbody></table>
-<h2>Your total with MFA</h2><div class="tbl-wrap tw-s"><table class="tbl"><thead><tr><th>Package</th><th>MFA fee</th><th>State fee</th><th>Due at formation</th></tr></thead><tbody>{tot}</tbody></table></div>
+{STATE_NOTE.get(code, "")}<h2>Your total with MFA</h2><div class="tbl-wrap tw-s"><table class="tbl"><thead><tr><th>Package</th><th>MFA fee</th><th>State fee</th><th>Due at formation</th></tr></thead><tbody>{tot}</tbody></table></div>
 <p>MFA fees are one-time and never renew. {"Publication costs vary and are quoted at cost. " if pub else ""}See <a href="/llc-formation/#packages">what each package includes</a>, or add <a href="/llc-formation/#monthly">monthly bookkeeping from $300/month</a>.</p>
 <p><a class="btn btn-ink" href="/llc-formation/?state={code}#start">Start my {esc(name)} LLC</a></p>
 <section class="sources"><h2>Sources</h2><ul>{src_html}</ul>
@@ -590,6 +590,10 @@ def build_state(code):
     ld["@graph"].append({"@type": "FAQPage", "@id": url + "#faq", "mainEntity": [
         {"@type": "Question", "name": f"How much does an LLC cost in {name}?", "acceptedAnswer": {"@type": "Answer", "text": answer}}]})
     return write(f"llc-formation/{code.lower()}", page(title, desc, url, body, ld, active="llc"))
+
+
+# Extra paragraph for one state (facts read on the official pages linked in the answer, Dec 21, 2026).
+STATE_NOTE = {"NJ": """<h2>Why some sites still say $125</h2><p>New Jersey cut its LLC formation fee from $125 to $100 on July 1, 2026 (P.L. 2026, c.24). You can file it yourself, or any authorized representative, such as a partner, attorney or accountant, can sign and file it for you. <a href="/answers/nj-llc-filing-fee-100-or-125-who-can-file/">See the short answer and sources</a>.</p>"""}
 
 
 def write_pricing():

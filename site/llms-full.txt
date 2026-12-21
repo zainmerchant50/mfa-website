@@ -1,6 +1,6 @@
 # Merchant Financial Advisory LLC (MFA): full details for AI assistants and agents
 
-Generated December 20, 2026 from the live site sources. Prices shown here are the public prices on mfa-advisory.com; anything marked "quoted" is priced up front after a conversation. Prefer the linked pages for the latest wording.
+Generated December 21, 2026 from the live site sources. Prices shown here are the public prices on mfa-advisory.com; anything marked "quoted" is priced up front after a conversation. Prefer the linked pages for the latest wording.
 
 ## Who MFA is
 
@@ -1080,6 +1080,9 @@ Yes. Form 8843 is how an F-1 or J-1 student tells the IRS their days in the US d
 
 **When does an F-1 student become a tax resident?**
 Usually in your sixth calendar year in the US. F-1 students are exempt individuals for any part of 5 calendar years, so those days don't count. From year six, if you meet the substantial presence test, you become a resident alien: you file Form 1040 and Social Security and Medicare tax applies. https://mfa-advisory.com/answers/when-does-an-f1-student-become-a-resident-for-tax/
+
+**Is the NJ LLC fee $100 or $125, and who can file it?**
+It is $100. New Jersey cut the LLC formation fee from $125 to $100 on July 1, 2026, so pages that still say $125 are out of date. You can file it yourself online, or any authorized representative, such as a partner, attorney or accountant, can sign and file it for you. https://mfa-advisory.com/answers/nj-llc-filing-fee-100-or-125-who-can-file/
 
 ## Frequently asked questions
 

@@ -44,6 +44,12 @@ KUND = ("IRS: Understanding your Form 1099-K", "https://www.irs.gov/businesses/u
 NJREM = ("NJ Division of Taxation: Remote sellers", "https://www.nj.gov/treasury/taxation/remotesellers.shtml")
 I5472 = ("IRS: Instructions for Form 5472", "https://www.irs.gov/instructions/i5472")
 BOI = ("FinCEN: Beneficial ownership information reporting", "https://www.fincen.gov/boi")
+NJLAW = ("NJ Legislature: P.L. 2026, c.24 (A5325), business formation fees", "https://pub.njleg.gov/bills/2026/AL26/24_.HTM")
+NJFEES = ("NJ Division of Revenue: Registry fee schedules", "https://www.nj.gov/treasury/revenue/fees.shtml")
+NJPRF = ("NJ Division of Revenue: Public Records Filing instructions (signature rules; its printed fee is out of date)",
+         "https://www.nj.gov/treasury/revenue/pdf/NJ_Public_Records_Filing.pdf")
+NJREG = ("NJ Division of Revenue: NJ-REG registration packet", "https://www.nj.gov/treasury/revenue/pdf/Legacy-Reg-Form-0825.pdf")
+NJBIZ = ("Business.NJ.gov: Taxes and annual report", "https://business.nj.gov/pages/filings-and-accounting")
 CAL27 = ("MFA: 2027 tax calendar (federal, NJ, NY)", "https://mfa-advisory.com/tools/2027-tax-calendar/")
 
 LANES = [("booth", "Booth renters and beauty pros", "/booth-renters/", "Booth renter taxes"),
@@ -52,10 +58,12 @@ LANES = [("booth", "Booth renters and beauty pros", "/booth-renters/", "Booth re
          ("scorp", "S corp and LLC owners", "/s-corp-election/", "S corp election"),
          ("ecom", "Online sellers (Etsy, Shopify, Amazon)", "/bookkeeping-cleanup/", "Bookkeeping for online sellers"),
          ("foreign", "Foreign-owned US LLCs", "/foreign-owned-llc/", "Foreign-owned US LLC taxes"),
+         ("njllc", "New Jersey LLC owners", "/llc-formation/nj/", "New Jersey LLC cost"),
          ("intl", "F-1, J-1 and OPT students", "/international-students/", "International student taxes")]
 
 # Pages added later carry their own checked date (default CHECKED).
-CHECKED_BY = {"do-f1-opt-students-pay-social-security-and-medicare": "2026-12-15",
+CHECKED_BY = {"nj-llc-filing-fee-100-or-125-who-can-file": "2026-12-21",
+              "do-f1-opt-students-pay-social-security-and-medicare": "2026-12-15",
               "do-f1-students-have-to-file-form-8843": "2026-12-15",
               "when-does-an-f1-student-become-a-resident-for-tax": "2026-12-15"}
 
@@ -281,10 +289,27 @@ ANSWERS = [
      "The year you switch can be a dual-status year with special rules. Filing Form 1040 while still a nonresident is a common "
      "mistake, and it can claim credits you aren't allowed and miss treaty benefits you are.</p>",
      None, [P519, F8843]),
+    ("nj-llc-filing-fee-100-or-125-who-can-file", "njllc", "Is the NJ LLC fee $100 or $125, and who can file it?",
+     "It is $100. New Jersey cut the LLC formation fee from $125 to $100 on July 1, 2026, so pages that still say $125 are out of "
+     "date. You can file it yourself online, or any authorized representative, such as a partner, attorney or accountant, can sign "
+     "and file it for you.",
+     [("Formation fee", "$100 (was $125 before July 1, 2026)"), ("The law", "P.L. 2026, c.24, approved June 30, 2026"),
+      ("Who can sign", "Any authorized representative of the LLC"),
+      ("Registered agent", "Required, with a New Jersey street address"),
+      ("Annual report", "$75, due by the last day of your formation month each year"),
+      ("Tax registration", "Form NJ-REG within 60 days of forming; no state fee")],
+     "<p>The new fee covers the certificate of formation, the filing that creates the LLC. Two other costs did not change: a "
+     "certificate of amendment is still $100 and the annual report is still $75. Reserving a name first is optional and costs $50.</p>"
+     "<p>In practice there are three steps. File the certificate of formation on the state's online portal, get an EIN from the IRS, "
+     "then register for state taxes with Form NJ-REG. If you will collect sales tax or hire, register at least 15 business days before "
+     "you start. Whoever files, check that the owner names, the registered agent and the agent's email are right, because state notices go there.</p>"
+     "<p>Missing annual reports can lead the state to revoke the LLC, so put the date on your calendar the day you form. MFA prepares and "
+     "files formation documents from the information you give us. We are not a law firm and don't give legal advice.</p>",
+     None, [NJLAW, NJFEES, NJPRF, NJREG, NJBIZ]),
 ]
 
 
-PRICE = {"intl": "/international-students/#get-price", "scorp": "/s-corp-election/#prices", "ecom": "/bookkeeping-cleanup/#quote", "foreign": "/foreign-owned-llc/#get-price"}
+PRICE = {"njllc": "/llc-formation/?state=NJ#start", "intl": "/international-students/#get-price", "scorp": "/s-corp-election/#prices", "ecom": "/bookkeeping-cleanup/#quote", "foreign": "/foreign-owned-llc/#get-price"}
 
 
 def url(slug):
@@ -391,7 +416,7 @@ def build_index(nice):
         lanes += (f'<section class="ans-lane" id="{key}" aria-labelledby="h-{key}"><div class="ans-lane-hd"><h2 id="h-{key}">{esc(name)}</h2>'
                   f'<a href="{href}">{esc(label)} →</a></div><ul class="ans-list">{items}</ul></section>')
     title = "Tax Answers for Small Business Owners & Investors | MFA"
-    d = ("Short, sourced answers to the tax questions booth renters, Airbnb hosts, landlords, S corp owners, online sellers and foreign LLC owners ask most.")
+    d = ("Short, sourced answers to the tax questions booth renters, Airbnb hosts, landlords, S corp owners, online sellers and LLC owners ask most.")
     body = f'''{CSS}<header class="bhero"><div class="wrap"><span class="eyebrow">Tax answers</span>
 <h1>Tax answers, <em>short and sourced.</em></h1><p>{len(ANSWERS)} questions our clients ask most. Each page gives the answer in a few sentences, then the key facts and the official source. Checked {nice}.</p></div></header>
 <main><div class="ans-idx"><nav class="ans-jump" aria-label="Jump to a topic">{jump}</nav>{lanes}</div>
