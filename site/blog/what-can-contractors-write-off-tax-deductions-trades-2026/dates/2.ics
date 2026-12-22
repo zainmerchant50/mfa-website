@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Merchant Financial Advisory//MFA Insights//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:what-can-contractors-write-off-tax-deductions-trades-2026-1@mfa-advis
+ ory.com
+DTSTAMP:20261222T011428Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:Federal 1040-ES: last 2026 estimated payment
+DESCRIPTION:Fourth-quarter estimate for September 1 to December 31\, 2026
+ .\n\nDetails: https://mfa-advisory.com/blog/what-can-contractors-write-of
+ f-tax-deductions-trades-2026/\nGeneral information\, not tax advice. Merc
+ hant Financial Advisory\, mfa-advisory.com
+URL:https://mfa-advisory.com/blog/what-can-contractors-write-off-tax-dedu
+ ctions-trades-2026/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Federal 1040-ES: last 2026 estimated payment
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

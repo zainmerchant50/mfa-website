@@ -298,6 +298,7 @@ SERVICE_FOR = {
     "influencer-taxes-brand-deals-gifted-products-1099-k-2026": "/content-creator-taxes/",
     "gta-vi-streamer-taxes-2026": "/content-creator-taxes/",
     "do-contractors-report-cash-zelle-payments-taxes-2026": "/trades-taxes/",
+    "what-can-contractors-write-off-tax-deductions-trades-2026": "/trades-taxes/",
     "booth-rent-tax-deductions-salon-booth-renters-2026": "/booth-renters/",
     "no-tax-on-tips-barbers-stylists-nail-techs-2026": "/booth-renters/",
     "foreign-owned-llc-form-5472-25000-penalty-2026": "/foreign-owned-llc/",

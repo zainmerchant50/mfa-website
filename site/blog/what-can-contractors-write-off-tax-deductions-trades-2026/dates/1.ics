@@ -1,0 +1,29 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Merchant Financial Advisory//MFA Insights//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+  for 2026
+BEGIN:VEVENT
+UID:what-can-contractors-write-off-tax-deductions-trades-2026-0@mfa-advis
+ ory.com
+DTSTAMP:20261222T011428Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Contractors: last day to place tools and vehicles in service for 
+ 2026
+DESCRIPTION:Section 179 and bonus depreciation apply to property placed i
+ n service in the tax year.\n\nDetails: https://mfa-advisory.com/blog/what
+ -can-contractors-write-off-tax-deductions-trades-2026/\nGeneral informati
+ on\, not tax advice. Merchant Financial Advisory\, mfa-advisory.com
+URL:https://mfa-advisory.com/blog/what-can-contractors-write-off-tax-dedu
+ ctions-trades-2026/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Contractors: last day to place tools and vehicles in service 
+ for 2026
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+END:VCALENDAR
