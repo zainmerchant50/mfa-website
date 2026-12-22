@@ -181,6 +181,17 @@ def ld_service(url, title="LLC formation", desc="", steps=None):
                      crumb=[("Home", BASE + "/"), ("LLC formation", url)], extra={"mainEntity": {"@id": url + "#service"}})
 
 
+# AI-SEO, Dec 22 2026: Montana LLC page = 575 impressions / 0 clicks in 28 days ("montana llc cost" 99 @ 9.9).
+# Lead with both numbers searchers compare: $35 to file and the annual report fee waived if filed by April 15
+# ($35 after), re-checked on https://sosmt.gov/business/fees/ Dec 22, 2026. Facts must match data/llc-states.json.
+SEO_TITLE = {
+    "MT": ("Montana LLC Cost: $35 to File, $0 Report by April 15 | MFA",
+           "A Montana LLC costs $35 to file. The annual report is due April 15: no fee if filed by then, $35 after. MFA forms it from $150 plus the state fee."),
+}
+for _t, _d in SEO_TITLE.values():
+    assert len(_t) <= 60 and len(_d) <= 155, (_t, len(_t), len(_d))
+
+
 def faq_ld(pairs):
     return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": ui_kit._plain(q), "acceptedAnswer": {"@type": "Answer", "text": ui_kit._plain(a)}} for q, a in pairs]}
@@ -571,6 +582,8 @@ def build_state(code):
     desc = next(c for c in (f"{name} LLC filing fee {fee_d}, annual report, tax registration and agent rules, checked {CHECKED}. MFA forms it from $150 plus the state fee.",
                             f"{name} LLC filing fee {fee_d}, annual report and tax registration rules. MFA forms it from $150 plus the state fee.",
                             f"{name} LLC fees and rules. MFA forms it from $150 plus the state fee.") if len(c) <= 155)
+    if code in SEO_TITLE:   # AI-SEO: hand-tuned title/description for state pages with high impressions and ~0 CTR
+        title, desc = SEO_TITLE[code]
     body = f'''<header class="ahead"><div class="wrap">
 <div class="crumbs"><a href="/">Home</a> / <a href="/llc-formation/">LLC formation</a> / {esc(name)}</div>
 <span class="eyebrow">{esc(name)} LLC cost</span><h1>How much does an LLC cost in {esc(name)}?</h1>

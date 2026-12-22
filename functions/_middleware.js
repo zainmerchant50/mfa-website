@@ -106,12 +106,30 @@ export function misplacedPdf(pathname, paths) {
   return paths.includes(page) ? page + m[2] + ".pdf" : null;
 }
 
+// Old WordPress URLs (AI-SEO, Dec 22 2026): the Dec 11 rules in site/_redirects never fired on mfa-advisory.com
+// (Cloudflare Dec 15-22: /category/*, /author/*, /comments/feed/ and the old post slugs got 404 on the apex host;
+// only www showed 301s), so they are handled here, on a 404 only, like the cut-short links below.
+// /blog/llc = a cut-short link two posts share (meta-externalagent, Dec 20), so it goes to the LLC hub.
+const OLD_PATHS = [
+  [/^\/category\//i, "/blog/"],
+  [/^\/author\//i, "/authors/zain-merchant/"],
+  [/^\/comments\/feed\/?$/i, "/blog/feed.xml"],
+  [/^\/(?:why-business-growth-financial-planning-is-your-road-map-to-success|debt-management-for-merchants-your-strategic-guide-to-fueling-growth-not-fears|the-compass-for-your-aspiration-how-strategic-financial-advisory-plots-the-course-to-expansion)\/?$/i, "/services/"],
+  [/^\/blog\/llc\/?$/i, "/llc-formation/"],
+];
+export function oldPathRedirect(pathname) {
+  for (const [re, to] of OLD_PATHS) if (re.test(pathname)) return to;
+  return null;
+}
+
 async function publicPage(ctx) {
   const res = await ctx.next();
   const m = ctx.request.method;
   if (res.status !== 404 || (m !== "GET" && m !== "HEAD")) return res;
   try {
     const url = new URL(ctx.request.url);
+    const old = oldPathRedirect(url.pathname);
+    if (old) return new Response(null, { status: 301, headers: { Location: old, "Cache-Control": "public, max-age=3600" } });
     const to = truncatedMatch(url.pathname, await sitemapPaths(ctx.env, url));
     if (to) return new Response(null, { status: 301, headers: { Location: to + url.search, "Cache-Control": "public, max-age=3600" } });
     const pdf = misplacedPdf(url.pathname, await sitemapPaths(ctx.env, url));

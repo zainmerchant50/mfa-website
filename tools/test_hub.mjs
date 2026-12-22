@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import vm from "node:vm";
 // Local tests for the MFA Hub gate and API (run: node tools/test_hub.mjs). Uses a generated RSA key, no network.
 import { verifyAccessJwt, _clearCertCache } from "../functions/_shared/hub_auth.js";
-import { onRequest as middleware, hubPathCheck, junkPath, truncatedMatch, misplacedPdf } from "../functions/_middleware.js";
+import { onRequest as middleware, hubPathCheck, junkPath, truncatedMatch, misplacedPdf, oldPathRedirect } from "../functions/_middleware.js";
 import { readdirSync, statSync } from "node:fs";
 import { onRequestPost as commentPost } from "../functions/api/hub/comment.js";
 import { onRequestPost as financePost } from "../functions/api/hub/finance-answer.js";
@@ -83,6 +83,20 @@ for (const p of ["/", "/hub/", "/blog/ui.css", "/api/llc-config", "/anything"]) 
 await t("valid JWT: /hub/ served with private headers + CSP", async () => { const r = await run("https://hub.mfa-advisory.com/hub/", { jwt: JWT }); eq(r.res.status, 200); eq(r.called, true); eq(r.data.hubEmail, EMAIL); eq(r.res.headers.get("X-Robots-Tag").includes("noindex"), true); eq(r.res.headers.get("Cache-Control").includes("no-store"), true); eq(!!r.res.headers.get("Content-Security-Policy"), true); });
 await t("valid JWT: hub host root redirects to /hub/", async () => { const r = await run("https://hub.mfa-advisory.com/", { jwt: JWT }); eq(r.res.status, 302); eq(r.res.headers.get("Location"), "/hub/"); });
 await t("unconfigured env: valid-looking JWT still denied", async () => { const r = await run("https://mfa-advisory.com/hub/", { jwt: JWT, env: {} }); eq(r.res.status, 404); });
+await t("oldPathRedirect: old WordPress URLs and /blog/llc get a 301 target", async () => {
+  eq(oldPathRedirect("/category/tax-management/"), "/blog/");
+  eq(oldPathRedirect("/category/hr-consulting/feed/"), "/blog/");
+  eq(oldPathRedirect("/author/webmaster/"), "/authors/zain-merchant/");
+  eq(oldPathRedirect("/comments/feed/"), "/blog/feed.xml");
+  eq(oldPathRedirect("/comments/feed"), "/blog/feed.xml");
+  eq(oldPathRedirect("/why-business-growth-financial-planning-is-your-road-map-to-success/"), "/services/");
+  eq(oldPathRedirect("/why-business-growth-financial-planning-is-your-road-map-to-success"), "/services/");
+  eq(oldPathRedirect("/blog/llc"), "/llc-formation/");
+  eq(oldPathRedirect("/blog/llc-taxed-as-s-corp-guide/"), null);
+  eq(oldPathRedirect("/blog/"), null);
+  eq(oldPathRedirect("/authors/zain-merchant/"), null);
+});
+
 await t("truncatedMatch: cut-short links map to exactly one sitemap page", async () => {
   const P = ["/", "/blog/", "/blog/month-end-close-checklist-small-business/", "/blog/rental-property-repairs-vs-improvements-2026/", "/blog/social-security-wage-base-2027-self-employed/", "/blog/small-business-tax-write-offs-2026/", "/blog/small-business-bookkeeping/", "/rental-property-taxes/", "/answers/", "/answers/new-roof-repair-or-improvement/"];
   eq(truncatedMatch("/blog/month-end-close-checklis", P), "/blog/month-end-close-checklist-small-business/");
