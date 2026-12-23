@@ -1,0 +1,69 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Merchant Financial Advisory//MFA Insights//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:NJ Rental Property Tax Prep: What You Need for 2026 Schedule
+  E
+X-WR-TIMEZONE:America/New_York
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:nj-rental-property-tax-prep-schedule-e-0@mfa-advisory.com
+DTSTAMP:20261223T134702Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Landlords: send 1099-NEC to contractors paid $2\,000+ in 2026\; F
+ orm 1098 arrives
+DESCRIPTION:January 31\, 2027 is a Sunday\, so 1099-NEC is due the next b
+ usiness day. Lenders send Form 1098 by February 1\, 2027.\n\nDetails: htt
+ ps://mfa-advisory.com/blog/nj-rental-property-tax-prep-schedule-e/\nGener
+ al information\, not tax advice. Merchant Financial Advisory\, mfa-adviso
+ ry.com
+URL:https://mfa-advisory.com/blog/nj-rental-property-tax-prep-schedule-e/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Landlords: send 1099-NEC to contractors paid $2\,000+ in 2026
+ \; Form 1098 arrives
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:nj-rental-property-tax-prep-schedule-e-1@mfa-advisory.com
+DTSTAMP:20261223T134702Z
+DTSTART;VALUE=DATE:20270415
+DTEND;VALUE=DATE:20270416
+SUMMARY:Federal Form 1040 with Schedule E due for 2026
+DESCRIPTION:Also the due date for the 2026 NJ-1040 (Schedule NJ-BUS-1) fo
+ r calendar-year filers.\n\nDetails: https://mfa-advisory.com/blog/nj-rent
+ al-property-tax-prep-schedule-e/\nGeneral information\, not tax advice. M
+ erchant Financial Advisory\, mfa-advisory.com
+URL:https://mfa-advisory.com/blog/nj-rental-property-tax-prep-schedule-e/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Federal Form 1040 with Schedule E due for 2026
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:nj-rental-property-tax-prep-schedule-e-2@mfa-advisory.com
+DTSTAMP:20261223T134702Z
+DTSTART;VALUE=DATE:20270415
+DTEND;VALUE=DATE:20270416
+SUMMARY:NY: Form IT-203 due for nonresidents with New York rental property
+DESCRIPTION:Rents from real property located in New York State are New Yo
+ rk source income.\n\nDetails: https://mfa-advisory.com/blog/nj-rental-pro
+ perty-tax-prep-schedule-e/\nGeneral information\, not tax advice. Merchan
+ t Financial Advisory\, mfa-advisory.com
+URL:https://mfa-advisory.com/blog/nj-rental-property-tax-prep-schedule-e/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:NY: Form IT-203 due for nonresidents with New York rental pro
+ perty
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,28 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Merchant Financial Advisory//MFA Insights//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+ 6\; Form 1098 arrives
+BEGIN:VEVENT
+UID:nj-rental-property-tax-prep-schedule-e-0@mfa-advisory.com
+DTSTAMP:20261223T134702Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Landlords: send 1099-NEC to contractors paid $2\,000+ in 2026\; F
+ orm 1098 arrives
+DESCRIPTION:January 31\, 2027 is a Sunday\, so 1099-NEC is due the next b
+ usiness day. Lenders send Form 1098 by February 1\, 2027.\n\nDetails: htt
+ ps://mfa-advisory.com/blog/nj-rental-property-tax-prep-schedule-e/\nGener
+ al information\, not tax advice. Merchant Financial Advisory\, mfa-adviso
+ ry.com
+URL:https://mfa-advisory.com/blog/nj-rental-property-tax-prep-schedule-e/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Landlords: send 1099-NEC to contractors paid $2\,000+ in 2026
+ \; Form 1098 arrives
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

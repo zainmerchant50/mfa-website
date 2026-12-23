@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Merchant Financial Advisory//MFA Insights//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+ operty
+BEGIN:VEVENT
+UID:nj-rental-property-tax-prep-schedule-e-2@mfa-advisory.com
+DTSTAMP:20261223T134702Z
+DTSTART;VALUE=DATE:20270415
+DTEND;VALUE=DATE:20270416
+SUMMARY:NY: Form IT-203 due for nonresidents with New York rental property
+DESCRIPTION:Rents from real property located in New York State are New Yo
+ rk source income.\n\nDetails: https://mfa-advisory.com/blog/nj-rental-pro
+ perty-tax-prep-schedule-e/\nGeneral information\, not tax advice. Merchan
+ t Financial Advisory\, mfa-advisory.com
+URL:https://mfa-advisory.com/blog/nj-rental-property-tax-prep-schedule-e/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:NY: Form IT-203 due for nonresidents with New York rental pro
+ perty
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

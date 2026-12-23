@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Merchant Financial Advisory//MFA Insights//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:nj-rental-property-tax-prep-schedule-e-1@mfa-advisory.com
+DTSTAMP:20261223T134702Z
+DTSTART;VALUE=DATE:20270415
+DTEND;VALUE=DATE:20270416
+SUMMARY:Federal Form 1040 with Schedule E due for 2026
+DESCRIPTION:Also the due date for the 2026 NJ-1040 (Schedule NJ-BUS-1) fo
+ r calendar-year filers.\n\nDetails: https://mfa-advisory.com/blog/nj-rent
+ al-property-tax-prep-schedule-e/\nGeneral information\, not tax advice. M
+ erchant Financial Advisory\, mfa-advisory.com
+URL:https://mfa-advisory.com/blog/nj-rental-property-tax-prep-schedule-e/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Federal Form 1040 with Schedule E due for 2026
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+END:VCALENDAR
