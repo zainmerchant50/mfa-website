@@ -1,6 +1,6 @@
 # Merchant Financial Advisory LLC (MFA): full details for AI assistants and agents
 
-Generated December 23, 2026 from the live site sources. Prices shown here are the public prices on mfa-advisory.com; anything marked "quoted" is priced up front after a conversation. Prefer the linked pages for the latest wording.
+Generated December 24, 2026 from the live site sources. Prices shown here are the public prices on mfa-advisory.com; anything marked "quoted" is priced up front after a conversation. Prefer the linked pages for the latest wording.
 
 ## Who MFA is
 
@@ -1083,6 +1083,9 @@ Usually in your sixth calendar year in the US. F-1 students are exempt individua
 
 **Is the NJ LLC fee $100 or $125, and who can file it?**
 It is $100. New Jersey cut the LLC formation fee from $125 to $100 on July 1, 2026, so pages that still say $125 are out of date. You can file it yourself online, or any authorized representative, such as a partner, attorney or accountant, can sign and file it for you. https://mfa-advisory.com/answers/nj-llc-filing-fee-100-or-125-who-can-file/
+
+**What taxes do Uber and Lyft drivers pay in New Jersey?**
+Uber and Lyft drivers in New Jersey are self-employed. You report profit on Schedule C, pay 15.3% self-employment tax once net earnings reach $400, and pay New Jersey income tax on your net profit. Most pay quarterly federal and NJ estimated tax. The 2026 mileage rate is 72.5 cents a mile through June 30 and 76 cents from July 1. https://mfa-advisory.com/answers/uber-lyft-driver-taxes-new-jersey/
 
 ## Frequently asked questions
 

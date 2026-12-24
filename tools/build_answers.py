@@ -50,6 +50,8 @@ NJPRF = ("NJ Division of Revenue: Public Records Filing instructions (signature 
          "https://www.nj.gov/treasury/revenue/pdf/NJ_Public_Records_Filing.pdf")
 NJREG = ("NJ Division of Revenue: NJ-REG registration packet", "https://www.nj.gov/treasury/revenue/pdf/Legacy-Reg-Form-0825.pdf")
 NJBIZ = ("Business.NJ.gov: Taxes and annual report", "https://business.nj.gov/pages/filings-and-accounting")
+NJEST = ("NJ Division of Taxation: Income Tax estimated payments", "https://www.nj.gov/treasury/taxation/njit20.shtml")
+MILE = ("IRS: Standard mileage rates", "https://www.irs.gov/tax-professionals/standard-mileage-rates")
 CAL27 = ("MFA: 2027 tax calendar (federal, NJ, NY)", "https://mfa-advisory.com/tools/2027-tax-calendar/")
 
 LANES = [("booth", "Booth renters and beauty pros", "/booth-renters/", "Booth renter taxes"),
@@ -59,10 +61,12 @@ LANES = [("booth", "Booth renters and beauty pros", "/booth-renters/", "Booth re
          ("ecom", "Online sellers (Etsy, Shopify, Amazon)", "/bookkeeping-cleanup/", "Bookkeeping for online sellers"),
          ("foreign", "Foreign-owned US LLCs", "/foreign-owned-llc/", "Foreign-owned US LLC taxes"),
          ("njllc", "New Jersey LLC owners", "/llc-formation/nj/", "New Jersey LLC cost"),
-         ("intl", "F-1, J-1 and OPT students", "/international-students/", "International student taxes")]
+         ("intl", "F-1, J-1 and OPT students", "/international-students/", "International student taxes"),
+         ("ride", "Rideshare and delivery drivers", "/rideshare-driver-taxes/", "Rideshare and delivery driver taxes")]
 
 # Pages added later carry their own checked date (default CHECKED).
 CHECKED_BY = {"nj-llc-filing-fee-100-or-125-who-can-file": "2026-12-21",
+              "uber-lyft-driver-taxes-new-jersey": "2026-12-24",
               "do-f1-opt-students-pay-social-security-and-medicare": "2026-12-15",
               "do-f1-students-have-to-file-form-8843": "2026-12-15",
               "when-does-an-f1-student-become-a-resident-for-tax": "2026-12-15"}
@@ -306,6 +310,26 @@ ANSWERS = [
      "<p>Missing annual reports can lead the state to revoke the LLC, so put the date on your calendar the day you form. MFA prepares and "
      "files formation documents from the information you give us. We are not a law firm and don't give legal advice.</p>",
      None, [NJLAW, NJFEES, NJPRF, NJREG, NJBIZ]),
+    ("uber-lyft-driver-taxes-new-jersey", "ride", "What taxes do Uber and Lyft drivers pay in New Jersey?",
+     "Uber and Lyft drivers in New Jersey are self-employed. You report profit on Schedule C, pay 15.3% self-employment tax once "
+     "net earnings reach $400, and pay New Jersey income tax on your net profit. Most pay quarterly federal and NJ estimated tax. "
+     "The 2026 mileage rate is 72.5 cents a mile through June 30 and 76 cents from July 1.",
+     [("Federal forms", "Schedule C and Schedule SE with Form 1040"),
+      ("Self-employment tax", "15.3% once net earnings reach $400"),
+      ("New Jersey", "Net profit from driving goes on your NJ-1040"),
+      ("2026 mileage rate", "72.5 cents a mile Jan 1 to June 30; 76 cents July 1 to Dec 31"),
+      ("Federal estimates", "Form 1040-ES if you expect to owe $1,000 or more"),
+      ("NJ estimates", "Form NJ-1040-ES if you expect to owe more than $400 of NJ tax"),
+      ("Due dates", "April 15, June 15, September 15 and January 15"),
+      ("App forms", "A 1099-K or 1099-NEC may come; report all income even without one")],
+     "<p>The apps don't withhold tax, so you pay it yourself during the year. Your profit is what the riders paid, including tips, "
+     "minus the app's fees and your car costs. For the car, use the standard mileage rate or your actual costs, not both, and split "
+     "2026 miles by date because the rate changed on July 1. Keep a mileage log from the app or your phone.</p>"
+     "<p>New Jersey wants its estimated tax on the same four dates. If a date falls on a weekend or holiday, it moves to the next "
+     "business day. Drivers who also have a W-2 job can raise their withholding there instead of paying estimates.</p>"
+     "<p>MFA prepares Schedule C returns for rideshare and delivery drivers in New Jersey and New York, matches each app's 1099 to "
+     "your deposits and sets up quarterly payments. You see the price before we start.</p>",
+     ("/tools/1099-tax-calculator/", "1099 tax calculator"), [T554, P334, ES, MILE, NJEST, KUND]),
 ]
 
 
