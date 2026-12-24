@@ -51,13 +51,14 @@ TEAM = [
         "slug": "hassan-raza", "name": "Hassan Raza", "short": "Hassan", "initials": "HR",
         "role": "Partner", "photo": None,
         "bio": [
-            "Hassan brings about 10 years of audit and assurance experience. He started his career at PwC, where he "
-            "moved up quickly, and has led complex audit engagements from planning through reporting.",
-            "He has worked with clients in banking and financial services, pharmaceuticals, healthcare and "
-            "manufacturing, with a focus on financial reporting, regulatory compliance and leading cross-functional "
-            "teams. He is based in New York.",
+            "Hassan brings about 10 years of audit, financial reporting and tax experience. He was a manager at PwC "
+            "in New York and earlier worked with PwC in the Middle East, then served as a financial controller and "
+            "financial reporting manager for large hospitality and industrial groups.",
+            "Today he leads fractional CFO, US GAAP financial statement, audit readiness and federal tax work for "
+            "individuals, C corps, S corps and partnerships across the US and Canada. He is based in New York.",
         ],
-        "creds": ["Audit & assurance", "Big Four (ex-PwC)", "Financial reporting", "Regulatory compliance"],
+        "creds": ["ACCA", "US CPA exams passed", "IRS Certifying Acceptance Agent", "Big Four (ex-PwC)", "US GAAP & IFRS",
+                  "MBA"],
         "links": [],
         "same_as": [],
     },
