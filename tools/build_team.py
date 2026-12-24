@@ -11,7 +11,7 @@ Run via tools/build_resources.py (it calls build() and lists the URL in the site
 """
 import seo
 import ui_kit
-from build_resources import page, write, esc, cta, BASE
+from build_resources import page, write, esc, BASE
 
 URL = BASE + "/team/"
 TITLE = "Meet the Team | Merchant Financial Advisory (MFA)"
@@ -21,7 +21,7 @@ DESC = ("Meet the team behind Merchant Financial Advisory: Zain Merchant, ACCA, 
 TEAM = [
     {
         "slug": "zain-merchant", "name": "Zain Merchant, ACCA", "short": "Zain", "initials": "ZM",
-        "role": "Founder & Principal", "photo": None,
+        "role": "Founder & Principal", "photo": "/team/zain-merchant.jpg",
         "bio": [
             "Zain founded Merchant Financial Advisory and leads every client engagement. He has over 10 years of "
             "accounting, audit and tax experience.",
@@ -49,7 +49,7 @@ TEAM = [
     },
     {
         "slug": "hassan-raza", "name": "Hassan Raza", "short": "Hassan", "initials": "HR",
-        "role": "Partner", "photo": None,
+        "role": "Partner", "photo": "/team/hassan-raza.jpg",
         "bio": [
             "Hassan brings about 10 years of audit, financial reporting and tax experience. He was a manager at PwC "
             "in New York and earlier worked with PwC in the Middle East, then served as a financial controller and "
@@ -89,6 +89,22 @@ CSS = """<style>
 
 @media(max-width:820px){.tm-grid{grid-template-columns:1fr}.tm-ph{max-height:420px}}
 @media(prefers-reduced-motion:reduce){.tm-card,.tm-ph img{transition:none}.tm-card:hover{transform:none}.tm-card:hover .tm-ph img{transform:none}}
+.tm-grid .tm-card:nth-child(2){transition-delay:.12s}.tm-grid .tm-card:nth-child(3){transition-delay:.24s}.tm-grid .tm-card:nth-child(4){transition-delay:.36s}
+.js .tm-card.rv .tm-ph img{transform:scale(1.08);transition:transform 1.4s cubic-bezier(.16,1,.3,1)}
+.js .tm-card.rv.in .tm-ph img{transform:scale(1)}
+.js .tm-card.rv.in:hover .tm-ph img{transform:scale(1.03)}
+.js .tm-card.rv .tm-role{position:relative;display:inline-block}
+.js .tm-card.rv .tm-role:after{content:"";position:absolute;left:0;bottom:-5px;height:2px;width:0;background:#B08D3F;transition:width .8s .35s cubic-bezier(.16,1,.3,1)}
+.js .tm-card.rv.in .tm-role:after{width:28px}
+.js .tm-card.rv .tm-creds li{opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s cubic-bezier(.16,1,.3,1)}
+.js .tm-card.rv.in .tm-creds li{opacity:1;transform:none}
+.tm-creds li:nth-child(1){transition-delay:.35s}.tm-creds li:nth-child(2){transition-delay:.42s}.tm-creds li:nth-child(3){transition-delay:.49s}.tm-creds li:nth-child(4){transition-delay:.56s}.tm-creds li:nth-child(5){transition-delay:.63s}.tm-creds li:nth-child(6){transition-delay:.7s}
+.bk-wrap{max-width:1080px;margin:0 auto}
+.bk-frame{background:#fff;border:1px solid var(--line, #e3dfd3);border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(16,35,63,.08)}
+.bk-frame iframe{display:block;width:100%;height:760px;border:0}
+.bk-alt{text-align:center;margin:14px 0 0;font-size:.9rem;color:var(--muted)}
+@media(max-width:820px){.tm-grid .tm-card{transition-delay:0s!important}.bk-frame iframe{height:900px}}
+@media(prefers-reduced-motion:reduce){.js .tm-card.rv .tm-ph img,.js .tm-card.rv .tm-creds li{transform:none!important;opacity:1!important;transition:none}.js .tm-card.rv .tm-role:after{width:28px;transition:none}}
 </style>"""
 
 
@@ -123,13 +139,13 @@ def build():
     body = f'''{CSS}<header class="tm-hero"><div class="wrap"><span class="eyebrow">Our team</span>
 <h1>Meet the people <em>behind MFA.</em></h1>
 <p>A small, senior team with Big Four audit backgrounds. You work directly with the people below, not a call center.</p>
-<div class="hero-btns"><a class="btn btn-gold" href="/book/" data-conv="book">Book a 30-minute consultation</a><a class="btn btn-line" href="/services/">See our services</a></div></div></header>
+<div class="hero-btns"><a class="btn btn-gold" href="#book-call" data-conv="book">Book a call</a><a class="btn btn-line" href="/services/">See our services</a></div></div></header>
 <main>
 <section class="wrap llc-sec" aria-labelledby="tm-h"><div class="sec-hd"><span class="eyebrow eb-dark">Leadership</span><h2 id="tm-h">Who you'll work with.</h2></div>
 <div class="tm-grid">{cards}</div></section>
 <section class="wrap llc-sec" aria-labelledby="tm-more-h"><div class="sec-hd"><span class="eyebrow eb-dark">Growing team</span><h2 id="tm-more-h">More of our team, soon.</h2>
 <p>We also work with a bench of experienced accountants and tax preparers. We'll add their profiles here as our team grows.</p></div></section>
-{cta("Talk to our team", "Book a 30-minute consultation and tell us what you need help with.")}
+<section class="wrap llc-sec" id="book-call" aria-labelledby="tm-book-h"><div class="sec-hd"><span class="eyebrow eb-dark">Book a call</span><h2 id="tm-book-h">Talk to our team.</h2><p>Pick a time for a 30-minute consultation and tell us what you need help with.</p></div><div class="bk-wrap"><div class="bk-frame book-frame"><iframe src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2z1XCM1FcZDRE6VnHyWPfqXcgkL1-kxgrTJaKaM-0VCun9u0cVIziW87B0XAQGVXE51SZ0LOo9?gv=true" title="Book a consultation with Merchant Financial Advisory" loading="lazy"></iframe></div><p class="bk-alt">Calendar not loading? <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2z1XCM1FcZDRE6VnHyWPfqXcgkL1-kxgrTJaKaM-0VCun9u0cVIziW87B0XAQGVXE51SZ0LOo9" target="_blank" rel="noopener noreferrer" data-conv="book">Open the booking page</a> or email <a href="mailto:info@mfa-advisory.com">info@mfa-advisory.com</a>.</p></div></section>
 </main>'''
     ld = seo.graph(URL, "Meet the Team", DESC, *[person_ld(p) for p in TEAM], kind="AboutPage",
                    crumb=[("Home", BASE + "/"), ("Meet the Team", URL)])
