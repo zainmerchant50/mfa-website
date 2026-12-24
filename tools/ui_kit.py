@@ -197,7 +197,8 @@ NAV = [
                   ("Which tax form for your LLC?", "/blog/which-tax-form-llc-corporation/"),
                   ("Form 1099 guide for 2026", "/blog/form-1099-preparation-guide-2026/")]),
         ("Stay current", [("Newsletter", "/newsletter/"), ("Key-dates calendar", "/newsletter/#calendar"),
-                          ("About Zain Merchant", "/authors/zain-merchant/")]),
+                          ("About Zain Merchant", "/authors/zain-merchant/"),
+                          ("Meet the team", "/team/")]),
     ], ("All articles", "/blog/")),
     ("b", "Book", "/book/", [], None),
 ]
