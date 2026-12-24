@@ -53,7 +53,7 @@ TEAM = [
         "bio": [
             "Hassan brings about 10 years of audit, financial reporting and tax experience. He was a manager at PwC "
             "in New York and earlier worked with PwC in the Middle East, then served as a financial controller and "
-            "financial reporting manager for large hospitality and industrial groups.",
+            "financial reporting manager for large hospitality and diversified business groups.",
             "Today he leads fractional CFO, US GAAP financial statement, audit readiness and federal tax work for "
             "individuals, C corps, S corps and partnerships across the US and Canada. He is based in New York.",
         ],
