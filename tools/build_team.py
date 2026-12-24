@@ -3,7 +3,8 @@
 
 Zain 2026-12-24: "pull Bilal Malik's profile from his website norwell advisory and create a meet the team page where his
 profile is also shown next to mine and then his picture ... We will add other people on our site for the team."
-Bilal's facts and photo come from norwelladvisory.com/about (read 2026-12-24). Zain's facts match /authors/zain-merchant/.
+Bilal's facts and photo come from norwelladvisory.com/about; Hassan's from probadvisors.com (read 2026-12-24).
+Zain 2026-12-24: don't name partners' own firms; describe them the usual way (role here, background, past employers). Zain's facts match /authors/zain-merchant/.
 To add a person: append a dict to TEAM (photo goes in site/team/<slug>.jpg, 4:5 portrait; no photo shows initials).
 Never "free", never "CPA" for Zain or MFA, no street address. New public claims need Zain's yes.
 Run via tools/build_resources.py (it calls build() and lists the URL in the sitemap).
@@ -14,8 +15,8 @@ from build_resources import page, write, esc, cta, BASE
 
 URL = BASE + "/team/"
 TITLE = "Meet the Team | Merchant Financial Advisory (MFA)"
-DESC = ("Meet the team behind Merchant Financial Advisory: Zain Merchant, ACCA, founder and principal, "
-        "and M. Bilal Malik, partner. Big Four audit backgrounds.")
+DESC = ("Meet the team behind Merchant Financial Advisory: Zain Merchant, ACCA, founder and principal, and our "
+        "partners, with Big Four audit backgrounds.")
 
 TEAM = [
     {
@@ -37,14 +38,28 @@ TEAM = [
         "role": "Partner", "photo": "/team/bilal-malik.jpg",
         "bio": [
             "Bilal works with Zain on MFA's tax clients, including individuals, international students and small "
-            "businesses. He also leads Norwell Advisory, a bookkeeping and tax practice in California.",
+            "businesses, and oversees bookkeeping and tax engagements from start to finish.",
             "Earlier in his career he worked in audit and assurance at Deloitte and Grant Thornton, including investment "
             "funds and fintech, with a focus on financial reporting and internal controls.",
         ],
         "creds": ["CTEC Registered Tax Preparer", "Authorized IRS e-file Provider", "QuickBooks Online ProAdvisor",
                   "Certified Business Accountant (CBA), ICAP", "MBA"],
-        "links": [("Norwell Advisory", "https://www.norwelladvisory.com/")],
-        "same_as": ["https://www.norwelladvisory.com/about"],
+        "links": [],
+        "same_as": [],
+    },
+    {
+        "slug": "hassan-raza", "name": "Hassan Raza", "short": "Hassan", "initials": "HR",
+        "role": "Partner", "photo": None,
+        "bio": [
+            "Hassan brings about 10 years of audit and assurance experience. He started his career at PwC, where he "
+            "moved up quickly, and has led complex audit engagements from planning through reporting.",
+            "He has worked with clients in banking and financial services, pharmaceuticals, healthcare and "
+            "manufacturing, with a focus on financial reporting, regulatory compliance and leading cross-functional "
+            "teams. He is based in New York.",
+        ],
+        "creds": ["Audit & assurance", "Big Four (ex-PwC)", "Financial reporting", "Regulatory compliance"],
+        "links": [],
+        "same_as": [],
     },
 ]
 
@@ -87,14 +102,16 @@ def card(p):
         for t, u in p["links"])
     return (f'<article class="tm-card card" id="{esc(p["slug"])}"><div class="tm-ph">{ph}</div><div class="tm-body">'
             f'<p class="tm-role">{esc(p["role"])}</p><h3>{esc(p["name"])}</h3>{bio}'
-            f'<ul class="tm-creds" aria-label="Credentials">{creds}</ul><div class="tm-links">{links}</div></div></article>')
+            f'<ul class="tm-creds" aria-label="Credentials and expertise">{creds}</ul><div class="tm-links">{links}</div></div></article>')
 
 
 def person_ld(p):
     if p["slug"] == "zain-merchant":
         return None  # seo.graph() adds Zain's Person node (same facts as /authors/zain-merchant/)
     node = {"@type": "Person", "@id": URL + "#" + p["slug"], "name": p["name"], "jobTitle": p["role"],
-            "worksFor": {"@id": seo.ORG_ID}, "description": " ".join(p["bio"]), "sameAs": p["same_as"]}
+            "worksFor": {"@id": seo.ORG_ID}, "description": " ".join(p["bio"])}
+    if p["same_as"]:
+        node["sameAs"] = p["same_as"]
     if p["photo"]:
         node["image"] = BASE + p["photo"]
     return node
