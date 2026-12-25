@@ -1,0 +1,28 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Merchant Financial Advisory//MFA Insights//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+ rm 8843
+BEGIN:VEVENT
+UID:f1-student-form-8843-vs-1040-nr-2026-0@mfa-advisory.com
+DTSTAMP:20261225T124347Z
+DTSTART;VALUE=DATE:20270415
+DTEND;VALUE=DATE:20270416
+SUMMARY:Federal: F-1 students with 2026 wages file Form 1040-NR + Form 88
+ 43
+DESCRIPTION:Due date for nonresident aliens who received wages subject to
+  US income tax withholding (on-campus jobs\, CPT\, OPT). Attach Form 8843
+ . Form 4868 extends it if filed by this date.\n\nDetails: https://mfa-adv
+ isory.com/blog/f1-student-form-8843-vs-1040-nr-2026/\nGeneral information
+ \, not tax advice. Merchant Financial Advisory\, mfa-advisory.com
+URL:https://mfa-advisory.com/blog/f1-student-form-8843-vs-1040-nr-2026/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Federal: F-1 students with 2026 wages file Form 1040-NR + For
+ m 8843
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,54 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Merchant Financial Advisory//MFA Insights//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:F-1 Student Taxes: Form 8843 vs Form 1040-NR\, Who Files (20
+ 26)
+X-WR-TIMEZONE:America/New_York
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:f1-student-form-8843-vs-1040-nr-2026-0@mfa-advisory.com
+DTSTAMP:20261225T124347Z
+DTSTART;VALUE=DATE:20270415
+DTEND;VALUE=DATE:20270416
+SUMMARY:Federal: F-1 students with 2026 wages file Form 1040-NR + Form 88
+ 43
+DESCRIPTION:Due date for nonresident aliens who received wages subject to
+  US income tax withholding (on-campus jobs\, CPT\, OPT). Attach Form 8843
+ . Form 4868 extends it if filed by this date.\n\nDetails: https://mfa-adv
+ isory.com/blog/f1-student-form-8843-vs-1040-nr-2026/\nGeneral information
+ \, not tax advice. Merchant Financial Advisory\, mfa-advisory.com
+URL:https://mfa-advisory.com/blog/f1-student-form-8843-vs-1040-nr-2026/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Federal: F-1 students with 2026 wages file Form 1040-NR + For
+ m 8843
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:f1-student-form-8843-vs-1040-nr-2026-1@mfa-advisory.com
+DTSTAMP:20261225T124347Z
+DTSTART;VALUE=DATE:20270615
+DTEND;VALUE=DATE:20270616
+SUMMARY:Federal: Form 8843 alone (no US income)\, or Form 1040-NR without
+  wages
+DESCRIPTION:Students with no income mail Form 8843 to the Department of t
+ he Treasury\, IRS Center\, Austin\, TX 73301-0215. Students with only a t
+ axable scholarship file Form 1040-NR with Form 8843 attached.\n\nDetails:
+  https://mfa-advisory.com/blog/f1-student-form-8843-vs-1040-nr-2026/\nGen
+ eral information\, not tax advice. Merchant Financial Advisory\, mfa-advi
+ sory.com
+URL:https://mfa-advisory.com/blog/f1-student-form-8843-vs-1040-nr-2026/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Federal: Form 8843 alone (no US income)\, or Form 1040-NR wit
+ hout wages
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

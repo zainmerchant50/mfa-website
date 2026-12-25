@@ -1,6 +1,6 @@
 # Merchant Financial Advisory LLC (MFA): full details for AI assistants and agents
 
-Generated December 24, 2026 from the live site sources. Prices shown here are the public prices on mfa-advisory.com; anything marked "quoted" is priced up front after a conversation. Prefer the linked pages for the latest wording.
+Generated December 25, 2026 from the live site sources. Prices shown here are the public prices on mfa-advisory.com; anything marked "quoted" is priced up front after a conversation. Prefer the linked pages for the latest wording.
 
 ## Who MFA is
 
@@ -1115,6 +1115,7 @@ Painlessly. After a short consultation we handle the transition — requesting p
 
 ## Articles (MFA Insights)
 
+- F-1 Student Taxes: Form 8843 vs Form 1040-NR, Who Files (2026) (2026-12-25): Every F-1 student files Form 8843, even with $0 income. Add Form 1040-NR if you had wages or a taxable scholarship. 2026 due dates: April 15 or June 15, 2027. https://mfa-advisory.com/blog/f1-student-form-8843-vs-1040-nr-2026/
 - NJ Rental Property Tax Prep: What You Need for 2026 Schedule E (2026-12-23): Rental property tax prep in NJ: the documents landlords need for 2026 Schedule E, when depreciation starts, the $2,000 1099 rule and NJ rental loss limits. https://mfa-advisory.com/blog/nj-rental-property-tax-prep-schedule-e/
 - What Can Contractors Write Off? 2026 Tax Deductions for Trades (2026-12-21): What can contractors write off in 2026? Tools up to $2,500 an invoice, the work truck, mileage at 72.5¢ and 76¢, insurance and more, plus NJ and NY limits. https://mfa-advisory.com/blog/what-can-contractors-write-off-tax-deductions-trades-2026/
 - Haven't Filed Taxes in Years? How Far Back the IRS Wants Returns (2026) (2026-12-20): Haven't filed taxes in years? The IRS generally looks back six years, and refunds expire after three. What to file first, plus the 2023 refund deadline. https://mfa-advisory.com/blog/havent-filed-taxes-in-years-how-far-back-irs-2026/

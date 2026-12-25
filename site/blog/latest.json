@@ -1,6 +1,14 @@
 {
  "posts": [
   {
+   "title": "F-1 Student Taxes: Form 8843 vs Form 1040-NR, Who Files (2026)",
+   "url": "/blog/f1-student-form-8843-vs-1040-nr-2026/",
+   "date": "2026-12-25",
+   "category": "Tax Deadlines",
+   "thumb": "/blog/f1-student-form-8843-vs-1040-nr-2026/og-card.webp",
+   "description": "Every F-1 student files Form 8843, even with $0 income. Add Form 1040-NR if you had wages or a taxable scholarship. 2026 due dates: April 15 or June 15, 2027."
+  },
+  {
    "title": "NJ Rental Property Tax Prep: What You Need for 2026 Schedule E",
    "url": "/blog/nj-rental-property-tax-prep-schedule-e/",
    "date": "2026-12-23",
@@ -31,14 +39,6 @@
    "category": "Tax Planning",
    "thumb": "/blog/f1-opt-students-social-security-medicare-fica-refund-2026/og-card.webp",
    "description": "Most F-1 students on OPT don't owe Social Security or Medicare tax for their first 5 years. If your employer withheld it, here's how to get the 7.65% back."
-  },
-  {
-   "title": "Stripe Payouts vs Revenue: How SaaS Founders Book Stripe (2026)",
-   "url": "/blog/stripe-payouts-vs-revenue-saas-bookkeeping-2026/",
-   "date": "2026-12-14",
-   "category": "Bookkeeping",
-   "thumb": "/blog/stripe-payouts-vs-revenue-saas-bookkeeping-2026/og-card.webp",
-   "description": "Your Stripe payout isn't your revenue. How SaaS founders book gross charges, fees, refunds and annual plans, plus the 1099-K rule and NJ vs NY SaaS sales tax."
   }
  ]
 }
