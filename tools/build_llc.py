@@ -187,6 +187,11 @@ def ld_service(url, title="LLC formation", desc="", steps=None):
 SEO_TITLE = {
     "MT": ("Montana LLC Cost: $35 to File, $0 Report by April 15 | MFA",
            "A Montana LLC costs $35 to file. The annual report is due April 15: no fee if filed by then, $35 after. MFA forms it from $150 plus the state fee."),
+    # AI-SEO, Dec 25 2026: PA page 588 impressions / 0 clicks in 28 days (to Dec 20). $125 Certificate of Organization and
+    # $7 annual report due Sept 30, re-checked Dec 25, 2026 on pa.gov/agencies/dos/programs/business/fees-and-payments
+    # and .../types-of-filings-and-registrations/annual-reports.
+    "PA": ("Pennsylvania LLC Cost: $125 to File, $7 Annual Report | MFA",
+           "A Pennsylvania LLC costs $125 to file. The annual report is $7, due by September 30 each year. MFA forms it from $150 plus the state fee."),
 }
 for _t, _d in SEO_TITLE.values():
     assert len(_t) <= 60 and len(_d) <= 155, (_t, len(_t), len(_d))
