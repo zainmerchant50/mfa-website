@@ -160,7 +160,7 @@ SOCIAL_ROW = ('<nav class="socs" aria-label="MFA on social media" style="flex-ba
 
 FOOT = f'''<footer class="bfoot"><div class="wrap">
   <span>© {datetime.now().year} Merchant Financial Advisory LLC · Princeton, NJ · <a href="tel:+13472054468" data-conv="call">(347) 205-4468</a> · Serving New Jersey, New York and clients nationwide</span>
-  <nav><a href="/">Home</a><a href="/#reviews">Reviews</a><a href="/resources/">Resources</a><a href="/shop/">Shop</a><a href="/blog/">Insights</a><a href="/newsletter/">Newsletter</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/disclaimer">Disclaimer</a><a href="/blog/feed.xml">RSS</a><a href="mailto:{EMAIL}">{EMAIL}</a></nav>
+  <nav><a href="/">Home</a><a href="/#reviews">Reviews</a><a href="/resources/">Resources</a><a href="/shop/">Shop</a><a href="/blog/">Insights</a><a href="/newsletter/">Newsletter</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/disclaimer">Disclaimer</a><a href="/blog/feed.xml">RSS</a><a href="/site-map/">Site map</a><a href="mailto:{EMAIL}">{EMAIL}</a></nav>
   {SOCIAL_ROW}
   <p class="legal">Content on this site is general information only and is not tax, accounting, legal, or financial advice. Reading it or contacting us does not create a client relationship. See our <a href="/disclaimer">Disclaimer</a>.</p>
 </div></footer>''' + ui_kit.UI_JS
@@ -1069,6 +1069,53 @@ def sync_home_nav():
     f.write_text(s, encoding="utf-8")
 
 
+# HTML site map (/site-map/): every indexable page, grouped, so people and crawlers can reach all of them in one click.
+# Built from seo.discover_pages(), so new pages show up on the next build. Reel idea Dec 26 (lawrenceaiseo "5 things", step 4).
+SITE_MAP_PATH = "/site-map/"
+SITE_MAP_GROUPS = [
+    ("Services", None),
+    ("Locations", {"princeton-nj", "new-york-ny", "bergen-county-nj", "union-city-nj", "san-francisco-ca", "bookkeeping"}),
+    ("LLC formation by state", {"llc-formation", "llc-annual-report"}),
+    ("Tax answers", {"answers"}),
+    ("Tools and calculators", {"tools"}),
+    ("Insights (blog)", {"blog", "authors"}),
+    ("About MFA", {"", "team", "book", "newsletter", "resources", "shop", "privacy", "terms", "disclaimer"}),
+]
+
+
+def build_site_map():
+    groups = {g: [] for g, _ in SITE_MAP_GROUPS}
+    for u, p in seo.discover_pages():
+        path = u[len(BASE):]
+        if path == SITE_MAP_PATH:
+            continue
+        top = path.strip("/").split("/")[0]
+        m = re.search(r"<title>(.*?)</title>", p.read_text(encoding="utf-8"), re.S)
+        t = html.unescape(m.group(1)).strip() if m else path
+        t = re.sub(r"\s*[|·–-]\s*(MFA|Merchant Financial Advisory)\s*$", "", t)
+        g = next((g for g, tops in SITE_MAP_GROUPS if tops and top in tops), "Services")
+        groups[g].append((path, t))
+    url = BASE + SITE_MAP_PATH
+    desc = "Every page on mfa-advisory.com in one list: services, NJ and NY locations, LLC formation by state, tax answers, calculators and articles."
+    secs = "".join(f'<h2>{esc(g)}</h2><ul class="alist">' + "".join(
+        f'<li><a href="{esc(pth)}"><b>{esc(t)}</b></a></li>' for pth, t in sorted(rows, key=lambda r: r[1].lower())) + "</ul>"
+        for g, rows in groups.items() if rows)
+    ld = seo.graph(url, "Site map", desc, crumb=[("Home", BASE + "/"), ("Site map", url)])
+    n = sum(len(r) for r in groups.values())
+    page = f"""{head("Site Map | Merchant Financial Advisory", desc, url, BASE + "/apple-touch-icon.png", seo.script(ld))}
+<body>{nav("")}
+<header class="ahead"><div class="wrap">
+  <div class="crumbs"><a href="/">Home</a> / Site map</div>
+  <h1>Site map</h1>
+  <p class="dek">All {n} pages on mfa-advisory.com, grouped by topic.</p>
+</div></header>
+<main><article class="article">{secs}</article></main>
+{FOOT}</body></html>"""
+    out = SITE / SITE_MAP_PATH.strip("/") / "index.html"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(page, encoding="utf-8")
+
+
 def build_sitemap(posts, pages=()):
     """sitemap.xml, robots.txt, llms.txt, llms-full.txt, catalog.json and the home page's JSON-LD: all in tools/seo.py."""
     return seo.build_all(posts)
@@ -1088,5 +1135,6 @@ if __name__ == "__main__":
     build_author(posts)
     build_newsletter_pages(posts)
     sync_home_nav()
+    build_site_map()
     build_sitemap(posts, pages)   # last: reads the finished pages
     print(f"Built {len(posts)} post(s): " + ", ".join(p["slug"] for p in posts))
