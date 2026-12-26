@@ -23,7 +23,7 @@ const Q = {
   agentRuns: "SELECT agent, MAX(ts) AS last, SUM(CASE WHEN ts >= datetime('now','-7 days') THEN 1 ELSE 0 END) AS n7 FROM log WHERE ts >= datetime('now','-60 days') GROUP BY agent",
   requests: "SELECT id, created_at, area, body, status, agent_note, updated_at FROM requests ORDER BY CASE status WHEN 'done' THEN 1 ELSE 0 END, id DESC LIMIT 500",
   allComments: "SELECT id, created_at, page, item_ref, body, kind, status, agent_note FROM comments ORDER BY id DESC LIMIT 500",
-  links: "SELECT key, label, url FROM links ORDER BY key LIMIT 500",
+  links: "SELECT key, label, url FROM links WHERE key NOT LIKE 'sw:%' ORDER BY key LIMIT 1500",
   // v6 Today page (operations): dated items + the next two weeks of content across every channel
   deadlines: "SELECT id, due, title, area, owner, status, link, note, updated_at FROM deadlines WHERE status = 'open' OR due >= date('now','-3 days') ORDER BY due, id LIMIT 300",
   calNext: "SELECT id, date, time, platform, title, status, link, note FROM calendar_items WHERE date >= date('now','-1 day') AND date <= date('now','+15 days') ORDER BY date, time LIMIT 1000",

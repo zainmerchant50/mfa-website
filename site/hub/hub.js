@@ -60,9 +60,15 @@
     add(w, p, statusEdit(type, id, cur, function (v) { var np = gpill(type, v); w.insertBefore(np, p); w.removeChild(p); p = np; }));
     return w;
   }
-  function clip(text) { var d = el("div", "clip", text || ""); d.title = "Click to expand"; d.addEventListener("click", function () { d.classList.toggle("open"); }); return d; }
+  // web addresses inside plain text become links (HubLinks.linkify); each opens in a new tab, so closing it lands back on the hub
+  function aOut(u, text) { var a = el("a", "ext", text); a.href = u; a.target = "_blank"; a.rel = "noopener noreferrer"; a.addEventListener("click", function (e) { e.stopPropagation(); }); return a; }
+  function lt(tag, cls, text) { var n = el(tag, cls); HL.linkify(text).forEach(function (x) { n.appendChild(x.u ? aOut(x.u, x.t) : document.createTextNode(x.t)); }); return n; }
+  // the row of links under an item: exact ones saved for it, then the email or app its words name
+  function chipLinks(list) { if (!list || !list.length) return null; var w = el("div", "lk-row"); list.forEach(function (x) { var u = HL.safeUrl(x.url || x.u); if (u) w.appendChild(aOut(u, (x.label || x.l) + " ↗")); }); return w.childNodes.length ? w : null; }
+  function linkRow(ref, text) { return chipLinks(HL.itemLinks(LINKS, ref, text)); }
+  function clip(text) { var d = lt("div", "clip", text || ""); d.title = "Click to expand"; d.addEventListener("click", function () { d.classList.toggle("open"); }); return d; }
   // readable text: HubLinks.rich splits it into a headline / bullets and marks bold runs; text goes on the page via textContent only
-  function segsTo(p, list) { list.forEach(function (x) { p.appendChild(x.b ? el("strong", x.k ? "k-" + x.k : null, x.t) : document.createTextNode(x.t)); }); return p; }
+  function segsTo(p, list) { list.forEach(function (x) { p.appendChild(x.u ? aOut(x.u, x.t) : x.b ? el("strong", x.k ? "k-" + x.k : null, x.t) : document.createTextNode(x.t)); }); return p; }
   function rich(text, o) {
     var w = el("div", "rt" + (o && o.cls ? " " + o.cls : ""));
     HL.rich(text, o).forEach(function (b) {
@@ -540,8 +546,8 @@
         { k: "conf", l: "Confidence", cls: "nw", card: "meta", sortLabel: "Confidence (Low first)", get: function (r) { return String(HL.confRank(r.item)); }, cell: function (r) { return confEl(r.item); } },
         { k: "title", l: "Question / approval", cls: "w", card: "head", cell: function (r) {
           var w = el("div");
-          if (C) { add(w, rich(r.title, { head: true })); if (r.detail) w.appendChild(rich(r.detail, { cls: "rt-d" })); return w; }
-          add(w, rich(r.title, { head: true })); if (r.detail) w.appendChild(rich(r.detail, { cls: "rt-d muted" })); return w; } }
+          add(w, rich(r.title, { head: true })); if (r.detail) w.appendChild(rich(r.detail, { cls: C ? "rt-d" : "rt-d muted" }));
+          return add(w, linkRow((r.kind === "finance" ? "fin:" : "need:") + r.id, r.title + "\n" + (r.detail || ""))); } }
       ].concat(C ? [{ k: "ts", l: "Waiting", card: "meta", cell: function (r) {
           if (r.status !== "open" || (r.kind === "finance" && HL.autoPosted(r.item))) return pill(r.kind === "finance" ? HL.finStatus(r.item).replace("-", "_") : r.status);
           var a = HL.waitAge(r.ts), x = el("span"); if (!a) return ""; var p = el("span", "age " + a.level, a.label); p.title = "Asked " + fmtD(r.ts, true);
@@ -566,10 +572,12 @@
         { k: "payee", l: "Payee", cls: o.full ? "nw" : "" },
         { k: "amount", l: "Amount", num: true, cell: function (r) { return r.amount === null ? "—" : (/deposit|refund|credit/.test(r.dir) ? "+" : "") + money(r.amount); } },
         { k: "account", l: "Account" },
-        { k: "note", l: "Question", cls: o.full ? "w" : "ww", cell: function (r) { return clip(r.note); } }
+        { k: "note", l: "Question", cls: o.full ? "w" : "ww", cell: function (r) {
+          var x = [{ label: "QuickBooks", url: qb && qb.url }]; if (r.payee) x.push({ label: "Find receipt in Gmail", url: HL.gmailFind(r.payee + (r.amount === null ? "" : " " + r.amount.toFixed(2))) });
+          return add(el("div"), clip(r.note), chipLinks(HL.itemLinks(LINKS, "fin:" + r.id, "").concat(x))); } }
       ].concat(o.full ? [{ k: "sugg", l: "Suggested", cls: "ww" }] : []).concat([
         { k: "status", l: "Your answer", cls: "ww", cell: function (r) { return answerCell("finance", r.f); } }
-      ]).concat(o.full ? [{ k: "qbo", l: "Open", cls: "nw", get: function () { return ""; }, cell: function () { return ext(qb, "QuickBooks") || ""; } }] : []),
+      ]),
       ref: function (r) { return r.id; }, empty: o.empty || "No transaction questions here.",
       total: function (rs) { var sp = 0, n = 0; rs.forEach(function (r) { if (r.amount !== null) { n++; sp += /deposit|refund|credit/.test(r.dir) ? 0 : r.amount; } }); return ["", "", rs.length + " items", money(sp)]; },
       reply: o.full ? { head: "Ask / comment", label: "Ask / comment", kind: "question", marker: function (r) { return r.status === "open"; } } : undefined
@@ -663,7 +671,7 @@
     var posts = 0, gapDays = 0, gapCh = [];
     CHANNELS.forEach(function (c) { var g = 0; days.forEach(function (dd) { var n = (grid[c[0] + "|" + dd] || []).length; posts += n; if (!n && !LIVE_CH[c[0]]) g++; }); if (g) { gapDays += g; gapCh.push(c[0] + " " + g); } });
     // dated items: deadlines table + lead reminders
-    var items = DL.filter(function (x) { return x.status === "open"; }).map(function (x) { return { due: x.due, title: x.title, area: x.area || "", owner: x.owner || "", link: x.link, note: x.note, href: null }; });
+    var items = DL.filter(function (x) { return x.status === "open"; }).map(function (x) { return { ref: "deadline:" + x.id, due: x.due, title: x.title, area: x.area || "", owner: x.owner || "", link: x.link, note: x.note, href: null }; });
     var dlText = items.map(function (x) { return x.title.toLowerCase(); }).join("\n");
     L.forEach(function (x) { if (x.reminder_at && !CLOSED.test(x.status || "") && dlText.indexOf(String(x.first_name || "~").toLowerCase()) < 0) items.push({ due: String(x.reminder_at).slice(0, 10), title: "Follow up: " + (x.first_name || "lead") + (x.topic ? " · " + x.topic : ""), area: "Leads", owner: "Leads", href: HL.route("leads", { range: "all" }) }); });
     items.sort(function (a, b) { return a.due < b.due ? -1 : a.due > b.due ? 1 : 0; });
@@ -708,8 +716,8 @@
       var n = daysBetween(t, x.due), li = el("li", n < 0 ? "od" : n <= 2 ? "near" : null);
       var when = el("span", "dw", n < 0 ? Math.abs(n) + "d late" : n === 0 ? "Today" : n === 1 ? "Tomorrow" : fmtD(x.due));
       var main = el("span", "dt"); add(main, x.href ? hl(x.title, x.href) : (x.link && link(x.link, x.title + " ↗")) || x.title);
-      main.title = x.title + (x.note ? "\n" + x.note : "");
-      add(li, when, main, el("span", "da", x.owner && x.owner !== x.area ? x.area + " · " + x.owner : x.area));
+      main.title = x.title + (x.note ? "\n" + x.note : ""); 
+      add(li, when, main, el("span", "da", x.owner && x.owner !== x.area ? x.area + " · " + x.owner : x.area), x.ref ? linkRow(x.ref, x.title) : null);
       ul.appendChild(li);
     });
     dh.appendChild(ul);
@@ -823,7 +831,7 @@
         { k: "runs", l: "Runs · " + rl, num: true, get: function (a) { return logOk ? (runs[a.agent] || 0) : -1; }, cell: function (a) { if (!logOk) { var s = el("span", "muted", "n/a"); s.title = NA("log starts " + fmtD(logMin, true)); return s; } return hl(String(runs[a.agent] || 0), HL.route("board", { agent: a.agent, range: H.range })); } },
         { k: "res", l: "Last result", cls: "w", get: function (a) { return a.data.last_result || ""; }, cell: function (a) { return rich(a.data.last_result || ""); } },
         { k: "next", l: "Next run", cls: "nw", get: function (a) { return a.data.next_run || ""; }, cell: function (a) { return fmtD(a.data.next_run, true); } },
-        { k: "need", l: "Needs you / blocked by", cls: "w", get: function (a) { return a.data.needs_zain || ""; }, cell: function (a) { return rich(a.data.needs_zain || ""); } },
+        { k: "need", l: "Needs you / blocked by", cls: "w", get: function (a) { return a.data.needs_zain || ""; }, cell: function (a) { return a.data.needs_zain ? add(el("div"), rich(a.data.needs_zain), chipLinks(HL.itemLinks(null, null, a.data.needs_zain))) : ""; } },
         { k: "sched", l: "Schedule", cls: "ww", card: "meta", get: function (a) { return a.data.schedule || ""; } },
         { k: "rev", l: "Review", cls: "nw", sortable: false, get: function () { return ""; }, cell: function (a) { return reviewCell(HL.route("board", { agent: a.agent, range: H.range }), HL.agentLink(a.agent, LINKS), a.agent); } }
       ], ref: function (a) { return a.id; }
@@ -1237,8 +1245,8 @@
   function threadBox(lead, list) {
     var box = el("div", "thread"), ul = el("ul", "th-list");
     var draw = function () { clear(ul); if (!list.length) ul.appendChild(el("li", "muted", "No messages yet.")); list.forEach(function (c) {
-      var li = el("li"); add(li, el("div", "th-h", (c.author || "Zain") + " · " + fmtD(c.created_at, true)), el("div", "th-b", c.body));
-      if (c.agent_note) add(li, el("div", "th-a", "Hub reply: " + c.agent_note)); else if (c.status === "new") add(li, el("div", "muted", "Waiting for the Hub to pick it up"));
+      var li = el("li"); add(li, el("div", "th-h", (c.author || "Zain") + " · " + fmtD(c.created_at, true)), lt("div", "th-b", c.body));
+      if (c.agent_note) add(li, lt("div", "th-a", "Hub reply: " + c.agent_note)); else if (c.status === "new") add(li, el("div", "muted", "Waiting for the Hub to pick it up"));
       ul.appendChild(li); }); };
     var ta = el("textarea", "fld"); ta.rows = 2; ta.placeholder = "Message the thread (Bilal and the Hub see this)…"; ta.setAttribute("aria-label", "Message the thread");
     var msg = el("span", "st-msg"), b = btn("btn-s", "Send", function () {
@@ -1275,7 +1283,7 @@
         var li = el("li", i.status === "done" ? "done" : ""), late = i.status === "open" && i.due && i.due < ymdET(new Date());
         var tick = btn("tick", i.status === "done" ? "✓" : "", function () { var ns = i.status === "done" ? "open" : "done"; tick.disabled = true; post("/api/hub/leaditem", { id: i.id, status: ns }).then(function () { i.status = ns; R.leads(d); }).catch(function (e) { tick.disabled = false; tick.title = e.message; }); });
         tick.title = i.status === "done" ? "Mark not done" : "Mark done"; tick.setAttribute("aria-label", tick.title);
-        add(li, tick, el("span", "k", KIND[i.kind] || i.kind), el("span", "", i.title), i.due ? el("span", late ? "due bad" : "due", (late ? "overdue · " : "") + fmtD(i.due)) : null, i.owner ? el("span", "muted", i.owner) : null);
+        add(li, tick, el("span", "k", KIND[i.kind] || i.kind), lt("span", "", i.title), i.due ? el("span", late ? "due bad" : "due", (late ? "overdue · " : "") + fmtD(i.due)) : null, i.owner ? el("span", "muted", i.owner) : null, linkRow("item:" + i.id, ""));
         ul.appendChild(li); });
       w.appendChild(ul); return w;
     };
@@ -1283,7 +1291,7 @@
     var actBox = function (x) {
       var ev = EVS.filter(function (e) { return e.lead_id === x.id; }); if (!ev.length) return "";
       var w = el("div", "act-box"), ul = el("ul", "act-list"), more = null;
-      ev.forEach(function (e, i) { var li = el("li"); if (i >= 4) li.hidden = true; add(li, el("span", "act-t", fmtD(e.at, true)), el("b", "", e.who || ""), el("span", "", e.what)); ul.appendChild(li); });
+      ev.forEach(function (e, i) { var li = el("li"); if (i >= 4) li.hidden = true; add(li, el("span", "act-t", fmtD(e.at, true)), el("b", "", e.who || ""), lt("span", "", e.what)); ul.appendChild(li); });
       w.appendChild(ul);
       if (ev.length > 4) { more = btn("btn-s line", "Show all " + ev.length, function () { [].forEach.call(ul.children, function (li) { li.hidden = false; }); more.remove(); }); w.appendChild(more); }
       return w;
@@ -1421,13 +1429,13 @@
     var IS = [];
     onUsLate.forEach(function (x) { IS.push(["Reply to " + (x.full_name || x.first_name || "lead"), "Zain", "They wrote " + ago(ms(x.last_in_at)) + ". Draft is in Lead tracker.", "/hub/leads/"]); });
     overItems.forEach(function (i) { var x = L.filter(function (l) { return l.id === i.lead_id; })[0] || {}; IS.push(["Overdue: " + i.title, i.owner || "Zain", (x.full_name || x.first_name || "") + " · was due " + i.due, "/hub/leads/"]); });
-    overDl.forEach(function (x) { IS.push(["Overdue deadline: " + x.title, x.owner || "Zain", "Was due " + x.due, "/hub/all/#type=deadline"]); });
-    oldNeeds.forEach(function (n) { IS.push(["Decision: " + n.title, "Zain", (n.agent || "Agent") + " asked " + ago(ms(n.created_at)), "/hub/board/"]); });
-    noBilal.forEach(function (x) { IS.push(["Add Bilal to CC: " + x.subject, "Hub", "Every client draft copies Bilal", "/hub/leads/"]); });
+    overDl.forEach(function (x) { IS.push(["Overdue deadline: " + x.title, x.owner || "Zain", "Was due " + x.due, "/hub/all/#type=deadline", linkRow("deadline:" + x.id, x.title)]); });
+    oldNeeds.forEach(function (n) { IS.push(["Decision: " + n.title, "Zain", (n.agent || "Agent") + " asked " + ago(ms(n.created_at)), "/hub/board/", linkRow("need:" + n.id, n.title + "\n" + (n.detail || ""))]); });
+    noBilal.forEach(function (x) { IS.push(["Add Bilal to CC: " + x.subject, "Hub", "Every client draft copies Bilal", "/hub/leads/", chipLinks([{ label: "Open draft", url: x.gmail_url }])]); });
     stale.forEach(function (c) { IS.push(["No recent evidence: " + c[0], c[1], "Expected " + c[2].toLowerCase() + ". Check the agent's last run.", "/hub/board/"]); });
     var host = clear($("issues"));
     if (!IS.length) host.appendChild(el("p", "muted pad", "Nothing off track."));
-    else { var ul = el("ul", "iss-list"); IS.forEach(function (r) { var li = el("li"), a = el("a", "", r[0]); a.href = r[3]; add(li, add(el("div", "iss-h"), a, el("span", "iss-o", r[1])), el("div", "muted", r[2])); ul.appendChild(li); }); host.appendChild(ul); }
+    else { var ul = el("ul", "iss-list"); IS.forEach(function (r) { var li = el("li"), a = el("a", "", r[0]); a.href = r[3]; add(li, add(el("div", "iss-h"), a, el("span", "iss-o", r[1])), el("div", "muted", r[2]), r[4]); ul.appendChild(li); }); host.appendChild(ul); }
     $("issuesSub").textContent = IS.length + " open · owner shown on the right";
 
     // Who approves what (standing rules)
@@ -1451,8 +1459,8 @@
     table($("reqs"), {
       rows: d.requests || [], sort: { k: "id", dir: "desc" }, selects: [{ l: "Status", k: "status" }, { l: "Area", k: "area" }],
       cols: [{ k: "id", l: "#", num: true }, { k: "created_at", l: "Asked (ET)", cls: "nw", cell: function (r) { return fmtD(r.created_at, true); } }, { k: "area", l: "Area", cell: function (r) { var ar = { ads: "ads", finance: "finance", leads: "leads", social: "calendar", blog: "calendar" }[r.area]; return ar ? hl(r.area, HL.route(ar)) : r.area; } },
-        { k: "body", l: "Request", cls: "w", cell: function (r) { return clip(r.body); } }, { k: "status", l: "Status", cell: function (r) { return pill(r.status); } },
-        { k: "agent_note", l: "Agent reply", cls: "w", cell: function (r) { return r.agent_note ? el("div", "note", r.agent_note) : el("span", "muted", "—"); } }],
+        { k: "body", l: "Request", cls: "w", cell: function (r) { return add(el("div"), clip(r.body), linkRow("request:" + r.id, "")); } }, { k: "status", l: "Status", cell: function (r) { return pill(r.status); } },
+        { k: "agent_note", l: "Agent reply", cls: "w", cell: function (r) { return r.agent_note ? lt("div", "note", r.agent_note) : el("span", "muted", "—"); } }],
       ref: function (r) { return "request:" + r.id; }, empty: "No requests yet. Use the box above."
     });
     var inputs = (d.allComments || []).map(function (c) { return { t: c.created_at, type: c.kind || "comment", where: c.page + " · " + c.item_ref, href: HL.refHref(c.page, c.item_ref), body: c.body, status: c.status, note: c.agent_note }; });
@@ -1460,7 +1468,7 @@
     table($("inputs"), {
       rows: inputs, sort: { k: "t", dir: "desc" }, selects: [{ l: "Type", k: "type" }, { l: "Status", k: "status" }],
       cols: [{ k: "t", l: "When (ET)", cls: "nw", cell: function (r) { return fmtD(r.t, true); } }, { k: "type", l: "Type" }, { k: "where", l: "On", cls: "ww", cell: function (r) { return hl(r.where, r.href); } }, { k: "body", l: "What you said", cls: "w", cell: function (r) { return clip(r.body); } },
-        { k: "status", l: "Status", cell: function (r) { return pill(r.status); } }, { k: "note", l: "Agent reply", cls: "w", cell: function (r) { return r.note ? el("div", "note", r.note) : el("span", "muted", "—"); } }],
+        { k: "status", l: "Status", cell: function (r) { return pill(r.status); } }, { k: "note", l: "Agent reply", cls: "w", cell: function (r) { return r.note ? lt("div", "note", r.note) : el("span", "muted", "—"); } }],
       empty: "Nothing sent from the hub yet."
     });
   };
@@ -1499,7 +1507,7 @@
       cols: [
         { k: "type", l: "Type", cell: function (r) { return el("span", "ev-t ev-" + r.type, r.type); } },
         { k: "when", l: "Date", cls: "nw" },
-        { k: "title", l: "What", cls: "ww", cell: function (r) { var a = hl(r.title, r.href); return r.ext ? add(el("span"), a, " ", link(r.ext, "open")) : a; } },
+        { k: "title", l: "What", cls: "ww", cell: function (r) { return add(el("div"), hl(r.title, r.href), chipLinks((r.ext ? [{ label: "Open", url: r.ext }] : []).concat(/^(deadline|decision|request)$/.test(r.type) ? HL.itemLinks(LINKS, r.ref, r.type === "request" ? "" : r.title + "\n" + r.note) : []))); } },
         { k: "grp", l: "Status", cls: "nw", get: function (r) { return r.grp; }, cell: function (r) {
           if (!EDIT_ST[r.type]) return gpill(r.type, r.shown);
           var w = el("div", "st-cell"), p = gpill(r.type, r.shown);
@@ -1524,7 +1532,7 @@
     var names = function (ks) { return ks.map(function (k) { return C[k] ? C[k].name : k; }).join(" + "); };
     var tag = function (p) { return el("span", "pill " + p[1], p[0]); };
     var isOpen = function (w) { return !(w.answer && w.answer.fresh); };
-    var bullets = function (list) { var ul = el("ul", "sw-pts"); list.forEach(function (t) { ul.appendChild(el("li", "", t)); }); return ul; };
+    var bullets = function (list) { var ul = el("ul", "sw-pts"); list.forEach(function (t) { ul.appendChild(lt("li", "", t)); }); return ul; };
     function send(p, keep) {
       return post("/api/hub/swanson", p, keep).then(function (j) { d.messages.unshift(j.message); msgs(); kpis(); return j; });
     }
@@ -1570,11 +1578,11 @@
         var draw = function () {
           clear(body); var w = (d.waiting || []).filter(function (x) { return x.clients.indexOf(c.key) >= 0; }), dl = (d.deadlines || []).filter(function (x) { return x.clients.indexOf(c.key) >= 0; }), bl = (d.blocked || []).filter(function (x) { return x.clients.indexOf(c.key) >= 0; });
           var sec = function (t, n) { return add(el("div", "sw-s"), el("h3", "", t), n); };
-          var left = el("div", "sw-col"), right = el("div", "sw-col");
+          var left = el("div", "sw-col"), right = el("div", "sw-col"); add(left, chipLinks(c.links));
           if (last) add(left, sec("Latest · " + fmtD(last.day), bullets(last.points)));
           if (c.history.length > 1) { var de = el("details", "sw-old"); de.appendChild(el("summary", "", "Earlier updates (" + (c.history.length - 1) + ")")); c.history.slice(1).forEach(function (x) { de.appendChild(sec(fmtD(x.day), bullets(x.points))); }); left.appendChild(de); }
           if (w.length) { var wl = el("div"); w.forEach(function (x) { wl.appendChild(need(x)); }); add(right, sec("Needs you", wl)); }
-          if (dl.length) { var ul = el("ul", "sw-pts"); dl.forEach(function (x) { ul.appendChild(add(el("li"), due(x), " " + x.text)); }); add(right, sec("Deadlines", ul)); }
+          if (dl.length) { var ul = el("ul", "sw-pts"); dl.forEach(function (x) { ul.appendChild(add(el("li"), due(x), " " + x.text, chipLinks(x.links))); }); add(right, sec("Deadlines", ul)); }
           if (bl.length) add(right, sec("Blocked", bullets(bl.map(function (x) { return x.text; }))));
           add(right, sec("Message about this client", form(c)));
           add(body, left, right);
@@ -1612,6 +1620,7 @@
       });
       add(box, add(el("div", "sw-dh"), el("h3", "", w ? w.text : x.subject || "Draft message"), btn("btn-s line", "Close", close)));
       add(box, el("p", "muted", [names(x.clients), x.via ? "Send in " + x.via : ""].filter(Boolean).join(" · ")));
+      add(box, chipLinks(x.links));
       if (x.check) add(box, add(el("div", "sw-chk"), el("b", "", "Check first: "), x.check));
       add(box, line("To", x.to), line("Subject", x.subject));
       if (x.options.length && PICK.test(x.body)) {
@@ -1632,10 +1641,11 @@
       var n = el("div", "sw-n"), msg = el("span", "st-msg"), x = w.draft && DR[w.draft];
       function draw() {
         clear(n); n.appendChild(el("div", "sw-t", w.text));
-        if (w.explain) n.appendChild(el("div", "sw-ex", w.explain));
+        if (w.explain) n.appendChild(lt("div", "sw-ex", w.explain));
+        add(n, chipLinks(w.links));
         if (w.since) n.appendChild(el("div", "muted sw-age", "On your list since at least " + fmtD(w.since)));
         if (w.answer) n.appendChild(el("div", "note", (w.answer.asked ? "You asked " : "You answered ") + fmtD(w.answer.ts, true) + ": " + w.answer.body + (w.answer.fresh ? "" : w.answer.asked ? (w.answer.reply ? "" : " (no reply yet)") : " (still listed in the newest report)")));
-        if (w.answer && w.answer.reply) n.appendChild(add(el("details", "sw-old sw-rp"), el("summary", "", "Read the reply"), el("div", "sw-re sw-x", w.answer.reply)));
+        if (w.answer && w.answer.reply) n.appendChild(add(el("details", "sw-old sw-rp"), el("summary", "", "Read the reply"), lt("div", "sw-re sw-x", w.answer.reply)));
         if (!isOpen(w)) return;
         var inp = el("input"); inp.type = "text"; inp.maxLength = 2000; inp.placeholder = "Your answer…"; inp.setAttribute("aria-label", "Your answer"); inp.className = "fld";
         var go = function (v) {
@@ -1682,9 +1692,9 @@
     }
     function lists() {
       var h = clear($("swDue")), b = clear($("swBlocked"));
-      (d.deadlines || []).forEach(function (x) { h.appendChild(add(el("div", "sw-r"), due(x), add(el("div"), el("div", "", x.text), el("div", "muted", names(x.clients))))); });
+      (d.deadlines || []).forEach(function (x) { h.appendChild(add(el("div", "sw-r"), due(x), add(el("div"), lt("div", "", x.text), el("div", "muted", names(x.clients)), chipLinks(x.links)))); });
       if (!h.childNodes.length) h.appendChild(el("div", "empty", "No deadlines in the last report."));
-      (d.blocked || []).forEach(function (x) { b.appendChild(add(el("div", "sw-r one"), add(el("div"), el("div", "", x.text), el("div", "muted", names(x.clients))))); });
+      (d.blocked || []).forEach(function (x) { b.appendChild(add(el("div", "sw-r one"), add(el("div"), lt("div", "", x.text), el("div", "muted", names(x.clients)), chipLinks(x.links)))); });
       if (!b.childNodes.length) b.appendChild(el("div", "empty", "Nothing blocked."));
     }
     function msgs() {
@@ -1693,8 +1703,8 @@
       M.forEach(function (m, i) {
         var c = el("div", "sw-m"), st = SW_MS[m.status] || [m.status, "g-open"], sub = String(m.subject || "").replace(/^(Question|Task|Comment|Decision): .*$/, "");
         var from = m.from === "ZAIN" ? "You" : m.from === "MFA HUB" ? "MFA Hub, for you" : m.from;
-        add(c, add(el("div", "sw-mh"), tag(st), el("b", "", from + " → " + m.to), el("span", "muted", [m.client, fmtD(m.ts, true)].filter(Boolean).join(" · "))), sub ? el("div", "sw-t", sub) : null, more(el("div", "sw-x", m.body)));
-        m.replies.forEach(function (r) { add(c, add(el("div", "sw-re"), el("div", "th-h", (r.from || "Swanson Admin") + " · " + fmtD(r.ts, true)), more(el("div", "sw-x", r.body)))); });
+        add(c, add(el("div", "sw-mh"), tag(st), el("b", "", from + " → " + m.to), el("span", "muted", [m.client, fmtD(m.ts, true)].filter(Boolean).join(" · "))), sub ? el("div", "sw-t", sub) : null, more(lt("div", "sw-x", m.body)));
+        m.replies.forEach(function (r) { add(c, add(el("div", "sw-re"), el("div", "th-h", (r.from || "Swanson Admin") + " · " + fmtD(r.ts, true)), more(lt("div", "sw-x", r.body)))); });
         if (!m.replies.length && m.note) add(c, el("div", "note", (m.to === "MFA Hub" ? "MFA Hub: " : "Swanson Admin: ") + m.note));
         else if (m.status === "new") add(c, el("div", "muted", m.to === "MFA Hub" ? "Waiting for the MFA Hub to pick it up" : "Waiting for Swanson Admin's nightly pickup, about 10:50 PM ET"));
         if (i >= 6) c.hidden = true; shown.appendChild(c);
@@ -1704,7 +1714,7 @@
       fitMore(h);
     }
     function reports() {
-      var h = clear($("swReports")); (d.reports || []).forEach(function (r) { var de = el("details", "sw-rep"); add(de, el("summary", "", fmtD(r.day) + " report"), el("div", "sw-x", r.body)); h.appendChild(de); });
+      var h = clear($("swReports")); (d.reports || []).forEach(function (r) { var de = el("details", "sw-rep"); add(de, el("summary", "", fmtD(r.day) + " report"), lt("div", "sw-x", r.body)); h.appendChild(de); });
       if (!h.childNodes.length) h.appendChild(el("div", "empty", "No reports yet."));
     }
     function refresh() { needs(); clients(); }

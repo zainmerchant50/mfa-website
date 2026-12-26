@@ -3,7 +3,8 @@
   "use strict";
   // Hosts we expect to link to. Other https links still work but show their host so nothing is hidden.
   var KNOWN = ["google.com", "pinterest.com", "facebook.com", "instagram.com", "linkedin.com", "tiktok.com", "youtube.com", "youtu.be",
-    "fiverr.com", "etsy.com", "gumroad.com", "mailerlite.com", "intuit.com", "mfa-advisory.com", "typefully.com", "upwork.com", "claude.ai"];
+    "fiverr.com", "etsy.com", "gumroad.com", "mailerlite.com", "intuit.com", "mfa-advisory.com", "typefully.com", "upwork.com", "claude.ai",
+    "missiveapp.com", "doublehq.com", "ramp.com", "canopytax.com", "gusto.com", "office365.com", "office.com", "microsoft.com", "sharepoint.com", "bing.com", "bingplaces.com", "irs.gov", "heygen.com", "github.com"];
 
   function parse(u) { try { return new URL(u); } catch (e) { return null; } }
   // https only, no credentials, no whitespace/quotes/angle brackets/backslashes, max 2000 chars.
@@ -15,6 +16,8 @@
   function host(u) { var x = parse(u); return x ? x.hostname.toLowerCase() : ""; }
   function known(u) { var h = host(u); return KNOWN.some(function (a) { return h === a || h.slice(-(a.length + 1)) === "." + a; }); }
 
+  // authuser keeps Gmail on the MFA account even when another account is signed in first
+  var GMAIL = "https://mail.google.com/mail/?authuser=zainmerchant@mfa-advisory.com";
   var DEF = {
     "Google Ads": ["Google Ads", "https://ads.google.com/aw/campaigns?ocid=8595837773"],
     "Pinterest Ads": ["Pinterest Ads", "https://ads.pinterest.com/advertiser/549770934097/"],
@@ -34,7 +37,7 @@
     "QuickBooks": ["QuickBooks banking", "https://qbo.intuit.com/app/banking"],
     "Blog": ["Blog", "https://mfa-advisory.com/blog/"],
     "Site": ["mfa-advisory.com", "https://mfa-advisory.com/"],
-    "Gmail": ["Gmail", "https://mail.google.com/mail/u/0/"]
+    "Gmail": ["Gmail", GMAIL]
   };
   var ALIAS = { Instagram: "Meta", Facebook: "Meta", "Instagram+Facebook": "Meta", "IG/FB": "Meta", Newsletter: "MailerLite", NL: "MailerLite",
     LI: "LinkedIn", TT: "TikTok", YT: "YouTube Shorts", Pin: "Pinterest", "Website form": "Gmail" };
@@ -103,10 +106,50 @@
     if (page === "calendar") return route("calendar", { item: ref });
     return route(page);
   }
-  // Gmail search by first name only, in the URL fragment (never sent to a server, no full email).
+  // Gmail search, in the URL fragment (the search words never reach a server). Leads: first name only, no full email.
+  function gmailFind(q) { return GMAIL + "#search/" + encodeURIComponent(String(q || "").slice(0, 160)).replace(/'/g, "%27"); }
   function gmailSearch(firstName) {
     var n = String(firstName || "").replace(/[^A-Za-zÀ-ɏ' -]/g, "").trim().slice(0, 40);
-    return n ? "https://mail.google.com/mail/u/0/#search/" + encodeURIComponent('"' + n + '"') : DEF.Gmail[1];
+    return n ? gmailFind('"' + n + '"') : DEF.Gmail[1];
+  }
+
+  // ---------- links on every item (Zain 2026-12-26: "include links like that for everywhere on the hub") ----------
+  // 1) exact links an agent saved in D1 `links`: key = the item ref ("need:<id>", "fin:<id>", "deadline:<id>", "request:<id>", "item:<id>"),
+  //    more than one = "<ref>#2", "<ref>#3". 2) links worked out from the words: a quoted email subject, then the app or site it names.
+  var AUTO = [
+    [/request indexing|search console/i, "Search Console", "https://search.google.com/search-console"],
+    [/bing (?:webmaster|url submission)|copilot citation/i, "Bing Webmaster", "https://www.bing.com/webmasters"],
+    [/bing places/i, "Bing Places", "https://www.bingplaces.com/"],
+    [/\bPTIN\b/, "IRS PTIN page", "https://www.irs.gov/ptin"],
+    [/estimated tax|1040-ES/i, "IRS payments", "https://www.irs.gov/payments"],
+    [/google (?:business )?profile/i, "Google Business Profile", "https://business.google.com/"],
+    [/heygen/i, "HeyGen", "https://app.heygen.com/"],
+    [/quickbooks|\bQBO\b/i, "QuickBooks"], [/google ads/i, "Google Ads"], [/pinterest/i, "Pinterest"], [/\betsy\b/i, "Etsy"], [/gumroad/i, "Gumroad"],
+    [/upwork/i, "Upwork"], [/fiverr/i, "Fiverr"], [/mailerlite/i, "MailerLite"], [/\bclaude\/[\w\/.-]+\.md\b/, "Project"]
+  ];
+  function autoLinks(text, L) {
+    var t = String(text || ""), out = [], m = /["“]([^"“”\n]{6,90})["”]/.exec(t);
+    if (m && /\b(e-?mail|gmail|inbox|draft)\b/i.test(t)) out.push({ label: "Find the email", url: gmailFind((/\bdrafts?\b/i.test(t) ? "in:drafts " : "") + '"' + m[1] + '"') });
+    AUTO.forEach(function (r) { if (!r[0].test(t)) return; var x = r[2] ? { label: r[1], url: r[2] } : platformLink(r[1], L); if (x) out.push(x); });
+    return out;
+  }
+  function itemLinks(L, ref, text) {
+    var out = [], seen = {}, put = function (x) { var u = x && safeUrl(x.url); if (!u || seen[u] || out.length > 5) return; seen[u] = 1; out.push({ label: x.label || "Open", url: u }); };
+    if (ref && L) { put(L[ref]); for (var i = 2; i < 7; i++) put(L[ref + "#" + i]); }
+    if (out.length < 3) autoLinks(text, L).slice(0, 3 - out.length).forEach(put);
+    return out;
+  }
+  // plain text -> [{t, u?}]: web addresses (any https, bare names only for sites we know) and MFA page paths become links
+  var WEB = /https:\/\/[^\s"'<>\\`]+|(?<![\w@.\/-])(?:[a-z0-9-]+\.)+(?:com|gov|org|net|ai)(?:\/[^\s"'<>\\`,;]*)?(?![\w@-])|(?<=^|[\s(,:])\/[a-z][a-z0-9-]+(?:\/[a-z0-9-]+)*\/(?=$|[\s),.;:])/g;
+  function webUrl(x) { return /^https:/.test(x) ? safeUrl(x) : x.charAt(0) === "/" ? "https://mfa-advisory.com" + x : (/\/./.test(x) || /^mfa-advisory\.com$|\..+\./.test(x)) && known("https://" + x) ? safeUrl("https://" + x) : null; }
+  function linkify(text) {
+    var s = String(text === null || text === undefined ? "" : text), out = [], last = 0, m; WEB.lastIndex = 0;
+    while ((m = WEB.exec(s))) {
+      var x = m[0].replace(/[.,;:!?)\]]+$/, ""), u = webUrl(x); if (!u) continue;
+      if (m.index > last) out.push({ t: s.slice(last, m.index) }); out.push({ t: x, u: u }); last = m.index + x.length;
+    }
+    if (last < s.length || !out.length) out.push({ t: s.slice(last) });
+    return out;
   }
 
   // ---------- ranges (Today / 7d / 30d) ----------
@@ -192,6 +235,11 @@
     if (last < s.length) out.push({ t: s.slice(last), b: false });
     return out;
   }
+  // links first, then bold inside the words between them
+  function inlineL(s) {
+    var L = linkify(s); if (L.length === 1 && !L[0].u) return inline(s);
+    return L.reduce(function (a, x) { return a.concat(x.u ? [{ t: x.t, b: false, u: x.u }] : inline(x.t)); }, []);
+  }
   function pieces(line) {
     var out = [];
     line.split(/;\s+/).forEach(function (part) {
@@ -208,11 +256,12 @@
     String(text === null || text === undefined ? "" : text).replace(/\r/g, "").split("\n").forEach(function (line) {
       line = line.trim(); if (!line) { ul = null; return; }
       var bm = /^(?:[-*•–]|\d{1,2}[.)])\s+(.+)$/.exec(line);
-      if (bm) { if (!ul) { ul = { type: "ul", items: [] }; blocks.push(ul); } ul.items.push(inline(bm[1].trim())); return; }
+      if (bm) { if (!ul) { ul = { type: "ul", items: [] }; blocks.push(ul); } ul.items.push(inlineL(bm[1].trim())); return; }
+      if (o.head && !blocks.length && /^\*\*[^*]+\*\*$/.test(line)) { blocks.push({ type: "h", segs: inlineL(line) }); ul = null; return; } // a bold headline stays whole
       var ps = pieces(line); if (!ps.length) return;
-      if (o.head && !blocks.length) { blocks.push({ type: "h", segs: inline(ps.shift()) }); ul = null; if (!ps.length) return; }
-      if (ps.length === 1) { blocks.push({ type: "p", segs: inline(ps[0]) }); ul = null; return; }
-      ul = { type: "ul", items: ps.map(inline) }; blocks.push(ul); ul = null;
+      if (o.head && !blocks.length) { blocks.push({ type: "h", segs: inlineL(ps.shift()) }); ul = null; if (!ps.length) return; }
+      if (ps.length === 1) { blocks.push({ type: "p", segs: inlineL(ps[0]) }); ul = null; return; }
+      ul = { type: "ul", items: ps.map(inlineL) }; blocks.push(ul); ul = null;
     });
     return blocks;
   }
@@ -264,7 +313,7 @@
   }
 
   root.HubLinks = { safeUrl: safeUrl, known: known, host: host, index: index, platformLink: platformLink, campaignLink: campaignLink, agentLink: agentLink,
-    doc: doc, slug: slug, matchSlug: matchSlug, parseHash: parseHash, qs: qs, route: route, refHref: refHref, gmailSearch: gmailSearch, DEF: DEF,
+    doc: doc, slug: slug, matchSlug: matchSlug, parseHash: parseHash, qs: qs, route: route, refHref: refHref, gmailSearch: gmailSearch, gmailFind: gmailFind, itemLinks: itemLinks, linkify: linkify, DEF: DEF,
     RANGE: RANGE, rangeKey: rangeKey, addDays: addDays, win: win, covered: covered, adsModel: adsModel, parseTxn: parseTxn, financeKind: financeKind,
     rich: rich, suggestionsFor: suggestionsFor, waitAge: waitAge, urgent: urgent,
     conf: conf, confKey: confKey, confBadge: confBadge, confRank: confRank, confMatch: confMatch, confChips: confChips,

@@ -232,6 +232,24 @@ A row with `auto_posted_at` set and `status='open'` means Zain took his Undo bac
 Hub links: `/hub/finance/#group=txn`, `/hub/finance/#group=other`, `/hub/finance/#conf=low`, `/hub/finance/#status=auto-posted`, `/hub/#group=txn` (Home "Needs you").
 The Board's "Needs you" also shows the open finance questions (with the same badges and chip row).
 
+## 4a. Links on every item (Zain 2026-12-26: "include links like that for everywhere on the hub whereever you can so its more useable practical")
+Every item that talks about an email, file, invoice, bill or page needs a link that opens that exact thing. The hub adds links by itself for web addresses, a quoted
+email subject ("Find the email") and the app an item names; the exact link is your job. Save it when you write the item:
+```sql
+INSERT INTO links (key, label, url) VALUES (?1, ?2, ?3) ON CONFLICT(key) DO UPDATE SET label=excluded.label, url=excluded.url;
+-- key = need:<id> | fin:<finance_questions id> | deadline:<id> | request:<id> | item:<lead_items id>; a 2nd link = "<key>#2" (up to #6). Delete the rows when the item closes.
+```
+- Label = what opens ("Open the email", "Invoice 1053", "Drive folder"), under 40 characters.
+- MFA email: the thread's `viewUrl` from Gmail. MFA QuickBooks: `https://qbo.intuit.com/app/login?pagereq=invoice%3FtxnId%3D<txnId>&deeplinkcompanyid=<MFA company id>` (the `link` field on the invoice).
+- Swanson: `swanson_help.links` = JSON `[{"l":"Open the email","u":"https://..."}]` (up to 5). Email in Missive: `https://mail.missiveapp.com/#search/<words from the subject, URL-encoded>`; check that it finds the right email. Double: `https://app.doublehq.com/clients/<id>/portal/communication` (questions) or `/close?cid=<id>`. QuickBooks bill: `pagereq=bill%3FtxnId%3D<id>` with that client's company id. Client links on the page: `links` keys `sw:<client key>:1..3`; keep `sw:` rows out of other pages.
+- A link to a suspicious email goes to our own mailbox view, never to a link inside that email. Before calling an email phishing, search the sender's earlier emails first (Dec 26: a real vendor statement was flagged by mistake).
+
+### Client invoices (Zain 2026-12-26: "always use quickbooks invoice for a client dont ever use the pdf made up invoice")
+Send clients QuickBooks' own invoice PDF only (it carries the "View and pay" link). Never build an invoice PDF ourselves, for any client. Steps:
+1. Make or fix the invoice in QuickBooks; dates = today while it is unsent; card and bank payment on.
+2. Get the invoice by its id (not by number: the number lookup hides the pay link), open `share_link` in Chrome on the PC, click the invoice number: QuickBooks' PDF opens. Save it as `Invoice <no> - <Full name>.pdf`.
+3. Check number, name, amount, dates and that "View and pay" opens the right invoice. Attach it to the Gmail draft and file it in the client's 02 MFA Workings folder. If the PDF can't be fetched, say so and stop; don't substitute a made-up one.
+
 ## 4b. links — what "Open in platform ↗" opens (the hub falls back to the platform's main page)
 ```sql
 INSERT OR REPLACE INTO links (key, label, url, updated_at) VALUES (?1, ?2, ?3, strftime('%Y-%m-%dT%H:%M:%SZ','now'));

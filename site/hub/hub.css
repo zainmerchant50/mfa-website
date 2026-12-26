@@ -656,3 +656,10 @@ a.sw-tab,a.sw-tab:hover{text-decoration:none;color:var(--navy)}a.sw-tab:hover{bo
 .sw-src{font-size:12px}
 @media (max-width:900px){.sw-dw .fld{font-size:16px}.sw-dw .btn-s,.sw-dw .chip,.sw-dr .btn-s{padding:9px 13px}}
 .sw-rp{width:100%}.sw-rp .sw-re{margin-top:6px;box-sizing:border-box}
+/* links on every item (Dec 26 2026) */
+.lk-row{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:3px;font-size:12.5px;font-weight:600}
+.lk-row a.ext{overflow-wrap:anywhere}
+.dt .lk-row{margin-top:4px}.dl-list li>.lk-row{grid-column:2/-1;margin-top:0}.cw-list li>.lk-row{grid-column:3/-1;margin-top:0;flex-basis:100%}.sw-n .lk-row,.sw-b .lk-row{margin-top:0}
+@media (max-width:900px){.lk-row{gap:2px 18px}.lk-row a.ext{padding:7px 0}}
+.dl-list li{grid-template-columns:78px minmax(0,1fr)}.dl-list .da{grid-column:2}
+.dl-list .dt{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}

@@ -18,10 +18,11 @@ export async function onRequestGet(ctx) {
   const res = await db.batch([
     db.prepare("SELECT id, ts, from_agent, to_agent, type, client, subject, body, status, reply_to, handled_at, handled_note FROM swanson_messages ORDER BY id DESC LIMIT 400"),
     db.prepare("SELECT id, created_at, body, status, agent_note, updated_at FROM requests WHERE area = 'swanson' ORDER BY id DESC LIMIT 100"),
-    db.prepare("SELECT id, clients, keys, explain, choices, via, to_name, subject, body, options, check_first, source, updated_at FROM swanson_help WHERE status = 'live' ORDER BY id LIMIT 200"),
+    db.prepare("SELECT id, clients, keys, explain, choices, via, to_name, subject, body, options, check_first, source, links, updated_at FROM swanson_help WHERE status = 'live' ORDER BY id LIMIT 200"),
+    db.prepare("SELECT key, label, url FROM links WHERE key LIKE 'sw:%' ORDER BY key LIMIT 300"),
   ]);
   const today = new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
-  const v = buildView(res[0].results || [], today, res[2].results || []);
+  const v = buildView(res[0].results || [], today, res[2].results || [], res[3].results || []);
   for (const r of res[1].results || []) v.messages.push({ id: "r" + r.id, ts: r.created_at, from: "ZAIN", to: "MFA Hub", type: "request", client: null, subject: "", body: r.body, status: r.status, note: r.agent_note, replies: [] });
   v.messages.sort((a, b) => Date.parse(b.ts) - Date.parse(a.ts));
   return json({ ok: true, now: new Date().toISOString(), today, ...v });

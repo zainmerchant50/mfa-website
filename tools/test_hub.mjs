@@ -264,7 +264,7 @@ await t("links: comment refs map to hub pages; Gmail search uses the fragment an
   eq(HL.refHref("board", "agent:Ads"), "/hub/board/#agent=Ads"); eq(HL.refHref("ads", "platform:Google-Ads"), "/hub/ads/#platform=google-ads&range=7d");
   eq(HL.refHref("leads", "lead:l1"), "/hub/leads/#lead=l1"); eq(HL.refHref("finance", "1843-x"), "/hub/finance/#q=1843-x"); eq(HL.refHref("finance", "finance:general"), "/hub/finance/");
   eq(HL.refHref("calendar", "2026-11-04-li"), "/hub/calendar/#item=2026-11-04-li");
-  const g = HL.gmailSearch("Benson <x@y.com>"); eq(g.startsWith("https://mail.google.com/mail/u/0/#search/"), true); eq(g.includes("?"), false); eq(g.includes("@"), false);
+  const g = HL.gmailSearch("Benson <x@y.com>"); eq(g.startsWith("https://mail.google.com/mail/?authuser=zainmerchant@mfa-advisory.com#search/"), true); eq(g.split("#")[1].includes("y.com"), false); eq(g.split("#")[1].includes("@"), false);
 });
 await t("data: every page returns the links table; board gets log lines", async () => {
   for (const pg of ["home", "board", "calendar", "ads", "finance", "leads", "tasks"]) {
@@ -707,6 +707,24 @@ await t("render: Swanson page shows clients by urgency, opens one, sends a messa
 
 const HELP = [{ id: 1, clients: "eureka", keys: "wording", explain: "What this is", choices: '["Done"]', via: "Outlook", to_name: "Sam", subject: "Re: case", body: "Hi, please post it. {{PICK}}", options: '[{"l":"Paid","t":"It was paid."},{"l":"Not paid","t":"Not paid yet."}]', source: "OPS", updated_at: "2026-12-26T00:00:00Z" },
   { id: 2, clients: "jv", keys: "zzz", body: "Old one", choices: "bad json", options: null, updated_at: "2026-12-20T00:00:00Z" }];
+await t("links: exact ones first, then the email or app the words name; web text becomes links", async () => {
+  const L = HL.index([{ key: "need:a", label: "Open email", url: "https://mail.missiveapp.com/#search/x" }, { key: "need:a#2", label: "Bad", url: "javascript:alert(1)" }]);
+  eq(HL.itemLinks(L, "need:a", "Post in QuickBooks").map((x) => x.label).join(), "Open email,QuickBooks banking");
+  const d = HL.itemLinks({}, "need:b", 'In Gmail drafts, open "Guest post submission: Hello"'); eq(d[0].label, "Find the email"); eq(decodeURIComponent(d[0].url).endsWith('#search/in:drafts "Guest post submission: Hello"'), true);
+  eq(HL.itemLinks({}, "need:c", "Nothing to open here").length, 0);
+  const f = (s) => HL.linkify(s).filter((x) => x.u).map((x) => x.t + ">" + x.u).join(" ");
+  eq(f("See https://a.io/x?y=1. Then irs.gov/ptin, info@mfa-advisory.com and omnna-lbm.live"), "https://a.io/x?y=1>https://a.io/x?y=1 irs.gov/ptin>https://irs.gov/ptin");
+  eq(f("pages: /blog/2027-tax-calendar/, / (retitled) and 12/25/26 and/or"), "/blog/2027-tax-calendar/>https://mfa-advisory.com/blog/2027-tax-calendar/");
+  eq(f("two google.com links with mfa-advisory.com"), "mfa-advisory.com>https://mfa-advisory.com/"); eq(flat(HL.rich("**Send it? Unsent since Oct 29**", { head: true })[0].segs), "[Send it? Unsent since Oct 29]");
+  eq(HL.linkify("evil.com/x").some((x) => x.u), false, "bare names link only to sites we know"); eq(HL.linkify("a https://b.co c").map((x) => x.t).join(""), "a https://b.co c");
+});
+await t("swanson: links from help rows, draft rows and client links; only https", async () => {
+  const H2 = [{ ...HELP[0], links: '[{"l":"Open email","u":"https://mail.missiveapp.com/#search/1"},{"l":"x","u":"javascript:1"}]' }];
+  const v = buildView(swRows(), "2026-12-26", H2, [{ key: "sw:eureka:1", label: "Double", url: "https://app.doublehq.com/close?cid=1" }]);
+  eq(v.waiting[0].links.length, 1); eq(v.waiting[0].links[0].l, "Open email"); eq(v.waiting[1].links.length, 0); eq(cl(v, "eureka").links[0].l, "Double"); eq(cl(v, "dc").links.length, 0);
+  const m = { id: 41, ts: "2026-12-25T23:00:00-05:00", from_agent: "SWANSON", to_agent: "MFA", type: "draft", client: "Eureka Gold Casino", subject: "Draft for: Fund the account", body: "To: Pat\nLink: Open email | https://mail.missiveapp.com/#search/2\n\nHi", status: "new" };
+  const x = buildView(swRows([m]), "2026-12-26"); eq(x.waiting[1].links[0].u, "https://mail.missiveapp.com/#search/2"); eq(x.drafts[0].body, "Hi");
+});
 await t("swanson: weekday always comes from the date, not the report", async () => { eq(fixWhen("Wed 12/31", "2026-12-31"), "Thu 12/31"); eq(fixWhen("~12/28", "2026-12-28"), "~12/28"); eq(fixWhen("First week Jan", "2027-01-07"), "First week Jan"); });
 await t("swanson: help and drafts attach to the right item only; unmatched drafts are marked older", async () => {
   const v = buildView(swRows(), "2026-12-26", HELP), w = v.waiting;
