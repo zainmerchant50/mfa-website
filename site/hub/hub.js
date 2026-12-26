@@ -1528,14 +1528,14 @@
     function send(p, keep) {
       return post("/api/hub/swanson", p, keep).then(function (j) { d.messages.unshift(j.message); msgs(); kpis(); return j; });
     }
-    var TABS = [["clients", "Clients", ["swClients"]], ["needs", "Needs you", ["swNeeds"]], ["dates", "Deadlines", ["swDue", "swBlocked"]], ["messages", "Messages", ["swForm", "swMsgs"]], ["reports", "Daily reports", ["swReports"]]];
+    var TABS = [["clients", "Clients", ["swClients"]], ["needs", "Needs you", ["swNeeds"]], ["drafts", "Drafts", ["swDrafts"]], ["dates", "Deadlines", ["swDue", "swBlocked"]], ["messages", "Messages", ["swForm", "swMsgs"]], ["reports", "Daily reports", ["swReports"]]];
     var TAB = TABS.some(function (x) { return x[0] === H.tab; }) ? H.tab : "clients";
     function kpis() {
       var W = (d.waiting || []).filter(isOpen).length, late = (d.deadlines || []).filter(function (x) { return x.late; }).length, open = (d.messages || []).filter(function (m) { return m.from !== "Swanson Admin" && /^(new|seen|in_progress|part answered)$/.test(m.status); }).length;
-      var n = { needs: W ? String(W) : "", dates: late ? late + " late" : "", messages: open ? open + " open" : "" }, h = clear($("swTabs"));
+      var nd = (d.drafts || []).filter(function (x) { return x.current && !x.sent; }).length, n = { needs: W ? String(W) : "", drafts: nd ? nd + " ready" : "", dates: late ? late + " late" : "", messages: open ? open + " open" : "" }, h = clear($("swTabs"));
       TABS.forEach(function (x) {
         var a = hl(x[1], "#" + HL.qs({ tab: x[0] }), "sw-tab" + (TAB === x[0] ? " on" : "")); a.setAttribute("role", "tab"); a.setAttribute("aria-selected", String(TAB === x[0]));
-        if (n[x[0]]) a.appendChild(el("em", x[0] === "messages" ? "" : "hot", n[x[0]])); h.appendChild(a);
+        if (n[x[0]]) a.appendChild(el("em", /^(messages|drafts)$/.test(x[0]) ? "" : "hot", n[x[0]])); h.appendChild(a);
         x[2].forEach(function (id) { var s = $(id).closest(".pn"); if (s) s.hidden = TAB !== x[0]; });
       });
       var old = !d.asOf || Date.now() - Date.parse(d.asOf) > 30 * 3600e3, t = $("swAsOf");
@@ -1585,11 +1585,55 @@
       });
       if (quiet.length) h.appendChild(qd);
     }
-    // one "needs you" item with quick answers; answers go to Swanson Admin after a 5-second undo
+    // ---- draft window: edit, copy, mark as sent. Nothing is sent from here; Zain pastes it into Teams, Outlook, Missive or Double.
+    var DR = {}; (d.drafts || []).forEach(function (x) { DR[x.id] = x; });
+    var PICK = /\[pick an option above\]/; (d.drafts || []).forEach(function (x) { x.body = String(x.body).replace("{{PICK}}", "[pick an option above]"); });
+    function copyText(v, ta) {
+      if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(v).catch(function () { return old(); });
+      return Promise.resolve().then(old);
+      function old() { ta.focus(); ta.select(); if (!document.execCommand("copy")) throw new Error("copy blocked"); }
+    }
+    function openDraft(x, w) {
+      var dlg = el("dialog", "sw-dlg"), box = el("div", "sw-dw"), tpl = x.edited || x.body, pick = null, msg = el("span", "st-msg");
+      dlg.setAttribute("aria-label", "Draft message");
+      var close = function () { if (dlg.close) dlg.close(); if (dlg.parentNode) dlg.parentNode.removeChild(dlg); };
+      var ta = el("textarea", "fld"); ta.setAttribute("aria-label", "Message"); ta.value = tpl;
+      var cp = btn("btn-s gold", "Copy message", function () { copyText(ta.value, ta).then(function () { say("Message copied ✓"); }, function () { ta.focus(); ta.select(); say("Couldn't copy. The text is selected, so press Ctrl+C.", true); }); });
+      function say(t, bad) { msg.className = "st-msg " + (bad ? "err-msg" : "ok-msg"); msg.textContent = t; }
+      function gate() { var need = PICK.test(ta.value); cp.disabled = sent.disabled = need; if (need) { msg.className = "st-msg muted"; msg.textContent = "Pick an option above first."; } else if (/^Pick an/.test(msg.textContent)) msg.textContent = ""; }
+      function line(l, v) { if (!v) return null; var h = el("input"); h.type = "text"; h.value = v; h.readOnly = true; h.className = "fld"; h.setAttribute("aria-label", l); return add(el("div", "sw-dl"), el("span", "", l), h, btn("btn-s line", "Copy", function () { copyText(v, h).then(function () { say(l + " copied ✓"); }, function () { say("Couldn't copy the " + l.toLowerCase() + ".", true); }); })); }
+      var sent = btn("btn-s", "I sent it", function () {
+        close(); var old = w && w.answer, note = "Sent by me" + (x.to ? " to " + x.to : "") + (pick ? ". I chose: " + pick.l : "") + ".";
+        x.sent = true; if (w) w.answer = { body: note, ts: new Date().toISOString(), fresh: true }; kpis(); refresh(); drafts();
+        var undo = function () { x.sent = false; if (w) w.answer = old; kpis(); refresh(); drafts(); };
+        toast("Marked as sent. Telling Swanson Admin.", { secs: 5, onUndo: undo, onGo: function (keep) {
+          send({ to: "swanson", type: "decision", client: x.clients.length === 1 ? x.clients[0] : "", subject: (w ? w.text : x.subject || "Draft message").slice(0, 280), body: note, draft: x.id }, keep).catch(function (e) { undo(); toast("Not saved (" + e.message + "). Try again.", { secs: 6 }); });
+        } });
+      });
+      add(box, add(el("div", "sw-dh"), el("h3", "", w ? w.text : x.subject || "Draft message"), btn("btn-s line", "Close", close)));
+      add(box, el("p", "muted", [names(x.clients), x.via ? "Send in " + x.via : ""].filter(Boolean).join(" · ")));
+      if (x.check) add(box, add(el("div", "sw-chk"), el("b", "", "Check first: "), x.check));
+      add(box, line("To", x.to), line("Subject", x.subject));
+      if (x.options.length && PICK.test(x.body)) {
+        var ch = el("div", "chips"); x.options.forEach(function (o) { var b = btn("chip", o.l, function () {
+          ta.value = pick && ta.value.indexOf(pick.t) >= 0 ? ta.value.split(pick.t).join(o.t) : PICK.test(ta.value) ? ta.value.replace(PICK, function () { return o.t; }) : x.body.replace(PICK, function () { return o.t; });
+          pick = o; x.edited = ta.value; [].forEach.call(ch.children, function (c) { c.classList.toggle("on", c === b); c.setAttribute("aria-pressed", String(c === b)); }); gate(); size();
+        }); b.setAttribute("aria-pressed", "false"); if (x.edited && x.picked === o.l) { b.classList.add("on"); pick = o; } ch.appendChild(b); });
+        ch.addEventListener("click", function () { x.picked = pick && pick.l; }); add(box, ch);
+      }
+      var size = function () { ta.style.height = "auto"; ta.style.height = Math.min(Math.max(ta.scrollHeight + 4, 130), Math.round(innerHeight * 0.46)) + "px"; };
+      ta.addEventListener("input", function () { x.edited = ta.value; gate(); size(); });
+      add(box, ta, add(el("div", "sw-df"), cp, sent, msg), el("p", "sw-src muted", "Drafted by " + (x.source || "MFA Hub") + ", " + fmtD(x.at) + ". Nothing is sent from here. Paste it where you send it, then tap “I sent it”."));
+      dlg.appendChild(box); dlg.addEventListener("click", function (e) { if (e.target === dlg) close(); }); dlg.addEventListener("cancel", function () { setTimeout(close, 0); });
+      document.body.appendChild(dlg); if (dlg.showModal) dlg.showModal(); gate(); size();
+    }
+    // one "needs you" item: what it is in plain words, one-tap answers that fit it, and its draft. Answers wait 5 seconds so they can be undone.
     function need(w) {
-      var n = el("div", "sw-n"), msg = el("span", "st-msg");
+      var n = el("div", "sw-n"), msg = el("span", "st-msg"), x = w.draft && DR[w.draft];
       function draw() {
         clear(n); n.appendChild(el("div", "sw-t", w.text));
+        if (w.explain) n.appendChild(el("div", "sw-ex", w.explain));
+        if (w.since) n.appendChild(el("div", "muted sw-age", "On your list since at least " + fmtD(w.since)));
         if (w.answer) n.appendChild(el("div", "note", "You answered " + fmtD(w.answer.ts, true) + ": " + w.answer.body + (w.answer.fresh ? "" : " (still listed in the newest report)")));
         if (!isOpen(w)) return;
         var inp = el("input"); inp.type = "text"; inp.maxLength = 2000; inp.placeholder = "Your answer…"; inp.setAttribute("aria-label", "Your answer"); inp.className = "fld";
@@ -1600,19 +1644,38 @@
           } });
         };
         var ch = el("div", "chips"), wr = el("div", "sw-a"); wr.hidden = true;
-        ["Done", "Yes, go ahead", "Hold for now"].forEach(function (s) { ch.appendChild(btn("chip", s, function () { go(s); })); });
+        if (x && !x.sent) ch.appendChild(btn("chip on sw-open", "Open draft", function () { openDraft(x, w); }));
+        (w.choices && w.choices.length ? w.choices : x ? ["Done", "Hold for now"] : ["Done", "Yes, go ahead", "Hold for now"]).forEach(function (s) { ch.appendChild(btn("chip", s, function () { go(s); })); });
         var ot = btn("chip ghost", "Reply", function () { wr.hidden = !wr.hidden; ot.setAttribute("aria-expanded", String(!wr.hidden)); if (!wr.hidden) inp.focus(); }); ot.setAttribute("aria-expanded", "false"); ch.appendChild(ot);
+        if (!x) { var ask = btn("chip ghost", w.asked ? "Draft asked for ✓" : "Ask for a draft", function () {
+          ask.disabled = true; send({ to: "hub", type: "task", client: w.clients.length === 1 ? w.clients[0] : "", body: "Write a ready-to-copy draft for this Swanson item and add it to the hub: " + w.text }).then(function () { w.asked = true; ask.textContent = "Draft asked for ✓"; }).catch(function (e) { ask.disabled = false; ask.textContent = "Not sent, try again"; ask.title = e.message; });
+        }); ask.disabled = !!w.asked; ch.appendChild(ask); }
         var sb = btn("btn-s", "Send", function () { var v = inp.value.trim(); if (v) go(v); else { msg.className = "st-msg err-msg"; msg.textContent = "Write an answer first."; } });
         inp.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); sb.click(); } });
         add(n, ch, add(wr, inp, sb, msg));
       }
       draw(); return n;
     }
+    function drafts() {
+      var h = clear($("swDrafts")), L = (d.drafts || []).filter(function (x) { return !x.sent; }), cur = L.filter(function (x) { return x.current; }), old = L.filter(function (x) { return !x.current; });
+      var row = function (x) {
+        var w = (d.waiting || []).filter(function (y) { return y.draft === x.id; })[0];
+        return add(el("div", "sw-r sw-dr"), add(el("div"), el("div", "sw-t", x.subject || (w && w.text) || "Message"), el("div", "muted", [names(x.clients), x.to ? "To " + x.to : "", x.via].filter(Boolean).join(" · "))), btn("btn-s gold", "Open", function () { openDraft(x, w || null); }));
+      };
+      if (!cur.length) h.appendChild(el("div", "empty", "No drafts are waiting to be sent."));
+      cur.forEach(function (x) { h.appendChild(row(x)); });
+      if (old.length) { var de = el("details", "sw-old pad"); de.appendChild(el("summary", "", "Older, no longer in the newest report (" + old.length + ")")); old.forEach(function (x) { de.appendChild(row(x)); }); h.appendChild(de); }
+    }
+    var GO = {}; // which client groups are open
     function needs() {
       var h = clear($("swNeeds")), W = d.waiting || [], o = W.filter(isOpen), a = W.filter(function (x) { return !isOpen(x); });
       if (!o.length) h.appendChild(el("div", "empty", "Nothing is waiting on you in the last report."));
       var G = {}, order = []; o.forEach(function (w) { var k = w.clients.join("+"); if (!G[k]) { G[k] = []; order.push(k); } G[k].push(w); });
-      order.forEach(function (k) { var g = el("div", "sw-g"); g.appendChild(el("h3", "", names(k.split("+")))); G[k].forEach(function (w) { g.appendChild(need(w)); }); h.appendChild(g); });
+      var near = function (k) { var l = (d.deadlines || []).filter(function (x) { return x.eff && x.clients.some(function (c) { return k.split("+").indexOf(c) >= 0; }); }); return l.filter(function (x) { return !x.late; })[0] || l[0] || null; };
+      var lateN = function (k) { return (d.deadlines || []).some(function (x) { return x.late && x.clients.some(function (c) { return k.split("+").indexOf(c) >= 0; }); }) ? 0 : 1; };
+      order.sort(function (a, b) { var x = near(a), y = near(b); return (a === "team") - (b === "team") || lateN(a) - lateN(b) || String(x ? x.eff : "9").localeCompare(String(y ? y.eff : "9")); });
+      order.forEach(function (k, i) { var g = el("details", "sw-g"), nx = near(k); g.open = GO[k] === undefined ? i < 5 : GO[k]; g.addEventListener("toggle", function () { GO[k] = g.open; });
+        g.appendChild(add(el("summary"), el("b", "", names(k.split("+"))), el("span", "sw-cnt", String(G[k].length)), lateN(k) ? null : tag(["Late", "g-overdue"]), nx && !nx.late ? el("span", "muted", "Next date: " + (nx.when || fmtD(nx.eff))) : null)); G[k].forEach(function (w) { g.appendChild(need(w)); }); h.appendChild(g); });
       if (a.length) { var de = el("details", "sw-old pad"); de.appendChild(el("summary", "", "Answered since the last report (" + a.length + ")")); a.forEach(function (w) { de.appendChild(need(w)); }); h.appendChild(de); }
     }
     function lists() {
@@ -1644,7 +1707,7 @@
     }
     function refresh() { needs(); clients(); }
     var note = $("swNote"); if (note) { clear(note); note.hidden = d.parsedOk !== false; if (d.parsedOk === false) note.appendChild(el("div", "empty", "The newest report came in a layout this page couldn't sort. Read it in full under Daily reports.")); }
-    kpis(); refresh(); lists(); clear($("swForm")).appendChild(form(null)); msgs(); reports();
+    kpis(); refresh(); lists(); drafts(); clear($("swForm")).appendChild(form(null)); msgs(); reports();
   };
 
   // ---------- v3 shell: sidebar counts, account links, mobile menu ----------

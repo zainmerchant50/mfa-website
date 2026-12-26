@@ -14,7 +14,7 @@ import { onRequestPost as statusPost } from "../functions/api/hub/status.js";
 import { onRequestGet as myLeadsGet } from "../functions/api/hub/myleads.js";
 import { onRequestPost as threadPost } from "../functions/api/hub/thread.js";
 import { onRequestGet as swGet, onRequestPost as swPost, hasIdNumber } from "../functions/api/hub/swanson.js";
-import { buildView, parseDigest, dates as swDates, splitTop } from "../functions/_shared/swanson.js";
+import { buildView, fixWhen, toDraft, parseDigest, dates as swDates, splitTop } from "../functions/_shared/swanson.js";
 import { onRequestPost as draftOpen } from "../functions/api/hub/draftopen.js";
 
 let pass = 0, fail = 0;
@@ -439,7 +439,7 @@ function hubPage(page, mock, hash = "") {
   if (page === "board") { pn("agents"); pn("needs"); pn("ideas"); pn("activity"); }
   if (page === "all") { mk("div", "ev-bar", "evBar"); pn("ev"); }
   if (page === "leads") pn("leads");
-  if (page === "swanson") { mk("div", null, "swTabs"); mk("p", "sub", "swAsOf"); mk("div", null, "swNote"); ["swClients", "swNeeds", "swForm", "swDue", "swBlocked", "swMsgs", "swReports"].forEach((x) => pn(x)); }
+  if (page === "swanson") { mk("div", null, "swTabs"); mk("p", "sub", "swAsOf"); mk("div", null, "swNote"); ["swClients", "swNeeds", "swDrafts", "swForm", "swDue", "swBlocked", "swMsgs", "swReports"].forEach((x) => pn(x)); }
   if (page === "calendar") { mk("div", "ev-bar", "totBar"); pn("tot"); }
   const posts = [], location = { hash, search: "", reload() {} };
   const fetch = async (url, o = {}) => {
@@ -703,6 +703,29 @@ await t("render: Swanson page shows clients by urgency, opens one, sends a messa
   rows[0].querySelector("button.sw-h").click(); eq(rows[0].querySelector("div.sw-b").hidden, false); eq(rows[0].textContent.includes("Message about this client"), true);
   const ta = P.$("swForm").querySelector("textarea"); ta.value = "Status on the close?"; P.$("swForm").querySelector("button.btn-s").click(); await P.settle();
   const p = P.posts.filter((x) => x[0] === "/api/hub/swanson")[0]; eq(JSON.stringify(p[1]), JSON.stringify({ to: "swanson", type: "question", client: "", body: "Status on the close?" })); eq(P.$("swMsgs").textContent.includes("Status on the close?"), true);
+});
+
+const HELP = [{ id: 1, clients: "eureka", keys: "wording", explain: "What this is", choices: '["Done"]', via: "Outlook", to_name: "Sam", subject: "Re: case", body: "Hi, please post it. {{PICK}}", options: '[{"l":"Paid","t":"It was paid."},{"l":"Not paid","t":"Not paid yet."}]', source: "OPS", updated_at: "2026-12-26T00:00:00Z" },
+  { id: 2, clients: "jv", keys: "zzz", body: "Old one", choices: "bad json", options: null, updated_at: "2026-12-20T00:00:00Z" }];
+await t("swanson: weekday always comes from the date, not the report", async () => { eq(fixWhen("Wed 12/31", "2026-12-31"), "Thu 12/31"); eq(fixWhen("~12/28", "2026-12-28"), "~12/28"); eq(fixWhen("First week Jan", "2027-01-07"), "First week Jan"); });
+await t("swanson: help and drafts attach to the right item only; unmatched drafts are marked older", async () => {
+  const v = buildView(swRows(), "2026-12-26", HELP), w = v.waiting;
+  eq(w[0].draft, "h1"); eq(w[0].explain, "What this is"); eq(w[0].choices.join(), "Done"); eq(w[1].draft, null); eq(v.drafts.map((x) => x.id + x.current).join(), "h1true,h2false");
+  const m = { id: 40, ts: "2026-12-25T23:00:00-05:00", from_agent: "SWANSON", to_agent: "MFA", type: "draft", client: "Eureka Gold Casino", subject: "Draft for: Fund the account", body: "To: Pat\nVia: Outlook\nNote: Needs cash\n\nHi Pat,\nPlease fund it.", status: "new" };
+  const x = buildView(swRows([m]), "2026-12-26"); eq(x.waiting[1].draft, "m40"); eq(x.waiting[1].explain, "Needs cash"); eq(x.drafts[0].to, "Pat"); eq(x.drafts[0].body, "Hi Pat,\nPlease fund it."); eq(x.messages.length, 0, "drafts stay out of the message list"); eq(buildView(swRows([{ ...m, status: "done" }]), "2026-12-26").drafts.length, 0);
+});
+await t("swanson: 'since' needs the same item in the earlier report", async () => {
+  const old = { ...swRows()[0], id: 0, ts: "2026-12-24T22:55:00-05:00", subject: "Swanson daily digest 12/24", body: SWD.replace("pick wording (paid; or not); fund the account", "fund the account") }, v = buildView([...swRows(), old], "2026-12-26");
+  eq(v.waiting[1].since, "2026-12-24"); eq(v.waiting[0].since, null);
+});
+await t("render: draft window opens, needs a pick, and 'I sent it' closes the item with the draft id", async () => {
+  const P = hubPage("swanson", { swanson: { ok: true, today: "2026-12-26", ...buildView(swRows(), "2026-12-26", HELP) } }); await P.settle();
+  eq(P.$("swNeeds").querySelectorAll("button.sw-open").length, 1); eq(P.$("swDrafts").textContent.includes("Re: case"), true);
+});
+await t("swanson: POST with a draft id closes that draft, bad ids refused", async () => {
+  const calls = [], db = { prepare: (q) => ({ bind: (...a) => { calls.push([q, a]); return { first: async () => ({ id: 31 }), run: async () => ({}) }; } }) };
+  const go = async (draft) => { const { ctx } = apiCtx(SWU, { body: { to: "swanson", type: "decision", body: "Sent by me.", draft } }); ctx.env.HUB_DB = db; return (await swPost(ctx)).status; };
+  eq(await go("h1"), 200); eq(calls.some((c) => /UPDATE swanson_help SET status = 'sent'/.test(c[0]) && c[1][0] === 1), true); eq(await go("m40"), 200); eq(calls.some((c) => /UPDATE swanson_messages SET status = 'done'/.test(c[0]) && /type = 'draft'/.test(c[0])), true); eq(await go("x1; DROP"), 400);
 });
 
 console.log(`\n${pass} passed, ${fail} failed`);

@@ -133,21 +133,54 @@ export function parseDigest(body, day) {
 export const norm = (s) => String(s || "").toLowerCase().replace(/^re:\s*/, "").replace(/[^a-z0-9]+/g, " ").trim().slice(0, 80);
 const DAY = 864e5, addD = (ymd, n) => new Date(Date.parse(ymd + "T12:00:00Z") + n * DAY).toISOString().slice(0, 10);
 
-// rows = swanson_messages (any order); today = YYYY-MM-DD in ET
-export function buildView(rows, today) {
+const WD = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const wd = (ymd) => WD[new Date(ymd + "T12:00:00Z").getUTCDay()];
+// The reports sometimes carry the wrong weekday ("Wed 12/31" was a Thursday), so the day is always worked out from the date.
+export function fixWhen(when, due) {
+  const bare = String(when || "").replace(/^(?:Mon|Tues?|Wed|Thu(?:rs?)?|Fri|Sat|Sun)[a-z]*\.?\s+(?=\d)/i, "");
+  return due && /^\d{1,2}\/\d{1,2}(?:\/\d{2,4})?$/.test(bare) ? wd(due) + " " + bare : bare;
+}
+
+// Same item in an earlier report? Only when it shares a reference (M-036, OI-068, 15684) or most of its words, so "since" is never a guess.
+const refs = (t) => new Set(t.match(/\b(?:[A-Z]{1,3}-\d{2,}|\d{5,})\b/g) || []);
+const words = (t) => new Set(t.toLowerCase().replace(/[^a-z0-9 ]+/g, " ").split(/\s+/).filter((w) => w.length > 2));
+export function sameItem(a, b) {
+  if (!a.clients.some((c) => b.clients.includes(c))) return false;
+  const rb = refs(b.text); for (const r of refs(a.text)) if (rb.has(r)) return true;
+  const x = words(a.text), y = words(b.text); let n = 0; x.forEach((w) => { if (y.has(w)) n++; });
+  return n >= 2 && n / (x.size + y.size - n) >= 0.5;
+}
+
+// Help rows (swanson_help, written by the MFA Hub) and 'draft' messages from Swanson Admin -> one draft shape.
+const list = (s) => { try { const a = JSON.parse(s || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } };
+export function toDraft(r) {
+  if (r.keys !== undefined) return { id: "h" + r.id, clients: String(r.clients || "").split(",").filter(Boolean), keys: String(r.keys || "").toLowerCase().split("|").filter(Boolean), explain: r.explain || null, choices: list(r.choices).filter((x) => typeof x === "string").slice(0, 5),
+    via: r.via || null, to: r.to_name || null, subject: r.subject || null, body: r.body || null, options: list(r.options).filter((x) => x && x.l && x.t).slice(0, 5), check: r.check_first || null, source: r.source || null, at: r.updated_at };
+  const h = {}, lines = String(r.body || "").split("\n"); let i = 0;
+  for (; i < lines.length; i++) { const m = /^(To|Via|Subject|Note|Check first):\s*(.+)$/i.exec(lines[i].trim()); if (m) h[m[1].toLowerCase()] = m[2]; else break; }
+  const k = CLIENTS.find((c) => c.name === r.client); const item = String(r.subject || "").replace(/^(draft( for)?|re):\s*/i, "");
+  return { id: "m" + r.id, clients: k ? [k.key] : match(`${r.client || ""} ${item}`), keys: [], item, explain: h.note || null, choices: [], via: h.via || null, to: h.to || null, subject: h.subject || null, body: lines.slice(i).join("\n").trim() || null, options: [], check: h["check first"] || null, source: "Swanson Admin", at: r.ts };
+}
+const fits = (d, w) => d.clients.some((c) => w.clients.includes(c)) && (d.item ? sameItem({ clients: d.clients, text: d.item }, w) : d.keys.some((k) => w.text.toLowerCase().includes(k)));
+
+// rows = swanson_messages (any order); today = YYYY-MM-DD in ET; help = live swanson_help rows
+export function buildView(rows, today, help = []) {
   const daily = rows.filter((r) => r.type === "daily").sort((a, b) => Date.parse(b.ts) - Date.parse(a.ts) || b.id - a.id);
   const parsed = daily.map((r) => {
     const m = /(\d{1,2})\/(\d{1,2})/.exec(r.subject || ""), y = String(r.ts).slice(0, 4);
     const day = m ? iso(+y, +m[1], +m[2]) : String(r.ts).slice(0, 10); return { id: r.id, ts: r.ts, day, ...parseDigest(r.body, day) };
   });
   const top = parsed[0] || null, sent = rows.filter((r) => r.to_agent === "SWANSON");
+  const drafts = [...rows.filter((r) => r.to_agent === "MFA" && r.type === "draft" && !/^(done|handled)$/.test(r.status)), ...help].map(toDraft);
   const waiting = (top ? top.waiting : []).map((w, i) => {
     const hit = sent.filter((s) => /^re:/i.test(s.subject) && norm(s.subject) === norm(w.text)).sort((a, b) => b.id - a.id)[0];
-    return { ...w, id: "w" + i, answer: hit ? { body: hit.body, ts: hit.ts, fresh: Date.parse(hit.ts) > Date.parse(top.ts) } : null };
+    let since = null; for (const p of parsed.slice(1)) { if (!p.waiting.some((x) => sameItem(w, x))) break; since = p.day; }
+    const hits = drafts.filter((d) => fits(d, w)), tip = hits.find((d) => d.explain || d.choices.length), msg = hits.find((d) => d.body); hits.forEach((d) => { d.used = true; });
+    return { ...w, id: "w" + i, since, explain: tip ? tip.explain : null, choices: tip ? tip.choices : [], draft: msg ? msg.id : null, answer: hit ? { body: hit.body, ts: hit.ts, fresh: Date.parse(hit.ts) > Date.parse(top.ts) } : null };
   });
   const deadlines = (top ? top.deadlines : []).map((d) => {
     const range = d.end && d.end !== d.due; const eff = range && d.due < today ? d.end : d.due;
-    return { ...d, eff, late: d.late || !!(eff && eff < today) };
+    return { ...d, eff, when: range ? d.when : fixWhen(d.when, d.due), late: d.late || !!(eff && eff < today) };
   }).sort((a, b) => (b.late - a.late) || String(a.eff || "9").localeCompare(String(b.eff || "9")));
   const soon = addD(today, 7), has = (x, k) => x.clients.includes(k);
   const clients = CLIENTS.map((c, i) => {
@@ -160,10 +193,11 @@ export function buildView(rows, today) {
   });
   const replies = {}; rows.filter((r) => r.to_agent === "MFA" && r.type !== "daily" && r.reply_to).forEach((r) => (replies[r.reply_to] = replies[r.reply_to] || []).push({ id: r.id, ts: r.ts, subject: r.subject, body: r.body }));
   const messages = sent.map((r) => ({ id: r.id, ts: r.ts, from: r.from_agent, to: "Swanson Admin", type: r.type, client: r.client, subject: r.subject, body: r.body, status: replies[r.id] ? (replies[r.id].every((x) => /interim/i.test(x.subject)) ? "part answered" : "answered") : r.status, note: r.handled_note, replies: replies[r.id] || [] }));
-  rows.filter((r) => r.to_agent === "MFA" && r.type !== "daily" && !r.reply_to).forEach((r) => messages.push({ id: r.id, ts: r.ts, from: "Swanson Admin", to: "MFA Hub", type: r.type, client: r.client, subject: r.subject, body: r.body, status: "received", note: null, replies: [] }));
+  rows.filter((r) => r.to_agent === "MFA" && !/^(daily|draft)$/.test(r.type) && !r.reply_to).forEach((r) => messages.push({ id: r.id, ts: r.ts, from: "Swanson Admin", to: "MFA Hub", type: r.type, client: r.client, subject: r.subject, body: r.body, status: "received", note: null, replies: [] }));
   return {
     asOf: top ? top.ts : null, day: top ? top.day : null, parsedOk: !!(top && top.news.length && top.waiting.length),
     clients, waiting, deadlines, blocked: top ? top.blocked : [], messages,
+    drafts: drafts.filter((d) => d.body).map((d) => ({ id: d.id, clients: d.clients, via: d.via, to: d.to, subject: d.subject, body: d.body, options: d.options, check: d.check, source: d.source, at: d.at, current: !!d.used })),
     reports: daily.slice(0, 21).map((r, i) => ({ id: r.id, ts: r.ts, day: parsed[i].day, body: r.body })),
   };
 }
