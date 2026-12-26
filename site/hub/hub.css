@@ -114,7 +114,7 @@ textarea.fld{width:100%;resize:vertical;min-height:52px;font-size:13px}
 .mini button[aria-pressed="true"]{background:var(--navy);color:#fff}
 .mini button[aria-pressed="true"] b{color:var(--gold-b)}
 a.ext{color:var(--h-info);text-decoration:underline;text-underline-offset:2px}
-@media (max-width:600px){.tb input[type=search]{width:100%}.kpi .v{font-size:16px}.hub-stat .hub-status{display:none}}
+@media (max-width:600px){.tb input[type=search]{width:100%}.kpi .v{font-size:16px}.hub-stat{flex-wrap:wrap;justify-content:flex-end;max-width:58%}.hub-stat .hub-status{flex:1 0 100%;text-align:right;font-size:11px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 /* calendar matrix + sparklines */
 .spark{display:block;width:100%;height:18px;margin-top:2px}
@@ -384,6 +384,7 @@ body.hub.v3{--sw:236px;background:#f5f3ee;font-size:13.5px;color:#1d2433}
 .v3 .hub-stat{color:#6b7280;font-size:12px}
 .v3 .hub-stat button{color:var(--navy);border:1px solid #d6d0c2;background:#fff;border-radius:8px;padding:6px 12px;font-weight:600}
 .v3 .hub-stat button:hover{border-color:var(--gold-b);background:#fff}
+.v3 .hub-stat button:disabled{opacity:.6;cursor:default}
 .v3 .hub-status.err{color:#b3261e}
 .v3 .hh-menu{display:none;flex-direction:column;gap:4px;background:none;border:0;padding:6px;cursor:pointer}
 .v3 .hh-menu span{display:block;width:20px;height:2px;background:var(--navy);border-radius:2px}
@@ -663,3 +664,12 @@ a.sw-tab,a.sw-tab:hover{text-decoration:none;color:var(--navy)}a.sw-tab:hover{bo
 @media (max-width:900px){.lk-row{gap:2px 18px}.lk-row a.ext{padding:7px 0}}
 .dl-list li{grid-template-columns:78px minmax(0,1fr)}.dl-list .da{grid-column:2}
 .dl-list .dt{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+
+/* Do it (2026-12-26) */
+.act{display:grid;gap:6px;justify-items:start;min-width:190px;max-width:340px}
+.act-t{margin:0;font-size:12.5px;line-height:1.45;color:#2b3442}
+.act-s{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}.act-s:empty{display:none}
+.act-n{font-size:12px;color:#4b5563;overflow-wrap:anywhere}.act-n.err{color:#b3261e}
+.act .btn-s{min-height:30px;padding:5px 14px;font-size:12px}
+.dl-list li>.act{grid-column:2/-1;max-width:none}
+@media (max-width:900px){.act .btn-s{min-height:44px}.act{min-width:0}}

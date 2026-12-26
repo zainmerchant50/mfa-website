@@ -23,6 +23,9 @@
   function merge(a, b) { var o = {}, k; for (k in a) o[k] = a[k]; for (k in b) o[k] = b[k]; return o; }
   function setHash(p) { var q = HL.qs(p); if (q !== location.hash.replace(/^#/, "")) location.hash = q; }
   function pill(s) { return el("span", "pill " + String(s || "").replace(/[^A-Za-z_]/g, ""), String(s || "—").replace(/_/g, " ")); }
+  // his own answers, notes and requests: "new" means new to the agents, which read backwards to him (Zain 2026-12-26: "why does it say new when I SENT it")
+  var SENT_NICE = { "new": "Sent", seen: "Picked up", in_progress: "Working on it", done: "Done" };
+  function mpill(s) { var p = pill(s); if (Object.prototype.hasOwnProperty.call(SENT_NICE, s)) { p.textContent = SENT_NICE[s]; p.title = s === "new" ? "Sent. No agent has read it yet." : s === "seen" ? "An agent has read it." : ""; } return p; }
   // ---------- status: one clean set of groups + edit in place (Zain 2026-11-29: "status is too messed up") ----------
   var SG_LABEL = { overdue: "Overdue", open: "Open", "in progress": "In progress", waiting: "Waiting on them", blocked: "Blocked", done: "Done", closed: "Closed", active: "Active (not done or closed)" };
   function sgroup(type, s) {
@@ -128,6 +131,29 @@
   }
   function status(t, err) { var s = $("hubStatus"); if (s) { s.textContent = t || ""; s.className = "hub-status" + (err ? " err" : ""); } }
 
+  // ---------- "Do it": Zain clicks, Claude starts on that item (POST /api/hub/run) ----------
+  var RUNS = {}, RUNBTN = [];
+  function who(o) { return /^zain$/i.test(o || "") ? "You" : o || ""; }
+  // "You: ..." or "Claude: ..." line + the button and its live state
+  function actionCell(ref, owner, action) {
+    var w = el("div", "act"), mine = /^zain$/i.test(owner || ""), st = el("div", "act-s"), b = el("button", "btn-s" + (mine ? " line" : ""), ""); b.type = "button";
+    if (action) add(w, add(el("p", "act-t"), el("b", null, (mine ? "You" : "Claude") + ": "), action));
+    function draw() {
+      var r = RUNS[ref], busy = r && (r.status === "new" || r.status === "in_progress"); clear(st);
+      b.disabled = !!busy; b.textContent = busy ? (r.status === "new" ? "Asked" : "Working…") : r ? "Do it again" : mine ? "Set it up for me" : "Do it";
+      if (r && !busy) st.appendChild(el("span", "pill " + (r.status === "done" ? "g-done" : "g-ours"), r.status === "done" ? "Done" : "Needs you"));
+      if (r && r.note) st.appendChild(lt("span", "act-n", r.note));
+      if (r && r.waits && busy) st.appendChild(el("span", "act-n", "Waits for the next hub check."));
+    }
+    b.addEventListener("click", function () {
+      b.disabled = true; b.textContent = "Asking…";
+      post("/api/hub/run", { ref: ref }).then(function (j) { RUNS[ref] = { status: "new", waits: !j.started && !j.already }; draw(); if (window.hubSync) window.hubSync(20000); })
+        .catch(function (e) { draw(); clear(st).appendChild(el("span", "act-n err", "Couldn't start (" + e.message + ").")); });
+    });
+    RUNBTN.push(draw); draw();
+    return add(w, b, st);
+  }
+
   // ---------- comments / inline reply ----------
   var COMMENTS = {};
   function indexComments(list) { COMMENTS = {}; (list || []).forEach(function (c) { (COMMENTS[c.item_ref] = COMMENTS[c.item_ref] || []).push(c); }); }
@@ -135,7 +161,7 @@
   function commentBox(ref, kind, ph) {
     var box = el("div", "cbox"), ul = el("ul");
     (COMMENTS[ref] || []).slice().reverse().forEach(function (c) {
-      var li = el("li"); add(li, pill(c.status), " " + fmtD(c.created_at, true) + " · " + c.body);
+      var li = el("li"); add(li, mpill(c.status), " " + fmtD(c.created_at, true) + " · " + c.body);
       if (c.agent_note) add(li, el("div", "note", "Agent: " + c.agent_note)); ul.appendChild(li);
     });
     var ta = el("textarea", "fld"); ta.maxLength = 4000; ta.rows = 2; ta.placeholder = ph || (kind === "question" ? "Ask Finance a question or leave a comment" : "Comment or instruction for the agents"); ta.setAttribute("aria-label", "Comment");
@@ -144,7 +170,7 @@
       var body = ta.value.trim(); if (!body) { msg.className = "err-msg"; msg.textContent = "Write something first."; return; }
       send.disabled = true; msg.className = "muted"; msg.textContent = "Sending…";
       post("/api/hub/comment", { page: PAGE, item_ref: ref, body: body, kind: kind || "comment" }).then(function (j) {
-        (COMMENTS[ref] = COMMENTS[ref] || []).unshift(j.comment); var li = el("li"); add(li, pill("new"), " just now · " + body); ul.appendChild(li);
+        (COMMENTS[ref] = COMMENTS[ref] || []).unshift(j.comment); var li = el("li"); add(li, mpill("new"), " just now · " + body); ul.appendChild(li);
         ta.value = ""; msg.className = "ok-msg"; msg.textContent = "Sent ✓";
       }).catch(function (e) { msg.className = "err-msg"; msg.textContent = "Not sent (" + e.message + ")"; }).then(function () { send.disabled = false; });
     });
@@ -230,7 +256,7 @@
       if (ap) { // Finance posted it on its own (High): muted note + one "Undo?" chip that sends "Undo auto-post"
         var apl = el("div", "ap-l", ap.label + (ap.undone ? " \u00b7 undo asked" : "")); apl.title = "Finance posted this in QuickBooks on its own (High confidence)"; box.appendChild(apl);
         if (!ap.undone) { var uc = el("div", "chips"), ub = btn("chip ghost ap-undo", "Undo?", function () { submit(ap.undo); }); ub.title = "Sends \u201c" + ap.undo + "\u201d to Finance"; uc.appendChild(ub); box.appendChild(uc); }
-        else { add(box, add(el("div"), pill(item.status))); if (item.answered_at) box.appendChild(el("div", "muted", "Answered " + fmtD(item.answered_at, true))); }
+        else { add(box, add(el("div"), mpill(item.status))); if (item.answered_at) box.appendChild(el("div", "muted", "Answered " + fmtD(item.answered_at, true))); }
         if (item.agent_note) box.appendChild(el("div", "note", "Agent: " + item.agent_note));
         return;
       }
@@ -249,7 +275,7 @@
         inp.addEventListener("keydown", function (e) { if (e.key === "Enter" && !(o.quick && e.shiftKey) && !e.isComposing) { e.preventDefault(); go.click(); } });
         add(own, inp, go); add(box, chips.childNodes.length ? chips : null, own);
       } else {
-        add(box, add(el("div"), pill(item.status), " ", el("b", null, item.answer || item.zain_answer || "")));
+        add(box, add(el("div"), mpill(item.status), " ", el("b", null, item.answer || item.zain_answer || "")));
         if (item.answered_at) box.appendChild(el("div", "muted", "Answered " + fmtD(item.answered_at, true)));
         if (item.agent_note) box.appendChild(el("div", "note", "Agent: " + item.agent_note));
       }
@@ -549,7 +575,7 @@
           add(w, rich(r.title, { head: true })); if (r.detail) w.appendChild(rich(r.detail, { cls: C ? "rt-d" : "rt-d muted" }));
           return add(w, linkRow((r.kind === "finance" ? "fin:" : "need:") + r.id, r.title + "\n" + (r.detail || ""))); } }
       ].concat(C ? [{ k: "ts", l: "Waiting", card: "meta", cell: function (r) {
-          if (r.status !== "open" || (r.kind === "finance" && HL.autoPosted(r.item))) return pill(r.kind === "finance" ? HL.finStatus(r.item).replace("-", "_") : r.status);
+          if (r.status !== "open" || (r.kind === "finance" && HL.autoPosted(r.item))) return mpill(r.kind === "finance" ? HL.finStatus(r.item).replace("-", "_") : r.status);
           var a = HL.waitAge(r.ts), x = el("span"); if (!a) return ""; var p = el("span", "age " + a.level, a.label); p.title = "Asked " + fmtD(r.ts, true);
           add(x, p, HL.urgent(r.title, r.detail) ? el("span", "age bad", "urgent") : null); return x; } }] : []).concat([
         { k: "status", l: "Answer", cls: "ww", card: "act", sortLabel: "Status", cell: function (r) { return answerCell(r.kind, r.item, { quick: C }); } }
@@ -671,7 +697,7 @@
     var posts = 0, gapDays = 0, gapCh = [];
     CHANNELS.forEach(function (c) { var g = 0; days.forEach(function (dd) { var n = (grid[c[0] + "|" + dd] || []).length; posts += n; if (!n && !LIVE_CH[c[0]]) g++; }); if (g) { gapDays += g; gapCh.push(c[0] + " " + g); } });
     // dated items: deadlines table + lead reminders
-    var items = DL.filter(function (x) { return x.status === "open"; }).map(function (x) { return { ref: "deadline:" + x.id, due: x.due, title: x.title, area: x.area || "", owner: x.owner || "", link: x.link, note: x.note, href: null }; });
+    var items = DL.filter(function (x) { return x.status === "open"; }).map(function (x) { return { ref: "deadline:" + x.id, due: x.due, title: x.title, area: x.area || "", owner: x.owner || "", link: x.link, note: x.note, action: x.action, href: null }; });
     var dlText = items.map(function (x) { return x.title.toLowerCase(); }).join("\n");
     L.forEach(function (x) { if (x.reminder_at && !CLOSED.test(x.status || "") && dlText.indexOf(String(x.first_name || "~").toLowerCase()) < 0) items.push({ due: String(x.reminder_at).slice(0, 10), title: "Follow up: " + (x.first_name || "lead") + (x.topic ? " · " + x.topic : ""), area: "Leads", owner: "Leads", href: HL.route("leads", { range: "all" }) }); });
     items.sort(function (a, b) { return a.due < b.due ? -1 : a.due > b.due ? 1 : 0; });
@@ -717,7 +743,7 @@
       var when = el("span", "dw", n < 0 ? Math.abs(n) + "d late" : n === 0 ? "Today" : n === 1 ? "Tomorrow" : fmtD(x.due));
       var main = el("span", "dt"); add(main, x.href ? hl(x.title, x.href) : (x.link && link(x.link, x.title + " ↗")) || x.title);
       main.title = x.title + (x.note ? "\n" + x.note : ""); 
-      add(li, when, main, el("span", "da", x.owner && x.owner !== x.area ? x.area + " · " + x.owner : x.area), x.ref ? linkRow(x.ref, x.title) : null);
+      add(li, when, main, el("span", "da", x.owner && x.owner !== x.area ? x.area + " · " + who(x.owner) : x.area), x.ref ? linkRow(x.ref, x.title) : null, x.ref ? actionCell(x.ref, x.owner, x.action) : null);
       ul.appendChild(li);
     });
     dh.appendChild(ul);
@@ -1459,7 +1485,7 @@
     table($("reqs"), {
       rows: d.requests || [], sort: { k: "id", dir: "desc" }, selects: [{ l: "Status", k: "status" }, { l: "Area", k: "area" }],
       cols: [{ k: "id", l: "#", num: true }, { k: "created_at", l: "Asked (ET)", cls: "nw", cell: function (r) { return fmtD(r.created_at, true); } }, { k: "area", l: "Area", cell: function (r) { var ar = { ads: "ads", finance: "finance", leads: "leads", social: "calendar", blog: "calendar" }[r.area]; return ar ? hl(r.area, HL.route(ar)) : r.area; } },
-        { k: "body", l: "Request", cls: "w", cell: function (r) { return add(el("div"), clip(r.body), linkRow("request:" + r.id, "")); } }, { k: "status", l: "Status", cell: function (r) { return pill(r.status); } },
+        { k: "body", l: "Request", cls: "w", cell: function (r) { return add(el("div"), clip(r.body), linkRow("request:" + r.id, "")); } }, { k: "status", l: "Status", cell: function (r) { return mpill(r.status); } },
         { k: "agent_note", l: "Agent reply", cls: "w", cell: function (r) { return r.agent_note ? lt("div", "note", r.agent_note) : el("span", "muted", "—"); } }],
       ref: function (r) { return "request:" + r.id; }, empty: "No requests yet. Use the box above."
     });
@@ -1468,7 +1494,7 @@
     table($("inputs"), {
       rows: inputs, sort: { k: "t", dir: "desc" }, selects: [{ l: "Type", k: "type" }, { l: "Status", k: "status" }],
       cols: [{ k: "t", l: "When (ET)", cls: "nw", cell: function (r) { return fmtD(r.t, true); } }, { k: "type", l: "Type" }, { k: "where", l: "On", cls: "ww", cell: function (r) { return hl(r.where, r.href); } }, { k: "body", l: "What you said", cls: "w", cell: function (r) { return clip(r.body); } },
-        { k: "status", l: "Status", cell: function (r) { return pill(r.status); } }, { k: "note", l: "Agent reply", cls: "w", cell: function (r) { return r.note ? lt("div", "note", r.note) : el("span", "muted", "—"); } }],
+        { k: "status", l: "Status", cell: function (r) { return mpill(r.status); } }, { k: "note", l: "Agent reply", cls: "w", cell: function (r) { return r.note ? lt("div", "note", r.note) : el("span", "muted", "—"); } }],
       empty: "Nothing sent from the hub yet."
     });
   };
@@ -1478,11 +1504,11 @@
   // ---------- v3: Everything page (Zain 2026-11-20: "i dont see everything") ----------
   R.all = function (d) {
     var rows = [], t0 = today();
-    function push(type, id, when, title, status, owner, note, href, ext, ref) {
+    function push(type, id, when, title, status, owner, note, href, ext, ref, action) {
       var shown = type === "deadline" && status === "open" && when && when < t0 ? "overdue" : status;
-      rows.push({ type: type, id: id, when: when || "", title: title || "", status: status || "", shown: shown || "", grp: sgroup(type, shown), owner: owner || "", note: note || "", href: href, ext: ext, ref: ref });
+      rows.push({ type: type, id: id, when: when || "", title: String(title || "").replace(/\*\*/g, ""), status: status || "", shown: shown || "", grp: sgroup(type, shown), owner: owner || "", note: note || "", href: href, ext: ext, ref: ref, action: action || "" });
     }
-    (d.deadlinesAll || []).forEach(function (r) { push("deadline", r.id, r.due, r.title, r.status, r.owner || r.area, r.note, HL.route("home"), r.link, "deadline:" + r.id); });
+    (d.deadlinesAll || []).forEach(function (r) { push("deadline", r.id, r.due, r.title, r.status, r.owner || r.area, r.note, HL.route("home"), r.link, "deadline:" + r.id, r.action); });
     (d.leadsAll || []).forEach(function (r) { push("lead", r.id, (r.received_at || "").slice(0, 10), (r.full_name || r.first_name || "Lead") + (r.topic ? " · " + r.topic : ""), r.state === "closed" ? "closed" : r.status, r.source, (r.note || "") + (r.reminder_at ? " · next: " + r.reminder_at : ""), HL.route("leads", { lead: r.id, range: "all" }), null, "lead:" + r.id); });
     (d.needsAll || []).forEach(function (r) { push("decision", r.id, (r.created_at || "").slice(0, 10), r.title, r.status === "new" || r.status === "seen" ? "done" : r.status, r.agent, r.agent_note || r.detail, HL.route("board"), null, "need:" + r.id); });
     (d.requests || []).forEach(function (r) { push("request", r.id, (r.created_at || "").slice(0, 10), r.body, r.status, r.area, r.agent_note, HL.route("tasks"), null, "request:" + r.id); });
@@ -1499,7 +1525,7 @@
       var hh = {}; if (c[0]) hh.type = c[0]; if (hp.status !== undefined) hh.status = hp.status;
       var a = el("a", "ev-chip" + ((hp.type || "") === c[0] ? " on" : ""), c[1] + " "); a.href = "#" + HL.qs(hh); add(a, el("b", null, String(c[2]))); bar.appendChild(a);
     });
-    var sub = $("evSub"); if (sub) sub.textContent = "Change a status right in the row (it saves at once). “Note” sends your update to the agents.";
+    var sub = $("evSub"); if (sub) sub.textContent = "“Do it” starts Claude on that item. Change a status right in the row (it saves at once). “Note” sends your update to the agents.";
     table($("ev"), {
       rows: rows, sort: { k: "when", dir: "asc" },
       selects: [{ k: "type", l: "Type", value: hp.type || "", match: true },
@@ -1508,12 +1534,13 @@
         { k: "type", l: "Type", cell: function (r) { return el("span", "ev-t ev-" + r.type, r.type); } },
         { k: "when", l: "Date", cls: "nw" },
         { k: "title", l: "What", cls: "ww", cell: function (r) { return add(el("div"), hl(r.title, r.href), chipLinks((r.ext ? [{ label: "Open", url: r.ext }] : []).concat(/^(deadline|decision|request)$/.test(r.type) ? HL.itemLinks(LINKS, r.ref, r.type === "request" ? "" : r.title + "\n" + r.note) : []))); } },
+        { k: "action", l: "Action", cls: "w", cell: function (r) { return r.type === "deadline" && r.grp !== "done" && r.grp !== "closed" ? actionCell(r.ref, r.owner, r.action) : el("span", "muted", "—"); } },
         { k: "grp", l: "Status", cls: "nw", get: function (r) { return r.grp; }, cell: function (r) {
           if (!EDIT_ST[r.type]) return gpill(r.type, r.shown);
           var w = el("div", "st-cell"), p = gpill(r.type, r.shown);
           add(w, p, statusEdit(r.type, r.id, r.status, function (v) { r.status = v; r.shown = v; r.grp = sgroup(r.type, v); var np = gpill(r.type, v); w.insertBefore(np, p); w.removeChild(p); p = np; }));
           return w; } },
-        { k: "owner", l: "Who / where" },
+        { k: "owner", l: "Who / where", cell: function (r) { return who(r.owner); } },
         { k: "note", l: "Notes", cls: "w", cell: function (r) { return r.note ? clip(r.note) : el("span", "muted", "—"); } }
       ],
       ref: function (r) { return r.ref; }, reply: { label: "Note", head: "Your note" },
@@ -1747,15 +1774,38 @@
   // ---------- boot ----------
   function load() {
     status("Loading…");
-    if (PAGE === "log") { R.log(); status(""); getJSON("/api/hub/data?page=leads").then(shell).catch(function () {}); return; }
+    if (PAGE === "log") { R.log(); syncLabel(); getJSON("/api/hub/data?page=leads").then(shell).catch(function () {}); return; }
     if (PAGE === "swanson") getJSON("/api/hub/data?page=leads").then(shell).catch(function () {});
     if (PAGE === "board") boardExtras(); // fetched in parallel for the Board's metric tiles
     getJSON(PAGE === "swanson" ? "/api/hub/swanson" : "/api/hub/data?page=" + encodeURIComponent(PAGE)).then(function (d) {
       DATA = d; LINKS = HL.index(d.links); indexComments(d.comments); shell(d); R[PAGE](d);
-      status("Updated " + new Date().toLocaleTimeString("en-US", { timeZone: TZ, hour: "numeric", minute: "2-digit" }) + " ET");
+      syncLabel();
     }).catch(function (e) { status("Couldn't load (" + e.message + "). Refresh; if it keeps failing, sign in again.", true); });
   }
   var rf = $("refresh"); if (rf) rf.addEventListener("click", function () { location.reload(); });
+  // "Last synced" = when the hub's data was last brought up to date (not when this page loaded), and "Sync now".
+  var syncWas = null, syncTimer = null;
+  function when(ts) { return new Date(ts).toLocaleString("en-US", { timeZone: TZ, month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) + " ET"; }
+  function showSync(d) {
+    var k, busy = false; for (k in d.runs || {}) RUNS[k] = d.runs[k]; for (k in RUNS) if (/^(new|in_progress)$/.test(RUNS[k].status) && !(Date.now() - Date.parse(RUNS[k].at) > 3 * 36e5)) busy = true; else if (/^(new|in_progress)$/.test(RUNS[k].status)) delete RUNS[k];
+    RUNBTN.forEach(function (f) { f(); });
+    var b = $("syncNow"), s = $("hubStatus"), last = d.last && d.last.done_at, p = d.pending;
+    if (b) { b.disabled = !!p; b.textContent = p ? (p.status === "running" ? "Syncing…" : "Sync requested") : "Sync now"; }
+    var old = last && Date.now() - Date.parse(last) > 26 * 36e5;
+    status((last ? "Last synced " + when(last) : "Not synced yet") + (!p && d.failed ? " · last try failed" : ""), !p && (old || !!d.failed));
+    if (s) s.title = (!p && d.failed && d.failed.summary) || (d.last && d.last.summary) || "";
+    if (syncWas && !p && last && last !== syncWas.last) { location.reload(); return; } // finished while the page was open
+    syncWas = p ? { last: last || null } : null;
+    clearTimeout(syncTimer); if (p || busy) syncTimer = setTimeout(syncLabel, 30000);
+  }
+  function syncLabel() { return getJSON("/api/hub/sync").then(showSync).catch(function () { status("Couldn't read the last sync time.", true); }); }
+  window.hubSync = function (ms) { clearTimeout(syncTimer); syncTimer = setTimeout(syncLabel, ms); };
+  var sn = $("syncNow"); if (sn) sn.addEventListener("click", function () {
+    sn.disabled = true; sn.textContent = "Asking…";
+    post("/api/hub/sync", {}).then(function (j) {
+      return syncLabel().then(function () { if (!j.started && !j.already) status("Sync requested. The next hub check picks it up."); });
+    }).catch(function (e) { sn.disabled = false; sn.textContent = "Sync now"; status("Couldn't ask for a sync (" + e.message + ").", true); });
+  });
   // hash routes: re-draw the page from the loaded data (no refetch); back/forward work
   window.addEventListener("hashchange", function () {
     var n = HL.parseHash(location.hash); if (JSON.stringify(n) === JSON.stringify(H)) return; H = n;

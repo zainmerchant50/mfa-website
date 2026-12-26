@@ -15,6 +15,9 @@ import { onRequestGet as myLeadsGet } from "../functions/api/hub/myleads.js";
 import { onRequestPost as threadPost } from "../functions/api/hub/thread.js";
 import { onRequestGet as swGet, onRequestPost as swPost, hasIdNumber } from "../functions/api/hub/swanson.js";
 import { buildView, isQuestion, fixWhen, toDraft, parseDigest, dates as swDates, splitTop } from "../functions/_shared/swanson.js";
+import { onRequestGet as syncGet, onRequestPost as syncPost } from "../functions/api/hub/sync.js";
+import { onRequestPost as runPost } from "../functions/api/hub/run.js";
+import { startTask, runRef } from "../functions/_shared/hub_runner.js";
 import { onRequestPost as draftOpen } from "../functions/api/hub/draftopen.js";
 
 let pass = 0, fail = 0;
@@ -432,7 +435,7 @@ function fakeDom() {
 function hubPage(page, mock, hash = "") {
   mock = JSON.parse(JSON.stringify(mock)); // hub.js updates the items it renders; every page gets its own copy
   const D = fakeDom(), { document, body, N } = D, main = new N("main"), mk = (tag, cls, id, parent) => { const n = new N(tag); if (cls) n.className = cls; if (id) n.id = id; (parent || main).appendChild(n); return n; };
-  body.setAttribute("data-page", page); mk("span", "hub-status", "hubStatus", body); main.className = "hub-main"; body.appendChild(main);
+  body.setAttribute("data-page", page); mk("span", "hub-status", "hubStatus", body); mk("button", null, "syncNow", body); main.className = "hub-main"; body.appendChild(main);
   mk("div", "rbar", "rbar"); mk("div", "kpis", "kpis");
   const pn = (id) => { const s = mk("section", "pn"), h = mk("div", "pn-h", null, s); mk("h2", null, null, h); mk("span", "sub", id + "Sub", h); return mk("div", "pn-b", id, s); };
   if (page === "finance") { pn("finAsk"); mk("div", null, "finFilter").hidden = true; mk("div", "confwrap", "finConf").hidden = true; pn("finTxn"); pn("finOther"); }
@@ -446,6 +449,7 @@ function hubPage(page, mock, hash = "") {
     const u = String(url), json = (j) => ({ ok: true, status: 200, json: async () => j });
     if (o.method === "POST") { const b = JSON.parse(o.body); posts.push([u, b]); if (u === "/api/hub/swanson") return json({ ok: true, message: { id: 99, ts: new Date().toISOString(), from: "ZAIN", to: b.to === "hub" ? "MFA Hub" : "Swanson Admin", type: "ask", client: null, subject: "", body: b.body, status: "new", note: null, replies: [] } }); return json({ ok: true, item: { id: b.id, status: b.undo ? "open" : "new", answer: b.answer || null, answered_at: new Date().toISOString() } }); }
     if (u === "/api/hub/swanson") return json(mock.swanson);
+    if (u === "/api/hub/sync") return json(mock.sync || { ok: true, last: { done_at: "2026-12-26T09:00:00Z", summary: "x" }, pending: null, failed: null });
     const pg = /page=(\w+)/.exec(u); return json({ ok: true, page: pg && pg[1], links: [], comments: [], ...(mock[pg && pg[1]] || {}) });
   };
   const win = { document, location, fetch, Node: N, Option: D.Option, URL, URLSearchParams, Event: class { constructor(t) { this.type = t; } }, encodeURIComponent, decodeURIComponent, setTimeout, clearTimeout, setInterval: () => 0, clearInterval() {}, innerWidth: 1440, innerHeight: 900, scrollY: 0,
@@ -751,6 +755,46 @@ await t("swanson: a question back keeps the item open and shows the Hub's reply"
   const v = buildView(swRows([q, { id: 6, ts: "2026-12-26T15:00:00Z", from_agent: "MFA HUB", to_agent: "MFA", type: "answer", subject: "Re: x", body: "Here is why.", status: "seen", reply_to: 5 }]), "2026-12-26");
   eq(v.waiting[1].answer.fresh, false); eq(v.waiting[1].answer.asked, true); eq(v.waiting[1].answer.reply, "Here is why."); eq(cl(v, "eureka").needs, 2); eq(v.messages[0].replies[0].from, "MFA Hub");
   for (const x of ["Done", "Yes, go ahead", "Hold for now", "keep watching/monitoring but its not an action item for us", "OK, vitamins to Medical", "Sent by me to Bjorn Swanson."]) eq(isQuestion(x), false, x);
+});
+
+const SYU = "https://hub.mfa-advisory.com/api/hub/sync";
+await t("sync: Zain only, same-origin only", async () => {
+  eq((await syncGet({ request: new Request(SYU), env: { HUB_DB: fakeDb() }, data: {} })).status, 403);
+  eq((await syncGet({ request: new Request(SYU), env: { HUB_DB: fakeDb() }, data: { hubEmail: "bilalmalik@mfa-advisory.com", hubRole: "partner", hubPartner: "Bilal" } })).status, 403);
+  eq((await syncPost(apiCtx(SYU, { origin: "https://evil.example" }).ctx)).status, 403);
+});
+await t("sync: not connected -> waits as a request; connected -> starts the task once and leaks nothing", async () => {
+  const a = apiCtx(SYU); let j = await (await syncPost(a.ctx)).json(); eq(j.started, false); eq(a.db.log.some((x) => x[0].startsWith("INSERT INTO requests")), true);
+  const calls = [], b = apiCtx(SYU); b.ctx.env.HUB_RUN_TOKEN = "s3cr3t"; b.ctx.fetcher = async (u, o) => { calls.push([u, o]); return { status: 200 }; };
+  const txt = await (await syncPost(b.ctx)).text(); j = JSON.parse(txt); eq(j.started, true); eq(calls.length, 1); eq(/^https:\/\/api\.anthropic\.com\/v1\/claude_code\/routines\/trig_\w+\/fire$/.test(calls[0][0]), true); eq(calls[0][1].body, '{"text":"sync #1"}'); eq(txt.includes("s3cr3t"), false); eq(b.db.log.some((x) => x[0].startsWith("INSERT INTO requests")), false);
+  eq(await startTask({}, "sync #1", async () => { throw new Error("called"); }), null);
+  eq(await startTask({ HUB_RUN_TOKEN: "x" }, "sync #1 and more", async () => { throw new Error("called"); }), null, "only ids reach the task");
+  eq(await startTask({ HUB_RUN_TOKEN: "x" }, "request #4", async () => { throw new Error("down"); }), false);
+});
+await t("render: Last synced shows the data's sync time, and Sync now locks while one is pending", async () => {
+  const fresh = new Date(Date.now() - 36e5).toISOString(), F = { finance: { finance: FIN, needs: [] } };
+  const P = hubPage("finance", { ...F, sync: { ok: true, last: { done_at: fresh, summary: "ok" }, pending: null, failed: null } }); await P.settle();
+  eq(P.$("hubStatus").textContent.startsWith("Last synced "), true); eq(P.$("hubStatus").className, "hub-status"); eq(P.$("syncNow").textContent, "Sync now");
+  const O = hubPage("finance", { ...F, sync: { ok: true, last: { done_at: "2026-01-01T00:00:00Z" }, pending: null, failed: null } }); await O.settle(); eq(O.$("hubStatus").className, "hub-status err");
+  const Q = hubPage("finance", { ...F, sync: { ok: true, last: { done_at: fresh }, pending: { id: 1, status: "running", asked_at: fresh }, failed: null } }); await Q.settle(); eq(Q.$("syncNow").textContent, "Syncing…"); eq(Q.$("syncNow").disabled, true);
+});
+
+const RNU = "https://hub.mfa-advisory.com/api/hub/run";
+await t("do it: known deadline only, cross-origin refused, title from the database", async () => {
+  eq((await runPost(apiCtx(RNU, { body: { ref: "deadline:x" }, origin: "https://evil.example" }).ctx)).status, 403);
+  for (const ref of ["need:1", "deadline:a b", "", "deadline:x) (deadline:y"]) eq((await runPost(apiCtx(RNU, { body: { ref } }).ctx)).status, 400, ref);
+  eq((await runPost(apiCtx(RNU, { body: { ref: "deadline:none" } }).ctx)).status, 404);
+  const a = apiCtx(RNU, { body: { ref: "deadline:aiseo-index", title: "ignored" } }), pr = a.db.prepare; a.db.prepare = (q) => q.startsWith("SELECT title FROM deadlines") ? { bind: () => ({ first: async () => ({ title: "Index pages" }) }) } : pr(q);
+  const j = await (await runPost(a.ctx)).json(); eq(j.ok, true); eq(j.started, false); eq(a.db.log.find((x) => x[0].startsWith("INSERT INTO requests"))[1][0], "[Do it] Index pages (deadline:aiseo-index)");
+  eq(runRef("[Do it] Index pages (deadline:aiseo-index)"), "deadline:aiseo-index"); eq(runRef("no ref"), null);
+});
+await t("render: every open deadline shows who acts, the action and a working button", async () => {
+  const M = JSON.parse(JSON.stringify(ALL)); M.all.deadlinesAll = [{ id: "a1", due: dAdd(-1), title: "Index pages", status: "open", owner: "Claude", action: "Ask Google to index them." }, { id: "z1", due: dAdd(2), title: "PTIN", status: "open", owner: "Zain", action: "Renew it." }];
+  const fresh = new Date().toISOString(), P = hubPage("all", { ...M, sync: { ok: true, last: { done_at: fresh }, pending: null, failed: null, runs: { "deadline:z1": { id: 3, at: fresh, status: "seen", note: "Sign in, then press Renew." } } } }); await P.settle();
+  const acts = P.$("ev").querySelectorAll("div.act"); eq(acts.length, 2);
+  eq(acts[0].querySelector("p").textContent, "Claude: Ask Google to index them."); eq(acts[0].querySelector("button").textContent, "Do it");
+  eq(acts[1].querySelector("p").textContent, "You: Renew it."); eq(acts[1].textContent.includes("Needs you"), true); eq(acts[1].textContent.includes("press Renew"), true);
+  acts[0].querySelector("button").click(); await P.settle(); eq(P.posts[0][0], "/api/hub/run"); eq(P.posts[0][1].ref, "deadline:a1"); eq(acts[0].querySelector("button").disabled, true);
 });
 
 console.log(`\n${pass} passed, ${fail} failed`);

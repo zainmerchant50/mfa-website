@@ -25,11 +25,11 @@ const Q = {
   allComments: "SELECT id, created_at, page, item_ref, body, kind, status, agent_note FROM comments ORDER BY id DESC LIMIT 500",
   links: "SELECT key, label, url FROM links WHERE key NOT LIKE 'sw:%' ORDER BY key LIMIT 1500",
   // v6 Today page (operations): dated items + the next two weeks of content across every channel
-  deadlines: "SELECT id, due, title, area, owner, status, link, note, updated_at FROM deadlines WHERE status = 'open' OR due >= date('now','-3 days') ORDER BY due, id LIMIT 300",
+  deadlines: "SELECT id, due, title, area, owner, status, link, note, action, updated_at FROM deadlines WHERE status = 'open' OR due >= date('now','-3 days') ORDER BY due, id LIMIT 300",
   calNext: "SELECT id, date, time, platform, title, status, link, note FROM calendar_items WHERE date >= date('now','-1 day') AND date <= date('now','+15 days') ORDER BY date, time LIMIT 1000",
   // v3 shell (Zain 2026-11-20: "i dont see everything... not easily navigatable"): sidebar badges + the Everything page
   counts: "SELECT (SELECT COUNT(*) FROM needs WHERE status IN ('open','new')) AS needs, (SELECT COUNT(*) FROM deadlines WHERE status = 'open' AND due < date('now','-5 hours')) AS late, (SELECT COUNT(*) FROM deadlines WHERE status = 'open' AND due <= date('now','+7 days')) AS due7, (SELECT COUNT(*) FROM leads WHERE state = 'open') AS leads, (SELECT COUNT(*) FROM requests WHERE status <> 'done') AS reqs, (SELECT COUNT(*) FROM calendar_items WHERE date >= date('now','-5 hours') AND date <= date('now','+6 days')) AS posts7",
-  deadlinesAll: "SELECT id, due, title, area, owner, status, link, note, updated_at FROM deadlines WHERE status = 'open' OR updated_at >= datetime('now','-30 days') ORDER BY CASE status WHEN 'open' THEN 0 ELSE 1 END, due, id LIMIT 500",
+  deadlinesAll: "SELECT id, due, title, area, owner, status, link, note, action, updated_at FROM deadlines WHERE status = 'open' OR updated_at >= datetime('now','-30 days') ORDER BY CASE status WHEN 'open' THEN 0 ELSE 1 END, due, id LIMIT 500",
   drafts: "SELECT id, lead_id, gmail_draft_id, gmail_url, from_addr, to_addr, cc_addr, subject, body_text, label, created_at, status, opened_by, opened_at, sent_by, sent_at, sent_check FROM hub_drafts WHERE status IN ('ready','opened') ORDER BY created_at DESC LIMIT 200",
   leadItems: "SELECT id, lead_id, kind, title, due, owner, status, note, updated_at FROM lead_items WHERE status = 'open' OR updated_at >= datetime('now','-14 days') ORDER BY CASE status WHEN 'open' THEN 0 ELSE 1 END, due LIMIT 500",
   leadEvents: "SELECT id, lead_id, at, who, what, private FROM lead_events WHERE at >= datetime('now','-120 days') ORDER BY at DESC LIMIT 2000",

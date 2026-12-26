@@ -277,6 +277,16 @@ Instagram `views` → platform 'Instagram', campaign 'Organic' (impressions); Ti
 (a day with no Windsor row = 0). Facebook, YouTube, LinkedIn, Pinterest: add daily rows when you read them in the platform. The hub sums these for
 Last 7 days / last week / this & last month / 30 days / this & last quarter / year to date and shows "data for n of N days" when a channel has gaps.
 
+## 4e. Full sync ("Last synced" and "Sync now", Zain 2026-12-26)
+The hub header shows `syncs.done_at`, so write it only after the sources were really read. "Sync now" adds a `syncs` row (status 'queued') and, while the sync task is not connected, a `requests` row "Sync the hub now (sync #n)".
+1. Start: use the queued row (`UPDATE syncs SET status='running' WHERE id=?`), or `INSERT INTO syncs (asked_by,status) VALUES ('Hub','running')`.
+2. Read claude/sessions-chat.md and each agent's latest run file; update the agent cards (`board_items` kind 'agent': `at` = the real last run, `data.now`, `data.last_result`, `data.next_run`, `data.needs_zain`). Never carry an old line forward as if it were new.
+3. Leads, drafts, deadlines, calendar rows, Swanson rows: compare with Gmail, Calendar, QuickBooks and the chat; close what is done. Answer his new comments and requests (section 2).
+4. End: `UPDATE syncs SET status='done', done_at=strftime('%Y-%m-%dT%H:%M:%SZ','now'), summary='what changed; what could not be read' WHERE id=?`. If most sources could not be read, set 'failed' and say why.
+Runner: the "MFA Hub runner" task has no schedule; the hub buttons start it with "sync #n" or "request #n" (functions/_shared/hub_runner.js). Its key is the Cloudflare Pages secret HUB_RUN_TOKEN; Zain enters it himself, never in chat, docs or tables. Without the key, a press waits as a `requests` row.
+"Do it" (deadline rows) adds a `requests` row "[Do it] title (deadline:id)": set 'in_progress', do it, check it, then 'done' with a plain `agent_note`; if a step is Zain's, set 'seen' and say exactly what he must do.
+Every deadline row needs `owner` (Zain only if he truly must act; otherwise Claude or the agent) and `action`: one plain sentence saying what happens next.
+
 ## 5. Quick check
 ```sql
 SELECT 'needs open', COUNT(*) FROM needs WHERE status='open' UNION ALL SELECT 'inbox new', (SELECT COUNT(*) FROM comments WHERE status='new')
