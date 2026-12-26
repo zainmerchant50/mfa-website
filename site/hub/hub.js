@@ -136,19 +136,19 @@
   function who(o) { return /^zain$/i.test(o || "") ? "You" : o || ""; }
   // "You: ..." or "Claude: ..." line + the button and its live state
   function actionCell(ref, owner, action) {
-    var w = el("div", "act"), mine = /^zain$/i.test(owner || ""), st = el("div", "act-s"), b = el("button", "btn-s" + (mine ? " line" : ""), ""); b.type = "button";
-    if (action) add(w, add(el("p", "act-t"), el("b", null, (mine ? "You" : "Claude") + ": "), action));
+    var w = el("div", "do"), mine = /^zain$/i.test(owner || ""), st = el("div", "do-s"), b = el("button", "btn-s" + (mine ? " line" : ""), ""); b.type = "button";
+    if (action) add(w, add(el("p", "do-t"), el("b", null, (mine ? "You" : "Claude") + ": "), action));
     function draw() {
       var r = RUNS[ref], busy = r && (r.status === "new" || r.status === "in_progress"); clear(st);
       b.disabled = !!busy; b.textContent = busy ? (r.status === "new" ? "Asked" : "Working…") : r ? "Do it again" : mine ? "Set it up for me" : "Do it";
       if (r && !busy) st.appendChild(el("span", "pill " + (r.status === "done" ? "g-done" : "g-ours"), r.status === "done" ? "Done" : "Needs you"));
-      if (r && r.note) st.appendChild(lt("span", "act-n", r.note));
-      if (r && r.waits && busy) st.appendChild(el("span", "act-n", "Waits for the next hub check."));
+      if (r && r.note) st.appendChild(lt("span", "do-n", r.note));
+      if (r && r.waits && busy) st.appendChild(el("span", "do-n", "Waits for the next hub check."));
     }
     b.addEventListener("click", function () {
       b.disabled = true; b.textContent = "Asking…";
       post("/api/hub/run", { ref: ref }).then(function (j) { RUNS[ref] = { status: "new", waits: !j.started && !j.already }; draw(); if (window.hubSync) window.hubSync(20000); })
-        .catch(function (e) { draw(); clear(st).appendChild(el("span", "act-n err", "Couldn't start (" + e.message + ").")); });
+        .catch(function (e) { draw(); clear(st).appendChild(el("span", "do-n err", "Couldn't start (" + e.message + ").")); });
     });
     RUNBTN.push(draw); draw();
     return add(w, b, st);
@@ -386,6 +386,10 @@
     function drawCards(rows) {
       var list = el("div", "cards" + (firstDraw && !CALM ? " anim" : "")); firstDraw = false;
       rows.forEach(function (r) {
+        if (cfg.render) { // page draws its own card (Leads); filters and sorting still come from cols
+          var own = add(el("article", "card"), cfg.render(r)); if (cfg.ref) own.appendChild(cardReply(cfg.ref(r), own, cfg.reply ? { label: cfg.reply.label, kind: cfg.reply.kind } : null));
+          own.style.setProperty("--i", Math.min(list.childNodes.length, 10)); list.appendChild(own); return;
+        }
         var card = el("article", "card"), meta = el("div", "card-meta"), body = el("div", "card-body"), act = el("div", "card-act"), head = null;
         cfg.cols.forEach(function (c) {
           var ro = role(c); if (!ro) return;
@@ -1346,7 +1350,33 @@
       });
       return b2;
     };
+    // One wide card per client (Zain 2026-12-26: "can this be more properly organized and clear? this is too compact"):
+    // name + whose move, next step, buttons, then to-dos beside history, then the details.
+    var leadCard = function (x) {
+      var w = el("div", "ld"), t = lastContact(x), wd = waitDays(x), today = ymdET(new Date()), late = x.next_due && x.next_due < today;
+      var move = !isOpen(x) ? ["Closed", "g-closed"] : ballInOurCourt(x) ? ["Our move", "g-ours"] : wd !== null ? ["Waiting on them · " + dd(wd), "g-waiting"] : x.status === "won" ? ["Client", "g-done"] : null;
+      add(w, add(el("div", "ld-h"), add(el("div", "ld-n"), hl(nm(x), LR(merge(H, { lead: x.id })), "b"), el("div", "muted", [x.email, x.work || x.topic].filter(Boolean).join(" · "))), move ? el("span", "pill " + move[1], move[0]) : null));
+      if (x.next_step) {
+        var ls = String(x.next_step).split("\n").map(function (v) { return v.replace(/^-\s*/, "").trim(); }).filter(Boolean), nx = el("div", "ld-next"), ul = el("ul");
+        add(nx, add(el("div", "ld-l"), "Next step", x.next_due ? el("span", late ? "due bad" : "due", (late ? "Overdue · " : "By ") + fmtD(x.next_due)) : null), lt("p", "", ls[0]));
+        ls.slice(1).forEach(function (v) { ul.appendChild(lt("li", "", v)); }); if (ul.childNodes.length) nx.appendChild(ul); w.appendChild(nx);
+      }
+      var go = el("div", "ld-go"), dr = link(x.draft_url, "Open the draft ↗"); if (dr) { dr.className = "btn-a gold"; dr.title = (x.draft_label || "") + " · " + fmtD(x.draft_at, true); }
+      [dr, link(HL.gmailSearch(x.email || x.first_name), "Emails ↗"), link(x.drive_url, "Drive folder ↗"), link(x.el_url, "Engagement letter" + (x.el_label ? " (" + x.el_label + ")" : "") + " ↗")].forEach(function (a) { if (a) { if (a !== dr) a.className = "btn-a"; go.appendChild(a); } });
+      if (go.childNodes.length) w.appendChild(go);
+      var todo = workBox(merge(x, { el_url: null, el_status: null })), hist = actBox(x), two = el("div", "ld-2");
+      if (todo) add(two, add(el("section"), el("div", "ld-l", "To do"), todo)); if (hist) add(two, add(el("section"), el("div", "ld-l", "History"), hist));
+      if (two.childNodes.length) w.appendChild(two);
+      var f = el("dl", "ld-f"), fact = function (k, v) { add(f, add(el("div"), el("dt", "", k), add(el("dd"), v || "—"))); };
+      fact("Stage", statusEdit("lead", x.id, x.status, function (v) { x.status = v; R.leads(d); }));
+      fact("Last contact", t === null ? "—" : (ballInOurCourt(x) ? "They wrote " : "We wrote ") + fmtD(new Date(t).toISOString(), true));
+      fact("Last follow-up", x.last_followup_at ? fmtD(x.last_followup_at, true) : "—"); fact("Handled by", x.handler);
+      if (x.el_status) fact("Engagement letter", (EL[x.el_status] || x.el_status).replace("Engagement letter ", ""));
+      w.appendChild(f); if (x.note) w.appendChild(lt("p", "ld-note", x.note));
+      return add(w, add(el("div", "ld-act"), toggle(x), loopBtn(x)));
+    };
     table(host, {
+      render: leadCard,
       rows: rows, cards: true, sort: { k: "lc", dir: "desc" }, selects: [{ l: "Handler", k: "handler" }, { l: "Stage", k: "status" }],
       cols: [
         { k: "name", l: "Name", cls: "nw", card: "head", get: nm, cell: function (x) { var w = el("div"); add(w, hl(nm(x), LR(merge(H, { lead: x.id })), "b")); if (x.email) add(w, el("div", "muted", x.email)); return w; } },

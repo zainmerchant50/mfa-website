@@ -791,7 +791,7 @@ await t("do it: known deadline only, cross-origin refused, title from the databa
 await t("render: every open deadline shows who acts, the action and a working button", async () => {
   const M = JSON.parse(JSON.stringify(ALL)); M.all.deadlinesAll = [{ id: "a1", due: dAdd(-1), title: "Index pages", status: "open", owner: "Claude", action: "Ask Google to index them." }, { id: "z1", due: dAdd(2), title: "PTIN", status: "open", owner: "Zain", action: "Renew it." }];
   const fresh = new Date().toISOString(), P = hubPage("all", { ...M, sync: { ok: true, last: { done_at: fresh }, pending: null, failed: null, runs: { "deadline:z1": { id: 3, at: fresh, status: "seen", note: "Sign in, then press Renew." } } } }); await P.settle();
-  const acts = P.$("ev").querySelectorAll("div.act"); eq(acts.length, 2);
+  const acts = P.$("ev").querySelectorAll("div.do"); eq(acts.length, 2);
   eq(acts[0].querySelector("p").textContent, "Claude: Ask Google to index them."); eq(acts[0].querySelector("button").textContent, "Do it");
   eq(acts[1].querySelector("p").textContent, "You: Renew it."); eq(acts[1].textContent.includes("Needs you"), true); eq(acts[1].textContent.includes("press Renew"), true);
   acts[0].querySelector("button").click(); await P.settle(); eq(P.posts[0][0], "/api/hub/run"); eq(P.posts[0][1].ref, "deadline:a1"); eq(acts[0].querySelector("button").disabled, true);
