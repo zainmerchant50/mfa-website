@@ -152,6 +152,8 @@ export function sameItem(a, b) {
 }
 
 // Help rows (swanson_help, written by the MFA Hub) and 'draft' messages from Swanson Admin -> one draft shape.
+// A question back ("what is this?") must never close the item.
+export const isQuestion = (t) => /\?|\b(more|need) (context|info|detail|explanation)|\bwhat(?:'s| is| are| does)\b|\bexplain\b|\bnot sure\b|\bdon'?t (know|understand)\b/i.test(String(t || ""));
 const list = (s) => { try { const a = JSON.parse(s || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } };
 export function toDraft(r) {
   if (r.keys !== undefined) return { id: "h" + r.id, clients: String(r.clients || "").split(",").filter(Boolean), keys: String(r.keys || "").toLowerCase().split("|").filter(Boolean), explain: r.explain || null, choices: list(r.choices).filter((x) => typeof x === "string").slice(0, 5),
@@ -172,11 +174,12 @@ export function buildView(rows, today, help = []) {
   });
   const top = parsed[0] || null, sent = rows.filter((r) => r.to_agent === "SWANSON");
   const drafts = [...rows.filter((r) => r.to_agent === "MFA" && r.type === "draft" && !/^(done|handled)$/.test(r.status)), ...help].map(toDraft);
+  const replies = {}; rows.filter((r) => r.to_agent === "MFA" && r.type !== "daily" && r.reply_to).forEach((r) => (replies[r.reply_to] = replies[r.reply_to] || []).push({ id: r.id, ts: r.ts, from: r.from_agent === "MFA HUB" ? "MFA Hub" : "Swanson Admin", subject: r.subject, body: r.body }));
   const waiting = (top ? top.waiting : []).map((w, i) => {
     const hit = sent.filter((s) => /^re:/i.test(s.subject) && norm(s.subject) === norm(w.text)).sort((a, b) => b.id - a.id)[0];
     let since = null; for (const p of parsed.slice(1)) { if (!p.waiting.some((x) => sameItem(w, x))) break; since = p.day; }
     const hits = drafts.filter((d) => fits(d, w)), tip = hits.find((d) => d.explain || d.choices.length), msg = hits.find((d) => d.body); hits.forEach((d) => { d.used = true; });
-    return { ...w, id: "w" + i, since, explain: tip ? tip.explain : null, choices: tip ? tip.choices : [], draft: msg ? msg.id : null, answer: hit ? { body: hit.body, ts: hit.ts, fresh: Date.parse(hit.ts) > Date.parse(top.ts) } : null };
+    return { ...w, id: "w" + i, since, explain: tip ? tip.explain : null, choices: tip ? tip.choices : [], draft: msg ? msg.id : null, answer: hit ? { body: hit.body, ts: hit.ts, asked: isQuestion(hit.body), reply: (replies[hit.id] || []).map((r) => r.body).join("\n\n") || null, fresh: !isQuestion(hit.body) && Date.parse(hit.ts) > Date.parse(top.ts) } : null };
   });
   const deadlines = (top ? top.deadlines : []).map((d) => {
     const range = d.end && d.end !== d.due; const eff = range && d.due < today ? d.end : d.due;
@@ -191,7 +194,6 @@ export function buildView(rows, today, help = []) {
     const status = late ? "overdue" : open ? "needs you" : bl.length ? "blocked" : next && next.eff <= soon ? "due soon" : "quiet";
     return { key: c.key, name: c.name, order: i, status, owner, today: !!(top && hist[0] && hist[0].day === top.day), quietToday: !!(top && top.quiet.includes(c.key)), history: hist.slice(0, 12), needs: open, late, blocked: bl.length, next };
   });
-  const replies = {}; rows.filter((r) => r.to_agent === "MFA" && r.type !== "daily" && r.reply_to).forEach((r) => (replies[r.reply_to] = replies[r.reply_to] || []).push({ id: r.id, ts: r.ts, subject: r.subject, body: r.body }));
   const messages = sent.map((r) => ({ id: r.id, ts: r.ts, from: r.from_agent, to: "Swanson Admin", type: r.type, client: r.client, subject: r.subject, body: r.body, status: replies[r.id] ? (replies[r.id].every((x) => /interim/i.test(x.subject)) ? "part answered" : "answered") : r.status, note: r.handled_note, replies: replies[r.id] || [] }));
   rows.filter((r) => r.to_agent === "MFA" && !/^(daily|draft)$/.test(r.type) && !r.reply_to).forEach((r) => messages.push({ id: r.id, ts: r.ts, from: "Swanson Admin", to: "MFA Hub", type: r.type, client: r.client, subject: r.subject, body: r.body, status: "received", note: null, replies: [] }));
   return {

@@ -14,7 +14,7 @@ import { onRequestPost as statusPost } from "../functions/api/hub/status.js";
 import { onRequestGet as myLeadsGet } from "../functions/api/hub/myleads.js";
 import { onRequestPost as threadPost } from "../functions/api/hub/thread.js";
 import { onRequestGet as swGet, onRequestPost as swPost, hasIdNumber } from "../functions/api/hub/swanson.js";
-import { buildView, fixWhen, toDraft, parseDigest, dates as swDates, splitTop } from "../functions/_shared/swanson.js";
+import { buildView, isQuestion, fixWhen, toDraft, parseDigest, dates as swDates, splitTop } from "../functions/_shared/swanson.js";
 import { onRequestPost as draftOpen } from "../functions/api/hub/draftopen.js";
 
 let pass = 0, fail = 0;
@@ -726,6 +726,13 @@ await t("swanson: POST with a draft id closes that draft, bad ids refused", asyn
   const calls = [], db = { prepare: (q) => ({ bind: (...a) => { calls.push([q, a]); return { first: async () => ({ id: 31 }), run: async () => ({}) }; } }) };
   const go = async (draft) => { const { ctx } = apiCtx(SWU, { body: { to: "swanson", type: "decision", body: "Sent by me.", draft } }); ctx.env.HUB_DB = db; return (await swPost(ctx)).status; };
   eq(await go("h1"), 200); eq(calls.some((c) => /UPDATE swanson_help SET status = 'sent'/.test(c[0]) && c[1][0] === 1), true); eq(await go("m40"), 200); eq(calls.some((c) => /UPDATE swanson_messages SET status = 'done'/.test(c[0]) && /type = 'draft'/.test(c[0])), true); eq(await go("x1; DROP"), 400);
+});
+
+await t("swanson: a question back keeps the item open and shows the Hub's reply", async () => {
+  const q = { id: 5, ts: "2026-12-26T14:00:00Z", from_agent: "ZAIN", to_agent: "SWANSON", type: "decision", client: "Eureka Gold Casino", subject: "Re: Fund the account", body: "what is this i need more context", status: "new" };
+  const v = buildView(swRows([q, { id: 6, ts: "2026-12-26T15:00:00Z", from_agent: "MFA HUB", to_agent: "MFA", type: "answer", subject: "Re: x", body: "Here is why.", status: "seen", reply_to: 5 }]), "2026-12-26");
+  eq(v.waiting[1].answer.fresh, false); eq(v.waiting[1].answer.asked, true); eq(v.waiting[1].answer.reply, "Here is why."); eq(cl(v, "eureka").needs, 2); eq(v.messages[0].replies[0].from, "MFA Hub");
+  for (const x of ["Done", "Yes, go ahead", "Hold for now", "keep watching/monitoring but its not an action item for us", "OK, vitamins to Medical", "Sent by me to Bjorn Swanson."]) eq(isQuestion(x), false, x);
 });
 
 console.log(`\n${pass} passed, ${fail} failed`);

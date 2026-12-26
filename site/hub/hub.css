@@ -655,3 +655,4 @@ a.sw-tab,a.sw-tab:hover{text-decoration:none;color:var(--navy)}a.sw-tab:hover{bo
 .sw-df{display:flex;flex-wrap:wrap;gap:8px;align-items:center;position:sticky;bottom:0;background:#fff;padding:8px 0}.sw-df .btn-s{padding:8px 14px;font-size:12.5px}
 .sw-src{font-size:12px}
 @media (max-width:900px){.sw-dw .fld{font-size:16px}.sw-dw .btn-s,.sw-dw .chip,.sw-dr .btn-s{padding:9px 13px}}
+.sw-rp{width:100%}.sw-rp .sw-re{margin-top:6px;box-sizing:border-box}

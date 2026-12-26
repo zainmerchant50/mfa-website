@@ -1634,11 +1634,13 @@
         clear(n); n.appendChild(el("div", "sw-t", w.text));
         if (w.explain) n.appendChild(el("div", "sw-ex", w.explain));
         if (w.since) n.appendChild(el("div", "muted sw-age", "On your list since at least " + fmtD(w.since)));
-        if (w.answer) n.appendChild(el("div", "note", "You answered " + fmtD(w.answer.ts, true) + ": " + w.answer.body + (w.answer.fresh ? "" : " (still listed in the newest report)")));
+        if (w.answer) n.appendChild(el("div", "note", (w.answer.asked ? "You asked " : "You answered ") + fmtD(w.answer.ts, true) + ": " + w.answer.body + (w.answer.fresh ? "" : w.answer.asked ? (w.answer.reply ? "" : " (no reply yet)") : " (still listed in the newest report)")));
+        if (w.answer && w.answer.reply) n.appendChild(add(el("details", "sw-old sw-rp"), el("summary", "", "Read the reply"), el("div", "sw-re sw-x", w.answer.reply)));
         if (!isOpen(w)) return;
         var inp = el("input"); inp.type = "text"; inp.maxLength = 2000; inp.placeholder = "Your answer…"; inp.setAttribute("aria-label", "Your answer"); inp.className = "fld";
         var go = function (v) {
-          var old = w.answer; w.answer = { body: v, ts: new Date().toISOString(), fresh: true }; kpis(); refresh();
+          var q = /\?|\b(more|need) (context|info|detail|explanation)|\bwhat(?:'s| is| are| does)\b|\bexplain\b|\bnot sure\b|\bdon'?t (know|understand)\b/i.test(v);
+          var old = w.answer; w.answer = { body: v, ts: new Date().toISOString(), fresh: !q, asked: q }; kpis(); refresh();
           toast("Sending to Swanson Admin: " + v, { secs: 5, onUndo: function () { w.answer = old; kpis(); refresh(); }, onGo: function (keep) {
             send({ to: "swanson", type: "decision", client: w.clients.length === 1 ? w.clients[0] : "", subject: w.text.slice(0, 280), body: v }, keep).catch(function (e) { w.answer = old; kpis(); refresh(); toast("Not sent (" + e.message + "). Try again.", { secs: 6 }); });
           } });
@@ -1692,7 +1694,7 @@
         var c = el("div", "sw-m"), st = SW_MS[m.status] || [m.status, "g-open"], sub = String(m.subject || "").replace(/^(Question|Task|Comment|Decision): .*$/, "");
         var from = m.from === "ZAIN" ? "You" : m.from === "MFA HUB" ? "MFA Hub, for you" : m.from;
         add(c, add(el("div", "sw-mh"), tag(st), el("b", "", from + " → " + m.to), el("span", "muted", [m.client, fmtD(m.ts, true)].filter(Boolean).join(" · "))), sub ? el("div", "sw-t", sub) : null, more(el("div", "sw-x", m.body)));
-        m.replies.forEach(function (r) { add(c, add(el("div", "sw-re"), el("div", "th-h", "Swanson Admin · " + fmtD(r.ts, true)), more(el("div", "sw-x", r.body)))); });
+        m.replies.forEach(function (r) { add(c, add(el("div", "sw-re"), el("div", "th-h", (r.from || "Swanson Admin") + " · " + fmtD(r.ts, true)), more(el("div", "sw-x", r.body)))); });
         if (!m.replies.length && m.note) add(c, el("div", "note", (m.to === "MFA Hub" ? "MFA Hub: " : "Swanson Admin: ") + m.note));
         else if (m.status === "new") add(c, el("div", "muted", m.to === "MFA Hub" ? "Waiting for the MFA Hub to pick it up" : "Waiting for Swanson Admin's nightly pickup, about 10:50 PM ET"));
         if (i >= 6) c.hidden = true; shown.appendChild(c);
