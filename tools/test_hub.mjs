@@ -13,6 +13,8 @@ import { onRequestGet as logGet } from "../functions/api/hub/log.js";
 import { onRequestPost as statusPost } from "../functions/api/hub/status.js";
 import { onRequestGet as myLeadsGet } from "../functions/api/hub/myleads.js";
 import { onRequestPost as threadPost } from "../functions/api/hub/thread.js";
+import { onRequestGet as swGet, onRequestPost as swPost, hasIdNumber } from "../functions/api/hub/swanson.js";
+import { buildView, parseDigest, dates as swDates, splitTop } from "../functions/_shared/swanson.js";
 import { onRequestPost as draftOpen } from "../functions/api/hub/draftopen.js";
 
 let pass = 0, fail = 0;
@@ -437,11 +439,13 @@ function hubPage(page, mock, hash = "") {
   if (page === "board") { pn("agents"); pn("needs"); pn("ideas"); pn("activity"); }
   if (page === "all") { mk("div", "ev-bar", "evBar"); pn("ev"); }
   if (page === "leads") pn("leads");
+  if (page === "swanson") { mk("div", null, "swTabs"); mk("p", "sub", "swAsOf"); mk("div", null, "swNote"); ["swClients", "swNeeds", "swForm", "swDue", "swBlocked", "swMsgs", "swReports"].forEach((x) => pn(x)); }
   if (page === "calendar") { mk("div", "ev-bar", "totBar"); pn("tot"); }
   const posts = [], location = { hash, search: "", reload() {} };
   const fetch = async (url, o = {}) => {
     const u = String(url), json = (j) => ({ ok: true, status: 200, json: async () => j });
-    if (o.method === "POST") { const b = JSON.parse(o.body); posts.push([u, b]); return json({ ok: true, item: { id: b.id, status: b.undo ? "open" : "new", answer: b.answer || null, answered_at: new Date().toISOString() } }); }
+    if (o.method === "POST") { const b = JSON.parse(o.body); posts.push([u, b]); if (u === "/api/hub/swanson") return json({ ok: true, message: { id: 99, ts: new Date().toISOString(), from: "ZAIN", to: b.to === "hub" ? "MFA Hub" : "Swanson Admin", type: "ask", client: null, subject: "", body: b.body, status: "new", note: null, replies: [] } }); return json({ ok: true, item: { id: b.id, status: b.undo ? "open" : "new", answer: b.answer || null, answered_at: new Date().toISOString() } }); }
+    if (u === "/api/hub/swanson") return json(mock.swanson);
     const pg = /page=(\w+)/.exec(u); return json({ ok: true, page: pg && pg[1], links: [], comments: [], ...(mock[pg && pg[1]] || {}) });
   };
   const win = { document, location, fetch, Node: N, Option: D.Option, URL, URLSearchParams, Event: class { constructor(t) { this.type = t; } }, encodeURIComponent, decodeURIComponent, setTimeout, clearTimeout, setInterval: () => 0, clearInterval() {}, innerWidth: 1440, innerHeight: 900, scrollY: 0,
@@ -630,6 +634,76 @@ await t("draftopen: Bilal can't open a draft on someone else's lead -> 404", asy
 await t("draftopen: opened by Zain an hour ago -> 409 for Bilal unless force", async () => { const row = { id: 1, lead_id: "l", status: "opened", opened_by: "Zain", opened_at: new Date(Date.now() - 3600e3).toISOString() }; eq((await draftOpen({ request: dReq({ id: 1 }), env: { HUB_DB: dDb(row) }, data: BIL })).status, 409); eq((await draftOpen({ request: dReq({ id: 1, force: true }), env: { HUB_DB: dDb(row) }, data: BIL })).status, 200); });
 await t("draftopen: sent draft can't be reopened", async () => { eq((await draftOpen({ request: dReq({ id: 1 }), env: { HUB_DB: dDb({ id: 1, status: "sent", sent_by: "Zain" }) }, data: { hubEmail: EMAIL, hubRole: "owner" } })).status, 409); });
 await t("partner may POST /api/hub/draftopen through the middleware", async () => { const r = await run("https://hub.mfa-advisory.com/api/hub/draftopen", { jwt: BJWT, method: "POST" }); eq(r.called, true); });
+
+// ---------- Swanson clients page (Zain only). Made-up figures. ----------
+const SWD = `Swanson daily digest 12/25 (since the last one)
+
+NEWS BY CLIENT
+- DC + Bar N (owner ADMIN): (1) Feed posted for both. (2) DC x1234: a deposit of $10.00 came back. (3) Bar N: Lot 1 email unread.
+- Eureka: Reply is a DRAFT ONLY. Workbook target 12/26.
+- Van Ag: Close done. EV: checking tied out.
+- No change: JV, Daryl.
+
+DEADLINES (next 14 days, to 1/8)
+- OVERDUE: Kerri K Pay All Bills (12/24); Hurraw Nov close (12/22).
+- Fri 12/26: Kerri K pre-close; OPS Eureka workbook.
+- 12/25-1/1: DC lease bulls ship.
+- First week Jan: Bar N payments $1,000.00.
+- Fri 1/8/27: John Wicks dispute deadline.
+
+WAITING ON ZAIN
+- Eureka: pick wording (paid; or not); fund the account.
+- KW/Geyer catch-up amounts; sign in to Canopy.
+
+BLOCKED
+- Canopy signed out.
+- Eureka review waiting on OPS.
+
+MFA messages to Swanson today: none.`;
+const swRows = (extra = []) => [{ id: 1, ts: "2026-12-25T22:55:00-05:00", from_agent: "SWANSON", to_agent: "MFA", type: "daily", subject: "Swanson daily digest 12/25", body: SWD, status: "new" }, ...extra];
+const cl = (v, k) => v.clients.find((c) => c.key === k);
+await t("swanson: digest is sorted by client, shared bullets split, quiet clients kept", async () => {
+  const v = buildView(swRows(), "2026-12-26");
+  eq(v.parsedOk, true); eq(v.clients.length, 21);
+  eq(cl(v, "dc").history[0].points.join("|"), "Feed posted for both|DC x1234: a deposit of $10.00 came back"); eq(cl(v, "barn").history[0].points.join("|"), "Feed posted for both|Lot 1 email unread");
+  eq(cl(v, "eureka").history[0].points.length, 2); eq(cl(v, "ev").history[0].points[0], "Checking tied out"); eq(cl(v, "vanag").history[0].points.length, 1); eq(cl(v, "jv").quietToday, true); eq(cl(v, "dc").owner, "ADMIN");
+});
+await t("swanson: needs, deadlines, blocks and status", async () => {
+  const v = buildView(swRows(), "2026-12-26");
+  eq(v.waiting.map((w) => w.clients.join("+") + ":" + w.text).join("|"), "eureka:Pick wording (paid; or not)|eureka:Fund the account|geyer+kw:KW/Geyer catch-up amounts|team:Sign in to Canopy");
+  eq(v.deadlines.filter((x) => x.late).map((x) => x.due).join(","), "2026-12-22,2026-12-24"); eq(v.deadlines.find((x) => x.text.includes("bulls")).late, false, "a range still running is not late"); eq(v.deadlines.find((x) => x.clients[0] === "wicks").due, "2027-01-08");
+  eq(cl(v, "kerri").status, "overdue"); eq(cl(v, "eureka").status, "needs you"); eq(cl(v, "jv").status, "quiet"); eq(v.blocked.map((b) => b.clients[0]).join(","), "team,eureka");
+  eq(buildView(swRows(), "2026-12-28").deadlines.filter((x) => x.late).length, 4, "a passed date turns late on its own");
+});
+await t("swanson: an answer closes the item until a newer report lists it again; replies thread", async () => {
+  const a = { id: 5, ts: "2026-12-26T14:00:00Z", from_agent: "ZAIN", to_agent: "SWANSON", type: "decision", client: "Eureka Gold Casino", subject: "Re: Fund the account", body: "Done", status: "new" };
+  let v = buildView(swRows([a]), "2026-12-26"); eq(v.waiting[1].answer.fresh, true); eq(cl(v, "eureka").needs, 1); eq(v.messages[0].status, "new");
+  v = buildView([...swRows([a, { id: 7, ts: "2026-12-26T23:00:00-05:00", from_agent: "SWANSON", to_agent: "MFA", type: "answer", subject: "Re: x - interim answer", body: "ok", status: "new", reply_to: 5 }]), { ...swRows()[0], id: 6, ts: "2026-12-26T22:55:00-05:00", subject: "Swanson daily digest 12/26" }], "2026-12-27");
+  eq(v.waiting[1].answer.fresh, false); eq(cl(v, "eureka").needs, 2); eq(v.messages.find((m) => m.id === 5).status, "part answered"); eq(v.messages.find((m) => m.id === 5).replies.length, 1);
+});
+await t("swanson: an unknown layout or no report never breaks the page", async () => { eq(buildView([], "2026-12-26").asOf, null); const v = buildView([{ ...swRows()[0], body: "Hello, nothing sorted here" }], "2026-12-26"); eq(v.parsedOk, false); eq(v.reports.length, 1); eq(swDates("Late Dec", "2026-12-25")[0], "2026-12-31"); eq(splitTop("a (b; c); d", ";").length, 2); });
+const SWU = "https://hub.mfa-advisory.com/api/hub/swanson";
+await t("swanson: Bilal can't open the page or its data, or post", async () => {
+  for (const p of ["/hub/swanson/", "/api/hub/swanson"]) { const r = await run("https://hub.mfa-advisory.com" + p, { jwt: BJWT }); eq(r.res.status, 403); eq(r.called, false); }
+  eq((await swGet({ request: new Request(SWU), env: { HUB_DB: {} }, data: BIL })).status, 403); const { ctx } = apiCtx(SWU, { body: { to: "swanson", type: "task", body: "x" } }); ctx.data = BIL; eq((await swPost(ctx)).status, 403);
+});
+await t("swanson: POST writes a ZAIN row for Swanson, or a request for the Hub", async () => {
+  const mk = () => { const calls = []; return { calls, prepare: (q) => ({ bind: (...a) => { calls.push([q, a]); return { first: async () => ({ id: 30, created_at: "2026-12-26T00:00:00Z" }), run: async () => ({}) }; } }) }; };
+  const go = async (body, o = {}) => { const { ctx } = apiCtx(SWU, { body, ...o }), db = mk(); ctx.env.HUB_DB = db; const r = await swPost(ctx); return { r, db, j: await r.json() }; };
+  let x = await go({ to: "swanson", type: "decision", client: "eureka", subject: "Fund the account", body: "Yes, go ahead" });
+  eq(x.r.status, 200); eq(/'ZAIN', 'SWANSON'/.test(x.db.calls[0][0]), true); eq(x.db.calls[0][1].slice(1).join("|"), "decision|Eureka Gold Casino|Re: Fund the account|Yes, go ahead");
+  x = await go({ to: "hub", type: "task", client: "dc", body: "Check this" }); eq(/INSERT INTO requests/.test(x.db.calls[0][0]), true); eq(x.db.calls[0][1][0], "[Swanson · DeBruycker Charolais (DC) · Task] Check this"); eq(x.j.message.to, "MFA Hub");
+  for (const b of [{ to: "x", type: "task", body: "a" }, { to: "swanson", type: "constructor", body: "a" }, { to: "swanson", type: "task", client: "zzz", body: "a" }, { to: "swanson", type: "task", body: " " }, { to: "swanson", type: "task", body: "EIN 12-3456789" }]) { x = await go(b); eq(x.r.status, 400, JSON.stringify(b)); eq(x.db.calls.length, 0); }
+  eq((await go({ to: "swanson", type: "task", body: "a" }, { origin: "https://evil.example" })).r.status, 403);
+  eq(hasIdNumber("case #45586550, bill 15684, x4257, $1,671,546.31, 12/31/2026"), false); eq(hasIdNumber("acct 1234 5678 9012"), true);
+});
+await t("render: Swanson page shows clients by urgency, opens one, sends a message", async () => {
+  const P = hubPage("swanson", { swanson: { ok: true, today: "2026-12-26", ...buildView(swRows(), "2026-12-26") } }); await P.settle();
+  const rows = P.$("swClients").querySelectorAll("article.sw-c"); eq(rows.length, 21); eq(rows[0].textContent.includes("Overdue"), true); eq(P.$("swNeeds").querySelectorAll("div.sw-n").length, 4); eq(P.$("swTabs").textContent.includes("Needs you4"), true);
+  rows[0].querySelector("button.sw-h").click(); eq(rows[0].querySelector("div.sw-b").hidden, false); eq(rows[0].textContent.includes("Message about this client"), true);
+  const ta = P.$("swForm").querySelector("textarea"); ta.value = "Status on the close?"; P.$("swForm").querySelector("button.btn-s").click(); await P.settle();
+  const p = P.posts.filter((x) => x[0] === "/api/hub/swanson")[0]; eq(JSON.stringify(p[1]), JSON.stringify({ to: "swanson", type: "question", client: "", body: "Status on the close?" })); eq(P.$("swMsgs").textContent.includes("Status on the close?"), true);
+});
 
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

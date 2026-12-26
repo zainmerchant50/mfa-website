@@ -15,6 +15,7 @@ SITE = Path(__file__).resolve().parent.parent / "site"
 NAV_GROUPS = [
     ("Start here", [("", "Today", "home", None), ("health/", "Business health", "controls", None), ("all/", "Everything", "all", None)]),
     ("Clients", [("leads/", "Leads", "leads", "leads"), ("all/#type=deadline", "Deadlines", "-", "due7"), ("tasks/", "Requests", "tasks", "reqs")]),
+    ("Swanson", [("swanson/", "Swanson clients", "swanson", None)]),
     ("Marketing", [("calendar/", "Content calendar", "calendar", "posts7"), ("ads/", "Ads", "ads", None)]),
     ("Team", [("board/", "Agents", "board", "needs"), ("log/", "Live log", "log", None)]),
     ("Money", [("finance/", "Finance questions", "finance", None)]),
@@ -30,7 +31,8 @@ BLURB = {"home": "What needs you, what's due and what's going out.", "all": "Eve
          "ads": "Paid and organic numbers, today and the last 7 days.", "finance": "Questions the Finance agent needs you to answer.",
          "leads": "Every lead: open or closed, the work they need, who has it, last contact and days with no reply.",
          "controls": "Scorecard, weekly controls, approval rules and open issues: how the business is running.", "tasks": "Ask the agents for something and see their replies.",
-         "log": "Everything the agents did, newest first."}
+         "log": "Everything the agents did, newest first.",
+         "swanson": "Where each Swanson client stands, what needs you, and a line to Swanson Admin."}
 
 HEAD = """<!doctype html><html lang="en"><head>
 <meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
@@ -39,7 +41,7 @@ HEAD = """<!doctype html><html lang="en"><head>
 <link rel="icon" href="/favicon.png"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="/blog/blog.css"/><link rel="stylesheet" href="/hub/hub.css?v=27"/>
+<link rel="stylesheet" href="/blog/blog.css"/><link rel="stylesheet" href="/hub/hub.css?v=28"/>
 </head><body class="hub v3" data-page="{page}">
 <aside class="hs" id="hubSide" aria-label="Hub menu">
 <a class="hs-brand" href="/hub/"><img src="/hub/hub-logo.png" alt=""/><span><b>MFA Hub</b><i>Private workspace</i></span></a>
@@ -57,8 +59,8 @@ HEAD = """<!doctype html><html lang="en"><head>
 <main class="hub-main">
 """
 FOOT = """</main></div>
-<script src="/hub/hub_links.js?v=11"></script>
-<script src="/hub/hub.js?v=26"></script>
+<script src="/hub/hub_links.js?v=12"></script>
+<script src="/hub/hub.js?v=27"></script>
 </body></html>
 """
 
@@ -116,6 +118,15 @@ PAGES = {
 {pn("Requests", "reqs")}
 {pn("Everything you sent from the hub", "inputs", "comments and answers, with the agents' replies")}"""),
     "all": ("all/", "Everything", f"""<div class="ev-bar" id="evBar"></div>{pn("All items", "ev", "deadlines, leads, decisions, requests, posts and agents")}"""),
+    "swanson": ("swanson/", "Swanson clients", f"""<div class="sw-top"><div class="sw-tabs" id="swTabs" role="tablist" aria-label="Swanson"></div><p class="sub" id="swAsOf"></p></div>
+<div id="swNote" hidden></div>
+{pn("Clients", "swClients", "most urgent first · tap a client for the detail")}
+{pn("Needs you", "swNeeds", "answers go to Swanson Admin")}
+{pn("Deadlines", "swDue", "late first")}
+{pn("Blocked", "swBlocked", "can't move yet")}
+{pn("Send a message", "swForm", "question, task or comment", np=False)}
+{pn("Messages and replies", "swMsgs", "newest first")}
+{pn("Daily reports", "swReports", "the full text Swanson Admin sent")}"""),
     "log": ("log/", "Live log", f"""<section class="pn"><div class="pn-h"><h2>Live log</h2><span class="sub" id="logUpd"></span>
 <select class="fld" id="logAgent" aria-label="Agent"><option value="">All agents</option></select></div><div class="pn-b np" id="log"></div></section>"""),
 }

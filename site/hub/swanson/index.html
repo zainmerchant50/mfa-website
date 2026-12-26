@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="robots" content="noindex,nofollow,noarchive"/><meta name="referrer" content="no-referrer"/>
+<title>Swanson clients | MFA Hub</title>
+<link rel="icon" href="/favicon.png"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/blog/blog.css"/><link rel="stylesheet" href="/hub/hub.css?v=28"/>
+</head><body class="hub v3" data-page="swanson">
+<aside class="hs" id="hubSide" aria-label="Hub menu">
+<a class="hs-brand" href="/hub/"><img src="/hub/hub-logo.png" alt=""/><span><b>MFA Hub</b><i>Private workspace</i></span></a>
+<form class="hs-search" action="/hub/all/" method="get" role="search"><input type="search" name="q" id="hubQ" placeholder="Search everything…" aria-label="Search everything" autocomplete="off"/></form>
+<nav class="hs-nav"><div class="hs-grp"><span class="hs-gl">Start here</span><a href="/hub/"><span>Today</span></a><a href="/hub/health/"><span>Business health</span></a><a href="/hub/all/"><span>Everything</span></a></div><div class="hs-grp"><span class="hs-gl">Clients</span><a href="/hub/leads/"><span>Leads</span><em class="cnt" data-count="leads" hidden></em></a><a href="/hub/all/#type=deadline"><span>Deadlines</span><em class="cnt" data-count="due7" hidden></em></a><a href="/hub/tasks/"><span>Requests</span><em class="cnt" data-count="reqs" hidden></em></a></div><div class="hs-grp"><span class="hs-gl">Swanson</span><a href="/hub/swanson/" aria-current="page"><span>Swanson clients</span></a></div><div class="hs-grp"><span class="hs-gl">Marketing</span><a href="/hub/calendar/"><span>Content calendar</span><em class="cnt" data-count="posts7" hidden></em></a><a href="/hub/ads/"><span>Ads</span></a></div><div class="hs-grp"><span class="hs-gl">Team</span><a href="/hub/board/"><span>Agents</span><em class="cnt" data-count="needs" hidden></em></a><a href="/hub/log/"><span>Live log</span></a></div><div class="hs-grp"><span class="hs-gl">Money</span><a href="/hub/finance/"><span>Finance questions</span></a></div></nav>
+<div class="hs-grp"><span class="hs-gl">Boards</span><a href="https://claude.ai/artifact/7PGKtjMDLUPFLx2TKGPRnV" target="_blank" rel="noopener"><span>Agent Board</span><em class="ext-i">↗</em></a><a href="https://claude.ai/artifact/MAVJc78qTBWyGdtBnaXtdd" target="_blank" rel="noopener"><span>Content Calendar</span><em class="ext-i">↗</em></a><a href="https://claude.ai/artifact/Bbrv5AQuGdY1P8oBg3rVML" target="_blank" rel="noopener"><span>Social & Ads Daily</span><em class="ext-i">↗</em></a><a href="https://claude.ai/artifact/JAtVn9cFznHVcSJeup8PWM" target="_blank" rel="noopener"><span>Google Ads Monitor</span><em class="ext-i">↗</em></a><a href="https://claude.ai/artifact/92M5Pg4A1ArwvSeFjUerE4" target="_blank" rel="noopener"><span>Finance Review</span><em class="ext-i">↗</em></a></div>
+<div class="hs-grp" id="sideLinksGrp"><span class="hs-gl">Accounts</span><div id="sideLinks"></div></div>
+</aside>
+<div class="hs-scrim" id="hubScrim" hidden></div>
+<div class="hw">
+<header class="hh"><button type="button" class="hh-menu" id="hubMenu" aria-label="Open menu" aria-controls="hubSide" aria-expanded="false"><span></span><span></span><span></span></button>
+<div class="hh-t"><h1>Swanson clients</h1><p>Where each Swanson client stands, what needs you, and a line to Swanson Admin.</p></div>
+<div class="hub-stat"><span class="hub-status" id="hubStatus" role="status" aria-live="polite">Loading…</span><button type="button" id="refresh">Refresh</button></div>
+</header>
+<main class="hub-main">
+<div class="sw-top"><div class="sw-tabs" id="swTabs" role="tablist" aria-label="Swanson"></div><p class="sub" id="swAsOf"></p></div>
+<div id="swNote" hidden></div>
+<section class="pn"><div class="pn-h"><h2>Clients</h2><span class="sub" id="swClientsSub">most urgent first · tap a client for the detail</span></div><div class="pn-b np" id="swClients"></div></section>
+<section class="pn"><div class="pn-h"><h2>Needs you</h2><span class="sub" id="swNeedsSub">answers go to Swanson Admin</span></div><div class="pn-b np" id="swNeeds"></div></section>
+<section class="pn"><div class="pn-h"><h2>Deadlines</h2><span class="sub" id="swDueSub">late first</span></div><div class="pn-b np" id="swDue"></div></section>
+<section class="pn"><div class="pn-h"><h2>Blocked</h2><span class="sub" id="swBlockedSub">can't move yet</span></div><div class="pn-b np" id="swBlocked"></div></section>
+<section class="pn"><div class="pn-h"><h2>Send a message</h2><span class="sub" id="swFormSub">question, task or comment</span></div><div class="pn-b" id="swForm"></div></section>
+<section class="pn"><div class="pn-h"><h2>Messages and replies</h2><span class="sub" id="swMsgsSub">newest first</span></div><div class="pn-b np" id="swMsgs"></div></section>
+<section class="pn"><div class="pn-h"><h2>Daily reports</h2><span class="sub" id="swReportsSub">the full text Swanson Admin sent</span></div><div class="pn-b np" id="swReports"></div></section></main></div>
+<script src="/hub/hub_links.js?v=12"></script>
+<script src="/hub/hub.js?v=27"></script>
+</body></html>

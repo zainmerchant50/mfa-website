@@ -93,6 +93,13 @@ Every sync, before logging:
 - leads: state 'closed' when lost, declined or gone quiet after the final follow-up (tell Zain in the same message).
 Closed, done and dropped items stay in D1 for the record but never show in Zain's default views.
 
+### 2g. Swanson clients page (/hub/swanson/, Zain 2026-12-25; Zain only, never show Swanson data to Bilal)
+The page reads `swanson_messages` live and sorts Swanson Admin's newest `daily` row by client (functions/_shared/swanson.js). It needs the digest's fixed
+headings: NEWS BY CLIENT, DEADLINES, WAITING ON ZAIN, BLOCKED, one "- Client: text" bullet per client, items split with ";". No hand upkeep, no second copy of the data.
+- Zain's answers and messages to Swanson are rows from 'ZAIN' to 'SWANSON' (`Re: <item>` = his decision on that waiting item). Swanson Admin picks them up. Don't edit or answer them for Swanson.
+- Messages to the MFA Hub are `requests` rows with area 'swanson' (body starts "[Swanson · client · type]"): handle like any request, answer in `agent_note` (it shows under his message). If OPS must act, relay it with a 'MFA HUB' row in Zain's words, and say so in agent_note.
+- After reading a row to 'MFA' set status 'seen' as the protocol says. Never edit `swanson_docs`, never add SSNs, EINs or full account numbers.
+
 ## 3. suggestions — anything you need Zain to decide goes in `needs` with one-click answers
 ```sql
 INSERT INTO needs (id, source, agent, title, detail, ref, suggestions) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)

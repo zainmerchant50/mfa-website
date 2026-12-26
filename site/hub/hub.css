@@ -590,3 +590,51 @@ html{scroll-behavior:smooth}
 
 /* engagement letter link in the client work box (Dec 16) */
 .cw-box .el-link,.cw-box a.ext{display:block;margin:6px 0 2px;font-weight:600}
+
+/* Swanson clients (Dec 25 2026) */
+.pn[hidden]{display:none}
+.sw-top{display:grid;gap:7px}.sw-top .sub{margin:0;font-size:12.5px}.sw-top .sub.bad{color:var(--h-bad)}
+.sw-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.sw-tab{font-weight:600;font-size:13px;color:var(--navy);background:#fff;border:1px solid var(--h-line);border-radius:8px;padding:8px 13px;display:inline-flex;gap:7px;align-items:center}
+a.sw-tab,a.sw-tab:hover{text-decoration:none;color:var(--navy)}a.sw-tab:hover{border-color:var(--gold)}a.sw-tab.on,a.sw-tab.on:hover{background:var(--navy);border-color:var(--navy);color:#fff}
+.sw-tab em{font-style:normal;font-size:12px;font-weight:600;border-radius:999px;padding:0 7px;background:var(--h-idle-bg);color:var(--h-idle)}.sw-tab em.hot{background:var(--h-bad-bg);color:var(--h-bad)}
+.sw-q>summary{padding:11px 12px}
+.sw-g{padding:10px 0 4px;border-bottom:1px solid var(--h-line)}.sw-g:last-child{border-bottom:0}
+.sw-g h3{font:600 12.5px Inter,sans-serif;color:var(--muted);margin:0;padding:0 12px}
+.sw-g .sw-n{border-bottom:0;padding:7px 12px 9px}
+.sw-c{border-bottom:1px solid var(--h-line)}.sw-c:last-child{border-bottom:0}
+.sw-h{font:inherit;color:inherit;text-align:left;width:100%;background:none;border:0;cursor:pointer;display:grid;grid-template-columns:96px 200px minmax(0,1.6fr) minmax(0,1fr);gap:4px 14px;align-items:baseline;padding:9px 12px}
+.sw-h:hover,.sw-c.on>.sw-h{background:var(--h-row)}
+.sw-h:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.sw-h .pill{justify-self:start}.sw-h b{color:var(--navy);font-weight:600;font-size:13.5px}
+.sw-l,.sw-f{min-width:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
+.sw-f{color:var(--muted);font-size:12.5px}
+.sw-day{color:var(--muted);font-weight:600;margin-right:6px}
+.sw-b{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px 28px;padding:6px 14px 18px;background:var(--h-row)}
+.sw-b[hidden]{display:none}
+.sw-col{display:grid;gap:14px;align-content:start;min-width:0}
+.sw-s h3{font:600 12px Inter,sans-serif;color:var(--navy);margin:0 0 5px}
+.sw-pts{margin:0;padding-left:17px;display:grid;gap:5px;overflow-wrap:anywhere;line-height:1.5}
+.sw-old summary,.sw-rep summary{cursor:pointer;font-weight:600;color:var(--navy)}
+.sw-old .sw-s{margin-top:10px}.sw-old.pad{padding:9px 12px}
+.sw-n{padding:10px 12px;border-bottom:1px solid var(--h-line);display:grid;gap:5px;justify-items:start}
+.sw-n:last-child{border-bottom:0}
+.sw-s .sw-n{padding:8px 0}
+.sw-t{font-weight:600;color:var(--navy);overflow-wrap:anywhere}
+.sw-a{display:flex;flex-wrap:wrap;gap:6px;align-items:center;width:100%}
+.sw-a[hidden]{display:none}
+.sw-a .fld{flex:1 1 150px;min-width:0;max-width:460px}
+.chips .chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.sw-r{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;padding:8px 12px;border-bottom:1px solid var(--h-line);overflow-wrap:anywhere}
+.sw-r.one{grid-template-columns:minmax(0,1fr)}.sw-r:last-child{border-bottom:0}
+.sw-when{font-weight:600;color:var(--navy);font-variant-numeric:tabular-nums}.sw-when.bad{color:var(--h-bad)}
+.sw-m{padding:11px 12px;border-bottom:1px solid var(--h-line);display:grid;gap:5px;justify-items:start}
+.sw-m[hidden]{display:none}
+.sw-mh{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.sw-x{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5;max-width:90ch}
+.sw-re{background:var(--h-info-bg);border-radius:6px;padding:8px 11px;width:100%}
+.sw-re .th-h{font-size:12px;font-weight:600;color:var(--navy);margin-bottom:2px}
+.sw-all{margin:10px 12px}
+.sw-rep{padding:9px 12px;border-bottom:1px solid var(--h-line)}.sw-rep .sw-x{margin-top:8px}
+@media (max-width:900px){.sw-tab{padding:9px 11px;font-size:12.5px}.sw-h{grid-template-columns:auto minmax(0,1fr)}.sw-l,.sw-f{grid-column:1/-1}.sw-b{grid-template-columns:minmax(0,1fr)}
+.sw-n .chip,.sw-form .chip,.sw-n .btn-s,.sw-form .btn-s{padding:9px 11px}.sw-a .fld,.sw-form .fld{font-size:16px}.sw-a .fld{max-width:none}.sw-form .row-acts{flex-wrap:wrap}}
