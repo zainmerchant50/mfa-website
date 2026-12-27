@@ -1,0 +1,49 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Merchant Financial Advisory//MFA Insights//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Can't Pay Your Taxes? How an IRS Payment Plan Works (2027)
+X-WR-TIMEZONE:America/New_York
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:irs-payment-plan-cant-pay-taxes-2027-0@mfa-advisory.com
+DTSTAMP:20261227T124148Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:Federal: final 2026 estimated tax payment
+DESCRIPTION:Paying what you can by this date shrinks the balance you may 
+ need a payment plan for.\n\nDetails: https://mfa-advisory.com/blog/irs-pa
+ yment-plan-cant-pay-taxes-2027/\nGeneral information\, not tax advice. Me
+ rchant Financial Advisory\, mfa-advisory.com
+URL:https://mfa-advisory.com/blog/irs-payment-plan-cant-pay-taxes-2027/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Federal: final 2026 estimated tax payment
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:irs-payment-plan-cant-pay-taxes-2027-1@mfa-advisory.com
+DTSTAMP:20261227T124148Z
+DTSTART;VALUE=DATE:20270415
+DTEND;VALUE=DATE:20270416
+SUMMARY:Federal: 2026 Form 1040 due\, apply for a payment plan if you can
+ 't pay in full
+DESCRIPTION:File on time even if you can't pay. Filing on time keeps the 
+ late-payment penalty at 0.25% a month on an approved plan instead of 0.5%
+ .\n\nDetails: https://mfa-advisory.com/blog/irs-payment-plan-cant-pay-tax
+ es-2027/\nGeneral information\, not tax advice. Merchant Financial Adviso
+ ry\, mfa-advisory.com
+URL:https://mfa-advisory.com/blog/irs-payment-plan-cant-pay-taxes-2027/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Federal: 2026 Form 1040 due\, apply for a payment plan if you
+  can't pay in full
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

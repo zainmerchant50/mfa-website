@@ -1,6 +1,14 @@
 {
  "posts": [
   {
+   "title": "Can't Pay Your Taxes? How an IRS Payment Plan Works (2027)",
+   "url": "/blog/irs-payment-plan-cant-pay-taxes-2027/",
+   "date": "2026-12-27",
+   "category": "Tax Deadlines",
+   "thumb": "/blog/irs-payment-plan-cant-pay-taxes-2027/og-card.webp",
+   "description": "Can't pay your taxes? An IRS payment plan costs $0 to $178 to set up, cuts the late-payment penalty to 0.25% a month, and NJ and NY have their own plans."
+  },
+  {
    "title": "F-1 Student Taxes: Form 8843 vs Form 1040-NR, Who Files (2026)",
    "url": "/blog/f1-student-form-8843-vs-1040-nr-2026/",
    "date": "2026-12-25",
@@ -31,14 +39,6 @@
    "category": "Tax Deadlines",
    "thumb": "/blog/havent-filed-taxes-in-years-how-far-back-irs-2026/og-card.webp",
    "description": "Haven't filed taxes in years? The IRS generally looks back six years, and refunds expire after three. What to file first, plus the 2023 refund deadline."
-  },
-  {
-   "title": "Do F-1 OPT Students Pay Social Security and Medicare? (2026)",
-   "url": "/blog/f1-opt-students-social-security-medicare-fica-refund-2026/",
-   "date": "2026-12-16",
-   "category": "Tax Planning",
-   "thumb": "/blog/f1-opt-students-social-security-medicare-fica-refund-2026/og-card.webp",
-   "description": "Most F-1 students on OPT don't owe Social Security or Medicare tax for their first 5 years. If your employer withheld it, here's how to get the 7.65% back."
   }
  ]
 }
