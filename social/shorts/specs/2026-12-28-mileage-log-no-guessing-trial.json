@@ -1,0 +1,74 @@
+{
+  "date": "2026-12-28",
+  "slug": "mileage-log-no-guessing-trial",
+  "lane": "trial-reel",
+  "title": "Guessing your business miles? Keep a log instead",
+  "type": "value",
+  "accent": "teal",
+  "theme": "paper",
+  "label": "Books Check",
+  "checked": "December 28, 2026",
+  "series": "1-minute bookkeeping fix",
+  "link": {
+    "path": "/tools/mileage-deduction-calculator/",
+    "label": "Mileage deduction calculator (MFA)"
+  },
+  "hook": {
+    "text": "Guessing your *miles* in April?",
+    "sub": "The IRS wants a log, not a guess."
+  },
+  "beats": [
+    {
+      "type": "text",
+      "kicker": "The rule",
+      "text": "You can't deduct miles you estimate",
+      "sub": "IRS Publication 463"
+    },
+    {
+      "type": "list",
+      "kicker": "Log every business trip",
+      "items": [
+        {"t": "Date"},
+        {"t": "Where you went"},
+        {"t": "Why it was for business"},
+        {"t": "Miles driven"}
+      ]
+    },
+    {
+      "type": "text",
+      "kicker": "Also write down",
+      "text": "Your total miles for the year",
+      "sub": "Odometer on Jan 1 and Dec 31."
+    },
+    {
+      "type": "text",
+      "kicker": "Too busy?",
+      "text": "A weekly log counts",
+      "sub": "Write it at or near the time."
+    }
+  ],
+  "cta": {
+    "big": "Comment *MILES*",
+    "url": "mfa-advisory.com/tools",
+    "sub": "Mileage deduction calculator on our site."
+  },
+  "captions": {
+    "comment_word": "MILES",
+    "instagram": "Rebuilding a year of business miles from memory in April? The IRS says you can't deduct amounts you estimate.\n\nWhat your mileage log needs:\n✔️ Date of each trip\n✔️ Where you went\n✔️ The business purpose\n✔️ Miles for each trip, plus total miles for the year\n\nA weekly log written at or near the time counts. An app, a notebook or a spreadsheet all work.\n\nStart with the January 1 odometer reading.",
+    "hashtags": ["#mileagelog", "#bookkeeping", "#bookkeepingtips", "#selfemployed", "#smallbusinesstips", "#taxwriteoffs", "#gigworker", "#1099"],
+    "youtube_hashtags": ["#shorts", "#bookkeeping", "#selfemployed"],
+    "youtube_title": "Guessing Your Business Miles? The IRS Wants a Log",
+    "youtube_description": "You can't deduct miles you estimate. Log the date, destination, business purpose and miles for each trip, plus total miles for the year. A weekly log counts. Source: IRS Publication 463. General information, not tax advice.",
+    "pinterest_title": "Mileage Log for Taxes: What the IRS Wants You to Record",
+    "pinterest_description": "You can't deduct miles you estimate. Log the date, destination, business purpose and miles for each trip, plus total miles for the year. A weekly log counts. Source: IRS Publication 463. General information, not tax advice.",
+    "pinterest_alt": "Card: Guessing your business miles? Keep a log instead",
+    "pinterest_board": "Small Business Tax Tips"
+  },
+  "sync": {"ads_keywords": [], "blog": "/blog/uber-lyft-doordash-taxes-mileage-vs-actual-expenses-2026/", "pin_ids": []},
+  "sources": [
+    {"fact": "Records for car expenses: mileage for each business use and total miles for the year; date, destination and business purpose of each use (Table 5-1)", "url": "https://www.irs.gov/publications/p463"},
+    {"fact": "You can't deduct amounts you approximate or estimate", "url": "https://www.irs.gov/publications/p463"},
+    {"fact": "Record at or near the time; a weekly log accounting for the week's use is timely", "url": "https://www.irs.gov/publications/p463"},
+    {"fact": "Account book, diary, log, trip sheets or a computer record are acceptable", "url": "https://www.irs.gov/publications/p463"}
+  ]
+}
