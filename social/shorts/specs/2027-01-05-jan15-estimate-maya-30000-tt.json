@@ -1,0 +1,105 @@
+{
+  "date": "2027-01-05",
+  "slug": "jan15-estimate-maya-30000-tt",
+  "lane": "estimates",
+  "title": "Made $30,000 freelancing in 2026? Jan 15 estimate is 10 days out",
+  "type": "value",
+  "accent": "slate",
+  "label": "Estimated Tax Check",
+  "checked": "December 28, 2026",
+  "series": "Estimated Tax Check",
+  "link": {
+    "path": "/quarterly-estimated-taxes/",
+    "label": "Quarterly estimated taxes (MFA)"
+  },
+  "hook": {
+    "text": "Maya made *$30,000* freelancing.",
+    "sub": "No tax was taken out all year."
+  },
+  "beats": [
+    {
+      "type": "stat",
+      "kicker": "Last 2026 estimate due",
+      "value": "Jan 15, 2027",
+      "sub": "10 days from today"
+    },
+    {
+      "type": "rows",
+      "kicker": "Does Maya need to pay?",
+      "items": [
+        {
+          "l": "Expects to owe $1,000+",
+          "r": "Yes, estimates",
+          "ok": true
+        },
+        {
+          "l": "Paid nothing all year",
+          "r": "Penalty can build",
+          "ok": false
+        },
+        {
+          "l": "Withholding covers last year's tax",
+          "r": "Usually safe",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "kicker": "Do this week",
+      "items": [
+        {
+          "t": "Add up your 2026 profit"
+        },
+        {
+          "t": "Set the tax aside"
+        },
+        {
+          "t": "Pay with IRS Direct Pay"
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "big": "Link in *bio*",
+    "url": "mfa-advisory.com",
+    "sub": "Estimated tax help."
+  },
+  "captions": {
+    "comment_word": "ESTIMATE",
+    "instagram": "Freelanced in 2026 with no tax taken out? Your last 2026 estimated payment is due January 15, 2027.\n\n- If you expect to owe $1,000 or more after withholding and credits, the IRS generally expects estimates\n- Paying enough through the year (or matching last year's tax, more if your income was over $150,000) usually keeps the underpayment penalty away\n- Add up your 2026 profit, set the tax aside, pay with IRS Direct Pay\n\nLink in bio for our estimated tax page.\n\nGeneral information, not advice for your situation.",
+    "hashtags": [
+      "#selfemployed",
+      "#freelancer",
+      "#estimatedtaxes",
+      "#1099",
+      "#taxtips"
+    ],
+    "youtube_hashtags": [
+      "#shorts",
+      "#estimatedtaxes",
+      "#selfemployed"
+    ],
+    "youtube_title": "Freelancer With No Tax Withheld? Jan 15, 2027 Estimate Is Due",
+    "youtube_description": "The last 2026 estimated tax payment is due January 15, 2027. You generally must pay estimated tax if you expect to owe at least $1,000 after withholding and credits, and your withholding falls short of the safe harbor based on this year's or last year's tax (a higher bar if last year's AGI was over $150,000). Source: IRS Estimated tax FAQs. General information, not advice for your situation.",
+    "pinterest_title": "Freelancer With No Tax Withheld? Jan 15, 2027 Estimate Is Due",
+    "pinterest_description": "The last 2026 estimated tax payment is due January 15, 2027. You generally must pay estimated tax if you expect to owe at least $1,000 after withholding and credits, and your withholding falls short of the safe harbor based on this year's or last year's tax (a higher bar if last year's AGI was over $150,000). Source: IRS Estimated tax FAQs. General information, not advice for your situation.",
+    "pinterest_alt": "Card: Made $30,000 freelancing in 2026? Jan 15 estimate is 10 days out",
+    "pinterest_board": "Small Business Tax Tips"
+  },
+  "sync": {
+    "ads_keywords": [],
+    "pin_ids": []
+  },
+  "sources": [
+    {
+      "fact": "$1,000 rule; Sept 1-Dec 31 period due Jan 15 of the following year; 90%/100%/110% safe harbor over $150k",
+      "url": "https://www.irs.gov/faqs/estimated-tax"
+    }
+  ],
+  "thumb": {
+    "title": "Freelancer? *Jan 15* is close",
+    "sub": "Last 2026 estimate."
+  },
+  "voice": "Maya made thirty thousand dollars freelancing, and no tax came out all year. If you expect to owe a thousand dollars or more, the IRS expects estimated payments. Her last 2026 payment is due January fifteenth. Add up your profit, set the tax aside, and pay with IRS Direct Pay. Link in bio."
+}

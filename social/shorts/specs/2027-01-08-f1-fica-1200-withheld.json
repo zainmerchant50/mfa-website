@@ -1,0 +1,108 @@
+{
+  "date": "2027-01-08",
+  "slug": "f1-fica-1200-withheld",
+  "lane": "students",
+  "title": "F-1 and $1,200 of Social Security came out? You may get it back",
+  "type": "value",
+  "accent": "forest",
+  "theme": "paper",
+  "label": "F-1 Tax Check",
+  "checked": "December 28, 2026",
+  "series": "F-1 Tax Check",
+  "link": {
+    "path": "/international-students/",
+    "label": "Tax help for international students (MFA)"
+  },
+  "hook": {
+    "text": "Arjun's campus job took *$1,200*",
+    "sub": "for Social Security and Medicare."
+  },
+  "beats": [
+    {
+      "type": "story",
+      "kicker": "Example",
+      "lines": [
+        "Arjun is on F-1, a nonresident.",
+        "He works at the campus library.",
+        "His W-2 shows Social Security and Medicare."
+      ]
+    },
+    {
+      "type": "rows",
+      "kicker": "Usually exempt for nonresident F-1",
+      "items": [
+        {
+          "l": "On-campus, up to 20 hrs a week",
+          "r": "Exempt",
+          "ok": true
+        },
+        {
+          "l": "OPT or CPT",
+          "r": "Exempt",
+          "ok": true
+        },
+        {
+          "l": "Now a resident alien",
+          "r": "Not exempt",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "kicker": "How to get it back",
+      "items": [
+        {
+          "t": "Ask the employer first"
+        },
+        {
+          "t": "Then Form 843 + Form 8316"
+        },
+        {
+          "t": "Attach your W-2 and visa papers"
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "big": "Comment *F1*",
+    "url": "mfa-advisory.com",
+    "sub": "Tax help for international students."
+  },
+  "captions": {
+    "comment_word": "F1",
+    "instagram": "On F-1 and your W-2 shows Social Security and Medicare? Nonresident F-1 students are generally exempt on work USCIS allows:\n\n- On-campus jobs, up to 20 hours a week (40 during summer break)\n- Practical training, like OPT and CPT\n- Not exempt once you become a resident alien\n\nIf it was taken out, ask your employer to pay it back first. If they don't, the IRS process is Form 843 with Form 8316.\n\nComment F1 and we'll send our student tax page.\n\nTax information only, not immigration advice. General information, not advice for your situation.",
+    "hashtags": [
+      "#f1student",
+      "#internationalstudent",
+      "#studenttaxes",
+      "#opt",
+      "#w2"
+    ],
+    "youtube_hashtags": [
+      "#shorts",
+      "#f1student",
+      "#taxes"
+    ],
+    "youtube_title": "F-1 Student: $1,200 Social Security Withheld? How to Get It Back",
+    "youtube_description": "Nonresident F-1 students are generally exempt from Social Security and Medicare on work USCIS allows: on-campus jobs up to 20 hours a week (40 in summer vacation) and practical training. If withheld in error, ask the employer to pay it back, then file Form 843 with Form 8316. Source: IRS, Foreign student liability for Social Security and Medicare taxes. Tax information only. General information, not advice for your situation.",
+    "pinterest_title": "F-1 Student: $1,200 Social Security Withheld? How to Get It Back",
+    "pinterest_description": "Nonresident F-1 students are generally exempt from Social Security and Medicare on work USCIS allows: on-campus jobs up to 20 hours a week (40 in summer vacation) and practical training. If withheld in error, ask the employer to pay it back, then file Form 843 with Form 8316. Source: IRS, Foreign student liability for Social Security and Medicare taxes. Tax information only. General information, not advice for your situation.",
+    "pinterest_alt": "Card: F-1 and $1,200 of Social Security came out? You may get it back",
+    "pinterest_board": "Small Business Tax Tips"
+  },
+  "sync": {
+    "ads_keywords": [],
+    "pin_ids": []
+  },
+  "sources": [
+    {
+      "fact": "F-1 nonresident FICA exemption; on-campus 20/40 hrs; practical training; employer pays back, then Form 843 + 8316",
+      "url": "https://www.irs.gov/individuals/international-taxpayers/foreign-student-liability-for-social-security-and-medicare-taxes"
+    }
+  ],
+  "thumb": {
+    "title": "F-1? Get your *$1,200* back",
+    "sub": "Social Security may not apply."
+  }
+}
