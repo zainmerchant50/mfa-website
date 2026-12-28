@@ -780,6 +780,12 @@ await t("render: Last synced shows the data's sync time, and Sync now locks whil
 });
 
 const RNU = "https://hub.mfa-advisory.com/api/hub/run";
+await t("render: a running sync shows its progress strip, a waiting one offers Run now, none shows nothing", async () => {
+  const fresh = new Date().toISOString(), S = (pending) => hubPage("finance", { finance: { finance: FIN, needs: [] }, sync: { ok: true, last: { done_at: fresh }, pending, failed: null } });
+  const A = S({ id: 1, status: "running", asked_at: fresh, step: "3/10 Gmail" }); await A.settle(); eq(A.$("syncBar").className, "syncbar is-run"); eq(/Reading Gmail \(3 of 10\)/.test(A.$("syncBar").textContent), true);
+  const B = S({ id: 1, status: "queued", asked_at: fresh, step: null }); await B.settle(); eq(B.$("syncBar").className, "syncbar is-wait"); eq(/Run now/.test(B.$("syncBar").textContent), true);
+  const C = S(null); await C.settle(); eq(!C.$("syncBar"), true);
+});
 await t("do it: known deadline only, cross-origin refused, title from the database", async () => {
   eq((await runPost(apiCtx(RNU, { body: { ref: "deadline:x" }, origin: "https://evil.example" }).ctx)).status, 403);
   for (const ref of ["need:1", "deadline:a b", "", "deadline:x) (deadline:y"]) eq((await runPost(apiCtx(RNU, { body: { ref } }).ctx)).status, 400, ref);

@@ -6,7 +6,7 @@ import { startTask, runRef } from "../../_shared/hub_runner.js";
 
 // Hub keeper logged its syncs before the syncs table existed, so its log line counts too.
 const LAST = "SELECT at AS done_at, summary FROM (SELECT done_at AS at, summary FROM syncs WHERE status = 'done' UNION ALL SELECT ts AS at, detail AS summary FROM log WHERE agent = 'Hub keeper' AND action = 'sync') WHERE at IS NOT NULL ORDER BY at DESC LIMIT 1";
-const PENDING = "SELECT id, asked_at, status FROM syncs WHERE status IN ('queued','running') AND asked_at >= strftime('%Y-%m-%dT%H:%M:%SZ','now','-3 hours') ORDER BY id DESC LIMIT 1";
+const PENDING = "SELECT id, asked_at, status, CASE WHEN status = 'running' THEN summary END AS step FROM syncs WHERE status IN ('queued','running') AND asked_at >= strftime('%Y-%m-%dT%H:%M:%SZ','now','-3 hours') ORDER BY id DESC LIMIT 1";
 const FAILED = "SELECT id, asked_at, summary FROM syncs WHERE status = 'failed' ORDER BY id DESC LIMIT 1";
 
 const RUNS = "SELECT id, created_at, body, status, agent_note FROM requests WHERE body LIKE '[Do it] %' AND created_at >= strftime('%Y-%m-%dT%H:%M:%SZ','now','-30 days') ORDER BY id DESC LIMIT 200";

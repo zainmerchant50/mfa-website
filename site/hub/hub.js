@@ -1840,10 +1840,21 @@
   // "Last synced" = when the hub's data was last brought up to date (not when this page loaded), and "Sync now".
   // The runner is a Claude scheduled task that only its own "Run now" button can start (no key exists for it), so the hub opens it.
   var RUNNER = "https://claude.ai/scheduled-task/trig_01BWNzAVerKZk96iSi2i2ifg";
-  function runnerLink(show) {
-    var a = $("syncGo"), s = $("hubStatus"); if (!s) return;
-    if (!a && show) { a = el("a", "sync-go", "Run now"); a.id = "syncGo"; a.href = RUNNER; a.target = "_blank"; a.rel = "noopener"; a.title = "Opens the runner page in Claude"; s.parentNode.insertBefore(a, s.nextSibling); }
-    if (a) a.hidden = !show;
+  // Progress strip under the header: waiting (with Run now), running (animated, with the step the runner reports), finished.
+  function syncStrip(p, done) {
+    var b = $("syncBar"), h = $("hubStatus"); h = h && h.closest ? h.closest("header") || h.parentNode : null; if (!h || !h.parentNode) return;
+    if (!p && !done) { if (b) b.remove(); return; }
+    if (!b) { b = el("div"); b.id = "syncBar"; b.setAttribute("role", "status"); h.parentNode.insertBefore(b, h.nextSibling); }
+    var run = p && p.status === "running", m = run && /^(\d+)\/(\d+)\s+(.{1,80})$/.exec(p.step || ""), key = JSON.stringify([p && p.id, p && p.status, p && p.step, done]);
+    if (b.getAttribute("data-k") === key) return; // same state: leave the animation running
+    b.setAttribute("data-k", key); clear(b); b.className = "syncbar " + (done ? "is-done" : run ? "is-run" : "is-wait");
+    var ic = el("span", "sb-ic", done ? "\u2713" : ""), tx = el("div", "sb-tx"); ic.setAttribute("aria-hidden", "true");
+    add(tx, el("b", null, done ? "Sync finished" : run ? "Sync in progress" : "Sync is waiting to start"),
+      el("span", null, done || (run ? (m ? "Reading " + m[3] + " (" + m[1] + " of " + m[2] + ")" : "Reading your accounts and updating the hub") + ". This page updates by itself." : "Press Run now on the page that opens.")));
+    add(b, ic, tx);
+    if (p && !run) { var a = el("a", "sb-go", "Run now"); a.href = RUNNER; a.target = "_blank"; a.rel = "noopener"; add(b, a); }
+    if (done) { var x = el("button", "sb-x", "Close"); x.type = "button"; x.addEventListener("click", function () { b.remove(); }); add(b, x); }
+    if (run) { var t = el("div", "sb-track"), f = el("i", m ? "" : "sb-any"); if (m) f.style.width = Math.max(4, Math.min(100, Math.round(100 * m[1] / m[2]))) + "%"; t.appendChild(f); add(b, t); }
   }
   var syncWas = null, syncTimer = null;
   function when(ts) { return new Date(ts).toLocaleString("en-US", { timeZone: TZ, month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) + " ET"; }
@@ -1852,13 +1863,14 @@
     RUNBTN.forEach(function (f) { f(); });
     var b = $("syncNow"), s = $("hubStatus"), last = d.last && d.last.done_at, p = d.pending;
     if (b) { b.disabled = !!p; b.textContent = p ? (p.status === "running" ? "Syncing…" : "Sync requested") : "Sync now"; }
-    runnerLink(!!(p && p.status === "queued"));
+    var fin = null; try { fin = sessionStorage.getItem("hubSynced"); if (fin && !p) sessionStorage.removeItem("hubSynced"); } catch (e) { fin = null; }
+    syncStrip(p, !p && fin ? String((d.last && d.last.summary) || "The hub is up to date.") : null);
     var old = last && Date.now() - Date.parse(last) > 26 * 36e5;
     status((last ? "Last synced " + when(last) : "Not synced yet") + (!p && d.failed ? " · last try failed" : ""), !p && (old || !!d.failed));
     if (s) s.title = (!p && d.failed && d.failed.summary) || (d.last && d.last.summary) || "";
-    if (syncWas && !p && last && last !== syncWas.last) { location.reload(); return; } // finished while the page was open
+    if (syncWas && !p && last && last !== syncWas.last) { try { sessionStorage.setItem("hubSynced", "1"); } catch (e) { /* the strip is optional */ } location.reload(); return; } // finished while the page was open
     syncWas = p ? { last: last || null } : null;
-    clearTimeout(syncTimer); if (p || busy) syncTimer = setTimeout(syncLabel, 30000);
+    clearTimeout(syncTimer); if (p || busy) syncTimer = setTimeout(syncLabel, p ? 10000 : 30000);
   }
   function syncLabel() { return getJSON("/api/hub/sync").then(showSync).catch(function () { status("Couldn't read the last sync time.", true); }); }
   window.hubSync = function (ms) { clearTimeout(syncTimer); syncTimer = setTimeout(syncLabel, ms); };
@@ -1866,7 +1878,7 @@
     window.open(RUNNER, "_blank", "noopener"); // opened in the click itself, so it is not blocked as a pop-up
     sn.disabled = true; sn.textContent = "Asking…";
     post("/api/hub/sync", {}).then(function (j) {
-      return syncLabel().then(function () { if (!j.started && !j.already) status("Sync requested. Press Run now on the page that opened."); });
+      return syncLabel();
     }).catch(function (e) { sn.disabled = false; sn.textContent = "Sync now"; status("Couldn't ask for a sync (" + e.message + ").", true); });
   });
   // hash routes: re-draw the page from the loaded data (no refetch); back/forward work
