@@ -50,6 +50,7 @@ If Bilal asks for a decision (fee, scope, sending something), write "Asked Zain"
 Never put another client's details, Zain's private notes or drafts' contents in agent_note: Bilal reads it. Also keep `leads.next_step` / `next_due` current (one line, who + what, and a YYYY-MM-DD date).
 
 ### 2c. Drafts in the Hub + email alerts to Bilal (v7d, Zain 2026-12-14)
+**Sender and signature always match (Zain 2026-12-28: "Whenever you switch to hello make sure the signature updates accordingly").** Mail that came to info@/hello@ or is addressed to the MFA Team: From `MFA Team <hello@mfa-advisory.com>`, MFA Team signature, CC Zain + Bilal. Zain's own threads: his address, his signature, CC Bilal only. The connector can't set the sender, so follow the steps in claude/site/lead-response-process.md (Email rules, SENDER + SIGNATURE) and read the draft back before you call it ready. Write the real sender in `from_addr`.
 **Every Gmail draft you write for a lead also goes in `hub_drafts`** (both Zain and Bilal can send it from the Hub):
 ```sql
 INSERT INTO hub_drafts (lead_id, gmail_draft_id, gmail_url, from_addr, to_addr, cc_addr, subject, body_text, label)
