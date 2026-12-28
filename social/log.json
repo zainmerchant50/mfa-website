@@ -1837,5 +1837,79 @@
     "status": "rendered, not posted (no Chrome in cloud run; trial reels need the IG phone app)",
     "file": "social/trial-reels/2026-12-28-mileage-log-no-guessing/mileage-log-no-guessing-trial.mp4",
     "voice": "Kokoro am_michael 1.05"
+  },
+  {
+    "date": "2027-01-01",
+    "slug": "dont-shred-2023-receipts-tt",
+    "title": "Shredding 2023 receipts on Jan 1? Wait until the 3 years are up",
+    "lane": "bookkeeping",
+    "format": "reel",
+    "status": "scheduled",
+    "platforms": [
+      "tiktok"
+    ],
+    "time": "Fri Jan 1 2027 5:00 PM ET",
+    "link": "https://mfa-advisory.com/bookkeeping-cleanup/",
+    "cta": "Link in bio",
+    "file": "social/shorts/specs/2027-01-01-dont-shred-2023-receipts-tt.json",
+    "agent": "Reel studio",
+    "batch": 16,
+    "note": "Batch 16 (Dec 28). Data: IG best = dated Jan-15 estimate reel; named person + dollar hooks; F-1 with a dollar figure. YouTube not available (Studio no permission)."
+  },
+  {
+    "date": "2027-01-05",
+    "slug": "jan15-estimate-maya-30000-tt",
+    "title": "Made $30,000 freelancing in 2026? Jan 15 estimate is 10 days out",
+    "lane": "estimates",
+    "format": "reel",
+    "status": "scheduled",
+    "platforms": [
+      "tiktok"
+    ],
+    "time": "Tue Jan 5 2027 5:00 PM ET",
+    "link": "https://mfa-advisory.com/quarterly-estimated-taxes/",
+    "cta": "Link in bio",
+    "file": "social/shorts/specs/2027-01-05-jan15-estimate-maya-30000-tt.json",
+    "agent": "Reel studio",
+    "batch": 16,
+    "note": "Batch 16 (Dec 28). Data: IG best = dated Jan-15 estimate reel; named person + dollar hooks; F-1 with a dollar figure. YouTube not available (Studio no permission)."
+  },
+  {
+    "date": "2027-01-05",
+    "slug": "jan15-estimate-maya-30000",
+    "title": "Made $30,000 freelancing in 2026? Jan 15 estimate is 10 days out",
+    "lane": "estimates",
+    "format": "reel",
+    "status": "scheduled",
+    "platforms": [
+      "instagram",
+      "facebook"
+    ],
+    "time": "Tue Jan 5 2027 6:00 PM ET",
+    "link": "https://mfa-advisory.com/quarterly-estimated-taxes/",
+    "cta": "ESTIMATE",
+    "file": "social/shorts/specs/2027-01-05-jan15-estimate-maya-30000.json",
+    "agent": "Reel studio",
+    "batch": 16,
+    "note": "Batch 16 (Dec 28). Data: IG best = dated Jan-15 estimate reel; named person + dollar hooks; F-1 with a dollar figure. YouTube not available (Studio no permission)."
+  },
+  {
+    "date": "2027-01-08",
+    "slug": "f1-fica-1200-withheld",
+    "title": "F-1 and $1,200 of Social Security came out? You may get it back",
+    "lane": "students",
+    "format": "reel",
+    "status": "scheduled",
+    "platforms": [
+      "instagram",
+      "facebook"
+    ],
+    "time": "Fri Jan 8 2027 6:00 PM ET",
+    "link": "https://mfa-advisory.com/international-students/",
+    "cta": "F1",
+    "file": "social/shorts/specs/2027-01-08-f1-fica-1200-withheld.json",
+    "agent": "Reel studio",
+    "batch": 16,
+    "note": "Batch 16 (Dec 28). Data: IG best = dated Jan-15 estimate reel; named person + dollar hooks; F-1 with a dollar figure. YouTube not available (Studio no permission)."
   }
 ]
