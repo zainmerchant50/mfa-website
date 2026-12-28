@@ -64,7 +64,7 @@ HEAD = """<!doctype html><html lang="en"><head>
 """
 FOOT = """</main></div>
 {tabs}<script src="/hub/hub_links.js?v=13"></script>
-<script src="/hub/hub.js?v=36"></script>
+<script src="/hub/hub.js?v=37"></script>
 </body></html>
 """
 

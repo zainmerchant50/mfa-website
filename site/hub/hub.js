@@ -1842,7 +1842,7 @@
   var RUNNER = "https://claude.ai/scheduled-task/trig_01BWNzAVerKZk96iSi2i2ifg";
   // Progress strip under the header: waiting (with Run now), running (animated, with the step the runner reports), finished.
   function syncStrip(p, done) {
-    var b = $("syncBar"), h = $("hubStatus"); h = h && h.closest ? h.closest("header") || h.parentNode : null; if (!h || !h.parentNode) return;
+    var b = $("syncBar"), h = $("hubStatus"); h = h && (h.closest("header") || h); if (!h) return;
     if (!p && !done) { if (b) b.remove(); return; }
     if (!b) { b = el("div"); b.id = "syncBar"; b.setAttribute("role", "status"); h.parentNode.insertBefore(b, h.nextSibling); }
     var run = p && p.status === "running", m = run && /^(\d+)\/(\d+)\s+(.{1,80})$/.exec(p.step || ""), key = JSON.stringify([p && p.id, p && p.status, p && p.step, done]);
