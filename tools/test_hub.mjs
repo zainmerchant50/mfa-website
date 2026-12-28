@@ -786,6 +786,15 @@ await t("render: a running sync shows its progress strip, a waiting one offers R
   const B = S({ id: 1, status: "queued", asked_at: fresh, step: null }); await B.settle(); eq(B.$("syncBar").className, "syncbar is-wait"); eq(/Run now/.test(B.$("syncBar").textContent), true);
   const C = S(null); await C.settle(); eq(!C.$("syncBar"), true);
 });
+await t("render: with the key stored, a new press says it is starting; an old one offers Run now again", async () => {
+  const S = (asked_at) => hubPage("finance", { finance: { finance: FIN, needs: [] }, sync: { ok: true, auto: true, last: { done_at: new Date().toISOString() }, pending: { id: 1, status: "queued", asked_at, step: null }, failed: null } });
+  const A = S(new Date().toISOString()); await A.settle(); eq(/Starting the sync/.test(A.$("syncBar").textContent), true); eq(/Run now/.test(A.$("syncBar").textContent), false);
+  const B = S(new Date(Date.now() - 6e5).toISOString()); await B.settle(); eq(/Run now/.test(B.$("syncBar").textContent), true);
+});
+await t("sync: GET says whether the key is stored and never returns it", async () => {
+  const a = apiCtx(SYU), b = apiCtx(SYU); b.ctx.env.HUB_RUN_TOKEN = "s3cr3t";
+  const x = await (await syncGet(a.ctx)).json(), y = await (await syncGet(b.ctx)).text(); eq(x.auto, false); eq(JSON.parse(y).auto, true); eq(y.includes("s3cr3t"), false);
+});
 await t("do it: known deadline only, cross-origin refused, title from the database", async () => {
   eq((await runPost(apiCtx(RNU, { body: { ref: "deadline:x" }, origin: "https://evil.example" }).ctx)).status, 403);
   for (const ref of ["need:1", "deadline:a b", "", "deadline:x) (deadline:y"]) eq((await runPost(apiCtx(RNU, { body: { ref } }).ctx)).status, 400, ref);

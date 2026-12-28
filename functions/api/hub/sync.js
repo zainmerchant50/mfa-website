@@ -1,8 +1,8 @@
 // "Last synced" + "Sync now" (Zain 2026-12-26). Zain only (authed() refuses partners).
-// GET  -> { last: {done_at, summary}, pending: {id, asked_at, status} | null, failed, runs: "Do it" presses }
+// GET  -> { auto: true when the key is stored, last: {done_at, summary}, pending: {id, asked_at, status} | null, failed, runs: "Do it" presses }
 // POST -> records one sync request (one at a time) and starts the runner (functions/_shared/hub_runner.js).
 import { authed, guardPost, json, logStmt } from "../../_shared/hub_api.js";
-import { startTask, runRef } from "../../_shared/hub_runner.js";
+import { startTask, hasKey, runRef } from "../../_shared/hub_runner.js";
 
 // Hub keeper logged its syncs before the syncs table existed, so its log line counts too.
 const LAST = "SELECT at AS done_at, summary FROM (SELECT done_at AS at, summary FROM syncs WHERE status = 'done' UNION ALL SELECT ts AS at, detail AS summary FROM log WHERE agent = 'Hub keeper' AND action = 'sync') WHERE at IS NOT NULL ORDER BY at DESC LIMIT 1";
@@ -20,7 +20,7 @@ export async function onRequestGet(ctx) {
   const last = one(0), f = one(2);
   const runs = {}; // newest press per item
   for (const q of (r[3] && r[3].results) || []) { const ref = runRef(q.body); if (ref && !runs[ref]) runs[ref] = { id: q.id, at: q.created_at, status: q.status, note: q.agent_note }; }
-  return json({ ok: true, runs, last, pending: one(1), failed: f && (!last || f.asked_at > last.done_at) ? f : null });
+  return json({ ok: true, auto: hasKey(ctx.env), runs, last, pending: one(1), failed: f && (!last || f.asked_at > last.done_at) ? f : null });
 }
 
 export async function onRequestPost(ctx) {
