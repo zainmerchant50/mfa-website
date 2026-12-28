@@ -506,7 +506,7 @@
   function kpi(host, label, value, sub, o) {
     o = o || {}; var u = o.ext ? HL.safeUrl(o.ext.url) : null, k = el(o.href || u ? "a" : "div", "kpi" + (o.stale ? " stale" : "") + (o.bad ? " bad" : "") + (u && !o.href ? " x" : ""));
     if (o.href) k.href = o.href; else if (u) { k.href = u; k.target = "_blank"; k.rel = "noopener noreferrer"; }
-    if (o.scrollTo) { k = el("button", k.className + " go"); k.type = "button"; k.addEventListener("click", function () { var t = $(o.scrollTo); if (t) t.scrollIntoView({ behavior: CALM ? "auto" : "smooth", block: "start" }); }); }
+    if (o.scrollTo) { k = el("button", k.className + " go"); k.type = "button"; k.addEventListener("click", function () { var t = $(o.scrollTo); openFold(o.scrollTo); if (t) t.scrollIntoView({ behavior: CALM ? "auto" : "smooth", block: "start" }); }); }
     if (o.dot) k.classList.add("lv-" + o.dot);
     var v = el("div", "v"), cu = null;
     if (o.count !== undefined && o.count !== null) { cu = el("span", "cu", (o.fmt || n0)(o.count)); add(v, cu, o.unit ? el("span", "unit", o.unit) : null); }
@@ -1795,11 +1795,35 @@
   }
   (function () {
     var b = $("hubMenu"), side = $("hubSide"), scrim = $("hubScrim"); if (!b || !side) return;
-    function set(on) { document.body.classList.toggle("hs-open", on); b.setAttribute("aria-expanded", on ? "true" : "false"); if (scrim) scrim.hidden = !on; }
-    b.addEventListener("click", function () { set(!document.body.classList.contains("hs-open")); });
+    var m = $("tabMore");
+    function set(on) { document.body.classList.toggle("hs-open", on); [b, m].forEach(function (x) { if (x) x.setAttribute("aria-expanded", on ? "true" : "false"); }); if (scrim) scrim.hidden = !on; }
+    [b, m].forEach(function (x) { if (x) x.addEventListener("click", function () { set(!document.body.classList.contains("hs-open")); }); });
     if (scrim) scrim.addEventListener("click", function () { set(false); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") set(false); });
   })();
+
+  // ---------- iPhone app layout (Dec 28, 2026) ----------
+  // On phones: long secondary panels start closed (a tap opens them and the choice is kept), and long deadline lists show 5 first.
+  var PHONE = window.matchMedia && window.matchMedia("(max-width:760px)").matches;
+  var SHUT = { home: ["chm", "pipe", "agl", "lanes", "log", "reqForm"], board: ["ideas", "activity"], calendar: ["tot"], tasks: ["inputs"], finance: ["finOther", "finAsk"], controls: ["dao"] };
+  function phoneFolds() {
+    if (!PHONE) return;
+    (SHUT[PAGE] || []).forEach(function (id) {
+      var body = $(id), pn = body && body.closest(".pn"), head = pn && pn.querySelector(".pn-h"); if (!head || pn.classList.contains("fold")) return;
+      var key = "hub-fold:" + PAGE + ":" + id, saved = null; try { saved = localStorage.getItem(key); } catch (e) { /* private mode */ }
+      pn.classList.add("fold"); head.setAttribute("role", "button"); head.tabIndex = 0;
+      function put(shut) { pn.classList.toggle("shut", shut); head.setAttribute("aria-expanded", shut ? "false" : "true"); }
+      function flip() { var s = !pn.classList.contains("shut"); put(s); try { localStorage.setItem(key, s ? "1" : "0"); } catch (e) { /* private mode */ } }
+      put(saved !== "0"); head.addEventListener("click", function (e) { if (!e.target.closest("a,select,input") ) flip(); });
+      head.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); } });
+    });
+  }
+  function phoneShorten() {
+    var ul = PHONE && PAGE === "home" && document.querySelector("#dls .dl-list"); if (!ul || ul.children.length <= 6) return;
+    var rest = Array.prototype.slice.call(ul.children, 5); rest.forEach(function (li) { li.hidden = true; li.style.display = "none"; });
+    var b = el("button", "showall", "Show all " + ul.children.length); b.type = "button"; b.addEventListener("click", function () { rest.forEach(function (li) { li.hidden = false; li.style.display = ""; }); b.remove(); }); ul.parentNode.insertBefore(b, ul.nextSibling);
+  }
+  function openFold(id) { var n = $(id), pn = n && n.closest(".pn.shut"); if (pn) pn.classList.remove("shut"); }
 
   // ---------- boot ----------
   function load() {
@@ -1808,7 +1832,7 @@
     if (PAGE === "swanson") getJSON("/api/hub/data?page=leads").then(shell).catch(function () {});
     if (PAGE === "board") boardExtras(); // fetched in parallel for the Board's metric tiles
     getJSON(PAGE === "swanson" ? "/api/hub/swanson" : "/api/hub/data?page=" + encodeURIComponent(PAGE)).then(function (d) {
-      DATA = d; LINKS = HL.index(d.links); indexComments(d.comments); shell(d); R[PAGE](d);
+      DATA = d; LINKS = HL.index(d.links); indexComments(d.comments); phoneFolds(); shell(d); R[PAGE](d); phoneShorten();
       syncLabel();
     }).catch(function (e) { status("Couldn't load (" + e.message + "). Refresh; if it keeps failing, sign in again.", true); });
   }

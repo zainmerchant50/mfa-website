@@ -1,0 +1,14 @@
+{
+  "name": "MFA Hub",
+  "short_name": "MFA Hub",
+  "id": "/hub/",
+  "start_url": "/hub/",
+  "scope": "/hub/",
+  "display": "standalone",
+  "background_color": "#f5f3ee",
+  "theme_color": "#f5f3ee",
+  "icons": [
+    {"src": "https://mfa-advisory.com/apple-touch-icon.png", "sizes": "180x180", "type": "image/png"},
+    {"src": "https://mfa-advisory.com/brand/mfa-profile-black.png", "sizes": "any", "type": "image/png"}
+  ]
+}

@@ -244,9 +244,15 @@ INSERT INTO links (key, label, url) VALUES (?1, ?2, ?3) ON CONFLICT(key) DO UPDA
 - Swanson: `swanson_help.links` = JSON `[{"l":"Open the email","u":"https://..."}]` (up to 5). Email in Missive: `https://mail.missiveapp.com/#search/<words from the subject, URL-encoded>`; check that it finds the right email. Double: `https://app.doublehq.com/clients/<id>/portal/communication` (questions) or `/close?cid=<id>`. QuickBooks bill: `pagereq=bill%3FtxnId%3D<id>` with that client's company id. Client links on the page: `links` keys `sw:<client key>:1..3`; keep `sw:` rows out of other pages.
 - A link to a suspicious email goes to our own mailbox view, never to a link inside that email. Before calling an email phishing, search the sender's earlier emails first (Dec 26: a real vendor statement was flagged by mistake).
 
+### Finance tabs (Zain 2026-12-28: "always close the tab for where MFA finances are open")
+Every run that opens QuickBooks, a bank, a payment page or ads billing in Chrome closes that tab as soon as the read or posting is done, also when the run stops early. Before finishing, list the open tabs and check none is left.
+
+### Invoice dates (Zain 2026-12-28)
+Keep an invoice on the date it was created. Do not re-date it when the email goes out later.
+
 ### Client invoices (Zain 2026-12-26: "always use quickbooks invoice for a client dont ever use the pdf made up invoice")
 Send clients QuickBooks' own invoice PDF only (it carries the "View and pay" link). Never build an invoice PDF ourselves, for any client. Steps:
-1. Make or fix the invoice in QuickBooks; dates = today while it is unsent; card and bank payment on.
+1. Make or fix the invoice in QuickBooks; invoice date = the day it was created (never moved later); card and bank payment on.
 2. Get the invoice by its id (not by number: the number lookup hides the pay link), open `share_link` in Chrome on the PC, click the invoice number: QuickBooks' PDF opens. Save it as `Invoice <no> - <Full name>.pdf`.
 3. Check number, name, amount, dates and that "View and pay" opens the right invoice. Attach it to the Gmail draft and file it in the client's 02 MFA Workings folder. If the PDF can't be fetched, say so and stop; don't substitute a made-up one.
 

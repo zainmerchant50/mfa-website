@@ -35,15 +35,17 @@ BLURB = {"home": "What needs you, what's due and what's going out.", "all": "Eve
          "swanson": "Where each Swanson client stands, what needs you, and a line to Swanson Admin."}
 
 HEAD = """<!doctype html><html lang="en"><head>
-<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
 <meta name="robots" content="noindex,nofollow,noarchive"/><meta name="referrer" content="no-referrer"/>
 <title>{title} | MFA Hub</title>
 <link rel="icon" href="/favicon.png"/>
 <link rel="apple-touch-icon" href="https://mfa-advisory.com/apple-touch-icon.png"/>
-<meta name="apple-mobile-web-app-title" content="MFA Hub"/><meta name="application-name" content="MFA Hub"/><meta name="theme-color" content="#10233F"/>
+<meta name="apple-mobile-web-app-title" content="MFA Hub"/><meta name="application-name" content="MFA Hub"/><meta name="theme-color" content="#f5f3ee"/>
+<meta name="mobile-web-app-capable" content="yes"/><meta name="apple-mobile-web-app-capable" content="yes"/><meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+<link rel="manifest" href="/hub/app.webmanifest" crossorigin="use-credentials"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="/blog/blog.css"/><link rel="stylesheet" href="/hub/hub.css?v=34"/>
+<link rel="stylesheet" href="/blog/blog.css"/><link rel="stylesheet" href="/hub/hub.css?v=35"/>
 </head><body class="hub v3" data-page="{page}">
 <aside class="hs" id="hubSide" aria-label="Hub menu">
 <a class="hs-brand" href="/hub/"><img src="/hub/hub-logo.png" alt=""/><span><b>MFA Hub</b><i>Private workspace</i></span></a>
@@ -61,10 +63,26 @@ HEAD = """<!doctype html><html lang="en"><head>
 <main class="hub-main">
 """
 FOOT = """</main></div>
-<script src="/hub/hub_links.js?v=13"></script>
-<script src="/hub/hub.js?v=33"></script>
+{tabs}<script src="/hub/hub_links.js?v=13"></script>
+<script src="/hub/hub.js?v=34"></script>
 </body></html>
 """
+
+
+# iPhone app bar (Zain 2026-12-28: "cant we create an MFA thats optimized for an iphone? and then I install that?")
+TABS = [("home", "", "Today", "needs", '<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>'),
+        ("leads", "leads/", "Clients", "leads", '<circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-4.8 5.5-4.8s4.9 1.6 5.5 4.8M16 5.4a3 3 0 0 1 0 5.4M17.5 14.6c1.700.7 2.700 2.200 3 4.400"/>'),
+        ("finance", "finance/", "Money", None, '<rect x="3.500" y="6" width="17" height="12" rx="2"/><circle cx="12" cy="12" r="2.600"/><path d="M6.500 9.500v0M17.500 14.500v0"/>'),
+        ("calendar", "calendar/", "Posts", None, '<rect x="4" y="5.500" width="16" height="14" rx="2"/><path d="M4 10h16M8.500 3.500v4M15.500 3.500v4"/>')]
+MENU_ICON = '<path d="M5 7h14M5 12h14M5 17h14"/>'
+
+
+def tabs_html(cur_page):
+    svg = lambda d: f'<svg viewBox="0 0 24 24" aria-hidden="true">{d}</svg>'
+    out = "".join(f'<a href="/hub/{p}"{" aria-current=\"page\"" if pg == cur_page else ""}>{svg(d)}<span>{t}</span>'
+                  f'{f"<em class=\"cnt\" data-count=\"{c}\" hidden></em>" if c else ""}</a>' for pg, p, t, c, d in TABS)
+    more = "" if cur_page in [t[0] for t in TABS] else " on"
+    return f'<nav class="tabbar" aria-label="App">{out}<button type="button" id="tabMore" class="tabm{more}" aria-controls="hubSide" aria-expanded="false">{svg(MENU_ICON)}<span>More</span></button></nav>\n'
 
 
 def nav_html(cur_page):
@@ -138,7 +156,7 @@ PAGES = {
 def main():
     boards = "".join(f'<a href="{u}" target="_blank" rel="noopener"><span>{t}</span><em class="ext-i">↗</em></a>' for t, u in BOARDS)
     for page, (path, title, body) in PAGES.items():
-        html = HEAD.format(title=title, page=page, nav=nav_html(page), boards=boards, blurb=BLURB.get(page, "")) + body.replace(' style=""', "") + FOOT
+        html = HEAD.format(title=title, page=page, nav=nav_html(page), boards=boards, blurb=BLURB.get(page, "")) + body.replace(' style=""', "") + FOOT.replace("{tabs}", tabs_html(page))
         out = SITE / "hub" / path / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(html, encoding="utf-8")
