@@ -179,7 +179,7 @@ def build():
 </tbody></table></div>
 <p class="br-note">Run your numbers: <a href="/tools/quarterly-estimated-tax-calculator/">quarterly estimated tax calculator</a> · <a href="/tools/is-it-deductible/">is it deductible?</a> · <a href="/answers/">short tax answers</a></p></section>
 {lead_box.lead_box("Content creator taxes", "page-creators", "Get your creator tax price.",
-    "Tell us which platforms pay you and what you create, and we'll email a fixed quote within one business day.",
+    "Tell us which platforms pay you and what you create, and we'll email a fixed quote.",
     [("tax-return", "Tax return (Schedule C)"), ("estimates", "Quarterly estimated taxes"), ("bookkeeping", "Monthly bookkeeping"), ("question", "A quick question first")],
     ["Streamers, YouTubers, TikTokers, influencers and podcasters", "Payouts, sponsors, gear and self-employment tax handled together", "Price confirmed before any work starts"],
     example="For example: Twitch + YouTube, about $3,000 a month in sponsors")}

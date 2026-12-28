@@ -281,7 +281,7 @@ def build():
     steps = "".join(f'<div class="step"><h3>{esc(h)}</h3><p>{p}</p></div>' for h, p in STEPS)
     fica = "".join(f'<div class="step"><h3>{esc(h)}</h3><p>{esc(p)}</p></div>' for h, p in FICA_STEPS)
     qbox = lead_box.lead_box("International student taxes", "page-intl", "Get your 1040-NR price.",
-                             "Tell us your visa, your years in the US and what you need. We reply within one business day with a fixed price.",
+                             "Tell us your visa, your years in the US and what you need. We reply with a fixed price.",
                              [("1040nr", "Form 1040-NR + Form 8843"), ("8843", "Form 8843 only"), ("fica", "Social Security / Medicare refund (OPT, CPT, campus job)"),
                               ("late", "Late, rejected or never-filed return"), ("wrong-form", "Filed Form 1040 by mistake"), ("h1b", "H-1B or first-year return"),
                               ("other", "Not sure")],

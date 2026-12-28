@@ -180,7 +180,7 @@ def build():
 </tbody></table></div>
 <p class="rp-note">Work it out for your property: <a href="/tools/airbnb-host-tax-checker/">Airbnb host tax checker</a> · <a href="/tools/rental-depreciation-calculator/">rental depreciation calculator</a> · <a href="/answers/">short tax answers for hosts and landlords</a></p></section>
 {lead_box.lead_box("Rental property taxes", "page-rental", "Get your rental property price.",
-    "Tell us about your properties and we'll email a fixed quote within one business day.",
+    "Tell us about your properties and we'll email a fixed quote.",
     [("tax-return", "Tax return for my rental(s)"), ("bookkeeping", "Monthly rental bookkeeping"), ("cleanup", "Catch-up on past years or missed depreciation"), ("question", "A quick question first")],
     ["Long-term rentals, Airbnb and Vrbo", "NJ, NY and nationwide", "Price confirmed before any work starts"])}
 <section class="wrap llc-sec faqs" id="faqs" aria-labelledby="faq-h"><div class="sec-hd"><span class="eyebrow eb-dark">Questions</span><h2 id="faq-h">Rental property tax questions</h2></div>{faq}</section>

@@ -174,7 +174,7 @@ def build():
 <p class="br-note">Run your numbers: <a href="/tools/mileage-deduction-calculator/">mileage deduction calculator</a> · <a href="/tools/quarterly-estimated-tax-calculator/">quarterly estimated tax calculator</a> · <a href="/tools/no-tax-on-tips-calculator/">no tax on tips calculator</a> · <a href="/shop/">rideshare and delivery driver tax tracker</a></p>
 <p class="br-note">Driving in New Jersey? Read <a href="/answers/uber-lyft-driver-taxes-new-jersey/">what taxes Uber and Lyft drivers pay in New Jersey</a>.</p></section>
 {lead_box.lead_box("Rideshare and delivery driver taxes", "page-rideshare", "Get your driver tax price.",
-    "Tell us which apps you drive for and how you track miles, and we'll email a fixed quote within one business day.",
+    "Tell us which apps you drive for and how you track miles, and we'll email a fixed quote.",
     [("tax-return", "Tax return (Schedule C)"), ("estimates", "Quarterly estimated taxes"), ("bookkeeping", "Monthly bookkeeping"), ("question", "A quick question first")],
     ["Uber, Lyft, DoorDash, Instacart and Amazon Flex", "Mileage, tips and self-employment tax handled together", "Price confirmed before any work starts"],
     example="For example: I drive Uber full time in NJ and do DoorDash on weekends, about 30,000 miles")}

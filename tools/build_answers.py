@@ -418,7 +418,7 @@ def build_one(a, nice):
 <section class="ans-src"><h2>Sources</h2><ul>{src}</ul><p>Checked against the sources above on {nice}. General information, not tax advice for your situation.</p></section>
 </article>
 <aside class="ans-side"><div class="ans-card"><span class="lbl">{esc(ln[1])}</span><h3>Want this handled for you?</h3>
-<p>Tell us what you need and we'll email a fixed quote within one business day.</p>
+<p>Tell us what you need and we'll email a fixed quote.</p>
 <a class="btn btn-gold" href="{PRICE.get(lane, ln[2] + '#get-price')}">Get my price</a><a class="btn btn-line" href="{ln[2]}">{esc(ln[3])}</a></div>{tool_html}</aside>
 </div></main>
 {cta("Want this applied to your return?", "Book a 30-minute call or phone <a href='tel:+13472054468' data-conv='call'>(347) 205-4468</a>. We quote before any work starts.")}'''

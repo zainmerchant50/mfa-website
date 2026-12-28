@@ -43,7 +43,7 @@ FAQ = [
      "Catch-up categorization of every transaction since you fell behind, bank and credit card reconciliations to the statements, "
      "a payables and receivables tidy-up, correct opening balances, and a short written summary of what we found and fixed."),
     ("Does it cost anything to ask for a quote?",
-     "No. The form is a quote request, not an order, and nothing is charged. We reply by email within one business day, and if the "
+     "No. The form is a quote request, not an order, and nothing is charged. We reply by email, and if the "
      "quote doesn't work for you, you owe nothing."),
     ("Which accounting software do you work in?",
      "QuickBooks Online, QuickBooks Desktop, Xero, Sage, Wave and FreshBooks. If your records are only in spreadsheets, or you "
@@ -133,7 +133,7 @@ def form_html():
 {fld("c-notes", "Anything else? (optional)", '<textarea id="c-notes" name="notes" rows="4" placeholder="What happened, what you need the books for (tax return, lender, a sale), any deadline"></textarea>', False, "Please don't include Social Security or bank account numbers. We'll ask for access securely after you accept a quote.")}
 <input class="ask-hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true"/>
 <div class="lsubmit"><button class="btn btn-ink" type="submit" id="csubmit">Request my quote</button><p class="ask-st" role="status" aria-live="polite"></p></div>
-<p class="pay-note">No payment on this page. We reply by email within one business day.</p>
+<p class="pay-note">No payment on this page. We reply by email.</p>
 </form>
 </section>
 <script>{JS.replace("__ENDPOINT__", ENDPOINT).replace("__EMAIL__", B.EMAIL)}</script>'''

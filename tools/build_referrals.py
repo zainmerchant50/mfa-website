@@ -93,7 +93,7 @@ def build():
 <section class="wrap llc-sec" aria-labelledby="how-h"><div class="sec-hd"><span class="eyebrow eb-dark">How it works</span><h2 id="how-h">Three simple steps.</h2></div>
 <div class="rf-steps">{steps}</div></section>
 <section class="wrap llc-sec" id="refer" aria-labelledby="rf-h"><div class="sec-hd"><span class="eyebrow eb-dark">Refer someone</span><h2 id="rf-h">Send us their details.</h2>
-<p>Please let them know you're passing on their details. We'll reach out within one business day.</p></div>
+<p>Please let them know you're passing on their details. We'll reach out by email.</p></div>
 <form class="rf-f" id="rf-form" novalidate>
 <h3>About you</h3>
 <div><label for="rf-name">Your name *</label><input id="rf-name" name="name" autocomplete="name" required/></div>

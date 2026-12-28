@@ -430,7 +430,7 @@ def bookkeeping_page():
   </div>
   <div class="hero-card" id="quote">
     <h2>Get a bookkeeping quote</h2>
-    <p class="s">Four quick questions. We reply within one business day.</p>
+    <p class="s">Four quick questions. We reply by email.</p>
     <form id="lf" method="POST" action="https://formsubmit.co/{EMAIL}" novalidate>
       {ads.next_field()}<input type="hidden" name="service" value="Bookkeeping"/>
       <div class="f"><label for="f-n">Name *</label><input id="f-n" name="name" autocomplete="name" required/></div>
@@ -540,13 +540,13 @@ page = f'''<!doctype html><html lang="en"><head>
     <span class="eyebrow">§EYEBROW§</span>
     <h1 id="h1">{d["h1"]}</h1>
     <p class="lead" id="lead">{d["lead"]}</p>
-    <p class="price-note">A clear quote before we start. We reply within one business day.</p>
+    <p class="price-note">A clear quote before we start. We reply by email.</p>
     <div class="ctas"><a href="#book" class="btn btn-gold" data-conv="book">{cal_ico}Book a 30-min call</a>{call_btn("btn btn-line", "Call " + esc(PHONE))}</div>
     <div class="trust"><span>{check}QuickBooks ProAdvisor</span><span>{check}Ex-PwC (Big Four)</span><span>{check}5.0 on Google, Upwork &amp; Fiverr</span><span>{check}Flat-fee or hourly pricing</span></div>
   </div>
   <div class="hero-card" id="quote">
     <h2>Get a quote</h2>
-    <p class="s">Tell us what you need. We reply within one business day.</p>
+    <p class="s">Tell us what you need. We reply by email.</p>
     <form id="lf" method="POST" action="https://formsubmit.co/{EMAIL}" novalidate>
       {ads.next_field()}
       <div class="row"><div class="f"><label for="f-n">Name *</label><input id="f-n" name="name" autocomplete="name" required/></div>

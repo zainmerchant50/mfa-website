@@ -67,7 +67,7 @@ def lead_box(topic, slug, heading, sub, needs, bullets=(), calc=False, sticky=Tr
     opts = '<option value="">Choose one</option>' + "".join(f'<option value="{esc(v)}">{esc(t)}</option>' for v, t in needs)
     lis = "".join(f"<li>{esc(x)}</li>" for x in bullets)
     btn = "Email me my quote" if not calc else "Send my results and get a quote"
-    note = ("We'll reply from hello@mfa-advisory.com within one business day with a fixed quote or a few questions. "
+    note = ("We'll reply from hello@mfa-advisory.com with a fixed quote or a few questions. "
             + ("Your calculator results are included so we can quote from your numbers. " if calc else ""))
     sticky_html = ('<div class="lbx-sticky"><a class="btn btn-gold" href="#get-price">Get my price</a>'
                    '<a class="btn btn-ink" href="tel:+13472054468" data-conv="call">Call</a></div>') if sticky else ""

@@ -174,7 +174,7 @@ def build():
 </tbody></table></div>
 <p class="br-note">Run your numbers: <a href="/tools/no-tax-on-tips-calculator/">no tax on tips calculator</a> · <a href="/tools/quarterly-estimated-tax-calculator/">quarterly estimated tax calculator</a> · <a href="/answers/">short tax answers for booth renters</a></p></section>
 {lead_box.lead_box("Booth renter taxes", "page-booth", "Get your booth renter price.",
-    "Tell us what you do and how you get paid, and we'll email a fixed quote within one business day.",
+    "Tell us what you do and how you get paid, and we'll email a fixed quote.",
     [("tax-return", "Tax return (Schedule C)"), ("estimates", "Quarterly estimated taxes"), ("bookkeeping", "Monthly bookkeeping"), ("question", "A quick question first")],
     ["Stylists, barbers, nail, lash and brow techs", "Tips, booth rent and self-employment tax handled together", "Price confirmed before any work starts"],
     example="For example: I rent a chair in a NJ salon and get paid in cash and Square")}
