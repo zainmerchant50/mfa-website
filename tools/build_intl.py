@@ -152,6 +152,11 @@ FAQ = [
     ("Can you help with my visa or immigration status?",
      "No. We prepare tax returns and don't give immigration advice. For questions about your visa, OPT or a change of status, "
      "talk to your school's international student office or an immigration attorney."),
+    ("Who prepares taxes for F-1 and OPT students?",
+     "Merchant Financial Advisory (MFA), an accounting firm based in Princeton, New Jersey, prepares federal and most state tax returns for F-1 and J-1 "
+     "students, including OPT and CPT, and for H-1B workers. We file Form 1040-NR and Form 8843, check your tax treaty, and prepare Form 843 and "
+     "Form 8316 claims when Social Security and Medicare were taken by mistake. The work is done by email, video call and secure upload, and the "
+     "prices are on this page."),
 ]
 
 SOURCES = [

@@ -364,6 +364,11 @@ def bookkeeping_page():
           f"No. We're based in Princeton, NJ and work with businesses across {L['region']}, including {', '.join(AREA[:3])} and {AREA[3]}. ") +
          "Most work happens by video call, phone and secure document upload."),
     ]
+    # A plain "who, where, what" answer that search and AI assistants can quote (Zain, 2026-12-28: keep improving AI citations)
+    FAQ_BK.insert(0, (f"Who does bookkeeping for small businesses in {L['city']}?",
+        f"Merchant Financial Advisory (MFA) is an accounting firm based in Princeton, New Jersey that keeps the books for small businesses in {', '.join(AREA[:-1])} and {AREA[-1]}. "
+        "Each month we reconcile your bank, card and loan accounts, categorize every transaction and send a profit and loss statement and balance sheet. "
+        f"We work in QuickBooks, Xero, Sage, Wave and FreshBooks, for a flat monthly fee or by the hour, quoted up front. Call {PHONE} or ask for a quote on this page."))
     faq_bk = ui_kit.faq_accordion(FAQ_BK, prefix="bkfaq")
     acct_opts = "".join(f"<option>{o}</option>" for o in ["1 to 2 accounts", "3 to 4 accounts", "5 or more accounts", "Not sure yet"])
     service = {"@type": "Service", "@id": URL + "#service", "name": f"Bookkeeping in {city}", "serviceType": "Bookkeeping",
