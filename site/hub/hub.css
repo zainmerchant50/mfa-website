@@ -789,3 +789,6 @@ a.sw-tab,a.sw-tab:hover{text-decoration:none;color:var(--navy)}a.sw-tab:hover{bo
   .toasts{bottom:calc(68px + env(safe-area-inset-bottom))!important}
 }
 @media (max-width:760px) and (prefers-reduced-motion:no-preference){.tabbar a:active svg,.tabbar button:active svg{transform:scale(.9)}.tabbar svg{transition:transform .12s}}
+/* Link to the runner while a sync is waiting (Zain, Dec 28) */
+.sync-go{font-size:12px;font-weight:600;color:#12264d;text-decoration:underline;white-space:nowrap}
+.sync-go[hidden]{display:none}
