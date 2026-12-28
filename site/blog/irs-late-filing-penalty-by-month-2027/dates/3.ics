@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Merchant Financial Advisory//MFA Insights//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:irs-late-filing-penalty-by-month-2027-2@mfa-advisory.com
+DTSTAMP:20261228T061154Z
+DTSTART;VALUE=DATE:20270614
+DTEND;VALUE=DATE:20270615
+SUMMARY:Day 60 after the April 15 deadline
+DESCRIPTION:After this day the minimum late filing penalty is $535 or 100
+ % of the unpaid tax\, whichever is less.\n\nDetails: https://mfa-advisory
+ .com/blog/irs-late-filing-penalty-by-month-2027/\nGeneral information\, n
+ ot tax advice. Merchant Financial Advisory\, mfa-advisory.com
+URL:https://mfa-advisory.com/blog/irs-late-filing-penalty-by-month-2027/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Day 60 after the April 15 deadline
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

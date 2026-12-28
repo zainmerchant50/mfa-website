@@ -378,6 +378,12 @@ TRADES = dict(
 )
 
 
+CRED = ("Your return is prepared by Zain Merchant and his team of tax and accounting experts. "
+        "Zain: ACCA · Big Four (ex-PwC) · PTIN/EFIN tax preparer.")
+FINE = ("General information, not tax advice for your situation. State returns are not available for Connecticut, Maryland or Oregon. "
+        "Reading this page or booking a call doesn't create a client relationship.")
+
+
 def service_node(c):
     url = BASE + "/" + c["slug"] + "/"
     name, stype, aud = c["service"]
@@ -385,8 +391,18 @@ def service_node(c):
     return {"@type": "Service", "@id": url + "#service", "name": name, "url": url, "serviceType": stype,
             "description": c["desc"], "provider": {"@id": seo.ORG_ID}, "areaServed": {"@type": "Country", "name": "United States"},
             "audience": {"@type": "Audience", "audienceType": aud},
-            "offers": [o(c["services"][0][1], None, "Quoted up front by return type.", url=url + "#services"),
-                       o("Bookkeeping", 300, "Monthly bookkeeping from $300/month.", url=BASE + "/services/#bookkeeping")]}
+            "offers": _offers(c, url, o)}
+
+
+def _offers(c, url, o):
+    """A page can list its own approved prices (offers) or drop the $300/month bookkeeping line (books_offer=False)."""
+    if c.get("offers"):
+        return [o(n, p, d, url=url + "#services") for n, p, d in c["offers"]]
+    out = [o(c["services"][0][1], None, "Quoted up front.", url=url + "#services")]
+    if c.get("books_offer", True):
+        out = [o(c["services"][0][1], None, "Quoted up front by return type.", url=url + "#services")] if c["slug"] != "online-seller-bookkeeping" else []
+        out.append(o("Bookkeeping", 300, "Monthly bookkeeping from $300/month.", url=BASE + "/services/#bookkeeping"))
+    return out
 
 
 def build_one(c):
@@ -414,12 +430,12 @@ def build_one(c):
 <section class="wrap llc-sec" aria-labelledby="who-h"><div class="sec-hd"><span class="eyebrow eb-dark">Who it's for</span><h2 id="who-h">Who we help.</h2>
 <p>{esc(c["who_lede"])}</p></div>
 <div class="br-who">{who}</div></section>
-<section class="wrap llc-sec" id="services" aria-labelledby="sv-h"><div class="sec-hd"><span class="eyebrow eb-dark">Services</span><h2 id="sv-h">Tax and bookkeeping services.</h2>
-<p>Pick one or combine them. Tax returns are quoted up front once we know your situation.</p></div>
+<section class="wrap llc-sec" id="services" aria-labelledby="sv-h"><div class="sec-hd"><span class="eyebrow eb-dark">Services</span><h2 id="sv-h">{esc(c.get("sv_h", "Tax and bookkeeping services."))}</h2>
+<p>{esc(c.get("sv_p", "Pick one or combine them. Tax returns are quoted up front once we know your situation."))}</p></div>
 <div class="pk br-pk">{"".join(cards)}</div></section>
 <section class="wrap llc-sec" aria-labelledby="how-h"><div class="sec-hd"><span class="eyebrow eb-dark">How it works</span><h2 id="how-h">How it works with us.</h2></div>
 <div class="br-steps">{steps}</div>
-<p class="br-cred">Your return is prepared by Zain Merchant and his team of tax and accounting experts. Zain: ACCA · Big Four (ex-PwC) · PTIN/EFIN tax preparer.</p></section>
+<p class="br-cred">{esc(c.get("cred", CRED))}</p></section>
 <section class="wrap llc-sec" id="compare" aria-labelledby="cmp-h"><div class="sec-hd"><span class="eyebrow eb-dark">Compare</span><h2 id="cmp-h">{esc(c["cmp_h"])}</h2>
 <p>{esc(c["cmp_p"])}</p></div>
 <div class="cmp-tw"><table class="tbl br-cmp"><thead><tr><th></th><th>{esc(c["cmp_cols"][0])}</th><th>{esc(c["cmp_cols"][1])}</th></tr></thead><tbody>
@@ -428,11 +444,10 @@ def build_one(c):
 <p class="br-note">{c["tools"]}</p></section>
 {lead_box.lead_box(lb[0], lb[1], lb[2], lb[3], lb[4], lb[5], example=lb[6])}
 <section class="wrap llc-sec faqs" id="faqs" aria-labelledby="faq-h"><div class="sec-hd"><span class="eyebrow eb-dark">Questions</span><h2 id="faq-h">{esc(c["faq_h"])}</h2></div>{faq}</section>
-<section class="wrap llc-sec" aria-labelledby="src-h"><div class="sec-hd"><span class="eyebrow eb-dark">Sources</span><h2 id="src-h">Checked against the IRS.</h2></div>
+<section class="wrap llc-sec" aria-labelledby="src-h"><div class="sec-hd"><span class="eyebrow eb-dark">Sources</span><h2 id="src-h">{esc(c.get("src_h", "Checked against the IRS."))}</h2></div>
 <div class="br-src"><div class="sources"><ul>{src}</ul><p class="factline">Facts checked against the pages above on {nice}.</p></div></div></section>
 {cta(c["cta"][0], c["cta"][1])}
-{ui_kit.fineprint("General information, not tax advice for your situation. State returns are not available for Connecticut, Maryland or Oregon. "
-                  "Reading this page or booking a call doesn't create a client relationship.")}
+{ui_kit.fineprint(c.get("fine", FINE))}
 </main>'''
     faq_ld = {"@type": "FAQPage", "@id": url + "#faq", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", a)}}

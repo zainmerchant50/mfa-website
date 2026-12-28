@@ -498,6 +498,8 @@ if __name__ == "__main__":
     urls.append(build_creators.build())
     import build_niche_extra  # noqa: E402  (/travel-nurse-taxes/, /truck-driver-taxes/; Zain 2026-11-29)
     urls.extend(build_niche_extra.build_all())
+    import build_biz_pages  # noqa: E402  (/accounting-firm-support/, /saas-founder-books/, /online-seller-bookkeeping/; Zain 2026-12-28)
+    urls.extend(build_biz_pages.build_all())
     import build_team  # noqa: E402  (/team/, Meet the team; Zain 2026-12-24)
     urls.append(build_team.build())
     import build_referrals  # noqa: E402  (/referrals/, client referral program, noindex + NOT in sitemap; Zain 2026-11-19)

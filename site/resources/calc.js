@@ -866,6 +866,71 @@
     wire(run);
   };
 
+  /* IRS late filing penalty (Hub, 2026-12-28): IRC 6651(a)(1)/(a)(2), 60-day minimum, daily interest; 6698/6699 per-owner penalty */
+  function monthsLate(due, d) {   // part of a month counts as a full month
+    if (d <= due) return 0;
+    var a = due.split('-'), b = d.split('-');
+    return (b[0] - a[0]) * 12 + (b[1] - a[1]) + (+b[2] > +a[2] ? 1 : 0);
+  }
+  function dayDiff(a, b) { return Math.round((isoDate(b) - isoDate(a)) / 86400000); }
+  MFA.latePenalty = function (P, o) {   // o: type, year, ext, tax, owners, file, pay
+    var dues = P.due[o.type][o.year], due = dues[0], fdue = o.ext ? dues[1] : dues[0], y = due.slice(0, 4);
+    var mF = monthsLate(fdue, o.file), late = Math.max(0, dayDiff(fdue, o.file));
+    if (o.type === 'ent') {
+      var m = Math.min(mF, P.own_max);
+      return { due: due, fdue: fdue, late: late, mF: mF, m: m, rate: P.owner[y], ftf: m * o.owners * P.owner[y], ftp: 0, int: 0, total: m * o.owners * P.owner[y] };
+    }
+    var mP = Math.min(monthsLate(due, o.pay), P.ftp_max), ftp = o.tax * P.ftp * mP;
+    var n = Math.min(mF, P.ftf_max), off = monthsLate(due, fdue), ftf = 0, both = 0;
+    for (var i = 1; i <= n; i++) { var b = off + i <= mP; if (b) both++; ftf += o.tax * (P.ftf - (b ? P.ftp : 0)); }
+    var floor = late > 60 ? Math.min(P.min[y], o.tax) : 0, usedMin = floor > ftf;
+    if (usedMin) ftf = floor;
+    var bal = o.tax, d = isoDate(due), end = isoDate(o.pay), k = 0;
+    while (d < end) {
+      d = new Date(d.getTime() + 86400000);
+      var iso = d.toISOString().slice(0, 10), yr = +iso.slice(0, 4), dy = (yr % 4 === 0 && yr % 100 !== 0) || yr % 400 === 0 ? 366 : 365;
+      while (k + 1 < P.rates.length && P.rates[k + 1][0] <= iso) k++;
+      bal += bal * P.rates[k][1] / dy;
+    }
+    var it = bal - o.tax;
+    return { due: due, fdue: fdue, late: late, mF: mF, mP: mP, n: n, both: both, floor: floor, usedMin: usedMin, ftf: ftf, ftp: ftp, int: it, total: ftf + ftp + it };
+  };
+  MFA.pages.latepen = function () {
+    var P = D.pen, t = todayISO();
+    if ($('l-file') && !$('l-file').value) $('l-file').value = t;
+    if ($('l-pay') && !$('l-pay').value) $('l-pay').value = t;
+    function run() {
+      var ent = sel('l-type') === 'ent', outs = ['k-tot', 'k-ftf', 'k-ftp', 'k-int'];
+      showIf('l-own-wrap', ent); showIf('l-tax-wrap', !ent); showIf('l-pay-wrap', !ent);
+      var o = { type: ent ? 'ent' : 'ind', year: sel('l-year'), ext: sel('l-ext') === 'yes', tax: num('l-tax'), owners: Math.round(num('l-own')), file: sel('l-file') || t, pay: sel('l-pay') || t };
+      if (ent ? !o.owners : !o.tax) {
+        dash(outs); setText('rsub', ent ? 'Enter the number of owners to see the penalty.' : 'Enter the tax you still owed to see the penalty.');
+        setText('rnote', ''); renderRows('math', [['Enter your numbers above', '\u2014', 'Each step will show here.']]); return;
+      }
+      var r = MFA.latePenalty(P, o), rows = [['Return due', fmtDate(r.fdue), o.ext ? 'With the extension. Payment was still due ' + fmtDate(r.due) : 'No extension']];
+      rows.push(['Months late (filing)', String(r.mF), r.late + ' days late. Part of a month counts as a full month']);
+      setMoney('k-tot', r.total, true); setMoney('k-ftf', r.ftf, true); setMoney('k-ftp', r.ftp, true); setMoney('k-int', r.int, true);
+      if (ent) {
+        rows.push(['Penalty per owner, per month', money(r.rate), 'For returns due in ' + r.due.slice(0, 4)]);
+        rows.push(['Late filing penalty', money(r.ftf), o.owners + ' owners \u00d7 ' + r.m + ' months \u00d7 ' + money(r.rate) + (r.mF > P.own_max ? ' (stops at 12 months)' : ''), 'tot']);
+        setText('rsub', r.mF ? 'Charged per owner, even when the business owes no tax.' : 'Filed on time: no late filing penalty.');
+        setText('rnote', r.mF && r.m < P.own_max ? 'Each extra month adds ' + money(o.owners * r.rate) + '. State penalties are separate.' : 'State penalties are separate.');
+      } else {
+        rows.push(['Late filing penalty', money(r.ftf, true), !r.mF ? 'Filed on time' : (r.usedMin ? 'Minimum for returns more than 60 days late: the smaller of ' + money(P.min[r.due.slice(0, 4)]) + ' or the unpaid tax'
+          : r.n + (r.n === 1 ? ' month' : ' months') + ' \u00d7 5%' + (r.both ? ', less 0.5% in months both penalties apply' : ''))]);
+        rows.push(['Late payment penalty', money(r.ftp, true), r.mP + (r.mP === 1 ? ' month' : ' months') + ' \u00d7 0.5% from ' + fmtDate(r.due)]);
+        rows.push(['Interest on the tax', money(r.int, true), 'IRS quarterly rates, compounded daily' + (o.pay > P.rates_to ? '. Rates after ' + fmtDate(P.rates_to) + ' are not set yet, so this uses the latest one' : '')]);
+        rows.push(['Estimated total on top of the tax', money(r.total, true), 'Plus the ' + money(o.tax) + ' of tax', 'tot']);
+        setText('rsub', r.total ? money(r.total, true) + ' on top of ' + money(o.tax) + ' of tax.' : 'Nothing is late on these dates.');
+        var next = MFA.latePenalty(P, Object.assign({}, o, { file: plusMonth(o.file), pay: plusMonth(o.pay) }));
+        setText('rnote', (r.total ? 'Waiting one more month adds about ' + money(next.total - r.total) + '. ' : '') + 'The IRS also charges interest on penalties, which this leaves out. State penalties are separate.');
+      }
+      renderRows('math', rows);
+    }
+    wire(run);
+  };
+  function plusMonth(s) { var d = isoDate(s), day = d.getUTCDate(); d.setUTCDate(1); d.setUTCMonth(d.getUTCMonth() + 1); var last = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate(); d.setUTCDate(Math.min(day, last)); return d.toISOString().slice(0, 10); }
+
   /* 2027 tax calendar, month by month (Site, 2026-11-17): the months are in the HTML; this filters, highlights and makes .ics files */
   MFA.pages.cal2027 = function () {
     var EV = D.ev, JN = { federal: 'IRS', NJ: 'NJ', NY: 'NY' };

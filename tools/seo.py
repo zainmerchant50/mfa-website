@@ -319,6 +319,7 @@ def product_node(p):
 # ----------------------------------------------------------------------------------------------- related links (internal linking)
 # Tool slug -> (services anchor ids, shop product slugs, blog slugs). Rendered as a small "Related" strip on each tool page.
 RELATED = {
+    "late-filing-penalty-calculator": (["tax-preparation"], ["2026-tax-organizer"], ["irs-late-filing-penalty-by-month-2027", "irs-payment-plan-cant-pay-taxes-2027", "filing-taxes-late-2025-return"]),
     "2027-tax-calendar": (["tax-preparation"], ["1099-kit"], ["2027-tax-calendar", "year-end-tax-planning-2026-key-dates"]),
     "no-tax-on-tips-calculator": (["tax-preparation"], [], ["small-business-tax-write-offs-2026"]),
     "airbnb-host-tax-checker": (["tax-preparation"], [], ["rental-property-repairs-vs-improvements-2026"]),
@@ -342,6 +343,8 @@ RELATED = {
 # Tool slug -> audience pages to link from the tool's "Related on MFA" strip (internal links, 2026-10-25).
 _ART, _INTL = ("/artists/", "Taxes for artists & creatives"), ("/international-students/", "International student tax filing")
 RELATED_PAGES = {
+    "late-filing-penalty-calculator": [("/late-tax-return/", "Late tax return filing")],
+    "profit-margin-calculator": [("/online-seller-bookkeeping/", "Online seller bookkeeping"), ("/saas-founder-books/", "SaaS founder books")],
     "no-tax-on-tips-calculator": [("/booth-renters/", "Booth renter taxes")],
     "airbnb-host-tax-checker": [("/rental-property-taxes/", "Rental property taxes")],
     "rental-depreciation-calculator": [("/rental-property-taxes/", "Rental property taxes")],
@@ -497,6 +500,11 @@ def _pricing_lines():
               "reportable owner transactions, fax-only filing, Form 7004 extensions, $25,000 penalty explained; LLC formation from $150 plus the state fee; bookkeeping from $300/month.",
               "- Contractors and local trades (https://mfa-advisory.com/trades-taxes/): Schedule C or LLC tax returns quoted up front for plumbers, electricians, HVAC, painters, landscapers and handymen; "
               "cash, Zelle and card income matched; 1099-NECs for subs paid $2,000+ in 2026; truck and tools by business use (72.5¢ Jan–Jun, 76¢ Jul–Dec 2026); quarterly estimates; bookkeeping from $300/month.",
+              "- Accounting and bookkeeping firms (https://mfa-advisory.com/accounting-firm-support/): monthly close support, second review, client cleanup and controller support, quoted up front; "
+              "work done in the firm's own files and checklist, and the firm keeps the client relationship.",
+              "- SaaS and app founders (https://mfa-advisory.com/saas-founder-books/): Stripe to QuickBooks Online or Xero setup $249 one time; monthly SaaS books $349/month with MRR, churn and burn on one page.",
+              "- Online sellers (https://mfa-advisory.com/online-seller-bookkeeping/): bookkeeping from $300/month for Etsy, Shopify, Amazon, eBay and TikTok Shop sellers; payouts split into sales, refunds and fees; "
+              "inventory and cost of goods sold; sales tax and 1099-K matched.",
               "- Content creators and streamers (https://mfa-advisory.com/content-creator-taxes/): Schedule C + SE tax returns for streamers, YouTubers, TikTok creators, influencers and podcasters "
               "quoted up front; hobby vs business, platform 1099-K payouts, gifted products, gear by business use; quarterly estimates; bookkeeping from $300/month.",
               "- Tax preparation, tax planning, financial reporting, fractional CFO, audit support and technical accounting: quoted up front before any work starts."]
@@ -547,6 +555,10 @@ def build_llms(posts):
         f"- [Owner-operator truck driver taxes]({BASE}/truck-driver-taxes/): Schedule C tax returns (quoted up front), transportation-industry per diem $80/day CONUS and $86 OCONUS from Oct 1, 2026, 80% meal deduction under DOT hours of service, Form 2290 for 55,000 lbs+ (due Aug 31 for July first use, e-file for 25+ vehicles), Section 179 and bonus depreciation, self-employment tax 15.3%, quarterly estimates, bookkeeping from $300/month",
         f"- [Foreign-owned US LLC taxes]({BASE}/foreign-owned-llc/): Form 5472 with a pro forma Form 1120 for US single-member LLCs owned by non-US persons (quoted up front); reportable transactions include contributions, distributions, loans and formation costs; due April 15, 2027 for 2026, Form 7004 to Oct 15, 2027; fax 855-887-7737 or mail to Ogden, no e-file; $25,000 penalty plus $25,000 per 30 days after 90 days from an IRS notice; LLC formation from $150 plus state fee; bookkeeping from $300/month",
         f"- [Taxes for contractors and trades]({BASE}/trades-taxes/): Schedule C or LLC tax returns (quoted up front) for plumbers, electricians, HVAC techs, painters, landscapers and handymen; cash, check and Zelle income is taxable with or without a form; Form 1099-NEC to subs paid $2,000 or more in 2026, due Feb 1, 2027; 1099-K over $20,000 and 200 payments; 2026 mileage 72.5¢ (Jan–Jun) and 76¢ (Jul–Dec); Section 179 and bonus depreciation for trucks and equipment; self-employment tax 15.3%; NJ capital improvements with Form ST-8 vs taxable repair labor; quarterly estimates (Jan 15, 2027); bookkeeping from $300/month",
+        f"- [Outsourced accounting for accounting firms]({BASE}/accounting-firm-support/): monthly close support, second review and controller support in the firm's own files, quoted up front; section 7216 consent rules for sending tax return information outside the US",
+        f"- [SaaS bookkeeping for founders]({BASE}/saas-founder-books/): Stripe setup $249 one time, monthly books $349/month with MRR, churn and burn; payouts vs gross revenue, deferred revenue for annual plans, SaaS sales tax in New York and New Jersey",
+        f"- [Bookkeeping for Etsy, Shopify and Amazon sellers]({BASE}/online-seller-bookkeeping/): from $300/month; payout matching, inventory and cost of goods sold, who collects sales tax on marketplaces vs your own store, NJ threshold of $100,000 or 200 transactions, 1099-K rules",
+        f"- [IRS late filing penalty calculator]({BASE}/tools/late-filing-penalty-calculator/): failure-to-file and failure-to-pay penalties month by month plus interest; minimum penalty over 60 days late $525 (returns due 2026) and $535 (due 2027); $255 and $260 per owner per month for partnerships and S corporations",
         f"- [Content creator taxes for streamers, YouTubers and influencers]({BASE}/content-creator-taxes/): Schedule C tax returns (quoted up front), hobby vs business, gear and software deductions by business use, gifted products as income, 1099-K over $20,000 and 200 transactions, self-employment tax 15.3%, quarterly estimates, bookkeeping from $300/month",
         f"- [Machine-readable catalog]({BASE}/catalog.json): all services, prices, tools and products as schema.org JSON",
         "",
@@ -764,10 +776,14 @@ PAGE_KEYWORDS = {
     "/truck-driver-taxes/": ["owner operator taxes", "truck driver taxes", "trucker per diem", "form 2290", "truck depreciation"],
     "/foreign-owned-llc/": ["foreign-owned LLC", "Form 5472", "pro forma 1120", "non-resident LLC taxes", "foreign owned single member LLC"],
     "/trades-taxes/": ["contractor taxes", "taxes for tradesmen", "plumber taxes", "electrician taxes", "1099 for subcontractors"],
+    "/accounting-firm-support/": ["outsourced accounting for accounting firms", "month-end close support", "white label bookkeeping", "outsourced controller", "bookkeeping review"],
+    "/saas-founder-books/": ["SaaS bookkeeping", "Stripe to QuickBooks", "MRR and churn report", "deferred revenue", "SaaS sales tax"],
+    "/online-seller-bookkeeping/": ["Etsy seller bookkeeping", "Shopify bookkeeping", "Amazon seller bookkeeping", "ecommerce sales tax", "cost of goods sold"],
     "/content-creator-taxes/": ["content creator taxes", "streamer taxes", "YouTuber taxes", "influencer taxes", "hobby or business"],
     "/tools/2027-tax-calendar/": ["2027 tax calendar", "2027 tax deadlines", "tax due dates 2027", "estimated tax due dates 2027", "NJ NY tax deadlines 2027"],
     "/answers/": ["tax answers", "booth renter tax questions", "Airbnb host tax questions", "landlord tax questions"],
     "/tools/no-tax-on-tips-calculator/": ["no tax on tips calculator", "qualified tips deduction", "Schedule 1-A tips", "tips deduction for stylists"],
+    "/tools/late-filing-penalty-calculator/": ["IRS late filing penalty calculator", "failure to file penalty", "failure to pay penalty", "late tax return penalty", "S corp late filing penalty"],
     "/tools/airbnb-host-tax-checker/": ["Airbnb 14-day rule", "Airbnb Schedule C or E", "short-term rental taxes", "personal use days rental"],
     "/tools/rental-depreciation-calculator/": ["rental property depreciation calculator", "27.5 year depreciation", "mid-month convention", "residential rental depreciation"],
     "/artists/": ["artist taxes", "1099-K for artists", "Schedule C for artists", "art fair sales tax", "creative business deductions"],
@@ -843,6 +859,9 @@ PAGE_GUIDES = {
     "/truck-driver-taxes/": ["section-179-bonus-depreciation-2026", "schedule-c-guide-single-member-llc", "small-business-tax-write-offs-2026"],
     "/foreign-owned-llc/": ["foreign-owned-llc-form-5472-25000-penalty-2026", "which-tax-form-llc-corporation", "hiring-overseas-contractors-taxes-w8ben"],
     "/trades-taxes/": ["section-179-bonus-depreciation-2026", "1099-income-filing-threshold", "schedule-c-guide-single-member-llc"],
+    "/accounting-firm-support/": ["ai-in-accounting-and-tax-2026", "2027-tax-calendar", "hiring-overseas-contractors-taxes-w8ben"],
+    "/saas-founder-books/": ["stripe-payouts-vs-revenue-saas-bookkeeping-2026", "hiring-overseas-contractors-taxes-w8ben", "which-tax-form-llc-corporation"],
+    "/online-seller-bookkeeping/": ["etsy-shopify-seller-taxes-1099-k-vs-revenue-2026", "nj-sales-tax-st50-filing-guide", "small-business-tax-write-offs-2026"],
     "/content-creator-taxes/": ["small-business-tax-write-offs-2026", "1099-income-filing-threshold", "internet-deduction-business-use"],
     "/rental-property-taxes/": ["rental-property-repairs-vs-improvements-2026", "section-179-bonus-depreciation-2026", "how-long-to-keep-business-records"],
     "/princeton-nj/": ["nj-property-tax-relief-anchor-stay-nj-2026", "nj-sales-tax-st50-filing-guide", "salt-cap-2026-nj-ny-pte-tax", "2027-tax-calendar"],
@@ -905,7 +924,8 @@ NICHES = [("/rideshare-driver-taxes/", "Rideshare and delivery drivers"), ("/tra
           ("/content-creator-taxes/", "Content creators"), ("/booth-renters/", "Salon booth renters"),
           ("/artists/", "Artists"), ("/rental-property-taxes/", "Rental property owners"),
           ("/international-students/", "F-1 and OPT students"), ("/foreign-owned-llc/", "Foreign-owned LLCs"),
-          ("/llc-annual-report/", "LLC annual reports")]
+          ("/llc-annual-report/", "LLC annual reports"), ("/online-seller-bookkeeping/", "Etsy, Shopify and Amazon sellers"),
+          ("/saas-founder-books/", "SaaS founders"), ("/accounting-firm-support/", "Accounting firms")]
 CITY_BOOKS = {"/princeton-nj/": "/bookkeeping/princeton-nj/", "/new-york-ny/": "/bookkeeping/new-york-ny/",
               "/union-city-nj/": "/bookkeeping/union-city-nj/", "/bergen-county-nj/": "/bookkeeping/bergen-county-nj/",
               "/san-francisco-ca/": "/bookkeeping/san-francisco-ca/"}

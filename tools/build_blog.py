@@ -273,10 +273,13 @@ SERVICE_LABELS = {
     # Niche service pages (Dec 15: internal-link map, so buying-intent pages get links from matching posts)
     "/rideshare-driver-taxes/": "Rideshare and delivery driver taxes", "/travel-nurse-taxes/": "Travel nurse taxes",
     "/truck-driver-taxes/": "Owner-operator truck driver taxes", "/content-creator-taxes/": "Content creator taxes",
-    "/trades-taxes/": "Taxes for contractors and trades", "/booth-renters/": "Taxes for salon booth renters",
+    "/trades-taxes/": "Taxes for contractors and trades", "/saas-founder-books/": "Bookkeeping for SaaS founders",
+    "/online-seller-bookkeeping/": "Bookkeeping for online sellers", "/accounting-firm-support/": "Support for accounting firms", "/booth-renters/": "Taxes for salon booth renters",
     "/foreign-owned-llc/": "Foreign-owned LLC filings (Form 5472)", "/rental-property-taxes/": "Rental property taxes",
 }
 SERVICE_FOR = {
+    "stripe-payouts-vs-revenue-saas-bookkeeping-2026": "/saas-founder-books/",
+    "etsy-shopify-seller-taxes-1099-k-vs-revenue-2026": "/online-seller-bookkeeping/",
     "1099-income-filing-threshold": "/quarterly-estimated-taxes/", "2027-tax-calendar": "/quarterly-estimated-taxes/",
     "adoption-tax-credit-refund-2026": "/services/#tax-preparation", "ai-in-accounting-and-tax-2026": "/services/#bookkeeping",
     "federal-scholarship-tax-credit-2027": "/services/#tax-planning", "filing-taxes-late-2025-return": "/late-tax-return/",

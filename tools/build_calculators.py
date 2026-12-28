@@ -279,7 +279,12 @@ reg("rental-depreciation-calculator", "Rental property depreciation calculator",
     "Yearly depreciation for a residential rental over 27.5 years, with the mid-month first year and land taken out.", "home", "taxcalcs",
     "rental property depreciation calculator 27.5 years mid month residential macrs land value")
 
+reg("late-filing-penalty-calculator", "IRS late filing penalty calculator", "Calculator",
+    "What a late 1040, 1120, 1065 or 1120-S costs in penalties and interest, and what one more month adds.", "calc", "taxcalcs",
+    "irs late filing penalty calculator failure to file failure to pay interest s corp partnership late return")
+
 RELATED = {
+    "late-filing-penalty-calculator": ["tax-deadlines-2027", "quarterly-estimated-tax-calculator", "1099-tax-calculator"],
     "quarterly-estimated-tax-calculator": ["1099-tax-calculator", "tax-deadlines-2027", "s-corp-tax-savings-calculator"],
     "1099-tax-calculator": ["quarterly-estimated-tax-calculator", "mileage-deduction-calculator", "home-office-deduction-calculator"],
     "s-corp-tax-savings-calculator": ["1099-tax-calculator", "quarterly-estimated-tax-calculator", "paycheck-tax-calculator"],
@@ -685,4 +690,4 @@ def build_deadlines():
 
 def build_all():
     import build_niche_calcs as N
-    return [build_quarterly(), build_1099calc(), build_scorp(), build_tracker(), build_paycheck(), build_home(), build_mileage(), build_deadlines()] + N.build_all() + [__import__("build_calendar_2027").build()]
+    return [build_quarterly(), build_1099calc(), build_scorp(), build_tracker(), build_paycheck(), build_home(), build_mileage(), build_deadlines()] + N.build_all() + [__import__("build_penalty_calc").build(), __import__("build_calendar_2027").build()]

@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Merchant Financial Advisory//MFA Insights//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:irs-late-filing-penalty-by-month-2027-1@mfa-advisory.com
+DTSTAMP:20261228T061154Z
+DTSTART;VALUE=DATE:20270415
+DTEND;VALUE=DATE:20270416
+SUMMARY:Federal: 2026 Form 1040 and calendar-year Form 1120 due
+DESCRIPTION:File or extend by this date. The late filing penalty is 5% of
+  the unpaid tax a month.\n\nDetails: https://mfa-advisory.com/blog/irs-la
+ te-filing-penalty-by-month-2027/\nGeneral information\, not tax advice. M
+ erchant Financial Advisory\, mfa-advisory.com
+URL:https://mfa-advisory.com/blog/irs-late-filing-penalty-by-month-2027/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Federal: 2026 Form 1040 and calendar-year Form 1120 due
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+END:VCALENDAR
