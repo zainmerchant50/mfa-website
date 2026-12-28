@@ -23,7 +23,7 @@ TEAM = [
         "slug": "zain-merchant", "name": "Zain Merchant, ACCA", "short": "Zain", "initials": "ZM",
         "role": "Founder & Principal", "photo": "/team/zain-merchant.jpg",
         "bio": [
-            "Zain founded Merchant Financial Advisory and leads every client engagement. He has over 10 years of "
+            "Zain founded Merchant Financial Advisory and leads every client engagement. He has 10 years of "
             "accounting, audit and tax experience.",
             "Before MFA, he worked at PwC in New York on audits, SOX and internal-controls engagements for Fortune 500 "
             "financial services clients, with a rotation through tax. Today he helps individuals, freelancers and small "
@@ -51,7 +51,7 @@ TEAM = [
         "slug": "hassan-raza", "name": "Hassan Raza", "short": "Hassan", "initials": "HR",
         "role": "Partner", "photo": "/team/hassan-raza.jpg",
         "bio": [
-            "Hassan brings about 10 years of audit, financial reporting and tax experience. He was a manager at PwC "
+            "Hassan brings 10 years of audit, financial reporting and tax experience. He was a manager at PwC "
             "in New York and earlier worked with PwC in the Middle East, then served as a financial controller and "
             "financial reporting manager for large hospitality and diversified business groups.",
             "Today he leads fractional CFO, US GAAP financial statement, audit readiness and federal tax work for "

@@ -8,7 +8,7 @@ Project mirror: claude/site/marketing-context.md. MFA rules below override any s
 - Never call MFA a CPA firm or Zain a CPA. Zain is "Zain Merchant, ACCA".
 - No street address anywhere. Service area: Princeton, Lawrenceville, Mercer County NJ, NYC; remote in all 50 states.
 - No prices in social media posts. Prices on the website and listings are fine.
-- Experience is stated as "over 10 years" (accounting, audit and tax).
+- Experience is stated as "10 years" (accounting, audit and tax).
 - Money, ad budgets, new accounts and public claims about results need Zain's yes.
 - Every tax page ends with "General information, not tax advice" and cites official sources (IRS, state sites).
 

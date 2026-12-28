@@ -470,8 +470,8 @@ def bookkeeping_page():
   </div>
   <div class="creds">
     <span class="eyebrow">Senior accounting team</span>
-    <p class="cl">Big Four (ex-PwC) · Over 10 years in accounting, audit and tax · PTIN/EFIN tax preparer</p>
-    <p>Over 10 years of accounting, audit and tax experience. Your books are handled by Zain Merchant and/or a member of his team of accounting and tax professionals, with one point of contact who knows your file.</p>
+    <p class="cl">Big Four (ex-PwC) · 10 years in accounting, audit and tax · PTIN/EFIN tax preparer</p>
+    <p>10 years of accounting, audit and tax experience. Your books are handled by Zain Merchant and/or a member of his team of accounting and tax professionals, with one point of contact who knows your file.</p>
     <div class="area" aria-label="Areas served">{"".join(f"<span>{c}</span>" for c in AREA)}</div>
   </div>
 </div></section>
@@ -586,7 +586,7 @@ page = f'''<!doctype html><html lang="en"><head>
 <section class="sec"><div class="wrap">
   <div class="sec-hd"><span class="eyebrow">Why MFA</span><h2>Big Four training. Local, small-firm attention.</h2></div>
   <div class="why">
-    <div><b>Senior team</b><span>experienced accountants and tax professionals with 10+ years in accounting, audit and tax, including at Big Four firms</span></div>
+    <div><b>Senior team</b><span>experienced accountants and tax professionals with 10 years in accounting, audit and tax, including at Big Four firms</span></div>
     <div><b>ProAdvisor</b><span>QuickBooks Online setup, cleanup and support</span></div>
     <div><b>Flexible pricing</b><span>flat monthly, project or hourly, quoted up front after an initial consultation</span></div>
     <div><b>Direct access</b><span>you talk to your advisor, not a call center or a seasonal temp</span></div>
