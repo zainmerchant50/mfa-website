@@ -1076,7 +1076,7 @@ Yes. A US single-member LLC owned by a foreign person files Form 5472 attached t
 **Does a foreign-owned US LLC file a BOI report?**
 No, not under FinCEN's current rule. Companies formed in the United States are exempt from beneficial ownership information reporting, whoever owns them, so a US LLC with a foreign owner doesn't file. Only companies formed abroad and registered to do business in a US state still report. https://mfa-advisory.com/answers/does-a-foreign-owned-llc-file-a-boi-report/
 
-**Do F-1 OPT students pay Social Security tax?**
+**Do F-1 OPT and CPT students pay Social Security tax?**
 Usually no. F-1, J-1 and M-1 students who are nonresident aliens are exempt from Social Security and Medicare tax on on-campus work, USCIS-approved off-campus work and practical training, which includes OPT. If your employer withheld it anyway, ask the employer for a refund first, then claim it from the IRS on Forms 843 and 8316. https://mfa-advisory.com/answers/do-f1-opt-students-pay-social-security-and-medicare/
 
 **Do F-1 students have to file Form 8843?**

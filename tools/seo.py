@@ -923,7 +923,7 @@ NICHES = [("/rideshare-driver-taxes/", "Rideshare and delivery drivers"), ("/tra
           ("/truck-driver-taxes/", "Owner-operator truckers"), ("/trades-taxes/", "Contractors and trades"),
           ("/content-creator-taxes/", "Content creators"), ("/booth-renters/", "Salon booth renters"),
           ("/artists/", "Artists"), ("/rental-property-taxes/", "Rental property owners"),
-          ("/international-students/", "F-1 and OPT students"), ("/foreign-owned-llc/", "Foreign-owned LLCs"),
+          ("/international-students/", "F-1, OPT and CPT students"), ("/foreign-owned-llc/", "Foreign-owned LLCs"),
           ("/llc-annual-report/", "LLC annual reports"), ("/online-seller-bookkeeping/", "Etsy, Shopify and Amazon sellers"),
           ("/saas-founder-books/", "SaaS founders"), ("/accounting-firm-support/", "Accounting firms")]
 CITY_BOOKS = {"/princeton-nj/": "/bookkeeping/princeton-nj/", "/new-york-ny/": "/bookkeeping/new-york-ny/",

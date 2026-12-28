@@ -58,10 +58,10 @@ LANES = [("booth", "Booth renters and beauty pros", "/booth-renters/", "Booth re
          ("airbnb", "Airbnb and short-term rental hosts", "/rental-property-taxes/", "Rental property taxes"),
          ("landlord", "Landlords and real estate investors", "/rental-property-taxes/", "Rental property taxes"),
          ("scorp", "S corp and LLC owners", "/s-corp-election/", "S corp election"),
-         ("ecom", "Online sellers (Etsy, Shopify, Amazon)", "/bookkeeping-cleanup/", "Bookkeeping for online sellers"),
+         ("ecom", "Online sellers (Etsy, Shopify, Amazon)", "/online-seller-bookkeeping/", "Bookkeeping for online sellers"),
          ("foreign", "Foreign-owned US LLCs", "/foreign-owned-llc/", "Foreign-owned US LLC taxes"),
          ("njllc", "New Jersey LLC owners", "/llc-formation/nj/", "New Jersey LLC cost"),
-         ("intl", "F-1, J-1 and OPT students", "/international-students/", "International student taxes"),
+         ("intl", "F-1, J-1, OPT and CPT students", "/international-students/", "International student taxes"),
          ("ride", "Rideshare and delivery drivers", "/rideshare-driver-taxes/", "Rideshare and delivery driver taxes")]
 
 # Pages added later carry their own checked date (default CHECKED).
@@ -256,7 +256,7 @@ ANSWERS = [
      "<p>BOI rules have changed several times since 2024. The IRS filings don't change with them, so a foreign-owned LLC still files "
      "Form 5472 every year it has transactions with its owner.</p>",
      None, [BOI, I5472]),
-    ("do-f1-opt-students-pay-social-security-and-medicare", "intl", "Do F-1 OPT students pay Social Security tax?",
+    ("do-f1-opt-students-pay-social-security-and-medicare", "intl", "Do F-1 OPT and CPT students pay Social Security tax?",
      "Usually no. F-1, J-1 and M-1 students who are nonresident aliens are exempt from Social Security and Medicare tax on on-campus "
      "work, USCIS-approved off-campus work and practical training, which includes OPT. If your employer withheld it anyway, ask "
      "the employer for a refund first, then claim it from the IRS on Forms 843 and 8316.",

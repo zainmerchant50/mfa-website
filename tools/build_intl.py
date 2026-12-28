@@ -26,7 +26,7 @@ CHECKED_SAVE = "2026-10-25"   # treaty and refund pages for the tax-savings sect
 # Search phrases this page is written for (Zain, 2026-10-25: "add tags to SEO for international students ... and their tax savings")
 KEYWORDS = ["international student tax filing", "F-1 student tax return", "1040-NR preparer", "Form 8843 help",
             "OPT tax refund Social Security Medicare", "H-1B tax return", "nonresident tax treaty",
-            "tax savings for international students", "J-1 tax return", "FICA refund F-1 student"]
+            "OPT student taxes", "CPT student taxes", "OPT 1099 self-employment tax", "tax savings for international students", "J-1 tax return", "FICA refund F-1 student"]
 STATE_CODES = ["CT", "MD", "OR"]   # the only states we don't prepare returns for (Zain, 2026-10-25). Zain 2026-11-20: NY is still prepared, just not advertised (don't list it as excluded, don't name it as included)
 STATES_OUT = "Connecticut, Maryland or Oregon"
 STATES_EXCEPT = "Connecticut, Maryland and Oregon"
@@ -113,6 +113,16 @@ FAQ = [
      "tax on wages for permitted work, including practical training on or off campus. The exemption ends once you become a "
      "resident for tax, and it doesn't cover F-2, J-2 or M-2 family members or H-1B wages. Ask your employer for a refund first. "
      "If they won't refund all of it, we prepare Form 843 with Form 8316 and the supporting documents for $79."),
+    ("CPT and OPT students: which taxes do I pay on my wages?",
+     "Federal income tax, usually on Form 1040-NR, plus state income tax where the state has one. While you're a nonresident for tax, "
+     "wages from permitted CPT or OPT work are exempt from Social Security and Medicare tax, so check boxes 4 and 6 of your W-2. "
+     "After about five calendar years as a student, most people become residents for tax. From then on, Social Security and Medicare "
+     "apply and you file Form 1040."),
+    ("I'm on OPT and got a 1099. Do I owe self-employment tax?",
+     "Not while you're a nonresident for tax. The IRS says a nonresident alien isn't liable for self-employment tax, unless a Social "
+     "Security agreement with your country says otherwise. You still owe income tax on the profit and may need quarterly payments. "
+     "Once you're a resident for tax, self-employment tax applies. Whether your OPT or CPT allows contract work is an immigration "
+     "question for your school's international office."),
     ("Does a nonresident tax treaty lower my US tax?",
      "It can. If the US has an income tax treaty with your country of residence, students, trainees and researchers may be "
      "exempt from US tax on certain income, such as some wages or a scholarship. Each treaty is different, so your country and "
@@ -251,7 +261,7 @@ def service_node():
 def build():
     title, desc = TITLE, DESC
     nice = lambda d: date.fromisoformat(d).strftime("%B %-d, %Y")
-    checked = f"{nice(CHECKED)}; the treaty and refund pages on {nice(CHECKED_SAVE)}"
+    checked = f"{nice(CHECKED)}; the treaty and refund pages on {nice(CHECKED_SAVE)}; the CPT and OPT answers on December 28, 2026"
     who = "".join(f'<div class="card"><h3>{esc(a)}</h3><p>{esc(b)}</p></div>' for a, b in WHO)
     save = "".join(f'<div class="card"><span class="pk-tag">{esc(t)}</span><h3>{esc(h)}</h3><p>{esc(p)}</p>'
                    f'<a class="is-more" href="{u}">{esc(l)} <i aria-hidden="true">→</i></a></div>' for t, h, p, u, l in SAVE)
@@ -281,9 +291,9 @@ def build():
     src = "".join(f'<li><a href="{esc(u)}" target="_blank" rel="noopener">{esc(t)}</a></li>' for t, u in SOURCES)
     body = f'''{CSS}{O.DIALOG_CSS}<header class="bhero rhero"><div class="wrap"><span class="eyebrow">Nonresident tax returns</span>
 <h1>International student tax filing <em>for F-1, J-1 and <span class="nw">H-1B</span>.</em></h1>
-<p>Your F-1 or J-1 student tax return on Form 1040-NR, Form 8843 help, a nonresident tax treaty check and OPT Social Security and Medicare refund claims, plus H-1B tax returns. We prepare and e-file, at a set price you see before we start.</p>
+<p>Your F-1 or J-1 student tax return on Form 1040-NR, Form 8843 help, a nonresident tax treaty check and Social Security and Medicare refund claims for OPT and CPT, plus H-1B tax returns. We prepare and e-file, at a set price you see before we start.</p>
 <div class="hero-btns"><a class="btn btn-gold" href="#get-price">Get my price</a><a class="btn btn-line" href="/book/" data-conv="book">Book a 30-minute call</a><a class="btn btn-line" href="#prices">See prices</a></div>
-<p class="is-hero-note">Forms 8843 and 1040-NR · late or rejected returns · OPT Social Security refunds · residency checks</p></div></header>
+<p class="is-hero-note">Forms 8843 and 1040-NR · late or rejected returns · OPT and CPT Social Security refunds · residency checks</p></div></header>
 <main>
 <section class="wrap llc-sec" aria-labelledby="who-h"><div class="sec-hd"><span class="eyebrow eb-dark">Who it's for</span><h2 id="who-h">F-1, J-1 and H-1B tax returns: who we help.</h2>
 <p>The right forms depend on your visa, how long you've been in the US and what you earned, not on where you're from.</p></div>
@@ -295,7 +305,7 @@ def build():
 <section class="wrap llc-sec" id="opt-refund" aria-labelledby="fica-h"><div class="sec-hd"><span class="eyebrow eb-dark">OPT and campus jobs</span><h2 id="fica-h">Social Security taken from your OPT or CPT pay? Here's how to get it back.</h2>
 <p>F-1, J-1 and M-1 students who are nonresidents for tax generally don't owe Social Security or Medicare on wages for permitted work. If your employer took it anyway, it can usually be claimed back.</p></div>
 <div class="is-steps">{fica}</div>
-<p class="is-note">Quick answers: <a href="/answers/do-f1-opt-students-pay-social-security-and-medicare/">Do F-1 OPT students pay Social Security tax?</a> · <a href="/answers/do-f1-students-have-to-file-form-8843/">Do F-1 students have to file Form 8843?</a> · <a href="/answers/when-does-an-f1-student-become-a-resident-for-tax/">When does an F-1 student become a tax resident?</a> · <a href="/blog/f1-student-form-8843-vs-1040-nr-2026/">Form 8843 vs Form 1040-NR: which one do you file?</a></p></section>
+<p class="is-note">Quick answers: <a href="/answers/do-f1-opt-students-pay-social-security-and-medicare/">Do F-1 OPT and CPT students pay Social Security tax?</a> · <a href="/answers/do-f1-students-have-to-file-form-8843/">Do F-1 students have to file Form 8843?</a> · <a href="/answers/when-does-an-f1-student-become-a-resident-for-tax/">When does an F-1 student become a tax resident?</a> · <a href="/blog/f1-student-form-8843-vs-1040-nr-2026/">Form 8843 vs Form 1040-NR: which one do you file?</a></p></section>
 {qbox}
 <section class="wrap llc-sec" id="savings" aria-labelledby="sv-h"><div class="sec-hd"><span class="eyebrow eb-dark">Tax savings</span><h2 id="sv-h">Tax savings for international students: what's real.</h2>
 <p>Three ways students on F-1 and J-1 visas legitimately pay less or get money back. What you get depends on your income, withholding, visa and treaty, so we never promise an amount.</p></div>
