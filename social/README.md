@@ -156,6 +156,9 @@ so they are encouraged and then want to follow and then buy our digital products
 **DEFAULTS (use judgment; vary when something performs better)**
 - A curiosity hook that stops the scroll (a surprising question, a common mistake, a number), then a practical tip that
   helps an everyday person, small business owner, artist or student today.
+- Keep one question open until the end (Zain's reel, Dec 29 2026): open with a question or half a story, answer it with a line that
+  raises the next question, and give the full answer in the last beat before the CTA. One main open question per 15-30 s
+  short; every question must be answered in the same video. No fake suspense and no withheld facts.
 - State examples: NJ or NY (our market), or no state at all and say "varies by state". No other states on screen.
 - Mix formats: story, myth vs fact, 3-step fix, "stop doing this", checklist, Q&A. Track which wins through the UTMs;
   the weekly report should say which hooks and formats got the most views and clicks, so we do more of those.
