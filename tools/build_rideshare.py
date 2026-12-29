@@ -64,7 +64,7 @@ FAQ = [
      "2.9% Medicare) once your net earnings are $400 or more. Half of the self-employment tax is deductible when you work out your income tax."),
     ("What is the 2026 mileage rate for Uber and delivery drivers?",
      "For business miles driven in 2026, the IRS standard mileage rate is 72.5 cents a mile from January 1 to June 30 and 76 cents "
-     "a mile from July 1 to December 31. Instead of the standard rate you can deduct the business share of your actual car costs. "
+     "a mile from July 1 to December 31. For 2027 it is 76.5 cents. Instead of the standard rate you can deduct the business share of your actual car costs. "
      "Either way, you need a mileage log."),
     ("Can I deduct tolls and parking on top of mileage?",
      "Yes. Business tolls and parking fees are deductible in addition to the standard mileage rate. Gas, oil, repairs, insurance and "
@@ -165,7 +165,7 @@ def build():
 <section class="wrap llc-sec" id="compare" aria-labelledby="cmp-h"><div class="sec-hd"><span class="eyebrow eb-dark">Compare</span><h2 id="cmp-h">Standard mileage or actual car costs: which should a driver use?</h2>
 <p>Two ways to deduct your car. Both need a mileage log.</p></div>
 <div class="cmp-tw"><table class="tbl br-cmp"><thead><tr><th></th><th>Standard mileage rate</th><th>Actual car expenses</th></tr></thead><tbody>
-<tr><th scope="row">2026 amount</th><td>72.5¢ a mile (Jan 1–Jun 30), 76¢ a mile (Jul 1–Dec 31)</td><td>Business share of what you actually spent</td></tr>
+<tr><th scope="row">2026 amount</th><td>72.5¢ a mile (Jan 1–Jun 30), 76¢ a mile (Jul 1–Dec 31). 2027: 76.5¢</td><td>Business share of what you actually spent</td></tr>
 <tr><th scope="row">What it covers</th><td>Gas, oil, repairs, insurance, tires and depreciation, all built in</td><td>Gas, repairs, insurance, registration, lease or depreciation, each tracked</td></tr>
 <tr><th scope="row">Tolls and parking</th><td>Deducted on top</td><td>Deducted on top</td></tr>
 <tr><th scope="row">Records</th><td>Mileage log (date, miles, purpose)</td><td>Mileage log plus every receipt</td></tr>

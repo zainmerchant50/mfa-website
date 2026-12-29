@@ -346,7 +346,7 @@ TRADES = dict(
           "them Form 1099-NEC and file it with the IRS by February 1, 2027. Collect a Form W-9 before you pay so you have their name and tax ID."),
          ("Can I write off my work truck or van?",
           "Yes, by business use. You can use the standard mileage rate, 72.5 cents a mile for business miles from January 1 to June 30, 2026 "
-          "and 76 cents from July 1 to December 31, 2026, or deduct actual costs and depreciation. Section 179 and bonus depreciation can let "
+          "and 76 cents from July 1 to December 31, 2026 (76.5 cents for 2027), or deduct actual costs and depreciation. Section 179 and bonus depreciation can let "
           "you deduct much or all of a work vehicle or equipment in the year you start using it. Either way, keep a mileage log."),
          ("Do contractors pay self-employment tax?",
           "Yes. On top of income tax you pay 15.3% self-employment tax (Social Security and Medicare) on net profit once it reaches $400. "

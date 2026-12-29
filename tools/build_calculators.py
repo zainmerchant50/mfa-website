@@ -33,6 +33,7 @@ TITLES = {
     "https://www.tax.ny.gov/pdf/2026/inc/it2105i_2026.pdf": "NY Tax Department: IT-2105 estimated tax instructions (2026)",
     "https://www.tax.ny.gov/pdf/current_forms/it/it2105i.pdf": "NY Tax Department: IT-2105 estimated tax instructions",
     "https://www.irs.gov/tax-professionals/standard-mileage-rates": "IRS: Standard mileage rates",
+    "https://www.irs.gov/newsroom/irs-sets-an-increase-in-the-business-standard-mileage-rate-to-76-point-5-cents-per-mile-for-2027": "IRS: 2027 business standard mileage rate, 76.5 cents (IR-2026-155)",
     "https://www.irs.gov/businesses/small-businesses-self-employed/simplified-option-for-home-office-deduction": "IRS: Simplified option for the home office deduction",
     "https://mfa-advisory.com/blog/2027-tax-calendar/": "MFA Insights: 2027 tax calendar",
     "https://www.irs.gov/pub/irs-dft/p509--dft.pdf": "IRS: Publication 509 (2027 draft), Tax Calendars",
@@ -258,7 +259,7 @@ reg("paycheck-tax-calculator", "Paycheck tax calculator", "Calculator",
 reg("home-office-deduction-calculator", "Home office deduction calculator", "Calculator",
     "Compare the simplified ($5 per sq ft) and regular home office methods.", "home", "taxcalcs", "home office deduction simplified regular method 8829")
 reg("mileage-deduction-calculator", "Mileage deduction calculator", "Calculator",
-    "Business miles times the 2026 IRS standard rates, including the July rate change.", "car", "taxcalcs", "mileage standard rate deduction business miles")
+    "Business miles times the 2026 or 2027 IRS standard rates, including the July 2026 change.", "car", "taxcalcs", "mileage standard rate deduction business miles")
 reg("1099-contractor-tracker", "1099 contractor tracker", "Tracker",
     "Log vendors and payments, see who needs a 1099-NEC at the 2026 threshold, and export to CSV. Stays in your browser.", "list", "checkers",
     "1099 tracker contractor vendor w-9 payments log nec")
@@ -523,14 +524,16 @@ def build_mileage():
     f = Facts()
     mg = lambda k: f.get("mileage", k)
     n1, n2 = f.node("mileage", "business_rate_2026_jan_jun"), f.node("mileage", "business_rate_2026_jul_dec")
-    m = {"r1": mg("business_rate_2026_jan_jun"), "r2": mg("business_rate_2026_jul_dec")}
+    m = {"r1": mg("business_rate_2026_jan_jun"), "r2": mg("business_rate_2026_jul_dec"), "r27": mg("business_rate_2027")}
     cents = lambda r: f"{r * 100:g}"
     grid = (
-        '<div class="tcard"><h2>Your business miles</h2><p class="sub">The IRS changed the business rate on July 1, 2026, so enter miles for each half of the year. Nothing you type leaves your browser.</p>' + factline(f) +
-        numf("m-h1", f"Business miles, Jan. 1 to June 30 ({cents(m['r1'])} cents per mile)", "Only miles driven for business, not commuting", "4,200") +
-        numf("m-h2", f"Business miles, July 1 to Dec. 31 ({cents(m['r2'])} cents per mile)", "", "3,800") +
+        '<div class="tcard"><h2>Your business miles</h2><p class="sub">Pick the year you drove. For 2026, enter miles for each half of the year, because the IRS changed the rate on July 1. Nothing you type leaves your browser.</p>' + factline(f).replace("2026 tax year", "2026 and 2027 rates") +
+        select("m-year", "Year you drove the miles", [("2026", "2026 (the return due April 15, 2027)"), ("2027", "2027")]) +
+        numf("m-h1", f"Business miles, Jan. 1 to June 30 ({cents(m['r1'])} cents per mile)", "Only miles driven for business, not commuting", "4,200", wid="m-w1") +
+        numf("m-h2", f"Business miles, July 1 to Dec. 31 ({cents(m['r2'])} cents per mile)", "", "3,800", wid="m-w2") +
+        numf("m-27", f"Business miles in 2027 ({cents(m['r27'])} cents per mile)", "Only miles driven for business, not commuting", "8,000", wid="m-w27", hidden=True) +
         money("m-park", "Parking and tolls for business trips", "Optional. Deductible on top of the standard rate", "0") + "</div>")
-    kp = kpi("k-total", "Mileage deduction", "wide gold") + kpi("k-miles", "Business miles") + kpi("k-h1", "Jan. to June") + kpi("k-h2", "July to Dec.")
+    kp = kpi("k-total", "Mileage deduction", "wide gold") + kpi("k-miles", "Business miles") + kpi("k-h1", '<span id="l-h1">Jan. to June</span>') + kpi("k-h2", '<span id="l-h2">July to Dec.</span>')
     res = result_card("Your deduction", kp, cta_label="Get help with deductions")
     other = (f'<table class="tbl ctbl"><thead><tr><th>2026 rate</th><th class="num">Per mile</th></tr></thead><tbody>'
              f'<tr><td>Business, Jan. 1 to June 30</td><td class="num">{cents(m["r1"])} cents</td></tr>'
@@ -538,8 +541,17 @@ def build_mileage():
              f'<tr><td>Medical and military moving, Jan. 1 to June 30</td><td class="num">{cents(mg("medical_military_moving_rate_2026_jan_jun"))} cents</td></tr>'
              f'<tr><td>Medical and military moving, July 1 to Dec. 31</td><td class="num">{cents(mg("medical_military_moving_rate_2026_jul_dec"))} cents</td></tr>'
              f'<tr><td>Charitable (set by law, all year)</td><td class="num">{cents(mg("charitable_rate_2026"))} cents</td></tr></tbody></table>')
-    below = math_card() + f'<section class="tcard"><h2>All 2026 IRS standard mileage rates</h2><p class="sub">This calculator uses the business rates. The others are shown for reference.</p>{other}</section>'
-    info = f"""<h2>How do you calculate mileage for taxes in 2026?</h2>
+    r27 = (f'<table class="tbl ctbl"><thead><tr><th>2027 rate, from January 1</th><th class="num">Per mile</th></tr></thead><tbody>'
+           f'<tr><td>Business</td><td class="num">{cents(m["r27"])} cents</td></tr>'
+           f'<tr><td>Medical and military moving</td><td class="num">{cents(mg("medical_military_moving_rate_2027"))} cents</td></tr>'
+           f'<tr><td>Charitable (set by law)</td><td class="num">{cents(mg("charitable_rate_2027"))} cents</td></tr></tbody></table>')
+    below = (math_card("Every step uses the IRS rates listed under Sources. Nothing is rounded until the end.") +
+             f'<section class="tcard"><h2>2027 IRS standard mileage rates</h2><p class="sub">Announced by the IRS on December 28, 2026.</p>{r27}</section>'
+             f'<section class="tcard"><h2>All 2026 IRS standard mileage rates</h2><p class="sub">This calculator uses the business rates. The others are shown for reference.</p>{other}</section>')
+    info = f"""<h2>What is the IRS mileage rate for 2027?</h2>
+<p>The 2027 business rate is {cents(m["r27"])} cents a mile for miles driven from January 1, 2027. For example, 10,000 business miles in 2027 is a ${10000 * m["r27"]:,.0f} deduction. The medical rate drops to {cents(mg("medical_military_moving_rate_2027"))} cents and the charitable rate stays at {cents(mg("charitable_rate_2027"))} cents.</p>
+<p>Your 2026 return, due April 15, 2027, still uses the 2026 rates. The {cents(m["r27"])}-cent rate goes on the return you file in 2028.</p>
+<h2>How do you calculate mileage for taxes in 2026?</h2>
 <p>Instead of tracking gas, repairs and insurance, you can deduct a set amount per business mile. For 2026 the rate is {cents(m["r1"])} cents for miles driven January 1 through June 30 and {cents(m["r2"])} cents for miles driven July 1 through December 31. Split your miles by date, since each period has its own rate.</p>
 <ul><li><strong>Commuting doesn't count.</strong> Business miles are trips between work locations, to clients, or for business errands, not the drive from home to your regular workplace.</li>
 <li><strong>Keep a mileage log.</strong> Record the date, destination, purpose and miles for each trip, as it happens. A log is what the IRS asks for.</li>
@@ -548,10 +560,10 @@ def build_mileage():
 <p>Mileage reduces the profit you pay tax on. See the effect in the <a href="/tools/1099-tax-calculator/">1099 tax calculator</a>.</p>
 <p>Parking, tolls, travel and meals have their own rules. <a href="/tools/is-it-deductible/#mileage">Check other expenses →</a></p>"""
     # AI-SEO Dec 15: the page ranks ~2-3 for "mileage rate 2026" / "irs mileage rate 2026" with 0 clicks in 28d (797 impr), so lead with the rate itself.
-    return build_page(slug, f"2026 IRS Mileage Rate: {cents(m['r1'])}\u00a2 and {cents(m['r2'])}\u00a2 Calculator",
-                      f"The 2026 IRS business mileage rate is {cents(m['r1'])} cents per mile through June 30 and {cents(m['r2'])} cents from July 1. Enter your miles to get your deduction.",
+    return build_page(slug, f"IRS Mileage Rate 2027: {cents(m['r27'])}\u00a2, 2026: {cents(m['r1'])}\u00a2 and {cents(m['r2'])}\u00a2",
+                      f"The IRS business mileage rate is {cents(m['r27'])} cents a mile for 2027. For 2026 it is {cents(m['r1'])} cents to June 30, then {cents(m['r2'])} cents. Get your deduction.",
                       "Mileage calculator", "Mileage deduction calculator",
-                      "Business miles times the 2026 IRS standard rate, split at the July 1 rate change.",
+                      "Business miles times the IRS standard rate for 2026 (split at the July 1 change) or 2027.",
                       grid + res, below, info, {"mileage": m}, "mileage", f, "Want your deductions checked?",
                       "We review your mileage, vehicle and business deductions before you file. Book a 30-minute consultation.")
 

@@ -310,30 +310,48 @@
   "business_rate_2026_jan_jun": {
    "value": 0.725,
    "source_url": "https://www.irs.gov/tax-professionals/standard-mileage-rates",
-   "checked": "2026-10-20T18:16-04:00",
+   "checked": "2026-12-29T17:20-05:00",
    "note": "Jan. 1 \u2013 June 30, 2026 (Notice 2026-10)"
   },
   "business_rate_2026_jul_dec": {
    "value": 0.76,
    "source_url": "https://www.irs.gov/tax-professionals/standard-mileage-rates",
-   "checked": "2026-10-20T18:16-04:00",
+   "checked": "2026-12-29T17:20-05:00",
    "note": "July 1 \u2013 Dec. 31, 2026 (Announcement 2026-11, IRB 2026-29)"
   },
   "medical_military_moving_rate_2026_jan_jun": {
    "value": 0.205,
    "source_url": "https://www.irs.gov/tax-professionals/standard-mileage-rates",
-   "checked": "2026-10-20T18:16-04:00"
+   "checked": "2026-12-29T17:20-05:00"
   },
   "medical_military_moving_rate_2026_jul_dec": {
    "value": 0.235,
    "source_url": "https://www.irs.gov/tax-professionals/standard-mileage-rates",
-   "checked": "2026-10-20T18:16-04:00"
+   "checked": "2026-12-29T17:20-05:00"
   },
   "charitable_rate_2026": {
    "value": 0.14,
    "source_url": "https://www.irs.gov/tax-professionals/standard-mileage-rates",
-   "checked": "2026-10-20T18:16-04:00",
+   "checked": "2026-12-29T17:20-05:00",
    "note": "Set by statute; unchanged all year"
+  },
+  "business_rate_2027": {
+   "value": 0.765,
+   "source_url": "https://www.irs.gov/newsroom/irs-sets-an-increase-in-the-business-standard-mileage-rate-to-76-point-5-cents-per-mile-for-2027",
+   "checked": "2026-12-29T17:20-05:00",
+   "note": "From Jan. 1, 2027 (Notice 2027-2, IR-2026-155)"
+  },
+  "medical_military_moving_rate_2027": {
+   "value": 0.225,
+   "source_url": "https://www.irs.gov/newsroom/irs-sets-an-increase-in-the-business-standard-mileage-rate-to-76-point-5-cents-per-mile-for-2027",
+   "checked": "2026-12-29T17:20-05:00",
+   "note": "From Jan. 1, 2027 (Notice 2027-2)"
+  },
+  "charitable_rate_2027": {
+   "value": 0.14,
+   "source_url": "https://www.irs.gov/newsroom/irs-sets-an-increase-in-the-business-standard-mileage-rate-to-76-point-5-cents-per-mile-for-2027",
+   "checked": "2026-12-29T17:20-05:00",
+   "note": "Set by statute"
   }
  },
  "home_office_simplified": {

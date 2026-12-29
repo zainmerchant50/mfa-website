@@ -479,15 +479,23 @@
   MFA.pages.mileage = function () {
     function run() {
       var M = D.mileage, m1 = num('m-h1'), m2 = num('m-h2'), park = num('m-park');
-      var d1 = m1 * M.r1, d2 = m2 * M.r2, tot = d1 + d2 + park;
+      var y27 = $('m-year').value === '2027';   // 2027 has one rate; 2026 is split at July 1
+      $('m-w1').hidden = $('m-w2').hidden = y27; $('m-w27').hidden = !y27;
+      setText('l-h1', y27 ? '2027 miles' : 'Jan. to June'); setText('l-h2', y27 ? 'Parking and tolls' : 'July to Dec.');
+      if (y27) { m1 = num('m-27'); m2 = 0; }
+      var d1 = m1 * (y27 ? M.r27 : M.r1), d2 = m2 * M.r2, tot = d1 + d2 + park;
       if (!m1 && !m2 && !park) {
         dash(['k-total', 'k-miles', 'k-h1', 'k-h2']); setText('rsub', 'Enter your business miles to see the deduction.');
         renderRows('math', [['Enter your miles above', '\u2014', 'Each step of the calculation will show here.']]); return;
       }
-      setMoney('k-total', tot, true); setMoney('k-h1', d1, true); setMoney('k-h2', d2, true);
+      setMoney('k-total', tot, true); setMoney('k-h1', d1, true); setMoney('k-h2', y27 ? park : d2, true);
       setText('k-miles', (m1 + m2).toLocaleString('en-US')); $('k-miles').setAttribute('data-v', String(m1 + m2));
       setText('rsub', (m1 + m2).toLocaleString('en-US') + ' business miles' + (park ? ' plus ' + money(park, true) + ' of parking and tolls' : '') + '.');
-      renderRows('math', [
+      renderRows('math', y27 ? [
+        ['2027 business miles', money(d1, true), m1.toLocaleString('en-US') + ' miles \u00d7 ' + +(M.r27 * 100).toFixed(3) + ' cents'],
+        ['Parking and tolls', money(park, true), 'Deductible in addition to the standard mileage rate'],
+        ['Total mileage deduction', money(tot, true), 'Reported on Schedule C if you are self-employed', 'tot']
+      ] : [
         ['Jan. 1 \u2013 June 30', money(d1, true), m1.toLocaleString('en-US') + ' miles \u00d7 ' + +(M.r1 * 100).toFixed(3) + ' cents'],
         ['July 1 \u2013 Dec. 31', money(d2, true), m2.toLocaleString('en-US') + ' miles \u00d7 ' + +(M.r2 * 100).toFixed(3) + ' cents'],
         ['Parking and tolls', money(park, true), 'Deductible in addition to the standard mileage rate'],

@@ -505,7 +505,7 @@
    "verdict": "partly",
    "percent": null,
    "rule": "Deduct your business miles times the IRS standard mileage rate instead of tracking actual car costs. Business miles are trips to clients, between work locations and for business errands, never the commute.",
-   "limits": "2026 business rate: 72.5 cents a mile for Jan. 1 to June 30 and 76 cents a mile for July 1 to Dec. 31 (2025: 70 cents). You must choose the standard rate in the first year you use a car you own for business; with five or more cars used at the same time you can't use it. Business parking and tolls are deductible on top.",
+   "limits": "2026 business rate: 72.5 cents a mile for Jan. 1 to June 30 and 76 cents a mile for July 1 to Dec. 31 (2025: 70 cents). 2027 business rate: 76.5 cents a mile from Jan. 1. You must choose the standard rate in the first year you use a car you own for business; with five or more cars used at the same time you can't use it. Business parking and tolls are deductible on top.",
    "records": "A mileage log kept as you go: date, destination, business purpose and miles for each trip, plus total miles for the year and odometer readings.",
    "applies_to": "Self-employed people who own or lease the car. W-2 employees generally can't deduct unreimbursed car costs.",
    "source_url": "https://www.irs.gov/tax-professionals/standard-mileage-rates",
@@ -525,7 +525,7 @@
    ],
    "checked": "2026-10-21T23:55-04:00",
    "icon": "car",
-   "plain": "Yes for business driving, never for your commute. The easy way: multiply your business miles by the IRS rate, 72.5 cents a mile for January to June 2026 and 76 cents from July to December. Business parking and tolls count on top.",
+   "plain": "Yes for business driving, never for your commute. The easy way: multiply your business miles by the IRS rate, 72.5 cents a mile for January to June 2026 and 76 cents from July to December. For 2027 driving it's 76.5 cents. Business parking and tolls count on top.",
    "example": "Tom, a handyman, drives 4,000 business miles to clients and supply stores between January and June. That's 4,000 × $0.725 = $2,900.",
    "keep": [
     "A mileage log kept as you go: date, where, why and how many miles",

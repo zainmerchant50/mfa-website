@@ -318,6 +318,7 @@ ANSWERS = [
       ("Self-employment tax", "15.3% once net earnings reach $400"),
       ("New Jersey", "Net profit from driving goes on your NJ-1040"),
       ("2026 mileage rate", "72.5 cents a mile Jan 1 to June 30; 76 cents July 1 to Dec 31"),
+      ("2027 mileage rate", "76.5 cents a mile from January 1, 2027"),
       ("Federal estimates", "Form 1040-ES if you expect to owe $1,000 or more"),
       ("NJ estimates", "Form NJ-1040-ES if you expect to owe more than $400 of NJ tax"),
       ("Due dates", "April 15, June 15, September 15 and January 15"),

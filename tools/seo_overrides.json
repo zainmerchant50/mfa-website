@@ -1,5 +1,8 @@
 {
  "_about": "Search-engine title tags (<=60 chars) and meta descriptions (<=155 chars) for blog posts whose own title/description are longer. Used only for <title>, og:/twitter: tags and the meta description; the page headline and the card text on /blog/ are unchanged. New posts: add an entry here when tools/build_blog.py prints an SEO length warning.",
+ "uber-lyft-doordash-taxes-mileage-vs-actual-expenses-2026": {
+  "title": "Uber & DoorDash Taxes: 2026, 2027 Mileage Rates | MFA"
+ },
  "2027-tax-calendar": {
   "title": "Tax Day 2027 Is April 15: Full 2027 Tax Calendar | MFA",
   "desc": "Tax Day 2027 is Thursday, April 15. Every 2027 IRS, New Jersey and New York deadline in one calendar: W-2s, 1099s, estimates and extensions."
