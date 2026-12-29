@@ -267,6 +267,24 @@
     });
     return blocks;
   }
+  // an agent's answer (Zain 2026-12-29: "the responses need to be formatted"): a bold first line, short paragraphs, real numbered steps.
+  // Answers written as one long line ("... 1) Open it. 2) Press it.") are split here, so old ones read well too.
+  function answer(text) {
+    var s = String(text === null || text === undefined ? "" : text).replace(/\r/g, "").trim(); if (!s) return [];
+    if (s.indexOf("\n") < 0) {
+      var want = 1; s = s.replace(/(^|\s)(\d{1,2})\)\s+/g, function (m, a, n) { if (+n !== want) return m; want++; return "\n" + n + ") "; });
+      var L = s.split("\n"), first = pieces(L[0]);
+      s = first.concat(L.slice(1)).join("\n");
+    }
+    var out = [], list = null;
+    s.split("\n").forEach(function (line) {
+      line = line.trim(); if (!line) { list = null; return; }
+      var n = /^\d{1,2}[.)]\s+(.+)$/.exec(line), b = !n && /^[-*•–]\s+(.+)$/.exec(line), ty = n ? "ol" : b ? "ul" : null;
+      if (ty) { if (!list || list.type !== ty) { list = { type: ty, items: [] }; out.push(list); } list.items.push(inlineL((n || b)[1].trim())); return; }
+      list = null; out.push({ type: out.length ? "p" : "h", segs: inlineL(line) });
+    });
+    return out;
+  }
   // one-tap answers for a Needs-you item: the agent's own chips, else defaults by type
   function suggestionsFor(title, list) {
     var s = (Array.isArray(list) ? list : []).filter(function (x) { return typeof x === "string" && x.trim(); });
@@ -317,7 +335,7 @@
   root.HubLinks = { safeUrl: safeUrl, known: known, host: host, index: index, platformLink: platformLink, accountLinks: accountLinks, campaignLink: campaignLink, agentLink: agentLink,
     doc: doc, slug: slug, matchSlug: matchSlug, parseHash: parseHash, qs: qs, route: route, refHref: refHref, gmailSearch: gmailSearch, gmailFind: gmailFind, itemLinks: itemLinks, linkify: linkify, DEF: DEF,
     RANGE: RANGE, rangeKey: rangeKey, addDays: addDays, win: win, covered: covered, adsModel: adsModel, parseTxn: parseTxn, financeKind: financeKind,
-    rich: rich, suggestionsFor: suggestionsFor, waitAge: waitAge, urgent: urgent,
+    rich: rich, answer: answer, suggestionsFor: suggestionsFor, waitAge: waitAge, urgent: urgent,
     conf: conf, confKey: confKey, confBadge: confBadge, confRank: confRank, confMatch: confMatch, confChips: confChips,
     autoPosted: autoPosted, finStatus: finStatus, finStatusMatch: finStatusMatch, UNDO_AUTO: UNDO_AUTO };
 })(typeof window !== "undefined" ? window : globalThis);

@@ -80,6 +80,16 @@
     });
     return w;
   }
+  // an agent's answer, formatted (HubLinks.answer): bold first line, paragraphs, bullets, numbered steps
+  function answerEl(text, cls) {
+    var w = el("div", "rt an" + (cls ? " " + cls : ""));
+    HL.answer(text).forEach(function (b) {
+      if (b.items) { var l = el(b.type); b.items.forEach(function (x) { l.appendChild(segsTo(el("li"), x)); }); w.appendChild(l); }
+      else w.appendChild(segsTo(el(b.type === "h" ? "div" : "p", b.type === "h" ? "an-h" : null), b.segs));
+    });
+    return w;
+  }
+  function agentNote(text) { return add(el("div", "note an-box"), el("div", "an-by", "Agent"), answerEl(text)); }
   var CALM = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   function countUp(node, n, fmt) {
     fmt = fmt || n0; if (CALM || !isFinite(n) || !window.requestAnimationFrame) { node.textContent = fmt(n); return; }
@@ -134,24 +144,66 @@
   // ---------- "Do it": Zain clicks, Claude starts on that item (POST /api/hub/run) ----------
   var RUNS = {}, RUNBTN = [];
   function who(o) { return /^zain$/i.test(o || "") ? "You" : o || ""; }
-  // "You: ..." or "Claude: ..." line + the button and its live state
+  // One item = the action line, the button, the whole conversation (every answer with its time) and a reply box (Zain 2026-12-29).
+  var TALK = {};
+  function talkOf(ref) {
+    var list = (TALK[ref] || []).slice(), seen = {};
+    list.forEach(function (m) { if (m.cid) seen[m.cid] = 1; });
+    (COMMENTS[ref] || []).forEach(function (c) { if (!seen[c.id] && !/^\[status → \w+\] set by Zain/.test(c.body)) { list.push({ who: "You", at: c.created_at, text: c.body, status: c.status, cid: c.id }); if (c.agent_note && !/^Answered under request #\d+/.test(c.agent_note)) list.push({ who: "Claude", at: c.created_at, text: c.agent_note, status: "done" }); } });
+    return list.sort(function (x, y) { return x.at < y.at ? -1 : x.at > y.at ? 1 : 0; });
+  }
+  function talkMsg(m) {
+    var you = m.who === "You", w = el("div", "tk-m" + (you ? " tk-you" : "")), hd = el("div", "tk-h");
+    add(hd, el("b", null, m.who), el("span", "tk-t", fmtD(m.at, true)), you ? mpill(m.status) : el("span", "pill " + (m.status === "done" ? "g-done" : "g-ours"), m.status === "done" ? "Answered" : "Needs you"));
+    return add(w, hd, you ? lt("div", "tk-b", m.text) : answerEl(m.text));
+  }
   function actionCell(ref, owner, action) {
-    var w = el("div", "do"), mine = /^zain$/i.test(owner || ""), st = el("div", "do-s"), b = el("button", "btn-s" + (mine ? " line" : ""), ""); b.type = "button";
+    var w = el("div", "do"), mine = /^zain$/i.test(owner || ""), st = el("div", "do-s"), talk = el("div", "tk"), b = el("button", "btn-s" + (mine ? " line" : ""), ""), all = false, acts = el("div", "do-a"), closed = false; b.type = "button";
+    // once there is an answer, the main button finishes the item; asking again is a quiet link (Zain 2026-12-29: "if this is already done then why does it say do it again?")
+    var fin = btn("btn-s gold", "", function () { setDone(true); }), un = btn("tk-more", "Undo", function () { setDone(false); }), dm = el("span", "tk-s");
+    function setDone(on) {
+      fin.disabled = un.disabled = true; dm.className = "tk-s muted"; dm.textContent = "Saving…";
+      post("/api/hub/status", { type: "deadline", id: ref.replace(/^deadline:/, ""), status: on ? "done" : "open" }).then(function () { closed = on; dm.textContent = ""; draw(); })
+        .catch(function (e) { dm.className = "tk-s err-msg"; dm.textContent = "Not saved (" + e.message + ")"; }).then(function () { fin.disabled = un.disabled = false; });
+    }
     if (action) add(w, add(el("p", "do-t"), el("b", null, (mine ? "You" : "Claude") + ": "), action));
     function draw() {
-      var r = RUNS[ref], busy = r && (r.status === "new" || r.status === "in_progress"); clear(st);
-      b.disabled = !!busy; b.textContent = busy ? (r.status === "new" ? "Asked" : "Working…") : r ? "Do it again" : mine ? "Set it up for me" : "Do it";
-      if (r && !busy) st.appendChild(el("span", "pill " + (r.status === "done" ? "g-done" : "g-ours"), r.status === "done" ? "Done" : "Needs you"));
-      if (r && r.note) st.appendChild(lt("span", "do-n", r.note));
-      if (r && r.waits && busy) st.appendChild(el("span", "do-n", "Starts when you press Run now on the runner, or at the next hub check."));
+      var r = RUNS[ref], busy = r && (r.status === "new" || r.status === "in_progress"), list = talkOf(ref); clear(st); clear(talk);
+      b.disabled = !!busy; var ans = r && !busy; b.textContent = busy ? (r.status === "new" ? "Asked" : "Working…") : ans ? "Check again" : mine ? "Set it up for me" : "Do it";
+      b.className = ans ? "tk-more" : "btn-s" + (mine ? " line" : ""); b.title = ans ? "Optional. Claude looks again and adds a fresh answer." : "";
+      clear(acts); fin.textContent = mine || (ans && r.status === "seen") ? "I did this" : "Close this item"; fin.title = "Takes it off your list. You can undo it.";
+      if (closed) add(acts, el("span", "pill g-done", "Finished"), un, dm); else if (ans || mine) add(acts, fin, b, dm); else add(acts, b);
+      w.classList.toggle("is-closed", closed);
+      if (r && r.note && !list.some(function (m) { return m.who === "Claude" && m.text === r.note; })) list.push({ who: "Claude", at: r.done_at || r.at, text: r.note, status: r.status });
+      if (busy) st.appendChild(el("span", "do-n", r.waits ? "Starts when you press Run now on the runner, or at the next hub check." : r.status === "new" ? "Claude is starting on this." : "Claude is working on this. The answer shows here."));
+      var from = all ? 0 : lastTurn(list), hid = from;
+      if (hid > 0 || all) { if (all ? lastTurn(list) > 0 : true) talk.appendChild(btn("tk-more", all ? "Hide earlier messages" : "Show " + hid + " earlier message" + (hid === 1 ? "" : "s"), function () { all = !all; draw(); })); }
+      list.slice(from).forEach(function (m) { talk.appendChild(talkMsg(m)); });
     }
     b.addEventListener("click", function () {
       b.disabled = true; b.textContent = "Asking…";
-      post("/api/hub/run", { ref: ref }).then(function (j) { RUNS[ref] = { status: "new", waits: !j.started && !j.already }; draw(); if (window.hubSync) window.hubSync(20000); })
+      post("/api/hub/run", { ref: ref }).then(function (j) { RUNS[ref] = { status: "new", at: new Date().toISOString(), waits: !j.started && !j.already }; draw(); if (window.hubSync) window.hubSync(20000); })
         .catch(function (e) { draw(); clear(st).appendChild(el("span", "do-n err", "Couldn't start (" + e.message + ").")); });
     });
     RUNBTN.push(draw); draw();
-    return add(w, b, st);
+    return add(w, st, talk, acts, replyBox(ref, draw));
+  }
+  // show the last thing you said (if any) and everything after it; with no message from you, the newest answer
+  function lastTurn(list) { for (var i = list.length - 1; i >= 0; i--) if (list[i].who === "You") return i; return Math.max(0, list.length - 1); }
+  // type under any item: it is saved, and Claude starts on it right away (POST /api/hub/run with a reply)
+  function replyBox(ref, redraw) {
+    var f = el("div", "tk-f"), ta = el("textarea", "fld"), msg = el("span", "tk-s"); ta.rows = 1; ta.maxLength = 4000; ta.placeholder = "Reply or ask Claude"; ta.setAttribute("aria-label", "Reply on this item");
+    ta.addEventListener("input", function () { ta.style.height = "auto"; ta.style.height = Math.min(220, ta.scrollHeight + 2) + "px"; });
+    ta.addEventListener("keydown", function (e) { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); send.click(); } });
+    var send = btn("btn-s", "Send", function () {
+      var body = ta.value.trim(); if (!body) { msg.className = "tk-s err-msg"; msg.textContent = "Write something first."; ta.focus(); return; }
+      send.disabled = true; msg.className = "tk-s muted"; msg.textContent = "Sending…";
+      post("/api/hub/run", { ref: ref, reply: body }).then(function (j) {
+        (TALK[ref] = TALK[ref] || []).push({ who: "You", at: j.at || new Date().toISOString(), text: body, status: "new", cid: j.comment_id });
+        RUNS[ref] = { status: "new", at: new Date().toISOString(), waits: !j.started }; ta.value = ""; ta.style.height = "auto"; msg.className = "tk-s ok-msg"; msg.textContent = "Sent ✓"; redraw(); if (window.hubSync) window.hubSync(20000);
+      }).catch(function (e) { msg.className = "tk-s err-msg"; msg.textContent = "Not sent (" + e.message + ")"; }).then(function () { send.disabled = false; });
+    });
+    return add(f, ta, send, msg);
   }
 
   // ---------- comments / inline reply ----------
@@ -162,7 +214,7 @@
     var box = el("div", "cbox"), ul = el("ul");
     (COMMENTS[ref] || []).slice().reverse().forEach(function (c) {
       var li = el("li"); add(li, mpill(c.status), " " + fmtD(c.created_at, true) + " · " + c.body);
-      if (c.agent_note) add(li, el("div", "note", "Agent: " + c.agent_note)); ul.appendChild(li);
+      if (c.agent_note) add(li, agentNote(c.agent_note)); ul.appendChild(li);
     });
     var ta = el("textarea", "fld"); ta.maxLength = 4000; ta.rows = 2; ta.placeholder = ph || (kind === "question" ? "Ask Finance a question or leave a comment" : "Comment or instruction for the agents"); ta.setAttribute("aria-label", "Comment");
     if (PAGE === "board") { ta.placeholder += " (Enter sends, Shift+Enter new line)"; ta.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); send.click(); } }); }
@@ -187,7 +239,7 @@
       var sub = el("tr", "subrow"), c = el("td"); c.colSpan = colspan; c.appendChild(commentBox(ref, o.kind)); sub.appendChild(c); tr.parentNode.insertBefore(sub, tr.nextSibling);
     });
     add(td, b);
-    if (note) { if (o.marker) td.appendChild(el("span", "pill new", "💬 reply")); var nn = el("div", "note", "Agent: " + note); nn.title = note; td.appendChild(nn); }
+    if (note) { if (o.marker) td.appendChild(el("span", "pill new", "💬 reply")); td.appendChild(agentNote(note)); }
     return td;
   }
   // card layout: the reply box opens inside the card, right under the item
@@ -200,7 +252,7 @@
       var ta = slot.querySelector("textarea"); if (ta) ta.focus();
     });
     b.setAttribute("aria-expanded", "false"); foot.appendChild(b);
-    if (note) { if (o.marker) foot.appendChild(el("span", "pill new", "💬 reply")); var nn = el("div", "note", "Agent: " + note); nn.title = note; foot.appendChild(nn); }
+    if (note) { if (o.marker) foot.appendChild(el("span", "pill new", "💬 reply")); foot.appendChild(agentNote(note)); }
     return foot;
   }
   // long text: show ~4 lines, then a More / Less toggle (the button only appears when the text is cut)
@@ -257,7 +309,7 @@
         var apl = el("div", "ap-l", ap.label + (ap.undone ? " \u00b7 undo asked" : "")); apl.title = "Finance posted this in QuickBooks on its own (High confidence)"; box.appendChild(apl);
         if (!ap.undone) { var uc = el("div", "chips"), ub = btn("chip ghost ap-undo", "Undo?", function () { submit(ap.undo); }); ub.title = "Sends \u201c" + ap.undo + "\u201d to Finance"; uc.appendChild(ub); box.appendChild(uc); }
         else { add(box, add(el("div"), mpill(item.status))); if (item.answered_at) box.appendChild(el("div", "muted", "Answered " + fmtD(item.answered_at, true))); }
-        if (item.agent_note) box.appendChild(el("div", "note", "Agent: " + item.agent_note));
+        if (item.agent_note) box.appendChild(agentNote(item.agent_note));
         return;
       }
       if (item.status === "open") {
@@ -277,7 +329,7 @@
       } else {
         add(box, add(el("div"), mpill(item.status), " ", el("b", null, item.answer || item.zain_answer || "")));
         if (item.answered_at) box.appendChild(el("div", "muted", "Answered " + fmtD(item.answered_at, true)));
-        if (item.agent_note) box.appendChild(el("div", "note", "Agent: " + item.agent_note));
+        if (item.agent_note) box.appendChild(agentNote(item.agent_note));
       }
     }
     function lock(on) { Array.prototype.forEach.call(box.querySelectorAll("button,input,textarea"), function (x) { x.disabled = on; }); }
@@ -1793,7 +1845,7 @@
   var syncWas = null, syncTimer = null;
   function when(ts) { return new Date(ts).toLocaleString("en-US", { timeZone: TZ, month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) + " ET"; }
   function showSync(d) {
-    AUTO = d.auto === true; var k, busy = false; for (k in d.runs || {}) RUNS[k] = d.runs[k]; for (k in RUNS) if (/^(new|in_progress)$/.test(RUNS[k].status) && !(Date.now() - Date.parse(RUNS[k].at) > 3 * 36e5)) busy = true; else if (/^(new|in_progress)$/.test(RUNS[k].status)) delete RUNS[k];
+    AUTO = d.auto === true; var k, busy = false; for (k in d.runs || {}) RUNS[k] = d.runs[k]; if (d.talk) TALK = d.talk; for (k in RUNS) if (/^(new|in_progress)$/.test(RUNS[k].status) && !(Date.now() - Date.parse(RUNS[k].at) > 3 * 36e5)) busy = true; else if (/^(new|in_progress)$/.test(RUNS[k].status)) delete RUNS[k];
     RUNBTN.forEach(function (f) { f(); });
     var b = $("syncNow"), s = $("hubStatus"), last = d.last && d.last.done_at, p = d.pending;
     if (b) { b.disabled = !!p; b.textContent = p ? (p.status === "running" ? "Syncing…" : "Sync requested") : "Sync now"; }

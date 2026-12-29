@@ -508,7 +508,7 @@ await t("render: auto-posted rows show 'Auto-posted <date>' muted, one Undo? chi
   const row = rowsOf(P.$("finTxn")).filter((r) => r.textContent.includes("Adobe"))[0], ans = row.querySelector("div.ans");
   eq(ans._cls.has("ap"), true); eq(ans.querySelector("div.ap-l").textContent, apLabel);
   const chips = ans.querySelectorAll("button.chip"); eq(chips.length, 1); eq(chips[0].textContent, "Undo?"); eq(chips[0]._cls.has("ghost"), true);
-  eq(ans.querySelector("div.note").textContent, "Agent: Rule: decisions.md, Adobe = Software");
+  eq(ans.querySelector("div.note").textContent, "AgentRule: decisions.md, Adobe = Software");
   chips[0].click(); await P.settle();
   eq(P.posts.length, 1); eq(P.posts[0][0], "/api/hub/answer"); eq(JSON.stringify(P.posts[0][1]), JSON.stringify({ kind: "finance", id: "t-ap", answer: "Undo auto-post" }));
   eq(ans.textContent.includes("Sent ✓ Undo auto-post"), true);
@@ -839,7 +839,23 @@ await t("render: every open deadline shows who acts, the action and a working bu
   const acts = P.$("ev").querySelectorAll("div.do"); eq(acts.length, 2);
   eq(acts[0].querySelector("p").textContent, "Claude: Ask Google to index them."); eq(acts[0].querySelector("button").textContent, "Do it");
   eq(acts[1].querySelector("p").textContent, "You: Renew it."); eq(acts[1].textContent.includes("Needs you"), true); eq(acts[1].textContent.includes("press Renew"), true);
-  acts[0].querySelector("button").click(); await P.settle(); eq(P.posts[0][0], "/api/hub/run"); eq(P.posts[0][1].ref, "deadline:a1"); eq(acts[0].querySelector("button").disabled, true);
+  const B = (n, x) => [...n.querySelectorAll("button")].find((q) => q.textContent === x);
+  eq(!!B(acts[1], "I did this"), true); eq(!!B(acts[1], "Check again"), true); eq(!!B(acts[1], "Do it again"), false); eq(!!B(acts[0], "Close this item"), false);
+  B(acts[0], "Do it").click(); await P.settle(); eq(P.posts[0][0], "/api/hub/run"); eq(P.posts[0][1].ref, "deadline:a1"); eq(B(acts[0], "Asked").disabled, true);
+  B(acts[1], "I did this").click(); await P.settle(); eq(P.posts[1][0], "/api/hub/status"); eq(JSON.stringify(P.posts[1][1]), JSON.stringify({ type: "deadline", id: "z1", status: "done" })); eq(!!B(acts[1], "Undo"), true);
+  const ta = acts[0].querySelector("textarea"); ta.value = "Use the new address"; B(acts[0], "Send").click(); await P.settle(); eq(P.posts[2][0], "/api/hub/run"); eq(P.posts[2][1].reply, "Use the new address"); eq(acts[0].textContent.includes("Use the new address"), true);
+});
+await t("do it: a typed reply is saved under the item and starts Claude", async () => {
+  const mk = (body) => { const a = apiCtx(RNU, { body }), pr = a.db.prepare; a.db.prepare = (q) => q.startsWith("SELECT title FROM deadlines") ? { bind: () => ({ first: async () => ({ title: "Pay it" }) }) } : pr(q); return a; };
+  const a = mk({ ref: "deadline:pay-1", reply: " Sent today " }), j = await (await runPost(a.ctx)).json(); eq(j.ok, true);
+  eq(a.db.log.find((x) => x[0].startsWith("INSERT INTO comments"))[1].join("|"), "deadline:pay-1|Sent today"); eq(a.db.log.find((x) => x[0].startsWith("INSERT INTO requests"))[1][0], "[Reply] Pay it (deadline:pay-1)");
+  eq((await runPost(mk({ ref: "deadline:pay-1", reply: "  " }).ctx)).status, 400); eq((await runPost(mk({ ref: "deadline:pay-1", reply: "x".repeat(4001) }).ctx)).status, 400);
+  eq((await runPost(apiCtx(RNU, { body: { ref: "deadline:pay-1", reply: "x" }, origin: "https://evil.example" }).ctx)).status, 403);
+});
+await t("answers: one long line becomes a headline, paragraphs and numbered steps", async () => {
+  const A = HL.answer("Not paid by me: only you can. I found no email. 1) Open it. 2) Press \"click here\". Use NOL3576. 3) Tell Finance.");
+  eq(A.map((b) => b.type).join(","), "h,p,ol"); eq(A[2].items.length, 3);
+  eq(HL.answer("**Done**\n\n- one\n- two\n1. a\n2. b").map((b) => b.type).join(","), "h,ul,ol"); eq(HL.answer("Paid 2) of 3").length, 1); eq(HL.answer(null).length, 0);
 });
 
 console.log(`\n${pass} passed, ${fail} failed`);
