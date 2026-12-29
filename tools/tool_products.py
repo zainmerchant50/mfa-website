@@ -111,7 +111,7 @@ def inject(slug, html):
     if not block:
         return html
     if slug == "is-it-deductible":
-        anchors = ['<section class="dd-all']   # right after the tap-an-expense tiles and results
+        anchors = ['</main>']   # below the expense list and the visa section (2026-12-29: it sat cramped between the tiles and the list)
     else:
         anchors = ['<div class="tinfo"', "</main>"]
     for a in anchors:

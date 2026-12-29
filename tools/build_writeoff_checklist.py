@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the 59-expense write-off checklist PDF that the Is It Deductible? email capture sends.
+"""Builds the write-off checklist PDF (business expenses only) that the Is It Deductible? email capture sends.
 
 Output: site/downloads/write-off-checklist-2026.pdf (served at /downloads/write-off-checklist-2026.pdf).
 Data: data/deductions.json (same entries as the tool page; nothing new is claimed here).
@@ -31,7 +31,7 @@ def font(name, fam, weight, style="normal"):
 
 
 def page():
-    n = len(E)
+    n = sum(1 for e in E if e["category"] in GROUPS)   # business expenses only; personal-return and visa items stay on the page
     rows = []
     for g, title in GROUPS.items():
         items = [e for e in E if e["category"] == g]

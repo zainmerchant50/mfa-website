@@ -1,7 +1,10 @@
 /* Is It Deductible? (/tools/is-it-deductible/). Site session owns this file.
    Every answer is already in the HTML (tools/build_deductible.py). This script adds: search (name, everyday words and topic
    from #dd-data) with a results list, and the answer sheet (a native <dialog>) that shows a copy of an answer when a card,
-   a result or a list row is tapped, or when the page opens with #slug. No tax figures live here. */
+   a result or a list row is tapped, or when the page opens with #slug. No tax figures live here.
+   2026-12-29: "Show answers for" (self-employed, F-1 OPT/CPT on a 1099 or W-2, H-1B on a W-2). Picking one swaps every pill to
+   that status's answer (from #dd-data), shows its status card and puts the status note (already in each answer's HTML) on top
+   of the answer sheet. The choice is kept in ?for= and, where storage works, for the next visit. */
 (function () {
   var d = document, W = window;
   var $ = function (id) { return d.getElementById(id); };
@@ -15,6 +18,44 @@
   var q = $('dd-q'), clr = $('dd-clear'), res = $('dd-res'), hits = $('dd-hits'), count = $('dd-count');
   var sheet = $('dd-sheet'), sb = $('dd-sb'), st = $('dd-st'), sic = $('dd-sic'), back = null;
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+
+  /* ---------- who the answers are for ---------- */
+  var IDX = { f1c: 0, f1w: 1, h1b: 2 }, LET = { y: 'yes', p: 'partly', n: 'no', c: 'check' };
+  var URLP = { 'opt-1099': 'f1c', 'opt-w2': 'f1w', 'h1b': 'h1b', 'self-employed': 'se' }, PURL = { f1c: 'opt-1099', f1w: 'opt-w2', h1b: 'h1b' };
+  var P = 'se', only = $('dd-only');
+  function ans(e) { return P === 'se' ? e.answer : LET[e.s.charAt(IDX[P])]; }
+  function paint() {
+    [].forEach.call(d.querySelectorAll('.ex, .tile'), function (el) {
+      var e = BY[el.getAttribute('data-slug') || el.getAttribute('data-open')], pl = el.querySelector('[data-pill]');
+      if (!e || !pl) return;
+      var a = ans(e);
+      if (pl.className.indexOf('a-' + a) < 0) pl.outerHTML = DATA.pills[a];
+      if (el.className.indexOf('ex') === 0) { el.setAttribute('data-a', a); el.hidden = !!(only && only.checked && a === 'no'); }
+    });
+    [].forEach.call(d.querySelectorAll('.grp'), function (g) {
+      var n = g.querySelectorAll('.ex:not([hidden])').length;
+      g.querySelector('.gc').textContent = n; g.hidden = !n;
+    });
+    [].forEach.call(d.querySelectorAll('.dd-stat'), function (c) { c.hidden = c.getAttribute('data-p') !== P; });
+    d.documentElement.setAttribute('data-ddp', P);
+  }
+  function setP(p, quiet) {
+    if (p !== 'se' && !(p in IDX)) p = 'se';
+    P = p;
+    var rb = d.querySelector('input[name="dd-for"][value="' + p + '"]'); if (rb) rb.checked = true;
+    paint();
+    if (q && q.value) search();
+    if (quiet) return;
+    try { localStorage.setItem('dd-for', p); } catch (e) {}
+    if (history.replaceState) {
+      var u = new URL(location.href);
+      if (p === 'se') u.searchParams.delete('for'); else u.searchParams.set('for', PURL[p]);
+      history.replaceState(null, '', u.pathname + u.search + u.hash);
+    }
+  }
+  var forBox = $('dd-for');
+  if (forBox) forBox.addEventListener('change', function (ev) { if (ev.target.name === 'dd-for') setP(ev.target.value); });
+  if (only) only.addEventListener('change', paint);
 
   /* ---------- search ---------- */
   function stem(t) { return t.length > 3 && /s$/.test(t) && !/ss$/.test(t) ? t.slice(0, -1) : t; }
@@ -77,6 +118,16 @@
     st.textContent = BY[slug].name;
     sic.className = 'ic'; sic.innerHTML = row.querySelector('.ic').innerHTML;
     sb.innerHTML = ''; sb.appendChild(row.querySelector('.ans').cloneNode(true));
+    if (P !== 'se') {   // the note for the chosen status goes on top; the general answer follows
+      var mine = sb.querySelector('.vz-r[data-p="' + P + '"]'), a = ans(BY[slug]);
+      if (mine) {
+        var box = d.createElement('div');
+        box.className = 'yours a-' + a;
+        box.innerHTML = '<p class="yk">Your situation: ' + esc(DATA.names[P]) + '</p><div class="yb">' + mine.querySelector('dd').innerHTML + '</div>' +
+          (a !== BY[slug].answer ? '<p class="yg">The answer below is the general one, for self-employed people.</p>' : '');
+        sb.firstChild.insertBefore(box, sb.firstChild.firstChild);
+      }
+    }
     sb.scrollTop = 0;
     if (!sheet.open) sheet.showModal();
     d.documentElement.classList.add('dd-lock');
@@ -92,6 +143,11 @@
     sheet.addEventListener('close', closed);
     $('dd-sx').addEventListener('click', function () { sheet.close(); });
     sheet.addEventListener('click', function (ev) { if (ev.target === sheet) sheet.close(); });  // tap on the backdrop
+    sheet.addEventListener('click', function (ev) {   // a link to a section of the page (the visa comparison): close the sheet, then go there
+      var l = ev.target.closest('a[href^="#"]'), to = l && !l.hasAttribute('data-open') && $(l.getAttribute('href').slice(1));
+      if (!to) return;
+      ev.preventDefault(); back = null; sheet.close(); to.scrollIntoView({ block: 'start' });
+    });
   }
   d.addEventListener('click', function (ev) {
     var t = ev.target.closest('[data-open]');
@@ -104,5 +160,9 @@
     if (h && BY[h]) open(h, null);
   }
   W.addEventListener('hashchange', fromHash);
+  var first = 'se';
+  try { first = localStorage.getItem('dd-for') || 'se'; } catch (e) {}
+  try { var fp = new URL(location.href).searchParams.get('for'); if (fp && URLP[fp]) first = URLP[fp]; } catch (e) {}
+  if (first !== 'se') setP(first, true);
   fromHash();
 })();

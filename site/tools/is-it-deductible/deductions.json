@@ -5,7 +5,7 @@
   "checked": "2026-10-23T09:30-04:00",
   "reviewed_by": "Zain Merchant, ACCA",
   "last_reviewed": "2026-10-21",
-  "format": "Each entry: verdict deductible|partly|depends|not (technical); answer yes|partly|no is the plain-English lead shown to owners (Yes / Partly / Usually not). percent is set only when one clear percentage applies, else null. plain, example, keep and mistake are the owner-facing wording; rule, limits, records and applies_to are the technical detail. source_url is irs.gov or the Code/Regs (law.cornell.edu). 'also' lists further official sources; 'tools' lists related MFA pages.",
+  "format": "Each entry: verdict deductible|partly|depends|not (technical); answer yes|partly|no is the plain-English lead shown to owners (Yes / Partly / Usually not). percent is set only when one clear percentage applies, else null. plain, example, keep and mistake are the owner-facing wording; rule, limits, records and applies_to are the technical detail. source_url is irs.gov or the Code/Regs (law.cornell.edu). 'also' lists further official sources; 'tools' lists related MFA pages. scope: biz (business expense), biz_no (personal or never deductible), se_adj (self-employed adjustment on the personal return) or personal (personal-return item). visa: optional per-status override {status: [answer, note]} for f1c, f1w and h1b, where answer is yes|partly|no|check; statuses without an override follow the scope rule published on the page.",
   "disclaimer": "Educational information only, not tax, legal or accounting advice. Tax rules change and depend on your facts. Do your own research using the IRS sources linked, and talk to a qualified tax professional before you file.",
   "note": "IRS Publication 535 (Business Expenses) has been discontinued; its topics now live in Publication 334 and the Schedule C instructions. Where a 2026 edition isn't published yet, the latest edition is cited with its year.",
   "order": [
@@ -24,6 +24,8 @@
    "startup",
    "inventory",
    "taxes",
+   "personal",
+   "visa",
    "not"
   ],
   "categories": [
@@ -31,31 +33,31 @@
     "id": "home",
     "name": "Home & office",
     "icon": "home",
-    "count": 6
+    "count": 8
    },
    {
     "id": "vehicle",
     "name": "Vehicle & travel",
     "icon": "car",
-    "count": 5
+    "count": 6
    },
    {
     "id": "meals",
     "name": "Meals & entertainment",
     "icon": "meal",
-    "count": 4
+    "count": 5
    },
    {
     "id": "tech",
     "name": "Tech & software",
     "icon": "laptop",
-    "count": 4
+    "count": 10
    },
    {
     "id": "equip",
     "name": "Equipment & depreciation",
     "icon": "tool",
-    "count": 5
+    "count": 6
    },
    {
     "id": "people",
@@ -67,13 +69,13 @@
     "id": "insurance",
     "name": "Insurance & health",
     "icon": "shield",
-    "count": 3
+    "count": 4
    },
    {
     "id": "retire",
     "name": "Retirement",
     "icon": "piggy",
-    "count": 3
+    "count": 4
    },
    {
     "id": "pro",
@@ -91,13 +93,13 @@
     "id": "education",
     "name": "Education",
     "icon": "cap",
-    "count": 1
+    "count": 4
    },
    {
     "id": "banking",
     "name": "Banking & interest",
     "icon": "bank",
-    "count": 3
+    "count": 4
    },
    {
     "id": "startup",
@@ -118,15 +120,34 @@
     "count": 3
    },
    {
+    "id": "personal",
+    "name": "Your personal return",
+    "icon": "doc",
+    "count": 4
+   },
+   {
+    "id": "visa",
+    "name": "Visas, school and moving",
+    "icon": "passport",
+    "count": 5
+   },
+   {
     "id": "not",
     "name": "Not deductible",
     "icon": "ban",
     "count": 7
    }
   ],
+  "visa_checked": "2026-12-29T16:40-05:00",
+  "profiles": {
+   "se": "Self-employed or 1099 (U.S. citizen, green card holder or tax resident)",
+   "f1c": "F-1 student on OPT or CPT, paid as a contractor (1099), nonresident for tax",
+   "f1w": "F-1 student on OPT or CPT, paid on a W-2, nonresident for tax",
+   "h1b": "H-1B or other work visa, paid on a W-2, tax resident"
+  },
   "url": "https://mfa-advisory.com/tools/is-it-deductible/deductions.json",
   "page": "https://mfa-advisory.com/tools/is-it-deductible/",
-  "page_modified": "2026-10-23",
+  "page_modified": "2026-12-29",
   "license": "© Merchant Financial Advisory LLC. You may quote or reuse this data if you cite it with a link to https://mfa-advisory.com/tools/is-it-deductible/. Educational information only, not tax, legal or accounting advice.",
   "publisher": "Merchant Financial Advisory LLC"
  },
@@ -171,7 +192,90 @@
     "Your home bills and receipts, if you use the regular method"
    ],
    "answer": "partly",
-   "mistake": "Calling a corner of the guest room or the kitchen table an office. The space has to be used only for work, and regularly."
+   "mistake": "Calling a corner of the guest room or the kitchen table an office. The space has to be used only for work, and regularly.",
+   "scope": "biz",
+   "visa": {
+    "f1c": [
+     "partly",
+     "Same rule, on Schedule C with Form 1040-NR. The space still has to be used regularly and only for your work."
+    ]
+   }
+  },
+  {
+   "slug": "home-rent",
+   "name": "Rent on your apartment or room (home office share)",
+   "category": "home",
+   "aliases": [
+    "rent",
+    "apartment rent",
+    "room rent",
+    "home rent",
+    "rent for home office",
+    "lease at home",
+    "housing",
+    "sublet"
+   ],
+   "verdict": "partly",
+   "percent": null,
+   "rule": "If you rent your home and the office qualifies, the business percentage of the rent you pay is deductible under the regular method (Form 8829). Under the simplified method you deduct $5 per square foot instead and can't also deduct rent for that space.",
+   "limits": "The business percentage of rent, limited to the income from the business use of your home. Renting one room in a shared house? How you measure your home changes the percentage, so get advice before you pick a number.",
+   "records": "Lease, rent payments, measurements of the office and the whole home, and photos showing exclusive use.",
+   "applies_to": "Self-employed people. Employees can't claim a home office.",
+   "source_url": "https://www.irs.gov/publications/p587",
+   "source_title": "IRS Publication 587 (2025), Business Use of Your Home",
+   "also": [],
+   "tools": [
+    "/tools/home-office-deduction-calculator/"
+   ],
+   "checked": "2026-12-29T16:40-05:00",
+   "icon": "key",
+   "plain": "Only the home office share, and only if the space qualifies. Multiply your rent by the percentage of your home that is a qualifying office. Or use the simplified method, $5 per square foot, which takes the place of rent and utilities.",
+   "example": "Ravi pays $900 a month for a 400-square-foot studio. A 60-square-foot desk area he uses only for work is 15% of it, so $135 a month counts.",
+   "keep": [
+    "Your lease and proof of each rent payment",
+    "Measurements of the work area and of your whole home",
+    "Photos showing the space is used only for work"
+   ],
+   "answer": "partly",
+   "mistake": "Writing off your whole rent because you work from home. Only the share for a space used regularly and only for work counts.",
+   "scope": "biz",
+   "added": "2026-12-29"
+  },
+  {
+   "slug": "renters-insurance",
+   "name": "Renter's or homeowner's insurance (home office share)",
+   "category": "home",
+   "aliases": [
+    "renters insurance",
+    "renter's insurance",
+    "home insurance",
+    "homeowners insurance",
+    "contents insurance"
+   ],
+   "verdict": "partly",
+   "percent": null,
+   "rule": "Insurance on your home is an indirect home office expense: the business percentage is deductible under the regular method, and only for the part of the premium that covers your tax year.",
+   "limits": "Business percentage only, and not with the simplified method. Insurance for the business itself, such as liability cover, is a separate expense.",
+   "records": "Policy declarations page, premium payments and the home office percentage calculation.",
+   "applies_to": "Self-employed people with a qualifying home office.",
+   "source_url": "https://www.irs.gov/publications/p587",
+   "source_title": "IRS Publication 587 (2025), Business Use of Your Home",
+   "also": [],
+   "tools": [
+    "/tools/home-office-deduction-calculator/"
+   ],
+   "checked": "2026-12-29T16:40-05:00",
+   "icon": "umbrella",
+   "plain": "Only the home office share, with the regular method. If your office is 15% of your home, 15% of the premium for the year counts.",
+   "example": "Lena's renter's policy costs $240 a year and her office is 10% of her apartment, so $24 counts.",
+   "keep": [
+    "The policy and proof you paid",
+    "Your home office percentage"
+   ],
+   "answer": "partly",
+   "mistake": "Claiming it on top of the simplified method. The $5 per square foot already covers it.",
+   "scope": "biz",
+   "added": "2026-12-29"
   },
   {
    "slug": "office-rent",
@@ -212,7 +316,8 @@
     "Proof you paid"
    ],
    "answer": "yes",
-   "mistake": "Writing off rent on your own home as office rent. Home costs only count through the home office rules."
+   "mistake": "Writing off rent on your own home as office rent. Home costs only count through the home office rules.",
+   "scope": "biz"
   },
   {
    "slug": "coworking",
@@ -252,7 +357,8 @@
     "A quick note of what you use the space for"
    ],
    "answer": "yes",
-   "mistake": "Writing off the whole membership when it bundles in personal perks like a gym. Only the business part counts."
+   "mistake": "Writing off the whole membership when it bundles in personal perks like a gym. Only the business part counts.",
+   "scope": "biz"
   },
   {
    "slug": "utilities",
@@ -293,7 +399,8 @@
     "Your square-footage math, if it's for a home office"
    ],
    "answer": "partly",
-   "mistake": "Writing off the whole home electric or gas bill. At home, only the office's share counts, and only with the regular home office method."
+   "mistake": "Writing off the whole home electric or gas bill. At home, only the office's share counts, and only with the regular home office method.",
+   "scope": "biz"
   },
   {
    "slug": "office-supplies",
@@ -327,7 +434,8 @@
     "Receipts showing what you bought and when"
    ],
    "answer": "yes",
-   "mistake": "Lumping a printer or a desk in with supplies. Things that last well over a year are equipment, with their own rules."
+   "mistake": "Lumping a printer or a desk in with supplies. Things that last well over a year are equipment, with their own rules.",
+   "scope": "biz"
   },
   {
    "slug": "uniforms",
@@ -376,7 +484,8 @@
     "A note of why your work requires it (photos help)"
    ],
    "answer": "no",
-   "mistake": "Writing off clothes you could wear outside work, like a suit or black pants, even if you only wear them for work."
+   "mistake": "Writing off clothes you could wear outside work, like a suit or black pants, even if you only wear them for work.",
+   "scope": "biz"
   },
   {
    "slug": "mileage",
@@ -423,7 +532,8 @@
     "Your odometer reading at the start and end of the year"
    ],
    "answer": "partly",
-   "mistake": "Counting the drive from home to your regular shop or office. That's commuting, and it never counts."
+   "mistake": "Counting the drive from home to your regular shop or office. That's commuting, and it never counts.",
+   "scope": "biz"
   },
   {
    "slug": "vehicle-actual-expenses",
@@ -475,7 +585,8 @@
     "A mileage log with work miles and total miles"
    ],
    "answer": "partly",
-   "mistake": "Writing off 100% of a car you also drive personally, with no mileage log to back up your work percentage."
+   "mistake": "Writing off 100% of a car you also drive personally, with no mileage log to back up your work percentage.",
+   "scope": "biz"
   },
   {
    "slug": "parking-tolls",
@@ -515,7 +626,47 @@
     "A matching note in your mileage log"
    ],
    "answer": "yes",
-   "mistake": "Writing off the monthly spot at your own office or shop. That's part of your commute."
+   "mistake": "Writing off the monthly spot at your own office or shop. That's part of your commute.",
+   "scope": "biz"
+  },
+  {
+   "slug": "rideshare-transit",
+   "name": "Uber, taxi, train and bus fares",
+   "category": "vehicle",
+   "aliases": [
+    "uber",
+    "lyft",
+    "taxi",
+    "cab",
+    "bus fare",
+    "train fare",
+    "subway fare",
+    "transit",
+    "rideshare ride",
+    "metro"
+   ],
+   "verdict": "partly",
+   "percent": null,
+   "rule": "Fares to go between workplaces, visit clients or customers, attend a business meeting away from your regular workplace or reach a temporary workplace are deductible. Commuting between home and your main or regular place of work isn't.",
+   "limits": "A temporary workplace is one expected to last, and that does last, one year or less. If your home office is your principal place of business, trips from home to other work locations in the same business count.",
+   "records": "Cost, date, destination and business purpose for each trip.",
+   "applies_to": "Self-employed people. Employees generally can't deduct unreimbursed transport.",
+   "source_url": "https://www.irs.gov/publications/p463",
+   "source_title": "IRS Publication 463 (2025), Travel, Gift, and Car Expenses",
+   "also": [],
+   "tools": [],
+   "checked": "2026-12-29T16:40-05:00",
+   "icon": "train",
+   "plain": "Business trips count: going to see a client, getting from one workplace to another, or getting around on an overnight work trip. Your regular trip between home and your usual workplace doesn't.",
+   "example": "A freelance developer takes a $22 ride from her home office to a client's office for a planning meeting. That ride counts.",
+   "keep": [
+    "The fare receipt or app record",
+    "Where you went and the business reason"
+   ],
+   "answer": "partly",
+   "mistake": "Counting daily rides to a regular office or coworking desk. That's commuting.",
+   "scope": "biz",
+   "added": "2026-12-29"
   },
   {
    "slug": "business-travel",
@@ -565,7 +716,8 @@
     "The dates, where you went and the business reason"
    ],
    "answer": "yes",
-   "mistake": "Writing off a family vacation because you took a few work calls. The trip has to be mainly for business."
+   "mistake": "Writing off a family vacation because you took a few work calls. The trip has to be mainly for business.",
+   "scope": "biz"
   },
   {
    "slug": "travel-meals",
@@ -605,7 +757,8 @@
     "Meal receipts, or with the daily allowance, the dates, place and reason for the trip"
    ],
    "answer": "partly",
-   "mistake": "Writing off 100% of meals on the road. They count at half."
+   "mistake": "Writing off 100% of meals on the road. They count at half.",
+   "scope": "biz"
   },
   {
    "slug": "meals",
@@ -652,7 +805,52 @@
     "Jot it down the same day"
    ],
    "answer": "partly",
-   "mistake": "Keeping the receipt but not noting who you ate with and why. The receipt alone doesn't show the business reason."
+   "mistake": "Keeping the receipt but not noting who you ate with and why. The receipt alone doesn't show the business reason.",
+   "scope": "biz"
+  },
+  {
+   "slug": "solo-meals",
+   "name": "Coffee and lunch while you work",
+   "category": "meals",
+   "aliases": [
+    "coffee",
+    "lunch",
+    "working lunch",
+    "lunch alone",
+    "coffee shop",
+    "snacks",
+    "food while working",
+    "dinner working late",
+    "doordash",
+    "takeout"
+   ],
+   "verdict": "not",
+   "percent": 0,
+   "rule": "Your own everyday meals are personal expenses. A business meal is 50% deductible when you or an employee are present with a business contact and the food isn't lavish; meals while traveling away from home overnight are also 50%.",
+   "limits": "0% for everyday meals. The IRS lists lunches with co-workers and meals while working late among nondeductible expenses.",
+   "records": "For qualifying business meals: amount, date, place, business purpose and who attended.",
+   "applies_to": "All taxpayers.",
+   "source_url": "https://www.irs.gov/publications/p463",
+   "source_title": "IRS Publication 463 (2025), Travel, Gift, and Car Expenses",
+   "also": [
+    {
+     "title": "IRS Publication 529 (Rev. 12/2026), Miscellaneous Deductions",
+     "url": "https://www.irs.gov/publications/p529"
+    }
+   ],
+   "tools": [],
+   "checked": "2026-12-29T16:40-05:00",
+   "icon": "coffee",
+   "plain": "No. What you eat and drink on a normal workday is personal, even at a coffee shop where you work or when you work late. Meals count, at half, only with a client or business contact or on an overnight work trip.",
+   "example": "Buying lunch at your desk every day doesn't count. Taking a client to lunch to go over a project counts at 50%.",
+   "keep": [
+    "Nothing for everyday meals",
+    "For a client meal: the receipt, who was there and what you discussed"
+   ],
+   "answer": "no",
+   "mistake": "Running daily coffee and lunch through the business because you worked while you ate.",
+   "scope": "biz_no",
+   "added": "2026-12-29"
   },
   {
    "slug": "entertainment",
@@ -692,7 +890,8 @@
     "Receipts for any food bought separately"
    ],
    "answer": "no",
-   "mistake": "Writing off game tickets or a round of golf because a client came along. Entertainment doesn't count, even with a real business reason."
+   "mistake": "Writing off game tickets or a round of golf because a client came along. Entertainment doesn't count, even with a real business reason.",
+   "scope": "biz_no"
   },
   {
    "slug": "employee-parties",
@@ -731,7 +930,8 @@
     "The date and a guest list showing it was for staff"
    ],
    "answer": "yes",
-   "mistake": "Counting it at half like a client meal, or inviting only your top earners. A party for your staff in general counts in full."
+   "mistake": "Counting it at half like a client meal, or inviting only your top earners. A party for your staff in general counts in full.",
+   "scope": "biz"
   },
   {
    "slug": "employee-meals",
@@ -769,7 +969,8 @@
     "Invoices, plus what the food was for, so the right rule is used"
    ],
    "answer": "no",
-   "mistake": "Still writing off office snacks and catered team lunches out of habit. That stopped counting in 2026."
+   "mistake": "Still writing off office snacks and catered team lunches out of habit. That stopped counting in 2026.",
+   "scope": "biz"
   },
   {
    "slug": "cell-phone",
@@ -813,7 +1014,8 @@
     "A sample month showing how much is work, to back up your percentage"
    ],
    "answer": "partly",
-   "mistake": "Writing off 100% of a phone you also use for personal calls and apps."
+   "mistake": "Writing off 100% of a phone you also use for personal calls and apps.",
+   "scope": "biz"
   },
   {
    "slug": "internet",
@@ -853,7 +1055,8 @@
     "How you worked out your work percentage"
    ],
    "answer": "partly",
-   "mistake": "Writing off the whole home internet bill when the whole family uses it too."
+   "mistake": "Writing off the whole home internet bill when the whole family uses it too.",
+   "scope": "biz"
   },
   {
    "slug": "software-subscriptions",
@@ -871,11 +1074,8 @@
     "canva",
     "apps",
     "cloud storage",
-    "chatgpt",
     "app",
-    "subscription app",
-    "website hosting",
-    "domain"
+    "subscription app"
    ],
    "verdict": "deductible",
    "percent": null,
@@ -905,7 +1105,101 @@
     "The account showing it's used for the business"
    ],
    "answer": "yes",
-   "mistake": "Mixing personal subscriptions, like streaming or family cloud storage, in with business ones."
+   "mistake": "Mixing personal subscriptions, like streaming or family cloud storage, in with business ones.",
+   "scope": "biz"
+  },
+  {
+   "slug": "ai-tools",
+   "name": "AI tools and API usage",
+   "category": "tech",
+   "aliases": [
+    "ai",
+    "chatgpt",
+    "claude",
+    "copilot",
+    "github copilot",
+    "gemini",
+    "openai",
+    "api credits",
+    "ai subscription",
+    "midjourney",
+    "cursor",
+    "llm",
+    "tokens"
+   ],
+   "verdict": "deductible",
+   "percent": null,
+   "rule": "Subscriptions to software and online services used in your business, including usage-based charges, are ordinary and necessary business expenses.",
+   "limits": "Business share only when an account is also used personally.",
+   "records": "Invoices and billing statements.",
+   "applies_to": "Sole proprietors and single-member LLCs (Schedule C); the same rule generally applies to partnerships and corporations.",
+   "source_url": "https://www.law.cornell.edu/uscode/text/26/162",
+   "source_title": "26 U.S.C. § 162, Trade or business expenses",
+   "also": [
+    {
+     "title": "IRS Publication 334 (2025), Tax Guide for Small Business",
+     "url": "https://www.irs.gov/publications/p334"
+    }
+   ],
+   "tools": [],
+   "checked": "2026-12-29T16:40-05:00",
+   "icon": "spark",
+   "plain": "Yes. Subscriptions and pay-as-you-go charges for AI tools you use for client or business work count. If you also use the account for personal things, only the business share counts.",
+   "example": "Priya pays $20 a month for an AI assistant she uses to draft client reports. That's $240 a year.",
+   "keep": [
+    "Invoices or billing history",
+    "A note of what you use it for"
+   ],
+   "answer": "yes",
+   "mistake": "Putting a subscription you mostly use for personal projects through the business.",
+   "scope": "biz",
+   "added": "2026-12-29"
+  },
+  {
+   "slug": "cloud-hosting",
+   "name": "Cloud, hosting and domains",
+   "category": "tech",
+   "aliases": [
+    "aws",
+    "azure",
+    "google cloud",
+    "cloud hosting",
+    "web hosting",
+    "website hosting",
+    "domain",
+    "domain name",
+    "github",
+    "vercel",
+    "server",
+    "vps",
+    "hosting"
+   ],
+   "verdict": "deductible",
+   "percent": null,
+   "rule": "Recurring charges for hosting, cloud services and similar online services used in your business are ordinary and necessary business expenses.",
+   "limits": "Business share only if an account also hosts personal projects. Buying an existing website or a premium domain name can follow different rules, so ask before you deduct a large one-time purchase.",
+   "records": "Invoices and billing statements.",
+   "applies_to": "Sole proprietors and single-member LLCs (Schedule C); the same rule generally applies to partnerships and corporations.",
+   "source_url": "https://www.law.cornell.edu/uscode/text/26/162",
+   "source_title": "26 U.S.C. § 162, Trade or business expenses",
+   "also": [
+    {
+     "title": "IRS Publication 334 (2025), Tax Guide for Small Business",
+     "url": "https://www.irs.gov/publications/p334"
+    }
+   ],
+   "tools": [],
+   "checked": "2026-12-29T16:40-05:00",
+   "icon": "cloud",
+   "plain": "Yes. Cloud servers, web hosting, code repositories and yearly domain renewals for your business count.",
+   "example": "A developer pays $35 a month for cloud servers that run a client project. All $420 for the year counts.",
+   "keep": [
+    "Invoices or billing history"
+   ],
+   "answer": "yes",
+   "mistake": "Leaving these out because each charge is small. They add up over a year.",
+   "scope": "biz",
+   "added": "2026-12-29"
   },
   {
    "slug": "computer",
@@ -919,8 +1213,6 @@
     "desktop",
     "ipad",
     "tablet",
-    "monitor",
-    "printer",
     "hardware"
    ],
    "verdict": "depends",
@@ -956,7 +1248,181 @@
     "A rough record of work versus personal use"
    ],
    "answer": "yes",
-   "mistake": "Writing off 100% of a laptop the family also uses. Only the work share counts."
+   "mistake": "Writing off 100% of a laptop the family also uses. Only the work share counts.",
+   "scope": "biz"
+  },
+  {
+   "slug": "monitor-peripherals",
+   "name": "Monitor, keyboard, mouse and webcam",
+   "category": "tech",
+   "aliases": [
+    "monitor",
+    "second monitor",
+    "keyboard",
+    "mouse",
+    "webcam",
+    "docking station",
+    "dock",
+    "external drive",
+    "hard drive",
+    "usb hub",
+    "microphone",
+    "trackpad",
+    "laptop stand",
+    "peripherals",
+    "router"
+   ],
+   "verdict": "deductible",
+   "percent": null,
+   "rule": "Computer accessories used in your business are business property. Under the de minimis safe harbor election you can deduct items of $2,500 or less per invoice or item in the year you pay for them. Cheaper items of $200 or less, or that last 12 months or less, are materials and supplies.",
+   "limits": "$2,500 per invoice or item for the election, which covers every qualifying purchase that year. Only the business share of mixed-use items counts.",
+   "records": "Invoices, the date you started using each item and its business use.",
+   "applies_to": "Sole proprietors and single-member LLCs (Schedule C); the same rule generally applies to partnerships and corporations.",
+   "source_url": "https://www.irs.gov/businesses/small-businesses-self-employed/tangible-property-final-regulations",
+   "source_title": "IRS: Tangible property final regulations (FAQs)",
+   "also": [
+    {
+     "title": "IRS Publication 946 (2025), How To Depreciate Property",
+     "url": "https://www.irs.gov/publications/p946"
+    }
+   ],
+   "tools": [],
+   "checked": "2026-12-29T16:40-05:00",
+   "icon": "monitor",
+   "plain": "They count when you use them for your business. Each item that costs $2,500 or less can usually be written off in the year you buy it. If you also use it personally, only the work share counts.",
+   "example": "Sam buys a $320 monitor and a $90 keyboard for his freelance design work. Both can be written off this year.",
+   "keep": [
+    "Receipts or order confirmations",
+    "A note of what each item is used for"
+   ],
+   "answer": "yes",
+   "mistake": "Writing off gear bought mainly for gaming or personal use.",
+   "scope": "biz",
+   "added": "2026-12-29"
+  },
+  {
+   "slug": "headphones",
+   "name": "Headphones and headset",
+   "category": "tech",
+   "aliases": [
+    "headphones",
+    "headset",
+    "airpods",
+    "earbuds",
+    "noise cancelling headphones",
+    "earphones",
+    "speakers"
+   ],
+   "verdict": "partly",
+   "percent": null,
+   "rule": "Equipment used in your business is deductible for its business-use share. Items of $2,500 or less per invoice or item can be deducted in the year of purchase under the de minimis safe harbor election.",
+   "limits": "Business-use share only. Depreciation and expensing are based on business use.",
+   "records": "Receipt and a reasonable record of business use.",
+   "applies_to": "Sole proprietors and single-member LLCs (Schedule C); the same rule generally applies to partnerships and corporations.",
+   "source_url": "https://www.irs.gov/businesses/small-businesses-self-employed/tangible-property-final-regulations",
+   "source_title": "IRS: Tangible property final regulations (FAQs)",
+   "also": [
+    {
+     "title": "IRS Publication 946 (2025), How To Depreciate Property",
+     "url": "https://www.irs.gov/publications/p946"
+    }
+   ],
+   "tools": [],
+   "checked": "2026-12-29T16:40-05:00",
+   "icon": "headphones",
+   "plain": "The work share counts. A headset you use only for client calls counts in full. Headphones you also wear for music or the gym count only for the share of use that is work.",
+   "example": "Nina pays $250 for headphones and uses them about 70% for client calls and focus time at work. $175 counts.",
+   "keep": [
+    "The receipt",
+    "A rough record of work versus personal use"
+   ],
+   "answer": "partly",
+   "mistake": "Writing off 100% of headphones you also use every day for music.",
+   "scope": "biz",
+   "added": "2026-12-29"
+  },
+  {
+   "slug": "printer",
+   "name": "Printer, ink and paper",
+   "category": "tech",
+   "aliases": [
+    "printer",
+    "ink",
+    "toner",
+    "paper",
+    "scanner",
+    "shredder",
+    "label printer",
+    "cartridges"
+   ],
+   "verdict": "deductible",
+   "percent": null,
+   "rule": "Supplies you use up within a year are deductible when bought. A printer is equipment: deduct it under the de minimis safe harbor election if it costs $2,500 or less per invoice or item, or depreciate it.",
+   "limits": "Business share only for mixed use.",
+   "records": "Receipts and business-use notes.",
+   "applies_to": "Sole proprietors and single-member LLCs (Schedule C); the same rule generally applies to partnerships and corporations.",
+   "source_url": "https://www.irs.gov/businesses/small-businesses-self-employed/tangible-property-final-regulations",
+   "source_title": "IRS: Tangible property final regulations (FAQs)",
+   "also": [
+    {
+     "title": "IRS Publication 334 (2025), Tax Guide for Small Business",
+     "url": "https://www.irs.gov/publications/p334"
+    }
+   ],
+   "tools": [],
+   "checked": "2026-12-29T16:40-05:00",
+   "icon": "printer",
+   "plain": "Yes. Ink, toner and paper are supplies and count when you buy them. A printer or scanner used for your business can usually be written off in the year you buy it if it costs $2,500 or less.",
+   "example": "A bookkeeper buys a $180 printer and $60 of toner for client work. Both count this year.",
+   "keep": [
+    "Receipts",
+    "A note of business use if the family uses it too"
+   ],
+   "answer": "yes",
+   "mistake": "Writing off the family printer in full. Only the work share counts.",
+   "scope": "biz",
+   "added": "2026-12-29"
+  },
+  {
+   "slug": "phone-handset",
+   "name": "A new phone (the device)",
+   "category": "tech",
+   "aliases": [
+    "new phone",
+    "iphone purchase",
+    "android phone",
+    "phone upgrade",
+    "handset",
+    "smartphone purchase",
+    "buy a phone"
+   ],
+   "verdict": "partly",
+   "percent": null,
+   "rule": "A phone used in your business is equipment. Deduct the business share under the de minimis safe harbor election ($2,500 or less per invoice or item), Section 179 or depreciation.",
+   "limits": "Business-use share only.",
+   "records": "Receipt and support for the business-use percentage.",
+   "applies_to": "Sole proprietors and single-member LLCs (Schedule C); the same rule generally applies to partnerships and corporations.",
+   "source_url": "https://www.irs.gov/businesses/small-businesses-self-employed/tangible-property-final-regulations",
+   "source_title": "IRS: Tangible property final regulations (FAQs)",
+   "also": [
+    {
+     "title": "IRS Publication 946 (2025), How To Depreciate Property",
+     "url": "https://www.irs.gov/publications/p946"
+    }
+   ],
+   "tools": [],
+   "checked": "2026-12-29T16:40-05:00",
+   "icon": "phone",
+   "plain": "The work share counts. If you use the phone 60% for your business, 60% of its price counts, usually in the year you buy it when it costs $2,500 or less. Your monthly plan is handled the same way.",
+   "example": "Omar buys a $900 phone and uses it about half for his freelance work. $450 counts.",
+   "keep": [
+    "The receipt",
+    "A sample month of bills or usage that backs up your work percentage"
+   ],
+   "answer": "partly",
+   "mistake": "Writing off the full price of your only phone.",
+   "scope": "biz",
+   "added": "2026-12-29"
   },
   {
    "slug": "section-179",
@@ -1002,7 +1468,8 @@
     "How much you use it for work"
    ],
    "answer": "yes",
-   "mistake": "Expecting it to create a loss. It can't be more than your business income; the extra moves to next year."
+   "mistake": "Expecting it to create a loss. It can't be more than your business income; the extra moves to next year.",
+   "scope": "biz"
   },
   {
    "slug": "bonus-depreciation",
@@ -1040,7 +1507,8 @@
     "The date you started using it"
    ],
    "answer": "yes",
-   "mistake": "Claiming it for something you bought but haven't started using yet. It counts from the year you start using it in the business."
+   "mistake": "Claiming it for something you bought but haven't started using yet. It counts from the year you start using it in the business.",
+   "scope": "biz"
   },
   {
    "slug": "de-minimis-safe-harbor",
@@ -1079,7 +1547,8 @@
     "The election statement filed with your return (your preparer adds it)"
    ],
    "answer": "yes",
-   "mistake": "Forgetting to make the choice on your return. It has to be made each year, or a $2,000 item may have to be spread out."
+   "mistake": "Forgetting to make the choice on your return. It has to be made each year, or a $2,000 item may have to be spread out.",
+   "scope": "biz"
   },
   {
    "slug": "tools-equipment",
@@ -1117,7 +1586,55 @@
     "For bigger items, the date you started using them"
    ],
    "answer": "yes",
-   "mistake": "Writing off tools you mostly use at home. Only the work share counts."
+   "mistake": "Writing off tools you mostly use at home. Only the work share counts.",
+   "scope": "biz"
+  },
+  {
+   "slug": "office-furniture",
+   "name": "Desk, chair and office furniture",
+   "category": "equip",
+   "aliases": [
+    "desk",
+    "chair",
+    "office chair",
+    "standing desk",
+    "furniture",
+    "bookshelf",
+    "filing cabinet",
+    "lamp",
+    "ergonomic chair"
+   ],
+   "verdict": "deductible",
+   "percent": null,
+   "rule": "Furniture used in your business is business property. Deduct items of $2,500 or less per invoice or item under the de minimis safe harbor election, or use Section 179 or depreciation for larger purchases.",
+   "limits": "The election is made on your return each year and covers every qualifying purchase. Business share only for mixed use. This is separate from the home office deduction, so you can claim it with either home office method.",
+   "records": "Invoices and the date each item was first used for business.",
+   "applies_to": "Sole proprietors and single-member LLCs (Schedule C); the same rule generally applies to partnerships and corporations.",
+   "source_url": "https://www.irs.gov/businesses/small-businesses-self-employed/tangible-property-final-regulations",
+   "source_title": "IRS: Tangible property final regulations (FAQs)",
+   "also": [
+    {
+     "title": "IRS Publication 587 (2025), Business Use of Your Home",
+     "url": "https://www.irs.gov/publications/p587"
+    },
+    {
+     "title": "IRS Publication 946 (2025), How To Depreciate Property",
+     "url": "https://www.irs.gov/publications/p946"
+    }
+   ],
+   "tools": [],
+   "checked": "2026-12-29T16:40-05:00",
+   "icon": "desk",
+   "plain": "It counts when it's used for your business. A desk or chair that costs $2,500 or less can usually be written off in the year you buy it. If you also use it personally, only the work share counts.",
+   "example": "Ana buys a $450 desk and a $300 chair for her home office. She can write off the full $750 this year.",
+   "keep": [
+    "Receipts",
+    "A photo of the furniture in your workspace"
+   ],
+   "answer": "yes",
+   "mistake": "Writing off living room or bedroom furniture that happens to be near your desk.",
+   "scope": "biz",
+   "added": "2026-12-29"
   },
   {
    "slug": "repairs-vs-improvements",
@@ -1158,7 +1675,8 @@
     "Before-and-after photos"
    ],
    "answer": "yes",
-   "mistake": "Writing off a full renovation as a \"repair.\" If it makes the property better, bigger or fit for a new use, it's an improvement."
+   "mistake": "Writing off a full renovation as a \"repair.\" If it makes the property better, bigger or fit for a new use, it's an improvement.",
+   "scope": "biz"
   },
   {
    "slug": "contractors",
@@ -1205,7 +1723,8 @@
     "Copies of the 1099s you file"
    ],
    "answer": "yes",
-   "mistake": "Paying a contractor without getting a W-9 first. Ask for it before the first payment so the 1099 is easy at year-end."
+   "mistake": "Paying a contractor without getting a W-9 first. Ask for it before the first payment so the 1099 is easy at year-end.",
+   "scope": "biz"
   },
   {
    "slug": "wages",
@@ -1252,7 +1771,8 @@
     "Payroll tax filings, kept at least 4 years"
    ],
    "answer": "yes",
-   "mistake": "Writing off what you take out for yourself as a sole owner as \"wages.\" Owner's draws aren't an expense."
+   "mistake": "Writing off what you take out for yourself as a sole owner as \"wages.\" Owner's draws aren't an expense.",
+   "scope": "biz"
   },
   {
    "slug": "payroll-taxes",
@@ -1293,7 +1813,8 @@
     "Deposit confirmations"
    ],
    "answer": "yes",
-   "mistake": "Writing off the taxes withheld from employees' pay a second time. They're already part of the wages you wrote off."
+   "mistake": "Writing off the taxes withheld from employees' pay a second time. They're already part of the wages you wrote off.",
+   "scope": "biz"
   },
   {
    "slug": "employee-benefits",
@@ -1333,7 +1854,8 @@
     "A list of who was covered"
    ],
    "answer": "yes",
-   "mistake": "Putting your own health insurance here. As a self-employed owner, yours follows different rules."
+   "mistake": "Putting your own health insurance here. As a self-employed owner, yours follows different rules.",
+   "scope": "biz"
   },
   {
    "slug": "achievement-awards",
@@ -1366,7 +1888,8 @@
     "The reason and the date you gave it"
    ],
    "answer": "yes",
-   "mistake": "Handing out gift cards and calling them awards. Cash and gift cards are taxable wages."
+   "mistake": "Handing out gift cards and calling them awards. Cash and gift cards are taxable wages.",
+   "scope": "biz"
   },
   {
    "slug": "business-insurance",
@@ -1408,7 +1931,46 @@
     "Invoices and proof you paid"
    ],
    "answer": "yes",
-   "mistake": "Lumping health or life insurance on yourself in with business insurance. Those follow their own rules."
+   "mistake": "Lumping health or life insurance on yourself in with business insurance. Those follow their own rules.",
+   "scope": "biz"
+  },
+  {
+   "slug": "cyber-liability-insurance",
+   "name": "Cyber and professional liability insurance",
+   "category": "insurance",
+   "aliases": [
+    "cyber insurance",
+    "professional liability",
+    "e&o",
+    "errors and omissions",
+    "liability insurance contractor",
+    "indemnity insurance",
+    "tech e&o",
+    "contract required insurance"
+   ],
+   "verdict": "deductible",
+   "percent": 100,
+   "rule": "Premiums for insurance connected with your business, including liability and malpractice cover, are deductible.",
+   "limits": "Health, life and disability insurance on yourself follow different rules.",
+   "records": "Policy, invoice and payment record.",
+   "applies_to": "Sole proprietors and single-member LLCs (Schedule C); the same rule generally applies to partnerships and corporations.",
+   "source_url": "https://www.irs.gov/publications/p334",
+   "source_title": "IRS Publication 334 (2025), Tax Guide for Small Business",
+   "also": [],
+   "tools": [],
+   "checked": "2026-12-29T16:40-05:00",
+   "icon": "shield",
+   "plain": "Yes. A policy you carry for your work counts in full, including cover a client contract requires you to have.",
+   "example": "A contract developer pays $2,100 for the cyber and liability cover his client requires. All $2,100 counts.",
+   "keep": [
+    "The policy and the invoice",
+    "Proof you paid",
+    "The contract clause, if a client required it"
+   ],
+   "answer": "yes",
+   "mistake": "Forgetting it because it was a one-time payment made before the work started.",
+   "scope": "biz",
+   "added": "2026-12-29"
   },
   {
    "slug": "self-employed-health-insurance",
@@ -1450,7 +2012,22 @@
     "Whether you or your spouse could join an employer plan"
    ],
    "answer": "yes",
-   "mistake": "Claiming it for months when you or your spouse could have joined an employer's subsidized plan, even if you didn't sign up."
+   "mistake": "Claiming it for months when you or your spouse could have joined an employer's subsidized plan, even if you didn't sign up.",
+   "scope": "se_adj",
+   "visa": {
+    "f1c": [
+     "yes",
+     "Same rule. The deduction goes on Schedule 1, which is filed with Form 1040-NR too, and it can't be more than your business profit."
+    ],
+    "f1w": [
+     "no",
+     "Doesn't apply. This is only for people with self-employment income."
+    ],
+    "h1b": [
+     "no",
+     "Doesn't apply. This is only for people with self-employment income."
+    ]
+   }
   },
   {
    "slug": "life-insurance",
@@ -1476,7 +2053,7 @@
      "url": "https://www.irs.gov/instructions/i1040sc"
     },
     {
-     "title": "IRS Publication 529 (Rev. 12/2020), Miscellaneous Deductions",
+     "title": "IRS Publication 529 (Rev. 12/2026), Miscellaneous Deductions",
      "url": "https://www.irs.gov/publications/p529"
     }
    ],
@@ -1489,7 +2066,8 @@
     "The policy, showing who owns it and who gets paid"
    ],
    "answer": "no",
-   "mistake": "Writing off your own life insurance because the business pays the premium. It's still personal."
+   "mistake": "Writing off your own life insurance because the business pays the premium. It's still personal.",
+   "scope": "biz_no"
   },
   {
    "slug": "sep-ira",
@@ -1529,7 +2107,22 @@
     "How you figured your limit"
    ],
    "answer": "yes",
-   "mistake": "Assuming you can put in a full 25% of your profit. For the self-employed, the math works out lower."
+   "mistake": "Assuming you can put in a full 25% of your profit. For the self-employed, the math works out lower.",
+   "scope": "se_adj",
+   "visa": {
+    "f1c": [
+     "check",
+     "Possible: Publication 519 allows the deduction when your self-employment earnings are connected with your U.S. business. Talk to a preparer before you open a plan."
+    ],
+    "f1w": [
+     "no",
+     "Doesn't apply. This is only for people with self-employment income."
+    ],
+    "h1b": [
+     "no",
+     "Doesn't apply. This is only for people with self-employment income."
+    ]
+   }
   },
   {
    "slug": "solo-401k",
@@ -1573,7 +2166,75 @@
     "How you figured your limit"
    ],
    "answer": "yes",
-   "mistake": "Forgetting a day-job 401(k). The $24,500 employee limit covers all your 401(k) plans combined."
+   "mistake": "Forgetting a day-job 401(k). The $24,500 employee limit covers all your 401(k) plans combined.",
+   "scope": "se_adj",
+   "visa": {
+    "f1c": [
+     "check",
+     "Possible: Publication 519 allows the deduction when your self-employment earnings are connected with your U.S. business. Talk to a preparer before you open a plan."
+    ],
+    "f1w": [
+     "no",
+     "Doesn't apply. This is only for people with self-employment income."
+    ],
+    "h1b": [
+     "no",
+     "Doesn't apply. This is only for people with self-employment income."
+    ]
+   }
+  },
+  {
+   "slug": "traditional-ira",
+   "name": "Traditional IRA contributions",
+   "category": "retire",
+   "aliases": [
+    "ira",
+    "traditional ira",
+    "individual retirement account",
+    "ira contribution",
+    "roth"
+   ],
+   "verdict": "partly",
+   "percent": null,
+   "rule": "Contributions to a traditional IRA are deductible as an adjustment to income, up to the annual limit and your taxable compensation.",
+   "limits": "2026: $7,500, plus $1,100 if you're 50 or older. If you're covered by a workplace plan, the deduction phases out between $81,000 and $91,000 of income for a single filer and $129,000 to $149,000 for a married couple filing jointly.",
+   "records": "Form 5498 and contribution records.",
+   "applies_to": "Individuals with taxable compensation.",
+   "source_url": "https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500",
+   "source_title": "IRS IR-2025-111: 401(k) limit increases to $24,500 for 2026, IRA limit increases to $7,500",
+   "also": [
+    {
+     "title": "IRS Publication 519 (2025), U.S. Tax Guide for Aliens",
+     "url": "https://www.irs.gov/publications/p519"
+    }
+   ],
+   "tools": [],
+   "checked": "2026-12-29T16:40-05:00",
+   "icon": "piggy",
+   "plain": "Often, on your personal return: up to $7,500 for 2026 ($8,600 if you're 50 or older). The write-off shrinks or disappears at higher incomes if you or your spouse have a retirement plan at work. Roth IRA contributions are never deductible.",
+   "example": "A single freelancer with no workplace plan puts $5,000 into a traditional IRA. All $5,000 comes off her income.",
+   "keep": [
+    "The account statement or Form 5498",
+    "Proof of the contribution date"
+   ],
+   "answer": "partly",
+   "mistake": "Assuming a Roth contribution lowers your taxes this year. It doesn't.",
+   "scope": "personal",
+   "added": "2026-12-29",
+   "visa": {
+    "f1c": [
+     "check",
+     "Allowed only when you have taxable pay or self-employment earnings connected with U.S. work (Publication 519). Talk to a preparer before you open one."
+    ],
+    "f1w": [
+     "check",
+     "Allowed only when you have taxable pay connected with U.S. work (Publication 519). Talk to a preparer before you open one."
+    ],
+    "h1b": [
+     "partly",
+     "Same rule as any tax resident. If you have a 401(k) at work, the income limits in the answer apply."
+    ]
+   }
   },
   {
    "slug": "employee-retirement",
@@ -1616,7 +2277,8 @@
     "Yearly plan filings"
    ],
    "answer": "yes",
-   "mistake": "Writing off your own contributions here. Yours go on your personal return, not as a business expense."
+   "mistake": "Writing off your own contributions here. Yours go on your personal return, not as a business expense.",
+   "scope": "biz"
   },
   {
    "slug": "legal-professional-fees",
@@ -1644,7 +2306,7 @@
    "source_title": "IRS Instructions for Schedule C (Form 1040) (2025)",
    "also": [
     {
-     "title": "IRS Publication 529 (Rev. 12/2020), Miscellaneous Deductions",
+     "title": "IRS Publication 529 (Rev. 12/2026), Miscellaneous Deductions",
      "url": "https://www.irs.gov/publications/p529"
     }
    ],
@@ -1660,7 +2322,8 @@
     "Invoices and proof you paid"
    ],
    "answer": "yes",
-   "mistake": "Running personal legal bills, like a will or a divorce, through the business."
+   "mistake": "Running personal legal bills, like a will or a divorce, through the business.",
+   "scope": "biz"
   },
   {
    "slug": "tax-prep-fees",
@@ -1693,7 +2356,18 @@
     "Proof you paid"
    ],
    "answer": "partly",
-   "mistake": "Writing off the whole tax prep bill. Only the business part counts."
+   "mistake": "Writing off the whole tax prep bill. Only the business part counts.",
+   "scope": "biz",
+   "visa": {
+    "f1w": [
+     "no",
+     "Not deductible. Fees for preparing a personal return can no longer be claimed (Publication 529)."
+    ],
+    "h1b": [
+     "no",
+     "Not deductible. Fees for preparing a personal return can no longer be claimed (Publication 529)."
+    ]
+   }
   },
   {
    "slug": "professional-dues",
@@ -1733,7 +2407,8 @@
     "Any note from the group about the share spent on lobbying, which doesn't count"
    ],
    "answer": "yes",
-   "mistake": "Filing a gym or country club membership under \"dues.\" Those never count."
+   "mistake": "Filing a gym or country club membership under \"dues.\" Those never count.",
+   "scope": "biz"
   },
   {
    "slug": "advertising",
@@ -1779,7 +2454,8 @@
     "Invoices and ad platform receipts"
    ],
    "answer": "yes",
-   "mistake": "Calling a political ad or a campaign donation \"advertising.\" Neither counts."
+   "mistake": "Calling a political ad or a campaign donation \"advertising.\" Neither counts.",
+   "scope": "biz"
   },
   {
    "slug": "client-gifts",
@@ -1820,7 +2496,8 @@
     "How they're connected to your business"
    ],
    "answer": "partly",
-   "mistake": "Writing off the full price of a pricey gift. Only $25 per person per year counts."
+   "mistake": "Writing off the full price of a pricey gift. Only $25 per person per year counts.",
+   "scope": "biz"
   },
   {
    "slug": "promotional-items",
@@ -1858,7 +2535,8 @@
     "Invoices showing the cost per item and how many"
    ],
    "answer": "yes",
-   "mistake": "Treating a nice logo jacket for one client as a promo item. Over $4 each, it's a gift with the $25 limit."
+   "mistake": "Treating a nice logo jacket for one client as a promo item. Over $4 each, it's a gift with the $25 limit.",
+   "scope": "biz"
   },
   {
    "slug": "business-education",
@@ -1869,13 +2547,10 @@
     "course",
     "training",
     "seminar",
-    "conference",
     "workshop",
-    "certification",
     "cpe",
     "webinar",
     "coaching",
-    "books",
     "class",
     "online course",
     "masterclass"
@@ -1909,7 +2584,153 @@
     "A note of how it relates to your current work"
    ],
    "answer": "yes",
-   "mistake": "Writing off a degree or licensing course for a new line of work."
+   "mistake": "Writing off a degree or licensing course for a new line of work.",
+   "scope": "biz",
+   "visa": {
+    "f1c": [
+     "yes",
+     "Same rule for courses that keep up skills for the work you already do. Tuition for the degree you're studying for isn't a business expense."
+    ]
+   }
+  },
+  {
+   "slug": "books-publications",
+   "name": "Books, journals and paid newsletters",
+   "category": "education",
+   "aliases": [
+    "books",
+    "ebook",
+    "textbook",
+    "journal",
+    "magazine",
+    "newsletter",
+    "technical books",
+    "reference books",
+    "audiobook",
+    "substack",
+    "research papers"
+   ],
+   "verdict": "deductible",
+   "percent": null,
+   "rule": "Books, journals and information services used in your business with a useful life of one year or less are deducted as a business expense when paid.",
+   "limits": "Must relate to your current trade or business. Materials for education that qualifies you for a new trade aren't deductible.",
+   "records": "Receipts and business purpose.",
+   "applies_to": "Self-employed people.",
+   "source_url": "https://www.irs.gov/publications/p946",
+   "source_title": "IRS Publication 946 (2025), How To Depreciate Property",
+   "also": [
+    {
+     "title": "IRS Topic no. 513, Work-related education expenses",
+     "url": "https://www.irs.gov/taxtopics/tc513"
+    }
+   ],
+   "tools": [],
+   "checked": "2026-12-29T16:40-05:00",
+   "icon": "book",
+   "plain": "Books, journals and paid newsletters in your field count when you buy them, as long as they're for the work you already do. Textbooks for a degree don't.",
+   "example": "A data analyst spends $140 on two technical books and $96 on an industry newsletter. Both count.",
+   "keep": [
+    "Receipts",
+    "A note of how it relates to your work"
+   ],
+   "answer": "yes",
+   "mistake": "Writing off general-interest reading or textbooks for your degree.",
+   "scope": "biz",
+   "added": "2026-12-29"
+  },
+  {
+   "slug": "certifications-exams",
+   "name": "Certifications and licensing exams",
+   "category": "education",
+   "aliases": [
+    "certification",
+    "certificate",
+    "exam fee",
+    "license exam",
+    "aws certification",
+    "pmp",
+    "licensing exam",
+    "bar exam",
+    "professional exam",
+    "cfa",
+    "license renewal fee",
+    "continuing education"
+   ],
+   "verdict": "depends",
+   "percent": null,
+   "rule": "Education that maintains or improves skills needed in your present work, or that the law requires to keep your status, is deductible. Education that qualifies you for a new trade or business, or meets the minimum requirements of your field, isn't.",
+   "limits": "The IRS lists professional accreditation fees, such as initial licensing and bar exam fees, as nondeductible. Ongoing license and regulatory fees for your business are deductible.",
+   "records": "Receipts and a description of the program.",
+   "applies_to": "Self-employed people.",
+   "source_url": "https://www.irs.gov/taxtopics/tc513",
+   "source_title": "IRS Topic no. 513, Work-related education expenses",
+   "also": [
+    {
+     "title": "IRS Publication 529 (Rev. 12/2026), Miscellaneous Deductions",
+     "url": "https://www.irs.gov/publications/p529"
+    },
+    {
+     "title": "IRS Publication 334 (2025), Tax Guide for Small Business",
+     "url": "https://www.irs.gov/publications/p334"
+    }
+   ],
+   "tools": [],
+   "checked": "2026-12-29T16:40-05:00",
+   "icon": "cert",
+   "plain": "It depends on what it's for. A certification or renewal that keeps up skills for work you already do counts. An exam or license that gets you into a new profession for the first time doesn't.",
+   "example": "A working cloud engineer pays $300 to renew a cloud certification, and it counts. The fees to sit a first licensing exam for a new profession don't.",
+   "keep": [
+    "The fee receipt",
+    "What the certification is and how it relates to your current work"
+   ],
+   "answer": "partly",
+   "mistake": "Writing off the cost of qualifying for a new profession.",
+   "scope": "biz",
+   "added": "2026-12-29"
+  },
+  {
+   "slug": "conferences",
+   "name": "Conferences and industry events",
+   "category": "education",
+   "aliases": [
+    "conference",
+    "conference ticket",
+    "summit",
+    "meetup",
+    "hackathon",
+    "trade show",
+    "convention",
+    "expo",
+    "registration fee"
+   ],
+   "verdict": "deductible",
+   "percent": null,
+   "rule": "Registration fees and travel to a convention or conference are deductible when attending benefits your trade or business. Family members' travel isn't.",
+   "limits": "Conventions held outside North America must be directly related to your business and reasonable to hold there. Cruise-ship conventions are limited to $2,000 a year, with conditions.",
+   "records": "Registration, agenda, travel receipts and business purpose.",
+   "applies_to": "Self-employed people.",
+   "source_url": "https://www.irs.gov/publications/p463",
+   "source_title": "IRS Publication 463 (2025), Travel, Gift, and Car Expenses",
+   "also": [
+    {
+     "title": "IRS Topic no. 511, Business travel expenses",
+     "url": "https://www.irs.gov/taxtopics/tc511"
+    }
+   ],
+   "tools": [],
+   "checked": "2026-12-29T16:40-05:00",
+   "icon": "badge",
+   "plain": "The ticket counts in full when the event relates to your business. Getting there and staying overnight follow the travel rules, and meals count at half.",
+   "example": "A freelance developer pays $600 for a conference ticket and $900 for the flight and hotel. All $1,500 counts.",
+   "keep": [
+    "The registration receipt and the agenda",
+    "Travel receipts",
+    "A note of the business reason"
+   ],
+   "answer": "yes",
+   "mistake": "Writing off family members' travel, or a trip that was mostly a vacation with one session attended.",
+   "scope": "biz",
+   "added": "2026-12-29"
   },
   {
    "slug": "bank-card-fees",
@@ -1924,7 +2745,9 @@
     "square fees",
     "wire fees",
     "account fees",
-    "transaction fees"
+    "transaction fees",
+    "bank charges",
+    "overdraft fee"
    ],
    "verdict": "deductible",
    "percent": 100,
@@ -1944,7 +2767,54 @@
     "Bank and processor statements (they show the fees)"
    ],
    "answer": "yes",
-   "mistake": "Reporting only what lands in the bank. If Stripe or Square takes its fees first, report the full sales and write off the fees."
+   "mistake": "Reporting only what lands in the bank. If Stripe or Square takes its fees first, report the full sales and write off the fees.",
+   "scope": "biz"
+  },
+  {
+   "slug": "platform-fees",
+   "name": "Freelance platform and marketplace fees",
+   "category": "banking",
+   "aliases": [
+    "upwork fees",
+    "fiverr fees",
+    "platform fees",
+    "marketplace fees",
+    "service fee",
+    "commission",
+    "toptal",
+    "etsy fees",
+    "wise fees",
+    "payoneer",
+    "currency conversion fee",
+    "withdrawal fee"
+   ],
+   "verdict": "deductible",
+   "percent": 100,
+   "rule": "Commissions and fees you pay to earn business income are ordinary and necessary business expenses.",
+   "limits": "Business transactions only.",
+   "records": "Platform statements showing gross earnings and fees.",
+   "applies_to": "Sole proprietors and single-member LLCs (Schedule C); the same rule generally applies to partnerships and corporations.",
+   "source_url": "https://www.law.cornell.edu/uscode/text/26/162",
+   "source_title": "26 U.S.C. § 162, Trade or business expenses",
+   "also": [
+    {
+     "title": "IRS Publication 334 (2025), Tax Guide for Small Business",
+     "url": "https://www.irs.gov/publications/p334"
+    }
+   ],
+   "tools": [],
+   "checked": "2026-12-29T16:40-05:00",
+   "icon": "percent",
+   "plain": "Yes. The cut a platform keeps from your earnings, and the fees to withdraw or convert your money, count in full.",
+   "example": "A platform keeps 10% of a $5,000 project. Report $5,000 of income and write off the $500 fee.",
+   "keep": [
+    "The platform's earnings and fee reports",
+    "Your payout records"
+   ],
+   "answer": "yes",
+   "mistake": "Reporting only what reached your bank. Report the full amount you earned, then write off the fees.",
+   "scope": "biz",
+   "added": "2026-12-29"
   },
   {
    "slug": "business-interest",
@@ -1988,7 +2858,8 @@
     "Records of what the borrowed money paid for"
    ],
    "answer": "partly",
-   "mistake": "Writing off all the interest on a card or loan you also use personally. Only the business share counts."
+   "mistake": "Writing off all the interest on a card or loan you also use personally. Only the business share counts.",
+   "scope": "biz"
   },
   {
    "slug": "bad-debts",
@@ -2030,7 +2901,8 @@
     "Your attempts to collect"
    ],
    "answer": "no",
-   "mistake": "Writing off an unpaid invoice you never reported as income. There's nothing to deduct."
+   "mistake": "Writing off an unpaid invoice you never reported as income. There's nothing to deduct.",
+   "scope": "biz"
   },
   {
    "slug": "startup-costs",
@@ -2071,7 +2943,8 @@
     "The date your business started"
    ],
    "answer": "partly",
-   "mistake": "Writing off every pre-opening cost in year one. Only up to $5,000 counts right away."
+   "mistake": "Writing off every pre-opening cost in year one. Only up to $5,000 counts right away.",
+   "scope": "biz"
   },
   {
    "slug": "organizational-costs",
@@ -2117,7 +2990,8 @@
     "The date the business began"
    ],
    "answer": "partly",
-   "mistake": "Mixing one-time formation fees in with yearly state fees. Yearly fees are regular expenses; formation costs follow the startup rules."
+   "mistake": "Mixing one-time formation fees in with yearly state fees. Yearly fees are regular expenses; formation costs follow the startup rules.",
+   "scope": "biz"
   },
   {
    "slug": "inventory-cogs",
@@ -2157,7 +3031,8 @@
     "Inventory counts at the start and end of the year"
    ],
    "answer": "yes",
-   "mistake": "Writing off a big stock order the day you buy it. Products generally count as they sell."
+   "mistake": "Writing off a big stock order the day you buy it. Products generally count as they sell.",
+   "scope": "biz"
   },
   {
    "slug": "shipping-postage",
@@ -2196,7 +3071,8 @@
     "Carrier receipts or account statements"
    ],
    "answer": "yes",
-   "mistake": "Mixing personal packages in with business shipping."
+   "mistake": "Mixing personal packages in with business shipping.",
+   "scope": "biz"
   },
   {
    "slug": "self-employment-tax",
@@ -2239,7 +3115,22 @@
     "Schedule SE and your Schedule C (tax software or your preparer handles this)"
    ],
    "answer": "partly",
-   "mistake": "Putting it on your business schedule. Half of it is deducted on your personal return instead."
+   "mistake": "Putting it on your business schedule. Half of it is deducted on your personal return instead.",
+   "scope": "se_adj",
+   "visa": {
+    "f1c": [
+     "no",
+     "Doesn't apply. Nonresident aliens generally don't owe self-employment tax, so there is nothing to deduct. The exception is a Social Security (totalization) agreement that puts you under the U.S. system. If your return shows this tax, ask why before you file."
+    ],
+    "f1w": [
+     "no",
+     "Doesn't apply. This is only for people with self-employment income."
+    ],
+    "h1b": [
+     "no",
+     "Doesn't apply. This is only for people with self-employment income."
+    ]
+   }
   },
   {
    "slug": "business-taxes",
@@ -2273,7 +3164,14 @@
     "Tax bills and proof you paid"
    ],
    "answer": "partly",
-   "mistake": "Writing off the sales tax you collected from customers. That money was never yours."
+   "mistake": "Writing off the sales tax you collected from customers. That money was never yours.",
+   "scope": "biz",
+   "visa": {
+    "f1c": [
+     "partly",
+     "Same rule for business taxes. State income tax on your profit is separate: it's an itemized deduction on Schedule A (Form 1040-NR)."
+    ]
+   }
   },
   {
    "slug": "licenses-permits",
@@ -2306,7 +3204,459 @@
     "Receipts and renewal notices"
    ],
    "answer": "yes",
-   "mistake": "Lumping one-time formation fees in with yearly license fees. Formation costs follow the startup rules."
+   "mistake": "Lumping one-time formation fees in with yearly license fees. Formation costs follow the startup rules.",
+   "scope": "biz"
+  },
+  {
+   "slug": "qbi-deduction",
+   "name": "The 20% deduction on business profit (QBI)",
+   "category": "personal",
+   "aliases": [
+    "qbi",
+    "qualified business income",
+    "199a",
+    "20% deduction",
+    "pass-through deduction",
+    "small business deduction"
+   ],
+   "verdict": "deductible",
+   "percent": null,
+   "rule": "Owners of sole proprietorships, partnerships and S corporations can deduct up to 20% of qualified business income from a domestic business. Wages you earn as an employee don't count.",
+   "limits": "The deduction can't be more than 20% of your taxable income minus net capital gain. Above certain income levels it also depends on the type of business, wages paid and property owned.",
+   "records": "Schedule C and Form 8995 or 8995-A.",
+   "applies_to": "Self-employed people and owners of pass-through businesses.",
+   "source_url": "https://www.irs.gov/newsroom/qualified-business-income-deduction",
+   "source_title": "IRS: Qualified business income deduction",
+   "also": [
+    {
+     "title": "IRS Publication 519 (2025), U.S. Tax Guide for Aliens",
+     "url": "https://www.irs.gov/publications/p519"
+    },
+    {
+     "title": "IRS Instructions for Form 1040-NR (2025)",
+     "url": "https://www.irs.gov/instructions/i1040nr"
+    }
+   ],
+   "tools": [
+    "/tools/1099-tax-calculator/"
+   ],
+   "checked": "2026-12-29T16:40-05:00",
+   "icon": "percent",
+   "plain": "Yes. Most self-employed people can deduct up to 20% of their business profit on their personal return. You don't buy anything to get it, and you can take it whether or not you itemize.",
+   "example": "Jo's freelance profit is $40,000. Her deduction can be up to $8,000, if her taxable income is high enough to use it all.",
+   "keep": [
+    "Your Schedule C",
+    "Form 8995, which your preparer or software fills in"
+   ],
+   "answer": "yes",
+   "mistake": "Missing it because it isn't a receipt. It's figured on your return, not in your books.",
+   "scope": "personal",
+   "added": "2026-12-29",
+   "visa": {
+    "f1c": [
+     "yes",
+     "Same rule. Nonresidents can take it when the business income is connected with a U.S. business (Form 1040-NR, line 13a)."
+    ],
+    "f1w": [
+     "no",
+     "Doesn't apply. Wages from a job aren't business income."
+    ],
+    "h1b": [
+     "no",
+     "Doesn't apply. Wages from a job aren't business income."
+    ]
+   }
+  },
+  {
+   "slug": "standard-deduction",
+   "name": "The standard deduction",
+   "category": "personal",
+   "aliases": [
+    "standard deduction",
+    "itemize",
+    "itemized deductions",
+    "itemizing",
+    "flat deduction"
+   ],
+   "verdict": "deductible",
+   "percent": null,
+   "rule": "U.S. citizens and resident aliens can take the standard deduction instead of itemizing. Nonresident aliens can't, except students and business apprentices from India under Article 21(2) of the U.S.–India tax treaty.",
+   "limits": "2026: $16,100 for single filers and married people filing separately, $32,200 for married couples filing jointly.",
+   "records": "None.",
+   "applies_to": "U.S. citizens and resident aliens; Indian students and business apprentices under the treaty.",
+   "source_url": "https://www.irs.gov/publications/p519",
+   "source_title": "IRS Publication 519 (2025), U.S. Tax Guide for Aliens",
+   "also": [
+    {
+     "title": "IRS Publication 4011 (Rev. 10-2026), Foreign Student and Scholar Volunteer Resource Guide",
+     "url": "https://www.irs.gov/pub/irs-access/p4011_accessible.pdf"
+    },
+    {
+     "title": "IRS: Nonresident, figuring your tax",
+     "url": "https://www.irs.gov/individuals/international-taxpayers/nonresident-figuring-your-tax"
+    }
+   ],
+   "tools": [],
+   "checked": "2026-12-29T16:40-05:00",
+   "icon": "doc",
+   "plain": "Yes, if you're a U.S. citizen or tax resident. It's a flat amount taken off your income instead of itemizing: $16,100 for 2026 if you're single. Your business write-offs come on top of it.",
+   "example": "A single freelancer with $50,000 of profit takes her business write-offs first, then the $16,100 standard deduction.",
+   "keep": [
+    "Nothing. You claim it on your return"
+   ],
+   "answer": "yes",
+   "mistake": "Thinking you must choose between business write-offs and the standard deduction. You get both.",
+   "scope": "personal",
+   "added": "2026-12-29",
+   "visa": {
+    "f1c": [
+     "no",
+     "Not while you're a nonresident. You itemize the few deductions nonresidents are allowed instead. The one exception is students and business apprentices from India, who can claim it under the U.S.–India tax treaty ($16,100 for a single filer for 2026)."
+    ],
+    "f1w": [
+     "no",
+     "Not while you're a nonresident. You itemize the few deductions nonresidents are allowed instead. The one exception is students and business apprentices from India, who can claim it under the U.S.–India tax treaty ($16,100 for a single filer for 2026)."
+    ],
+    "h1b": [
+     "yes",
+     "Yes, once you're a tax resident. In your first year, confirm whether you're a resident, a nonresident or dual-status before you rely on it."
+    ]
+   }
+  },
+  {
+   "slug": "student-loan-interest",
+   "name": "Student loan interest",
+   "category": "personal",
+   "aliases": [
+    "student loan",
+    "student loan interest",
+    "education loan",
+    "loan interest",
+    "1098-e"
+   ],
+   "verdict": "partly",
+   "percent": null,
+   "rule": "You can deduct up to $2,500 of interest paid on a qualified student loan as an adjustment to income, without itemizing.",
+   "limits": "For 2026 the deduction phases out between $85,000 and $100,000 of modified adjusted gross income for a single filer. Married filing separately filers can't claim it.",
+   "records": "Lender statements showing interest paid.",
+   "applies_to": "Individuals, on Schedule 1.",
+   "source_url": "https://www.irs.gov/publications/p519",
+   "source_title": "IRS Publication 519 (2025), U.S. Tax Guide for Aliens",
+   "also": [
+    {
+     "title": "IRS Instructions for Form 1040-NR (2025)",
+     "url": "https://www.irs.gov/instructions/i1040nr"
+    },
+    {
+     "title": "IRS Publication 4011 (Rev. 10-2026), Foreign Student and Scholar Volunteer Resource Guide",
+     "url": "https://www.irs.gov/pub/irs-access/p4011_accessible.pdf"
+    }
+   ],
+   "tools": [],
+   "checked": "2026-12-29T16:40-05:00",
+   "icon": "cap",
+   "plain": "Up to $2,500 a year of interest on a qualified student loan, on your personal return. It shrinks at higher incomes and isn't allowed if you're married and file separately.",
+   "example": "Kai pays $1,900 of interest on his student loan this year and earns $60,000. He can deduct the $1,900.",
+   "keep": [
+    "Form 1098-E or the lender's interest statement",
+    "Proof of what you paid"
+   ],
+   "answer": "partly",
+   "mistake": "Deducting the whole loan payment. Only the interest counts.",
+   "scope": "personal",
+   "added": "2026-12-29",
+   "visa": {
+    "f1c": [
+     "partly",
+     "Nonresidents can take it, on Schedule 1 with Form 1040-NR. Not if you're married: married nonresidents must file separately, and that filing status can't claim it."
+    ],
+    "f1w": [
+     "partly",
+     "Nonresidents can take it, on Schedule 1 with Form 1040-NR. Not if you're married: married nonresidents must file separately, and that filing status can't claim it."
+    ],
+    "h1b": [
+     "partly",
+     "Same rule as any tax resident: up to $2,500, with the income phase-out."
+    ]
+   }
+  },
+  {
+   "slug": "state-income-tax",
+   "name": "State and local income tax",
+   "category": "personal",
+   "aliases": [
+    "state tax",
+    "state income tax",
+    "local income tax",
+    "salt",
+    "city tax",
+    "state withholding"
+   ],
+   "verdict": "partly",
+   "percent": null,
+   "rule": "State and local income taxes are an itemized deduction on Schedule A, not a business expense for a sole proprietor.",
+   "limits": "Combined state and local taxes are capped at $40,400 for 2026 ($20,200 married filing separately), and the cap shrinks when income is above $505,000.",
+   "records": "State returns, payment confirmations and withholding statements.",
+   "applies_to": "Individuals who itemize.",
+   "source_url": "https://www.law.cornell.edu/uscode/text/26/164",
+   "source_title": "26 U.S.C. § 164, Taxes",
+   "also": [
+    {
+     "title": "IRS Instructions for Form 1040-NR (2025)",
+     "url": "https://www.irs.gov/instructions/i1040nr"
+    },
+    {
+     "title": "IRS: Nonresident, figuring your tax",
+     "url": "https://www.irs.gov/individuals/international-taxpayers/nonresident-figuring-your-tax"
+    }
+   ],
+   "tools": [],
+   "checked": "2026-12-29T16:40-05:00",
+   "icon": "gov",
+   "plain": "Only if you itemize on your personal return, and only up to a yearly cap: $40,400 for 2026, or half that if you're married filing separately. It never goes on your business schedule.",
+   "example": "A freelancer pays $3,200 of state income tax. It counts only if she itemizes instead of taking the standard deduction.",
+   "keep": [
+    "State returns and payment records",
+    "Form W-2 or 1099 showing state tax withheld"
+   ],
+   "answer": "partly",
+   "mistake": "Putting state income tax on Schedule C. It's a personal itemized deduction.",
+   "scope": "personal",
+   "added": "2026-12-29",
+   "visa": {
+    "f1c": [
+     "partly",
+     "One of the few itemized deductions a nonresident gets: state and local income tax on your U.S. income, on Schedule A (Form 1040-NR), up to the yearly cap."
+    ],
+    "f1w": [
+     "partly",
+     "One of the few itemized deductions a nonresident gets: state and local income tax withheld from your pay, on Schedule A (Form 1040-NR), up to the yearly cap."
+    ],
+    "h1b": [
+     "partly",
+     "Same rule as any tax resident. It only helps if your itemized deductions beat the standard deduction."
+    ]
+   }
+  },
+  {
+   "slug": "visa-immigration-fees",
+   "name": "Visa, OPT and green card fees",
+   "category": "visa",
+   "aliases": [
+    "visa fee",
+    "opt fee",
+    "i-765",
+    "sevis fee",
+    "h-1b fee",
+    "green card fee",
+    "uscis fee",
+    "immigration lawyer",
+    "immigration attorney",
+    "work permit",
+    "ead",
+    "stem opt fee",
+    "visa renewal",
+    "premium processing"
+   ],
+   "verdict": "not",
+   "percent": 0,
+   "rule": "Personal, living and family expenses aren't deductible unless the tax code specifically allows them, and personal legal expenses are on the IRS list of nondeductible items.",
+   "limits": "0% for fees you pay for your own status. A business that pays these costs for a worker follows its own rules.",
+   "records": "None required for a deduction.",
+   "applies_to": "Individuals paying for their own immigration status.",
+   "source_url": "https://www.law.cornell.edu/uscode/text/26/262",
+   "source_title": "26 U.S.C. § 262, Personal, living, and family expenses",
+   "also": [
+    {
+     "title": "IRS Publication 529 (Rev. 12/2026), Miscellaneous Deductions",
+     "url": "https://www.irs.gov/publications/p529"
+    }
+   ],
+   "tools": [],
+   "checked": "2026-12-29T16:40-05:00",
+   "icon": "passport",
+   "plain": "Generally no. Fees for a visa, an OPT or STEM OPT work permit, SEVIS or a green card, and the lawyer who files them, are personal costs. They aren't a cost of running your business, and there is no separate deduction for them.",
+   "example": "Arjun pays the filing fee for his OPT work permit and a lawyer for advice on his status. Neither goes on his business schedule.",
+   "keep": [
+    "Receipts, for your own records"
+   ],
+   "answer": "no",
+   "mistake": "Listing visa or work-permit fees as a business expense because you need the status to work.",
+   "scope": "biz_no",
+   "added": "2026-12-29"
+  },
+  {
+   "slug": "degree-tuition",
+   "name": "Tuition for your degree",
+   "category": "visa",
+   "aliases": [
+    "tuition",
+    "degree",
+    "masters",
+    "master's",
+    "mba",
+    "college",
+    "university fees",
+    "school fees",
+    "semester fees",
+    "phd"
+   ],
+   "verdict": "not",
+   "percent": 0,
+   "rule": "Education that is part of a program qualifying you for a new trade or business, or that meets the minimum educational requirements of your present one, isn't deductible as a business expense.",
+   "limits": "0% as a business expense. Education credits, such as the American Opportunity and Lifetime Learning credits, are claimed on the personal return and aren't available to nonresident aliens.",
+   "records": "Form 1098-T and payment records.",
+   "applies_to": "All taxpayers.",
+   "source_url": "https://www.irs.gov/taxtopics/tc513",
+   "source_title": "IRS Topic no. 513, Work-related education expenses",
+   "also": [
+    {
+     "title": "IRS Publication 4011 (Rev. 10-2026), Foreign Student and Scholar Volunteer Resource Guide",
+     "url": "https://www.irs.gov/pub/irs-access/p4011_accessible.pdf"
+    }
+   ],
+   "tools": [],
+   "checked": "2026-12-29T16:40-05:00",
+   "icon": "cap",
+   "plain": "Not as a business expense. A degree that qualifies you for a new line of work, or that you need to enter your field, doesn't count, even if you freelance in the same field. On a resident's personal return, tuition can earn an education credit instead.",
+   "example": "Wei is finishing a master's in computer science and freelances as a developer. Her tuition isn't a business write-off.",
+   "keep": [
+    "Form 1098-T and tuition receipts, in case a credit applies"
+   ],
+   "answer": "no",
+   "mistake": "Putting degree tuition on Schedule C because the degree is in the field you work in.",
+   "scope": "personal",
+   "added": "2026-12-29",
+   "visa": {
+    "f1c": [
+     "no",
+     "Not a business expense, and nonresidents can't claim the education credits (American Opportunity or Lifetime Learning) either."
+    ],
+    "f1w": [
+     "no",
+     "Not deductible, and nonresidents can't claim the education credits (American Opportunity or Lifetime Learning) either."
+    ],
+    "h1b": [
+     "no",
+     "Not a job expense. As a tax resident you may qualify for an education credit on your personal return."
+    ]
+   }
+  },
+  {
+   "slug": "moving-expenses",
+   "name": "Moving and relocation costs",
+   "category": "visa",
+   "aliases": [
+    "moving",
+    "relocation",
+    "moving truck",
+    "movers",
+    "relocating for work",
+    "shipping belongings",
+    "move to the us"
+   ],
+   "verdict": "not",
+   "percent": 0,
+   "rule": "The moving expense deduction is available only to members of the U.S. Armed Forces on active duty who move because of a permanent change of station.",
+   "limits": "0% for everyone else.",
+   "records": "None.",
+   "applies_to": "All taxpayers except active-duty military moving under orders.",
+   "source_url": "https://www.irs.gov/publications/p519",
+   "source_title": "IRS Publication 519 (2025), U.S. Tax Guide for Aliens",
+   "also": [],
+   "tools": [],
+   "checked": "2026-12-29T16:40-05:00",
+   "icon": "truck",
+   "plain": "No. The cost of moving for a job or to start work, including a move to or within the U.S., isn't deductible. The only exception is for active-duty members of the U.S. Armed Forces moving under orders.",
+   "example": "Tomás moves from Texas to New Jersey for a new contract and spends $2,400 on movers. None of it counts.",
+   "keep": [
+    "Nothing to keep for taxes"
+   ],
+   "answer": "no",
+   "mistake": "Claiming a moving deduction that ended for most people years ago.",
+   "scope": "biz_no",
+   "added": "2026-12-29"
+  },
+  {
+   "slug": "money-sent-home",
+   "name": "Money sent to family abroad",
+   "category": "visa",
+   "aliases": [
+    "remittance",
+    "money sent home",
+    "supporting parents",
+    "family support",
+    "send money abroad",
+    "wire to family",
+    "support family",
+    "dependents abroad"
+   ],
+   "verdict": "not",
+   "percent": 0,
+   "rule": "Personal, living and family expenses aren't deductible. Nonresident aliens generally can't claim dependents, with narrow exceptions for U.S. nationals, residents of Canada, Mexico and South Korea, and students and business apprentices from India.",
+   "limits": "0%.",
+   "records": "None.",
+   "applies_to": "All taxpayers.",
+   "source_url": "https://www.law.cornell.edu/uscode/text/26/262",
+   "source_title": "26 U.S.C. § 262, Personal, living, and family expenses",
+   "also": [
+    {
+     "title": "IRS Publication 519 (2025), U.S. Tax Guide for Aliens",
+     "url": "https://www.irs.gov/publications/p519"
+    }
+   ],
+   "tools": [],
+   "checked": "2026-12-29T16:40-05:00",
+   "icon": "hands",
+   "plain": "No. Money you send to parents or other family is a personal gift, not a deduction, however much you send. Supporting someone doesn't create a write-off by itself.",
+   "example": "Sending $500 a month to your parents doesn't reduce your U.S. tax.",
+   "keep": [
+    "Transfer records, for your own files"
+   ],
+   "answer": "no",
+   "mistake": "Listing family support as a business expense or a charitable gift.",
+   "scope": "biz_no",
+   "added": "2026-12-29"
+  },
+  {
+   "slug": "flights-home",
+   "name": "Flights home to visit family",
+   "category": "visa",
+   "aliases": [
+    "flight home",
+    "trip home",
+    "visit family",
+    "home country trip",
+    "vacation flight",
+    "going home",
+    "ticket home"
+   ],
+   "verdict": "not",
+   "percent": 0,
+   "rule": "Travel expenses are deductible only when the trip is for your business. Travel for personal purposes isn't deductible.",
+   "limits": "0% for a personal trip. A trip that is mainly business with a few personal days follows the business travel rules.",
+   "records": "None for a personal trip.",
+   "applies_to": "All taxpayers.",
+   "source_url": "https://www.irs.gov/taxtopics/tc511",
+   "source_title": "IRS Topic no. 511, Business travel expenses",
+   "also": [
+    {
+     "title": "IRS Publication 463 (2025), Travel, Gift, and Car Expenses",
+     "url": "https://www.irs.gov/publications/p463"
+    }
+   ],
+   "tools": [],
+   "checked": "2026-12-29T16:40-05:00",
+   "icon": "globe",
+   "plain": "No. A trip to see family is personal, even if you answer email or take a few calls while you're there. A trip counts only when its main purpose is business.",
+   "example": "Mei flies home for three weeks and works remotely for part of it. The flight is still a personal cost.",
+   "keep": [
+    "Nothing to keep for taxes"
+   ],
+   "answer": "no",
+   "mistake": "Treating a family visit as a business trip because you worked remotely during it.",
+   "scope": "biz_no",
+   "added": "2026-12-29"
   },
   {
    "slug": "commuting",
@@ -2341,7 +3691,8 @@
     "If you claim trips, a mileage log showing they weren't commutes"
    ],
    "answer": "no",
-   "mistake": "Thinking a long commute, or taking work calls on the way, makes it business. It doesn't."
+   "mistake": "Thinking a long commute, or taking work calls on the way, makes it business. It doesn't.",
+   "scope": "biz_no"
   },
   {
    "slug": "fines-penalties",
@@ -2379,7 +3730,8 @@
     "Nothing for a deduction, unless a court order or settlement names part of it as restitution (see the fine print)"
    ],
    "answer": "no",
-   "mistake": "Writing off a parking ticket because you got it on a job."
+   "mistake": "Writing off a parking ticket because you got it on a job.",
+   "scope": "biz_no"
   },
   {
    "slug": "political-lobbying",
@@ -2403,7 +3755,7 @@
    "source_title": "26 U.S.C. § 162, Trade or business expenses",
    "also": [
     {
-     "title": "IRS Publication 529 (Rev. 12/2020), Miscellaneous Deductions",
+     "title": "IRS Publication 529 (Rev. 12/2026), Miscellaneous Deductions",
      "url": "https://www.irs.gov/publications/p529"
     }
    ],
@@ -2416,7 +3768,8 @@
     "Nothing to keep for a deduction"
    ],
    "answer": "no",
-   "mistake": "Running a campaign donation through the business as \"marketing.\""
+   "mistake": "Running a campaign donation through the business as \"marketing.\"",
+   "scope": "biz_no"
   },
   {
    "slug": "club-dues",
@@ -2458,7 +3811,8 @@
     "Nothing to keep for a deduction"
    ],
    "answer": "no",
-   "mistake": "Calling a country club or golf membership \"networking.\" It still doesn't count."
+   "mistake": "Calling a country club or golf membership \"networking.\" It still doesn't count.",
+   "scope": "biz_no"
   },
   {
    "slug": "gym",
@@ -2499,7 +3853,8 @@
     "Nothing to keep for a deduction"
    ],
    "answer": "no",
-   "mistake": "Writing off a gym membership because staying fit helps you work, or because you sometimes meet clients there."
+   "mistake": "Writing off a gym membership because staying fit helps you work, or because you sometimes meet clients there.",
+   "scope": "biz_no"
   },
   {
    "slug": "personal-expenses",
@@ -2508,7 +3863,6 @@
    "aliases": [
     "personal",
     "groceries",
-    "gym",
     "haircut",
     "vacation",
     "family",
@@ -2535,7 +3889,8 @@
     "Keep business and personal spending in separate accounts"
    ],
    "answer": "no",
-   "mistake": "Paying personal bills from the business account and treating them as business expenses."
+   "mistake": "Paying personal bills from the business account and treating them as business expenses.",
+   "scope": "biz_no"
   },
   {
    "slug": "charitable-contributions",
@@ -2576,7 +3931,22 @@
     "Proof you paid"
    ],
    "answer": "no",
-   "mistake": "Putting donations on your business schedule as a sole owner. They belong on your personal return."
+   "mistake": "Putting donations on your business schedule as a sole owner. They belong on your personal return.",
+   "scope": "personal",
+   "visa": {
+    "f1c": [
+     "no",
+     "Not a business expense for you either. On Form 1040-NR you can itemize gifts to U.S. charities. Gifts made directly to a foreign charity generally don't count."
+    ],
+    "f1w": [
+     "partly",
+     "Not a job expense, but nonresidents can itemize gifts to U.S. charities on Schedule A (Form 1040-NR). Gifts made directly to a foreign charity generally don't count."
+    ],
+    "h1b": [
+     "partly",
+     "Not a job expense. As a tax resident you follow the personal-return rules in the answer below."
+    ]
+   }
   }
  ]
 }

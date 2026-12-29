@@ -215,7 +215,7 @@ Page: https://mfa-advisory.com/services/#business-advisory
 - Break-Even Calculator for Small Businesses: Find your break-even point in sales and units from monthly fixed costs, price and variable cost. For product and service businesses, with a profit goal. https://mfa-advisory.com/tools/break-even-calculator/
 - Do I Need to Send a 1099? 2026 Payments Checker: Four questions show whether a 2026 payment needs a Form 1099-NEC or 1099-MISC: the $2,000 threshold, card and corporation exceptions, and deadlines. https://mfa-advisory.com/tools/do-i-need-to-send-a-1099/
 - Home Office Deduction Calculator 2026: Compare the simplified ($5 per square foot, up to 300) and regular home office deduction methods for 2026 side by side. https://mfa-advisory.com/tools/home-office-deduction-calculator/
-- Tax Write-Offs for Small Business: Is It Deductible?: Tax write-offs for small business, 2026: search 59 everyday expenses for a plain answer, what proof to keep and the mistake to avoid. https://mfa-advisory.com/tools/is-it-deductible/
+- Tax Write-Offs for Small Business: Is It Deductible?: Search 85 expenses for a plain answer on 2026 tax write-offs, the proof to keep and the mistake to avoid. With answers for F-1 OPT, CPT and H-1B. https://mfa-advisory.com/tools/is-it-deductible/
 - IRS Late Filing Penalty Calculator (2025–2027): Estimate IRS late filing and late payment penalties plus interest, including the $525 and $535 minimums and the per-owner S corp penalty. https://mfa-advisory.com/tools/late-filing-penalty-calculator/
 - 2026 IRS Mileage Rate: 72.5¢ and 76¢ Calculator: The 2026 IRS business mileage rate is 72.5 cents per mile through June 30 and 76 cents from July 1. Enter your miles to get your deduction. https://mfa-advisory.com/tools/mileage-deduction-calculator/
 - No Tax on Tips Calculator (2025–2028 Deduction): Estimate the no tax on tips deduction: up to $25,000 of qualified tips, the $150,000 phase-out and the rules for booth renters. https://mfa-advisory.com/tools/no-tax-on-tips-calculator/
@@ -302,8 +302,39 @@ Limits: Simplified method: $5 per square foot, up to 300 square feet, so $1,500 
 Records to keep: Measurements or a floor plan of the office and the whole home, photos showing exclusive use, and the bills, receipts and canceled checks for every home expense you deduct (and your home's basis if you claim depreciation).
 Applies to: Self-employed people. W-2 employees can't claim a home office deduction.
 Source: IRS Publication 587 (2025), Business Use of Your Home https://www.irs.gov/publications/p587
+If F-1 OPT or CPT, paid on a 1099: Partly. Same rule, on Schedule C with Form 1040-NR. The space still has to be used regularly and only for your work.
+If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
 Also: IRS: Simplified option for home office deduction https://www.irs.gov/businesses/small-businesses-self-employed/simplified-option-for-home-office-deduction
 Page: https://mfa-advisory.com/tools/is-it-deductible/#home-office
+
+### Rent on your apartment or room (home office share): Partly (Partly deductible)
+In plain English: Only the home office share, and only if the space qualifies. Multiply your rent by the percentage of your home that is a qualifying office. Or use the simplified method, $5 per square foot, which takes the place of rent and utilities.
+Keep as proof: Your lease and proof of each rent payment; Measurements of the work area and of your whole home; Photos showing the space is used only for work
+Common mistake: Writing off your whole rent because you work from home. Only the share for a space used regularly and only for work counts.
+Rule: If you rent your home and the office qualifies, the business percentage of the rent you pay is deductible under the regular method (Form 8829). Under the simplified method you deduct $5 per square foot instead and can't also deduct rent for that space.
+Limits: The business percentage of rent, limited to the income from the business use of your home. Renting one room in a shared house? How you measure your home changes the percentage, so get advice before you pick a number.
+Records to keep: Lease, rent payments, measurements of the office and the whole home, and photos showing exclusive use.
+Applies to: Self-employed people. Employees can't claim a home office.
+Source: IRS Publication 587 (2025), Business Use of Your Home https://www.irs.gov/publications/p587
+If F-1 OPT or CPT, paid on a 1099: Partly. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+Page: https://mfa-advisory.com/tools/is-it-deductible/#home-rent
+
+### Renter's or homeowner's insurance (home office share): Partly (Partly deductible)
+In plain English: Only the home office share, with the regular method. If your office is 15% of your home, 15% of the premium for the year counts.
+Keep as proof: The policy and proof you paid; Your home office percentage
+Common mistake: Claiming it on top of the simplified method. The $5 per square foot already covers it.
+Rule: Insurance on your home is an indirect home office expense: the business percentage is deductible under the regular method, and only for the part of the premium that covers your tax year.
+Limits: Business percentage only, and not with the simplified method. Insurance for the business itself, such as liability cover, is a separate expense.
+Records to keep: Policy declarations page, premium payments and the home office percentage calculation.
+Applies to: Self-employed people with a qualifying home office.
+Source: IRS Publication 587 (2025), Business Use of Your Home https://www.irs.gov/publications/p587
+If F-1 OPT or CPT, paid on a 1099: Partly. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+Page: https://mfa-advisory.com/tools/is-it-deductible/#renters-insurance
 
 ### Office rent: Yes (100% deductible)
 In plain English: Rent for an office, shop, studio or storefront you use for your business counts in full.
@@ -314,6 +345,9 @@ Limits: No dollar limit. For rented vehicles, machinery and equipment, only the 
 Records to keep: The signed lease, monthly invoices or statements, and proof of payment.
 Applies to: Sole proprietors and single-member LLCs (Schedule C); the same rule generally applies to partnerships and corporations.
 Source: IRS Instructions for Schedule C (Form 1040) (2025) https://www.irs.gov/instructions/i1040sc
+If F-1 OPT or CPT, paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
 Also: 26 CFR § 1.162-1, Business expenses https://www.law.cornell.edu/cfr/text/26/1.162-1
 Page: https://mfa-advisory.com/tools/is-it-deductible/#office-rent
 
@@ -326,6 +360,9 @@ Limits: Only the business share counts if part of the membership is for personal
 Records to keep: Membership agreement, monthly invoices and proof of payment. A short note of what the space is used for helps.
 Applies to: Sole proprietors and single-member LLCs (Schedule C); the same rule generally applies to partnerships and corporations.
 Source: IRS Instructions for Schedule C (Form 1040) (2025) https://www.irs.gov/instructions/i1040sc
+If F-1 OPT or CPT, paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
 Also: 26 CFR § 1.162-1, Business expenses https://www.law.cornell.edu/cfr/text/26/1.162-1
 Page: https://mfa-advisory.com/tools/is-it-deductible/#coworking
 
@@ -338,6 +375,9 @@ Limits: No dollar limit for a business location. At home, only the business-use 
 Records to keep: Utility bills and proof of payment; for a home office, your square-footage calculation.
 Applies to: Sole proprietors and single-member LLCs (Schedule C); the same rule generally applies to partnerships and corporations.
 Source: IRS Instructions for Schedule C (Form 1040) (2025) https://www.irs.gov/instructions/i1040sc
+If F-1 OPT or CPT, paid on a 1099: Partly. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
 Also: IRS Publication 587 (2025), Business Use of Your Home https://www.irs.gov/publications/p587
 Page: https://mfa-advisory.com/tools/is-it-deductible/#utilities
 
@@ -350,6 +390,9 @@ Limits: Items that last substantially longer than a year are generally depreciat
 Records to keep: Receipts or invoices showing what you bought and when.
 Applies to: Sole proprietors and single-member LLCs (Schedule C); the same rule generally applies to partnerships and corporations.
 Source: IRS Instructions for Schedule C (Form 1040) (2025) https://www.irs.gov/instructions/i1040sc
+If F-1 OPT or CPT, paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
 Page: https://mfa-advisory.com/tools/is-it-deductible/#office-supplies
 
 ### Work clothes and uniforms: Usually not (It depends)
@@ -361,6 +404,9 @@ Limits: No dollar limit. The test is objective: if the item could be worn as ord
 Records to keep: Receipts, plus a note of why the item is required for your work and not suitable for everyday wear (photos help).
 Applies to: Self-employed people.
 Source: IRS Federal, State and Local Governments directive: Tax treatment of uniforms (2015) https://www.irs.gov/pub/irs-tege/FSLG_Directive_Tax_Treatment_of_Uniforms.pdf
+If F-1 OPT or CPT, paid on a 1099: Usually not. Same answer as for any self-employed person.
+If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
 Also: IRS Instructions for Schedule C (Form 1040) (2025) https://www.irs.gov/instructions/i1040sc
 Also: 26 U.S.C. § 162, Trade or business expenses https://www.law.cornell.edu/uscode/text/26/162
 Page: https://mfa-advisory.com/tools/is-it-deductible/#uniforms
@@ -374,6 +420,9 @@ Limits: 2026 business rate: 72.5 cents a mile for Jan. 1 to June 30 and 76 cents
 Records to keep: A mileage log kept as you go: date, destination, business purpose and miles for each trip, plus total miles for the year and odometer readings.
 Applies to: Self-employed people who own or lease the car. W-2 employees generally can't deduct unreimbursed car costs.
 Source: IRS: Standard mileage rates https://www.irs.gov/tax-professionals/standard-mileage-rates
+If F-1 OPT or CPT, paid on a 1099: Partly. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
 Also: IRS Topic no. 510, Business use of car https://www.irs.gov/taxtopics/tc510
 Also: IRS Publication 463 (2025), Travel, Gift, and Car Expenses https://www.irs.gov/publications/p463
 Page: https://mfa-advisory.com/tools/is-it-deductible/#mileage
@@ -387,6 +436,9 @@ Limits: Business-use percentage = business miles divided by total miles. Depreci
 Records to keep: Every receipt for car costs, the purchase or lease papers, and a mileage log showing business and total miles.
 Applies to: Self-employed people. W-2 employees generally can't deduct unreimbursed car costs.
 Source: IRS Topic no. 510, Business use of car https://www.irs.gov/taxtopics/tc510
+If F-1 OPT or CPT, paid on a 1099: Partly. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
 Also: IRS Publication 946 (2025), How To Depreciate Property https://www.irs.gov/publications/p946
 Also: IRS Publication 463 (2025), Travel, Gift, and Car Expenses https://www.irs.gov/publications/p463
 Page: https://mfa-advisory.com/tools/is-it-deductible/#vehicle-actual-expenses
@@ -400,8 +452,25 @@ Limits: Parking at your own regular place of business is a commuting cost and is
 Records to keep: Receipts or toll statements, matched to trips in your mileage log.
 Applies to: Self-employed people; employees only in limited cases.
 Source: IRS Topic no. 510, Business use of car https://www.irs.gov/taxtopics/tc510
+If F-1 OPT or CPT, paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
 Also: IRS Publication 463 (2025), Travel, Gift, and Car Expenses https://www.irs.gov/publications/p463
 Page: https://mfa-advisory.com/tools/is-it-deductible/#parking-tolls
+
+### Uber, taxi, train and bus fares: Partly (Partly deductible)
+In plain English: Business trips count: going to see a client, getting from one workplace to another, or getting around on an overnight work trip. Your regular trip between home and your usual workplace doesn't.
+Keep as proof: The fare receipt or app record; Where you went and the business reason
+Common mistake: Counting daily rides to a regular office or coworking desk. That's commuting.
+Rule: Fares to go between workplaces, visit clients or customers, attend a business meeting away from your regular workplace or reach a temporary workplace are deductible. Commuting between home and your main or regular place of work isn't.
+Limits: A temporary workplace is one expected to last, and that does last, one year or less. If your home office is your principal place of business, trips from home to other work locations in the same business count.
+Records to keep: Cost, date, destination and business purpose for each trip.
+Applies to: Self-employed people. Employees generally can't deduct unreimbursed transport.
+Source: IRS Publication 463 (2025), Travel, Gift, and Car Expenses https://www.irs.gov/publications/p463
+If F-1 OPT or CPT, paid on a 1099: Partly. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+Page: https://mfa-advisory.com/tools/is-it-deductible/#rideshare-transit
 
 ### Business travel (flights, hotels): Yes (Deductible)
 In plain English: Yes, when work takes you away from home overnight: flights, hotels, rides and taxis there, baggage and laundry. Meals on the trip count at half. A trip that's mainly a vacation doesn't count.
@@ -412,6 +481,9 @@ Limits: The trip has to take you away from your tax home (the general area of yo
 Records to keep: Receipts for lodging and anything $75 or more, plus the dates, destination and business purpose of the trip.
 Applies to: Self-employed people. W-2 employees generally can't deduct unreimbursed travel.
 Source: IRS Topic no. 511, Business travel expenses https://www.irs.gov/taxtopics/tc511
+If F-1 OPT or CPT, paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
 Also: IRS Publication 463 (2025), Travel, Gift, and Car Expenses https://www.irs.gov/publications/p463
 Also: 26 CFR § 1.274-5, Substantiation requirements https://www.law.cornell.edu/cfr/text/26/1.274-5
 Page: https://mfa-advisory.com/tools/is-it-deductible/#business-travel
@@ -425,6 +497,9 @@ Limits: 50% of the cost (80% for workers subject to Department of Transportation
 Records to keep: Receipts if you deduct actual costs; with the standard meal allowance, records of the time, place and business purpose of the trip.
 Applies to: Self-employed people traveling overnight for business.
 Source: IRS Publication 463 (2025), Travel, Gift, and Car Expenses https://www.irs.gov/publications/p463
+If F-1 OPT or CPT, paid on a 1099: Partly. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
 Also: IRS Instructions for Schedule C (Form 1040) (2025) https://www.irs.gov/instructions/i1040sc
 Also: 26 U.S.C. § 274, Disallowance of certain entertainment, etc., expenses https://www.law.cornell.edu/uscode/text/26/274
 Page: https://mfa-advisory.com/tools/is-it-deductible/#travel-meals
@@ -438,9 +513,27 @@ Limits: 50% of the cost, including tax and tip. Food and drinks at an entertainm
 Records to keep: Receipt (required for $75 or more), plus a note of the date, place, who attended, their business relationship to you and what you discussed. Write it down at or near the time.
 Applies to: Sole proprietors and single-member LLCs (Schedule C); the same rule generally applies to partnerships and corporations.
 Source: IRS Publication 463 (2025), Travel, Gift, and Car Expenses https://www.irs.gov/publications/p463
+If F-1 OPT or CPT, paid on a 1099: Partly. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
 Also: 26 U.S.C. § 274, Disallowance of certain entertainment, etc., expenses https://www.law.cornell.edu/uscode/text/26/274
 Also: 26 CFR § 1.274-5, Substantiation requirements https://www.law.cornell.edu/cfr/text/26/1.274-5
 Page: https://mfa-advisory.com/tools/is-it-deductible/#meals
+
+### Coffee and lunch while you work: Usually not (Not deductible)
+In plain English: What you eat and drink on a normal workday is personal, even at a coffee shop where you work or when you work late. Meals count, at half, only with a client or business contact or on an overnight work trip.
+Keep as proof: Nothing for everyday meals; For a client meal: the receipt, who was there and what you discussed
+Common mistake: Running daily coffee and lunch through the business because you worked while you ate.
+Rule: Your own everyday meals are personal expenses. A business meal is 50% deductible when you or an employee are present with a business contact and the food isn't lavish; meals while traveling away from home overnight are also 50%.
+Limits: 0% for everyday meals. The IRS lists lunches with co-workers and meals while working late among nondeductible expenses.
+Records to keep: For qualifying business meals: amount, date, place, business purpose and who attended.
+Applies to: All taxpayers.
+Source: IRS Publication 463 (2025), Travel, Gift, and Car Expenses https://www.irs.gov/publications/p463
+If F-1 OPT or CPT, paid on a 1099: Usually not. Same answer. Your visa or tax status doesn't change it.
+If F-1 OPT or CPT, paid on a W-2: Usually not. Same answer. Your visa or tax status doesn't change it.
+If H-1B or another work visa, paid on a W-2: Usually not. Same answer. Your visa or tax status doesn't change it.
+Also: IRS Publication 529 (Rev. 12/2026), Miscellaneous Deductions https://www.irs.gov/publications/p529
+Page: https://mfa-advisory.com/tools/is-it-deductible/#solo-meals
 
 ### Entertainment (tickets, golf, shows): Usually not (Not deductible)
 In plain English: Game tickets, golf, concerts and shows don't count, even with a client and a real business reason. Food bought separately at the event can still count as a half-off business meal.
@@ -451,6 +544,9 @@ Limits: 0%. Food and drinks bought separately at an entertainment event, or list
 Records to keep: Keep records anyway if a separately billed meal was involved.
 Applies to: Sole proprietors and single-member LLCs (Schedule C); the same rule generally applies to partnerships and corporations.
 Source: IRS Publication 463 (2025), Travel, Gift, and Car Expenses https://www.irs.gov/publications/p463
+If F-1 OPT or CPT, paid on a 1099: Usually not. Same answer. Your visa or tax status doesn't change it.
+If F-1 OPT or CPT, paid on a W-2: Usually not. Same answer. Your visa or tax status doesn't change it.
+If H-1B or another work visa, paid on a W-2: Usually not. Same answer. Your visa or tax status doesn't change it.
 Also: 26 U.S.C. § 274, Disallowance of certain entertainment, etc., expenses https://www.law.cornell.edu/uscode/text/26/274
 Page: https://mfa-advisory.com/tools/is-it-deductible/#entertainment
 
@@ -463,6 +559,9 @@ Limits: 100%, as long as the event is mainly for employees in general rather tha
 Records to keep: Invoices and receipts, the date, and a guest list showing it was for staff.
 Applies to: Businesses with employees.
 Source: IRS Publication 463 (2025), Travel, Gift, and Car Expenses https://www.irs.gov/publications/p463
+If F-1 OPT or CPT, paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
 Also: 26 U.S.C. § 274, Disallowance of certain entertainment, etc., expenses https://www.law.cornell.edu/uscode/text/26/274
 Page: https://mfa-advisory.com/tools/is-it-deductible/#employee-parties
 
@@ -475,6 +574,9 @@ Limits: 0% for amounts paid or incurred after Dec. 31, 2025. Staff parties and o
 Records to keep: Invoices, plus what the food was for, so the right rule can be applied.
 Applies to: Businesses with employees.
 Source: IRS Publication 15-B (2026), Employer's Tax Guide to Fringe Benefits https://www.irs.gov/publications/p15b
+If F-1 OPT or CPT, paid on a 1099: Usually not. Same answer as for any self-employed person.
+If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
 Also: 26 U.S.C. § 274, Disallowance of certain entertainment, etc., expenses https://www.law.cornell.edu/uscode/text/26/274
 Page: https://mfa-advisory.com/tools/is-it-deductible/#employee-meals
 
@@ -487,6 +589,9 @@ Limits: Only the business-use percentage of a mixed-use phone. The phone itself 
 Records to keep: Phone bills, plus a reasonable basis for your business-use percentage (for example, a sample month of itemized usage).
 Applies to: Sole proprietors and single-member LLCs (Schedule C); the same rule generally applies to partnerships and corporations.
 Source: IRS Publication 587 (2025), Business Use of Your Home https://www.irs.gov/publications/p587
+If F-1 OPT or CPT, paid on a 1099: Partly. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
 Also: IRS Instructions for Schedule C (Form 1040) (2025) https://www.irs.gov/instructions/i1040sc
 Page: https://mfa-advisory.com/tools/is-it-deductible/#cell-phone
 
@@ -499,6 +604,9 @@ Limits: Only the business-use percentage when you also use it personally.
 Records to keep: Monthly bills and how you worked out the business percentage.
 Applies to: Sole proprietors and single-member LLCs (Schedule C); the same rule generally applies to partnerships and corporations.
 Source: IRS Instructions for Schedule C (Form 1040) (2025) https://www.irs.gov/instructions/i1040sc
+If F-1 OPT or CPT, paid on a 1099: Partly. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
 Also: IRS Publication 587 (2025), Business Use of Your Home https://www.irs.gov/publications/p587
 Page: https://mfa-advisory.com/tools/is-it-deductible/#internet
 
@@ -511,9 +619,42 @@ Limits: Only the business share if you also use the subscription personally.
 Records to keep: Invoices or receipts, and the account showing it's used for the business.
 Applies to: Sole proprietors and single-member LLCs (Schedule C); the same rule generally applies to partnerships and corporations.
 Source: IRS Instructions for Schedule C (Form 1040) (2025) https://www.irs.gov/instructions/i1040sc
+If F-1 OPT or CPT, paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
 Also: 26 U.S.C. § 179, Election to expense certain depreciable business assets https://www.law.cornell.edu/uscode/text/26/179
 Also: 26 U.S.C. § 162, Trade or business expenses https://www.law.cornell.edu/uscode/text/26/162
 Page: https://mfa-advisory.com/tools/is-it-deductible/#software-subscriptions
+
+### AI tools and API usage: Yes (Deductible)
+In plain English: Subscriptions and pay-as-you-go charges for AI tools you use for client or business work count. If you also use the account for personal things, only the business share counts.
+Keep as proof: Invoices or billing history; A note of what you use it for
+Common mistake: Putting a subscription you mostly use for personal projects through the business.
+Rule: Subscriptions to software and online services used in your business, including usage-based charges, are ordinary and necessary business expenses.
+Limits: Business share only when an account is also used personally.
+Records to keep: Invoices and billing statements.
+Applies to: Sole proprietors and single-member LLCs (Schedule C); the same rule generally applies to partnerships and corporations.
+Source: 26 U.S.C. § 162, Trade or business expenses https://www.law.cornell.edu/uscode/text/26/162
+If F-1 OPT or CPT, paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+Also: IRS Publication 334 (2025), Tax Guide for Small Business https://www.irs.gov/publications/p334
+Page: https://mfa-advisory.com/tools/is-it-deductible/#ai-tools
+
+### Cloud, hosting and domains: Yes (Deductible)
+In plain English: Cloud servers, web hosting, code repositories and yearly domain renewals for your business count.
+Keep as proof: Invoices or billing history
+Common mistake: Leaving these out because each charge is small. They add up over a year.
+Rule: Recurring charges for hosting, cloud services and similar online services used in your business are ordinary and necessary business expenses.
+Limits: Business share only if an account also hosts personal projects. Buying an existing website or a premium domain name can follow different rules, so ask before you deduct a large one-time purchase.
+Records to keep: Invoices and billing statements.
+Applies to: Sole proprietors and single-member LLCs (Schedule C); the same rule generally applies to partnerships and corporations.
+Source: 26 U.S.C. § 162, Trade or business expenses https://www.law.cornell.edu/uscode/text/26/162
+If F-1 OPT or CPT, paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+Also: IRS Publication 334 (2025), Tax Guide for Small Business https://www.irs.gov/publications/p334
+Page: https://mfa-advisory.com/tools/is-it-deductible/#cloud-hosting
 
 ### Laptop or computer: Yes (It depends)
 In plain English: Usually yes, for the share you use for work. You can often write off a work laptop all at once (for example, if it costs $2,500 or less), or spread it over a few years.
@@ -524,10 +665,73 @@ Limits: Since 2018 computers are no longer "listed property," but personal use s
 Records to keep: The receipt or invoice, the date you started using it for business, and a record of business versus personal use.
 Applies to: Sole proprietors and single-member LLCs (Schedule C); the same rule generally applies to partnerships and corporations.
 Source: IRS Publication 946 (2025), How To Depreciate Property https://www.irs.gov/publications/p946
+If F-1 OPT or CPT, paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
 Also: 26 U.S.C. § 280F, Limitation on depreciation for luxury automobiles; listed property https://www.law.cornell.edu/uscode/text/26/280F
 Also: IRS: Tangible property final regulations (FAQs) https://www.irs.gov/businesses/small-businesses-self-employed/tangible-property-final-regulations
 Also: 26 U.S.C. § 179, Election to expense certain depreciable business assets https://www.law.cornell.edu/uscode/text/26/179
 Page: https://mfa-advisory.com/tools/is-it-deductible/#computer
+
+### Monitor, keyboard, mouse and webcam: Yes (Deductible)
+In plain English: They count when you use them for your business. Each item that costs $2,500 or less can usually be written off in the year you buy it. If you also use it personally, only the work share counts.
+Keep as proof: Receipts or order confirmations; A note of what each item is used for
+Common mistake: Writing off gear bought mainly for gaming or personal use.
+Rule: Computer accessories used in your business are business property. Under the de minimis safe harbor election you can deduct items of $2,500 or less per invoice or item in the year you pay for them. Cheaper items of $200 or less, or that last 12 months or less, are materials and supplies.
+Limits: $2,500 per invoice or item for the election, which covers every qualifying purchase that year. Only the business share of mixed-use items counts.
+Records to keep: Invoices, the date you started using each item and its business use.
+Applies to: Sole proprietors and single-member LLCs (Schedule C); the same rule generally applies to partnerships and corporations.
+Source: IRS: Tangible property final regulations (FAQs) https://www.irs.gov/businesses/small-businesses-self-employed/tangible-property-final-regulations
+If F-1 OPT or CPT, paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+Also: IRS Publication 946 (2025), How To Depreciate Property https://www.irs.gov/publications/p946
+Page: https://mfa-advisory.com/tools/is-it-deductible/#monitor-peripherals
+
+### Headphones and headset: Partly (Partly deductible)
+In plain English: The work share counts. A headset you use only for client calls counts in full. Headphones you also wear for music or the gym count only for the share of use that is work.
+Keep as proof: The receipt; A rough record of work versus personal use
+Common mistake: Writing off 100% of headphones you also use every day for music.
+Rule: Equipment used in your business is deductible for its business-use share. Items of $2,500 or less per invoice or item can be deducted in the year of purchase under the de minimis safe harbor election.
+Limits: Business-use share only. Depreciation and expensing are based on business use.
+Records to keep: Receipt and a reasonable record of business use.
+Applies to: Sole proprietors and single-member LLCs (Schedule C); the same rule generally applies to partnerships and corporations.
+Source: IRS: Tangible property final regulations (FAQs) https://www.irs.gov/businesses/small-businesses-self-employed/tangible-property-final-regulations
+If F-1 OPT or CPT, paid on a 1099: Partly. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+Also: IRS Publication 946 (2025), How To Depreciate Property https://www.irs.gov/publications/p946
+Page: https://mfa-advisory.com/tools/is-it-deductible/#headphones
+
+### Printer, ink and paper: Yes (Deductible)
+In plain English: Ink, toner and paper are supplies and count when you buy them. A printer or scanner used for your business can usually be written off in the year you buy it if it costs $2,500 or less.
+Keep as proof: Receipts; A note of business use if the family uses it too
+Common mistake: Writing off the family printer in full. Only the work share counts.
+Rule: Supplies you use up within a year are deductible when bought. A printer is equipment: deduct it under the de minimis safe harbor election if it costs $2,500 or less per invoice or item, or depreciate it.
+Limits: Business share only for mixed use.
+Records to keep: Receipts and business-use notes.
+Applies to: Sole proprietors and single-member LLCs (Schedule C); the same rule generally applies to partnerships and corporations.
+Source: IRS: Tangible property final regulations (FAQs) https://www.irs.gov/businesses/small-businesses-self-employed/tangible-property-final-regulations
+If F-1 OPT or CPT, paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+Also: IRS Publication 334 (2025), Tax Guide for Small Business https://www.irs.gov/publications/p334
+Page: https://mfa-advisory.com/tools/is-it-deductible/#printer
+
+### A new phone (the device): Partly (Partly deductible)
+In plain English: The work share counts. If you use the phone 60% for your business, 60% of its price counts, usually in the year you buy it when it costs $2,500 or less. Your monthly plan is handled the same way.
+Keep as proof: The receipt; A sample month of bills or usage that backs up your work percentage
+Common mistake: Writing off the full price of your only phone.
+Rule: A phone used in your business is equipment. Deduct the business share under the de minimis safe harbor election ($2,500 or less per invoice or item), Section 179 or depreciation.
+Limits: Business-use share only.
+Records to keep: Receipt and support for the business-use percentage.
+Applies to: Sole proprietors and single-member LLCs (Schedule C); the same rule generally applies to partnerships and corporations.
+Source: IRS: Tangible property final regulations (FAQs) https://www.irs.gov/businesses/small-businesses-self-employed/tangible-property-final-regulations
+If F-1 OPT or CPT, paid on a 1099: Partly. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+Also: IRS Publication 946 (2025), How To Depreciate Property https://www.irs.gov/publications/p946
+Page: https://mfa-advisory.com/tools/is-it-deductible/#phone-handset
 
 ### Equipment and machinery (Section 179): Yes (Deductible)
 In plain English: Furniture, machines and other equipment for your business can usually be written off in full the year you start using it, instead of over several years. The write-off can't be more than your business income; any extra moves to next year.
@@ -538,6 +742,9 @@ Limits: Tax years beginning in 2026: up to $2,560,000, reduced dollar for dollar
 Records to keep: Invoices, the placed-in-service date, business-use percentage, and Form 4562.
 Applies to: Businesses of any type that buy qualifying property for active business use.
 Source: IRS Publication 946 (2025), How To Depreciate Property https://www.irs.gov/publications/p946
+If F-1 OPT or CPT, paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
 Also: IRS Rev. Proc. 2025-32: 2026 inflation-adjusted figures https://www.irs.gov/pub/irs-drop/rp-25-32.pdf
 Also: 26 U.S.C. § 179, Election to expense certain depreciable business assets https://www.law.cornell.edu/uscode/text/26/179
 Page: https://mfa-advisory.com/tools/is-it-deductible/#section-179
@@ -551,6 +758,9 @@ Limits: 100% for property acquired after Jan. 19, 2025. Property acquired before
 Records to keep: Purchase contracts showing the acquisition date, invoices, placed-in-service date and Form 4562.
 Applies to: Businesses of any type.
 Source: IRS IR-2026-06: Guidance on the 100% additional first-year depreciation deduction (Notice 2026-11) https://www.irs.gov/newsroom/treasury-irs-issue-guidance-on-the-additional-first-year-depreciation-deduction-amended-as-part-of-the-one-big-beautiful-bill
+If F-1 OPT or CPT, paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
 Also: IRS Publication 946 (2025), How To Depreciate Property https://www.irs.gov/publications/p946
 Page: https://mfa-advisory.com/tools/is-it-deductible/#bonus-depreciation
 
@@ -563,6 +773,9 @@ Limits: $2,500 per invoice or item ($5,000 if you have an applicable financial s
 Records to keep: Invoices and the election statement filed with your return.
 Applies to: Businesses of any type, including sole proprietors.
 Source: IRS: Tangible property final regulations (FAQs) https://www.irs.gov/businesses/small-businesses-self-employed/tangible-property-final-regulations
+If F-1 OPT or CPT, paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
 Also: IRS Publication 946 (2025), How To Depreciate Property https://www.irs.gov/publications/p946
 Page: https://mfa-advisory.com/tools/is-it-deductible/#de-minimis-safe-harbor
 
@@ -575,8 +788,27 @@ Limits: Only the business share if you also use them personally.
 Records to keep: Receipts or invoices and, for larger items, the date you started using them.
 Applies to: Sole proprietors and single-member LLCs (Schedule C); the same rule generally applies to partnerships and corporations.
 Source: IRS Instructions for Schedule C (Form 1040) (2025) https://www.irs.gov/instructions/i1040sc
+If F-1 OPT or CPT, paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
 Also: IRS: Tangible property final regulations (FAQs) https://www.irs.gov/businesses/small-businesses-self-employed/tangible-property-final-regulations
 Page: https://mfa-advisory.com/tools/is-it-deductible/#tools-equipment
+
+### Desk, chair and office furniture: Yes (Deductible)
+In plain English: It counts when it's used for your business. A desk or chair that costs $2,500 or less can usually be written off in the year you buy it. If you also use it personally, only the work share counts.
+Keep as proof: Receipts; A photo of the furniture in your workspace
+Common mistake: Writing off living room or bedroom furniture that happens to be near your desk.
+Rule: Furniture used in your business is business property. Deduct items of $2,500 or less per invoice or item under the de minimis safe harbor election, or use Section 179 or depreciation for larger purchases.
+Limits: The election is made on your return each year and covers every qualifying purchase. Business share only for mixed use. This is separate from the home office deduction, so you can claim it with either home office method.
+Records to keep: Invoices and the date each item was first used for business.
+Applies to: Sole proprietors and single-member LLCs (Schedule C); the same rule generally applies to partnerships and corporations.
+Source: IRS: Tangible property final regulations (FAQs) https://www.irs.gov/businesses/small-businesses-self-employed/tangible-property-final-regulations
+If F-1 OPT or CPT, paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+Also: IRS Publication 587 (2025), Business Use of Your Home https://www.irs.gov/publications/p587
+Also: IRS Publication 946 (2025), How To Depreciate Property https://www.irs.gov/publications/p946
+Page: https://mfa-advisory.com/tools/is-it-deductible/#office-furniture
 
 ### Repairs vs. improvements: Yes (It depends)
 In plain English: Fixing something to keep it working counts right away. Making it better, bigger or fit for a new use is an improvement, written off over several years. Smaller businesses may be able to write off repairs and improvements on a building right away, up to the lesser of $10,000 or 2% of the building's cost.
@@ -587,6 +819,9 @@ Limits: Small taxpayer safe harbor: buildings with an unadjusted basis of $1 mil
 Records to keep: Contractor invoices describing the work done, before-and-after photos, and any safe harbor election statements.
 Applies to: Sole proprietors and single-member LLCs (Schedule C); the same rule generally applies to partnerships and corporations.
 Source: IRS: Tangible property final regulations (FAQs) https://www.irs.gov/businesses/small-businesses-self-employed/tangible-property-final-regulations
+If F-1 OPT or CPT, paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
 Also: IRS Instructions for Schedule C (Form 1040) (2025) https://www.irs.gov/instructions/i1040sc
 Page: https://mfa-advisory.com/tools/is-it-deductible/#repairs-vs-improvements
 
@@ -599,6 +834,9 @@ Limits: No deduction limit. For payments made in 2026, you generally must file F
 Records to keep: A signed Form W-9 from each contractor, invoices, proof of payment and copies of the 1099s you filed.
 Applies to: Sole proprietors and single-member LLCs (Schedule C); the same rule generally applies to partnerships and corporations.
 Source: IRS Instructions for Schedule C (Form 1040) (2025) https://www.irs.gov/instructions/i1040sc
+If F-1 OPT or CPT, paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
 Also: IRS Instructions for Forms 1099-MISC and 1099-NEC https://www.irs.gov/instructions/i1099mec
 Page: https://mfa-advisory.com/tools/is-it-deductible/#contractors
 
@@ -611,6 +849,9 @@ Limits: Pay must be reasonable for the services. Reduce the deduction by certain
 Records to keep: Payroll records, Forms W-2 and W-4, timesheets and payroll tax filings. Keep employment tax records at least 4 years.
 Applies to: Businesses with employees.
 Source: IRS Instructions for Schedule C (Form 1040) (2025) https://www.irs.gov/instructions/i1040sc
+If F-1 OPT or CPT, paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
 Also: 26 U.S.C. § 162, Trade or business expenses https://www.law.cornell.edu/uscode/text/26/162
 Also: IRS Topic no. 305, Recordkeeping https://www.irs.gov/taxtopics/tc305
 Page: https://mfa-advisory.com/tools/is-it-deductible/#wages
@@ -624,6 +865,9 @@ Limits: Only your share as the employer. Taxes you withhold from employees' pay 
 Records to keep: Forms 941 and 940, state payroll filings and deposit confirmations.
 Applies to: Businesses with employees.
 Source: IRS Instructions for Schedule C (Form 1040) (2025) https://www.irs.gov/instructions/i1040sc
+If F-1 OPT or CPT, paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
 Also: IRS Topic no. 305, Recordkeeping https://www.irs.gov/taxtopics/tc305
 Page: https://mfa-advisory.com/tools/is-it-deductible/#payroll-taxes
 
@@ -636,6 +880,9 @@ Limits: Reduce the deduction by any small employer health insurance credit. Bene
 Records to keep: Plan documents, invoices and payment records, and who was covered.
 Applies to: Businesses with employees.
 Source: IRS Instructions for Schedule C (Form 1040) (2025) https://www.irs.gov/instructions/i1040sc
+If F-1 OPT or CPT, paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
 Also: IRS Publication 15-B (2026), Employer's Tax Guide to Fringe Benefits https://www.irs.gov/publications/p15b
 Page: https://mfa-advisory.com/tools/is-it-deductible/#employee-benefits
 
@@ -648,6 +895,9 @@ Limits: Achievement awards: up to $400 per employee a year, or $1,600 under a qu
 Records to keep: What was given, to whom, its cost, the reason for the award and the presentation date.
 Applies to: Businesses with employees.
 Source: IRS Publication 15-B (2026), Employer's Tax Guide to Fringe Benefits https://www.irs.gov/publications/p15b
+If F-1 OPT or CPT, paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
 Page: https://mfa-advisory.com/tools/is-it-deductible/#achievement-awards
 
 ### Business insurance: Yes (100% deductible)
@@ -659,8 +909,25 @@ Limits: Employee health coverage is an employee benefit program, and your own he
 Records to keep: Policy declarations pages, invoices and proof of payment.
 Applies to: Sole proprietors and single-member LLCs (Schedule C); the same rule generally applies to partnerships and corporations.
 Source: IRS Instructions for Schedule C (Form 1040) (2025) https://www.irs.gov/instructions/i1040sc
+If F-1 OPT or CPT, paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
 Also: 26 CFR § 1.162-1, Business expenses https://www.law.cornell.edu/cfr/text/26/1.162-1
 Page: https://mfa-advisory.com/tools/is-it-deductible/#business-insurance
+
+### Cyber and professional liability insurance: Yes (100% deductible)
+In plain English: A policy you carry for your work counts in full, including cover a client contract requires you to have.
+Keep as proof: The policy and the invoice; Proof you paid; The contract clause, if a client required it
+Common mistake: Forgetting it because it was a one-time payment made before the work started.
+Rule: Premiums for insurance connected with your business, including liability and malpractice cover, are deductible.
+Limits: Health, life and disability insurance on yourself follow different rules.
+Records to keep: Policy, invoice and payment record.
+Applies to: Sole proprietors and single-member LLCs (Schedule C); the same rule generally applies to partnerships and corporations.
+Source: IRS Publication 334 (2025), Tax Guide for Small Business https://www.irs.gov/publications/p334
+If F-1 OPT or CPT, paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+Page: https://mfa-advisory.com/tools/is-it-deductible/#cyber-liability-insurance
 
 ### Health insurance (self-employed): Yes (It depends)
 In plain English: Usually yes, if you're self-employed and your business made a profit. Health, dental, vision and qualified long-term care premiums for you and your family count, on your personal return. Not for any month you or your spouse could have joined an employer's subsidized plan.
@@ -671,6 +938,9 @@ Limits: Can't exceed your net earnings from the business. No deduction for any m
 Records to keep: Premium statements, proof of payment and which months you had coverage and employer-plan eligibility.
 Applies to: Sole proprietors, partners with self-employment earnings and more-than-2% S corporation shareholders (through their W-2 wages).
 Source: IRS Instructions for Form 7206 (2025), Self-Employed Health Insurance Deduction https://www.irs.gov/instructions/i7206
+If F-1 OPT or CPT, paid on a 1099: Yes. Same rule. The deduction goes on Schedule 1, which is filed with Form 1040-NR too, and it can't be more than your business profit.
+If F-1 OPT or CPT, paid on a W-2: Usually not. Doesn't apply. This is only for people with self-employment income.
+If H-1B or another work visa, paid on a W-2: Usually not. Doesn't apply. This is only for people with self-employment income.
 Also: 26 U.S.C. § 162, Trade or business expenses https://www.law.cornell.edu/uscode/text/26/162
 Page: https://mfa-advisory.com/tools/is-it-deductible/#self-employed-health-insurance
 
@@ -683,8 +953,11 @@ Limits: Group-term life insurance for employees can be deductible as an employee
 Records to keep: The policy, showing the owner and beneficiaries.
 Applies to: All taxpayers.
 Source: 26 U.S.C. § 264, Certain amounts paid in connection with insurance contracts https://www.law.cornell.edu/uscode/text/26/264
+If F-1 OPT or CPT, paid on a 1099: Usually not. Same answer. Your visa or tax status doesn't change it.
+If F-1 OPT or CPT, paid on a W-2: Usually not. Same answer. Your visa or tax status doesn't change it.
+If H-1B or another work visa, paid on a W-2: Usually not. Same answer. Your visa or tax status doesn't change it.
 Also: IRS Instructions for Schedule C (Form 1040) (2025) https://www.irs.gov/instructions/i1040sc
-Also: IRS Publication 529 (Rev. 12/2020), Miscellaneous Deductions https://www.irs.gov/publications/p529
+Also: IRS Publication 529 (Rev. 12/2026), Miscellaneous Deductions https://www.irs.gov/publications/p529
 Page: https://mfa-advisory.com/tools/is-it-deductible/#life-insurance
 
 ### SEP-IRA contributions: Yes (Deductible)
@@ -696,6 +969,9 @@ Limits: 2026: the lesser of 25% of compensation or $72,000 per person (2025: $70
 Records to keep: Plan document (for example, Form 5305-SEP), contribution confirmations and your calculation of the limit.
 Applies to: Self-employed people and businesses of any size.
 Source: IRS Publication 560 (2025), Retirement Plans for Small Business https://www.irs.gov/publications/p560
+If F-1 OPT or CPT, paid on a 1099: Check first. Possible: Publication 519 allows the deduction when your self-employment earnings are connected with your U.S. business. Talk to a preparer before you open a plan.
+If F-1 OPT or CPT, paid on a W-2: Usually not. Doesn't apply. This is only for people with self-employment income.
+If H-1B or another work visa, paid on a W-2: Usually not. Doesn't apply. This is only for people with self-employment income.
 Also: IRS: 401(k) and profit-sharing plan contribution limits https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-401k-and-profit-sharing-plan-contribution-limits
 Page: https://mfa-advisory.com/tools/is-it-deductible/#sep-ira
 
@@ -708,9 +984,27 @@ Limits: 2026: elective deferrals up to $24,500, plus $8,000 catch-up at 50 or ol
 Records to keep: Plan document, deferral elections, contribution confirmations and your limit calculation.
 Applies to: Self-employed people and owner-only businesses.
 Source: IRS: 401(k) and profit-sharing plan contribution limits https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-401k-and-profit-sharing-plan-contribution-limits
+If F-1 OPT or CPT, paid on a 1099: Check first. Possible: Publication 519 allows the deduction when your self-employment earnings are connected with your U.S. business. Talk to a preparer before you open a plan.
+If F-1 OPT or CPT, paid on a W-2: Usually not. Doesn't apply. This is only for people with self-employment income.
+If H-1B or another work visa, paid on a W-2: Usually not. Doesn't apply. This is only for people with self-employment income.
 Also: IRS IR-2025-111: 401(k) limit increases to $24,500 for 2026 https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500
 Also: IRS Publication 560 (2025), Retirement Plans for Small Business https://www.irs.gov/publications/p560
 Page: https://mfa-advisory.com/tools/is-it-deductible/#solo-401k
+
+### Traditional IRA contributions: Partly (Partly deductible)
+In plain English: Often, on your personal return: up to $7,500 for 2026 ($8,600 if you're 50 or older). The write-off shrinks or disappears at higher incomes if you or your spouse have a retirement plan at work. Roth IRA contributions are never deductible.
+Keep as proof: The account statement or Form 5498; Proof of the contribution date
+Common mistake: Assuming a Roth contribution lowers your taxes this year. It doesn't.
+Rule: Contributions to a traditional IRA are deductible as an adjustment to income, up to the annual limit and your taxable compensation.
+Limits: 2026: $7,500, plus $1,100 if you're 50 or older. If you're covered by a workplace plan, the deduction phases out between $81,000 and $91,000 of income for a single filer and $129,000 to $149,000 for a married couple filing jointly.
+Records to keep: Form 5498 and contribution records.
+Applies to: Individuals with taxable compensation.
+Source: IRS IR-2025-111: 401(k) limit increases to $24,500 for 2026, IRA limit increases to $7,500 https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500
+If F-1 OPT or CPT, paid on a 1099: Check first. Allowed only when you have taxable pay or self-employment earnings connected with U.S. work (Publication 519). Talk to a preparer before you open one.
+If F-1 OPT or CPT, paid on a W-2: Check first. Allowed only when you have taxable pay connected with U.S. work (Publication 519). Talk to a preparer before you open one.
+If H-1B or another work visa, paid on a W-2: Partly. Same rule as any tax resident. If you have a 401(k) at work, the income limits in the answer apply.
+Also: IRS Publication 519 (2025), U.S. Tax Guide for Aliens https://www.irs.gov/publications/p519
+Page: https://mfa-advisory.com/tools/is-it-deductible/#traditional-ira
 
 ### Retirement contributions for employees: Yes (Deductible)
 In plain English: Matches and other contributions you make to your employees' retirement plans count as a business expense.
@@ -721,6 +1015,9 @@ Limits: Plan limits apply. For 2026, SIMPLE IRA deferrals are up to $17,000 and 
 Records to keep: Plan documents, contribution records and annual plan filings.
 Applies to: Businesses with employees.
 Source: IRS Instructions for Schedule C (Form 1040) (2025) https://www.irs.gov/instructions/i1040sc
+If F-1 OPT or CPT, paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
 Also: IRS IR-2025-111: 401(k) limit increases to $24,500 for 2026 https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500
 Also: IRS Publication 560 (2025), Retirement Plans for Small Business https://www.irs.gov/publications/p560
 Page: https://mfa-advisory.com/tools/is-it-deductible/#employee-retirement
@@ -734,7 +1031,10 @@ Limits: Personal legal fees (a will, a divorce) aren't deductible.
 Records to keep: Engagement letters, invoices and proof of payment.
 Applies to: Sole proprietors and single-member LLCs (Schedule C); the same rule generally applies to partnerships and corporations.
 Source: IRS Instructions for Schedule C (Form 1040) (2025) https://www.irs.gov/instructions/i1040sc
-Also: IRS Publication 529 (Rev. 12/2020), Miscellaneous Deductions https://www.irs.gov/publications/p529
+If F-1 OPT or CPT, paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+Also: IRS Publication 529 (Rev. 12/2026), Miscellaneous Deductions https://www.irs.gov/publications/p529
 Page: https://mfa-advisory.com/tools/is-it-deductible/#legal-professional-fees
 
 ### Tax preparation fees: Partly (Partly deductible)
@@ -746,6 +1046,9 @@ Limits: Ask your preparer to split the invoice between business schedules and th
 Records to keep: The preparer's invoice showing the business portion, and proof of payment.
 Applies to: Sole proprietors and single-member LLCs; businesses deduct the cost of their own returns.
 Source: IRS Instructions for Schedule C (Form 1040) (2025) https://www.irs.gov/instructions/i1040sc
+If F-1 OPT or CPT, paid on a 1099: Partly. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If F-1 OPT or CPT, paid on a W-2: Usually not. Not deductible. Fees for preparing a personal return can no longer be claimed (Publication 529).
+If H-1B or another work visa, paid on a W-2: Usually not. Not deductible. Fees for preparing a personal return can no longer be claimed (Publication 529).
 Page: https://mfa-advisory.com/tools/is-it-deductible/#tax-prep-fees
 
 ### Professional and trade association dues: Yes (Deductible)
@@ -757,6 +1060,9 @@ Limits: The part of dues a tax-exempt group tells you goes to lobbying or politi
 Records to keep: Membership invoices and any statement from the group showing the nondeductible lobbying share.
 Applies to: Sole proprietors and single-member LLCs (Schedule C); the same rule generally applies to partnerships and corporations.
 Source: 26 CFR § 1.274-2, Entertainment expenses (club dues) https://www.law.cornell.edu/cfr/text/26/1.274-2
+If F-1 OPT or CPT, paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
 Also: 26 U.S.C. § 162, Trade or business expenses https://www.law.cornell.edu/uscode/text/26/162
 Page: https://mfa-advisory.com/tools/is-it-deductible/#professional-dues
 
@@ -769,6 +1075,9 @@ Limits: No dollar limit. Political advertising and lobbying are not deductible.
 Records to keep: Invoices, ad platform receipts and statements.
 Applies to: Sole proprietors and single-member LLCs (Schedule C); the same rule generally applies to partnerships and corporations.
 Source: 26 CFR § 1.162-1, Business expenses https://www.law.cornell.edu/cfr/text/26/1.162-1
+If F-1 OPT or CPT, paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
 Also: 26 U.S.C. § 162, Trade or business expenses https://www.law.cornell.edu/uscode/text/26/162
 Page: https://mfa-advisory.com/tools/is-it-deductible/#advertising
 
@@ -781,6 +1090,9 @@ Limits: $25 per recipient per year. Incidental costs such as engraving, packagin
 Records to keep: Receipts, the date, a description and cost of each gift, the recipient's name and their business relationship to you.
 Applies to: Sole proprietors and single-member LLCs (Schedule C); the same rule generally applies to partnerships and corporations.
 Source: IRS Publication 463 (2025), Travel, Gift, and Car Expenses https://www.irs.gov/publications/p463
+If F-1 OPT or CPT, paid on a 1099: Partly. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
 Also: 26 U.S.C. § 274, Disallowance of certain entertainment, etc., expenses https://www.law.cornell.edu/uscode/text/26/274
 Page: https://mfa-advisory.com/tools/is-it-deductible/#client-gifts
 
@@ -793,6 +1105,9 @@ Limits: Items must cost $4 or less each and be one of a number of identical item
 Records to keep: Invoices showing the unit cost and quantity.
 Applies to: Sole proprietors and single-member LLCs (Schedule C); the same rule generally applies to partnerships and corporations.
 Source: IRS Publication 463 (2025), Travel, Gift, and Car Expenses https://www.irs.gov/publications/p463
+If F-1 OPT or CPT, paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
 Also: 26 U.S.C. § 274, Disallowance of certain entertainment, etc., expenses https://www.law.cornell.edu/uscode/text/26/274
 Page: https://mfa-advisory.com/tools/is-it-deductible/#promotional-items
 
@@ -805,9 +1120,58 @@ Limits: No dollar limit for qualifying education. Books and materials you normal
 Records to keep: Receipts, course descriptions or agendas, and a note of how the course relates to your current work.
 Applies to: Self-employed people. Employers can also provide employees up to $5,250 a year of excludable educational assistance.
 Source: 26 CFR § 1.162-5, Expenses for education https://www.law.cornell.edu/cfr/text/26/1.162-5
+If F-1 OPT or CPT, paid on a 1099: Yes. Same rule for courses that keep up skills for the work you already do. Tuition for the degree you're studying for isn't a business expense.
+If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
 Also: IRS Instructions for Schedule C (Form 1040) (2025) https://www.irs.gov/instructions/i1040sc
 Also: IRS Publication 15-B (2026), Employer's Tax Guide to Fringe Benefits https://www.irs.gov/publications/p15b
 Page: https://mfa-advisory.com/tools/is-it-deductible/#business-education
+
+### Books, journals and paid newsletters: Yes (Deductible)
+In plain English: Books, journals and paid newsletters in your field count when you buy them, as long as they're for the work you already do. Textbooks for a degree don't.
+Keep as proof: Receipts; A note of how it relates to your work
+Common mistake: Writing off general-interest reading or textbooks for your degree.
+Rule: Books, journals and information services used in your business with a useful life of one year or less are deducted as a business expense when paid.
+Limits: Must relate to your current trade or business. Materials for education that qualifies you for a new trade aren't deductible.
+Records to keep: Receipts and business purpose.
+Applies to: Self-employed people.
+Source: IRS Publication 946 (2025), How To Depreciate Property https://www.irs.gov/publications/p946
+If F-1 OPT or CPT, paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+Also: IRS Topic no. 513, Work-related education expenses https://www.irs.gov/taxtopics/tc513
+Page: https://mfa-advisory.com/tools/is-it-deductible/#books-publications
+
+### Certifications and licensing exams: Partly (It depends)
+In plain English: It depends on what it's for. A certification or renewal that keeps up skills for work you already do counts. An exam or license that gets you into a new profession for the first time doesn't.
+Keep as proof: The fee receipt; What the certification is and how it relates to your current work
+Common mistake: Writing off the cost of qualifying for a new profession.
+Rule: Education that maintains or improves skills needed in your present work, or that the law requires to keep your status, is deductible. Education that qualifies you for a new trade or business, or meets the minimum requirements of your field, isn't.
+Limits: The IRS lists professional accreditation fees, such as initial licensing and bar exam fees, as nondeductible. Ongoing license and regulatory fees for your business are deductible.
+Records to keep: Receipts and a description of the program.
+Applies to: Self-employed people.
+Source: IRS Topic no. 513, Work-related education expenses https://www.irs.gov/taxtopics/tc513
+If F-1 OPT or CPT, paid on a 1099: Partly. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+Also: IRS Publication 529 (Rev. 12/2026), Miscellaneous Deductions https://www.irs.gov/publications/p529
+Also: IRS Publication 334 (2025), Tax Guide for Small Business https://www.irs.gov/publications/p334
+Page: https://mfa-advisory.com/tools/is-it-deductible/#certifications-exams
+
+### Conferences and industry events: Yes (Deductible)
+In plain English: The ticket counts in full when the event relates to your business. Getting there and staying overnight follow the travel rules, and meals count at half.
+Keep as proof: The registration receipt and the agenda; Travel receipts; A note of the business reason
+Common mistake: Writing off family members' travel, or a trip that was mostly a vacation with one session attended.
+Rule: Registration fees and travel to a convention or conference are deductible when attending benefits your trade or business. Family members' travel isn't.
+Limits: Conventions held outside North America must be directly related to your business and reasonable to hold there. Cruise-ship conventions are limited to $2,000 a year, with conditions.
+Records to keep: Registration, agenda, travel receipts and business purpose.
+Applies to: Self-employed people.
+Source: IRS Publication 463 (2025), Travel, Gift, and Car Expenses https://www.irs.gov/publications/p463
+If F-1 OPT or CPT, paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+Also: IRS Topic no. 511, Business travel expenses https://www.irs.gov/taxtopics/tc511
+Page: https://mfa-advisory.com/tools/is-it-deductible/#conferences
 
 ### Bank and card processing fees: Yes (100% deductible)
 In plain English: Fees on your business bank account, wire fees and the cut Stripe, Square or PayPal takes from your sales all count.
@@ -818,7 +1182,25 @@ Limits: Only fees on business accounts and transactions. Fees on personal accoun
 Records to keep: Bank and processor statements (they show the fees taken).
 Applies to: Sole proprietors and single-member LLCs (Schedule C); the same rule generally applies to partnerships and corporations.
 Source: 26 U.S.C. § 162, Trade or business expenses https://www.law.cornell.edu/uscode/text/26/162
+If F-1 OPT or CPT, paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
 Page: https://mfa-advisory.com/tools/is-it-deductible/#bank-card-fees
+
+### Freelance platform and marketplace fees: Yes (100% deductible)
+In plain English: The cut a platform keeps from your earnings, and the fees to withdraw or convert your money, count in full.
+Keep as proof: The platform's earnings and fee reports; Your payout records
+Common mistake: Reporting only what reached your bank. Report the full amount you earned, then write off the fees.
+Rule: Commissions and fees you pay to earn business income are ordinary and necessary business expenses.
+Limits: Business transactions only.
+Records to keep: Platform statements showing gross earnings and fees.
+Applies to: Sole proprietors and single-member LLCs (Schedule C); the same rule generally applies to partnerships and corporations.
+Source: 26 U.S.C. § 162, Trade or business expenses https://www.law.cornell.edu/uscode/text/26/162
+If F-1 OPT or CPT, paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+Also: IRS Publication 334 (2025), Tax Guide for Small Business https://www.irs.gov/publications/p334
+Page: https://mfa-advisory.com/tools/is-it-deductible/#platform-fees
 
 ### Interest on business loans and credit cards: Partly (Partly deductible)
 In plain English: Interest on money borrowed for your business counts. On a card or loan used for both business and personal spending, only the business share counts.
@@ -829,6 +1211,9 @@ Limits: Small businesses that meet the gross receipts test ($32 million average 
 Records to keep: Loan agreements, Forms 1098 and statements, and records tracing how loan proceeds were spent.
 Applies to: Sole proprietors and single-member LLCs (Schedule C); the same rule generally applies to partnerships and corporations.
 Source: IRS Instructions for Schedule C (Form 1040) (2025) https://www.irs.gov/instructions/i1040sc
+If F-1 OPT or CPT, paid on a 1099: Partly. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
 Also: 26 U.S.C. § 163, Interest https://www.law.cornell.edu/uscode/text/26/163
 Also: IRS Rev. Proc. 2025-32: 2026 inflation-adjusted figures https://www.irs.gov/pub/irs-drop/rp-25-32.pdf
 Page: https://mfa-advisory.com/tools/is-it-deductible/#business-interest
@@ -842,6 +1227,9 @@ Limits: Deduct it only in the year it becomes wholly or partly worthless, after 
 Records to keep: The invoice, proof it was included in income, collection attempts and why it became worthless.
 Applies to: Mostly accrual-method businesses, and loans or credit sales made in the business.
 Source: IRS Topic no. 453, Bad debt deduction https://www.irs.gov/taxtopics/tc453
+If F-1 OPT or CPT, paid on a 1099: Usually not. Same answer as for any self-employed person.
+If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
 Also: IRS Publication 334 (2025), Tax Guide for Small Business https://www.irs.gov/publications/p334
 Also: IRS Topic no. 305, Recordkeeping https://www.irs.gov/taxtopics/tc305
 Page: https://mfa-advisory.com/tools/is-it-deductible/#bad-debts
@@ -855,6 +1243,9 @@ Limits: $5,000 deduction, reduced dollar for dollar once total startup costs exc
 Records to keep: Receipts and invoices dated before opening, and the date the business began.
 Applies to: Any new active trade or business.
 Source: 26 U.S.C. § 195, Start-up expenditures https://www.law.cornell.edu/uscode/text/26/195
+If F-1 OPT or CPT, paid on a 1099: Partly. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
 Also: IRS Instructions for Schedule C (Form 1040) (2025) https://www.irs.gov/instructions/i1040sc
 Page: https://mfa-advisory.com/tools/is-it-deductible/#startup-costs
 
@@ -867,6 +1258,9 @@ Limits: $5,000, reduced dollar for dollar once these costs exceed $50,000; the r
 Records to keep: State filing receipts, attorney invoices and the date the business began.
 Applies to: Corporations and partnerships, including multi-member LLCs taxed as partnerships.
 Source: 26 U.S.C. § 248, Organizational expenditures (corporations) https://www.law.cornell.edu/uscode/text/26/248
+If F-1 OPT or CPT, paid on a 1099: Partly. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
 Also: 26 U.S.C. § 709, Organization and syndication fees (partnerships) https://www.law.cornell.edu/uscode/text/26/709
 Also: 26 U.S.C. § 195, Start-up expenditures https://www.law.cornell.edu/uscode/text/26/195
 Page: https://mfa-advisory.com/tools/is-it-deductible/#organizational-costs
@@ -880,6 +1274,9 @@ Limits: The small business option is available if average annual gross receipts 
 Records to keep: Purchase invoices, beginning and ending inventory counts, and your inventory method.
 Applies to: Businesses that sell products.
 Source: IRS Instructions for Schedule C (Form 1040) (2025) https://www.irs.gov/instructions/i1040sc
+If F-1 OPT or CPT, paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
 Also: IRS Rev. Proc. 2025-32: 2026 inflation-adjusted figures https://www.irs.gov/pub/irs-drop/rp-25-32.pdf
 Page: https://mfa-advisory.com/tools/is-it-deductible/#inventory-cogs
 
@@ -892,6 +1289,9 @@ Limits: Only shipments for the business. Postage is reported with office expense
 Records to keep: Carrier receipts or account statements.
 Applies to: Sole proprietors and single-member LLCs (Schedule C); the same rule generally applies to partnerships and corporations.
 Source: IRS Instructions for Schedule C (Form 1040) (2025) https://www.irs.gov/instructions/i1040sc
+If F-1 OPT or CPT, paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
 Also: 26 U.S.C. § 162, Trade or business expenses https://www.law.cornell.edu/uscode/text/26/162
 Page: https://mfa-advisory.com/tools/is-it-deductible/#shipping-postage
 
@@ -904,6 +1304,9 @@ Limits: 50% of SE tax. SE tax is 15.3% on 92.35% of net self-employment earnings
 Records to keep: Schedule SE and your Schedule C.
 Applies to: Self-employed people who owe SE tax (net earnings of $400 or more).
 Source: IRS Form 1040-ES (2026), Estimated Tax for Individuals https://www.irs.gov/pub/irs-pdf/f1040es.pdf
+If F-1 OPT or CPT, paid on a 1099: Usually not. Doesn't apply. Nonresident aliens generally don't owe self-employment tax, so there is nothing to deduct. The exception is a Social Security (totalization) agreement that puts you under the U.S. system. If your return shows this tax, ask why before you file.
+If F-1 OPT or CPT, paid on a W-2: Usually not. Doesn't apply. This is only for people with self-employment income.
+If H-1B or another work visa, paid on a W-2: Usually not. Doesn't apply. This is only for people with self-employment income.
 Also: IRS: Self-employment tax (Social Security and Medicare taxes) https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes
 Also: IRS Instructions for Schedule C (Form 1040) (2025) https://www.irs.gov/instructions/i1040sc
 Page: https://mfa-advisory.com/tools/is-it-deductible/#self-employment-tax
@@ -917,6 +1320,9 @@ Limits: Sales tax you pay on property bought for the business is added to its co
 Records to keep: Tax bills, returns and proof of payment.
 Applies to: Sole proprietors and single-member LLCs (Schedule C); the same rule generally applies to partnerships and corporations.
 Source: IRS Instructions for Schedule C (Form 1040) (2025) https://www.irs.gov/instructions/i1040sc
+If F-1 OPT or CPT, paid on a 1099: Partly. Same rule for business taxes. State income tax on your profit is separate: it's an itemized deduction on Schedule A (Form 1040-NR).
+If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
 Page: https://mfa-advisory.com/tools/is-it-deductible/#business-taxes
 
 ### Business licenses and permits: Yes (100% deductible)
@@ -928,7 +1334,148 @@ Limits: Fees to form an entity follow the startup or organizational cost rules i
 Records to keep: Receipts and renewal notices.
 Applies to: Sole proprietors and single-member LLCs (Schedule C); the same rule generally applies to partnerships and corporations.
 Source: IRS Instructions for Schedule C (Form 1040) (2025) https://www.irs.gov/instructions/i1040sc
+If F-1 OPT or CPT, paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
 Page: https://mfa-advisory.com/tools/is-it-deductible/#licenses-permits
+
+### The 20% deduction on business profit (QBI): Yes (Deductible)
+In plain English: Most self-employed people can deduct up to 20% of their business profit on their personal return. You don't buy anything to get it, and you can take it whether or not you itemize.
+Keep as proof: Your Schedule C; Form 8995, which your preparer or software fills in
+Common mistake: Missing it because it isn't a receipt. It's figured on your return, not in your books.
+Rule: Owners of sole proprietorships, partnerships and S corporations can deduct up to 20% of qualified business income from a domestic business. Wages you earn as an employee don't count.
+Limits: The deduction can't be more than 20% of your taxable income minus net capital gain. Above certain income levels it also depends on the type of business, wages paid and property owned.
+Records to keep: Schedule C and Form 8995 or 8995-A.
+Applies to: Self-employed people and owners of pass-through businesses.
+Source: IRS: Qualified business income deduction https://www.irs.gov/newsroom/qualified-business-income-deduction
+If F-1 OPT or CPT, paid on a 1099: Yes. Same rule. Nonresidents can take it when the business income is connected with a U.S. business (Form 1040-NR, line 13a).
+If F-1 OPT or CPT, paid on a W-2: Usually not. Doesn't apply. Wages from a job aren't business income.
+If H-1B or another work visa, paid on a W-2: Usually not. Doesn't apply. Wages from a job aren't business income.
+Also: IRS Publication 519 (2025), U.S. Tax Guide for Aliens https://www.irs.gov/publications/p519
+Also: IRS Instructions for Form 1040-NR (2025) https://www.irs.gov/instructions/i1040nr
+Page: https://mfa-advisory.com/tools/is-it-deductible/#qbi-deduction
+
+### The standard deduction: Yes (Deductible)
+In plain English: Yes, if you're a U.S. citizen or tax resident. It's a flat amount taken off your income instead of itemizing: $16,100 for 2026 if you're single. Your business write-offs come on top of it.
+Keep as proof: Nothing. You claim it on your return
+Common mistake: Thinking you must choose between business write-offs and the standard deduction. You get both.
+Rule: U.S. citizens and resident aliens can take the standard deduction instead of itemizing. Nonresident aliens can't, except students and business apprentices from India under Article 21(2) of the U.S.–India tax treaty.
+Limits: 2026: $16,100 for single filers and married people filing separately, $32,200 for married couples filing jointly.
+Records to keep: None.
+Applies to: U.S. citizens and resident aliens; Indian students and business apprentices under the treaty.
+Source: IRS Publication 519 (2025), U.S. Tax Guide for Aliens https://www.irs.gov/publications/p519
+If F-1 OPT or CPT, paid on a 1099: Usually not. Not while you're a nonresident. You itemize the few deductions nonresidents are allowed instead. The one exception is students and business apprentices from India, who can claim it under the U.S.–India tax treaty ($16,100 for a single filer for 2026).
+If F-1 OPT or CPT, paid on a W-2: Usually not. Not while you're a nonresident. You itemize the few deductions nonresidents are allowed instead. The one exception is students and business apprentices from India, who can claim it under the U.S.–India tax treaty ($16,100 for a single filer for 2026).
+If H-1B or another work visa, paid on a W-2: Yes. Yes, once you're a tax resident. In your first year, confirm whether you're a resident, a nonresident or dual-status before you rely on it.
+Also: IRS Publication 4011 (Rev. 10-2026), Foreign Student and Scholar Volunteer Resource Guide https://www.irs.gov/pub/irs-access/p4011_accessible.pdf
+Also: IRS: Nonresident, figuring your tax https://www.irs.gov/individuals/international-taxpayers/nonresident-figuring-your-tax
+Page: https://mfa-advisory.com/tools/is-it-deductible/#standard-deduction
+
+### Student loan interest: Partly (Partly deductible)
+In plain English: Up to $2,500 a year of interest on a qualified student loan, on your personal return. It shrinks at higher incomes and isn't allowed if you're married and file separately.
+Keep as proof: Form 1098-E or the lender's interest statement; Proof of what you paid
+Common mistake: Deducting the whole loan payment. Only the interest counts.
+Rule: You can deduct up to $2,500 of interest paid on a qualified student loan as an adjustment to income, without itemizing.
+Limits: For 2026 the deduction phases out between $85,000 and $100,000 of modified adjusted gross income for a single filer. Married filing separately filers can't claim it.
+Records to keep: Lender statements showing interest paid.
+Applies to: Individuals, on Schedule 1.
+Source: IRS Publication 519 (2025), U.S. Tax Guide for Aliens https://www.irs.gov/publications/p519
+If F-1 OPT or CPT, paid on a 1099: Partly. Nonresidents can take it, on Schedule 1 with Form 1040-NR. Not if you're married: married nonresidents must file separately, and that filing status can't claim it.
+If F-1 OPT or CPT, paid on a W-2: Partly. Nonresidents can take it, on Schedule 1 with Form 1040-NR. Not if you're married: married nonresidents must file separately, and that filing status can't claim it.
+If H-1B or another work visa, paid on a W-2: Partly. Same rule as any tax resident: up to $2,500, with the income phase-out.
+Also: IRS Instructions for Form 1040-NR (2025) https://www.irs.gov/instructions/i1040nr
+Also: IRS Publication 4011 (Rev. 10-2026), Foreign Student and Scholar Volunteer Resource Guide https://www.irs.gov/pub/irs-access/p4011_accessible.pdf
+Page: https://mfa-advisory.com/tools/is-it-deductible/#student-loan-interest
+
+### State and local income tax: Partly (Partly deductible)
+In plain English: Only if you itemize on your personal return, and only up to a yearly cap: $40,400 for 2026, or half that if you're married filing separately. It never goes on your business schedule.
+Keep as proof: State returns and payment records; Form W-2 or 1099 showing state tax withheld
+Common mistake: Putting state income tax on Schedule C. It's a personal itemized deduction.
+Rule: State and local income taxes are an itemized deduction on Schedule A, not a business expense for a sole proprietor.
+Limits: Combined state and local taxes are capped at $40,400 for 2026 ($20,200 married filing separately), and the cap shrinks when income is above $505,000.
+Records to keep: State returns, payment confirmations and withholding statements.
+Applies to: Individuals who itemize.
+Source: 26 U.S.C. § 164, Taxes https://www.law.cornell.edu/uscode/text/26/164
+If F-1 OPT or CPT, paid on a 1099: Partly. One of the few itemized deductions a nonresident gets: state and local income tax on your U.S. income, on Schedule A (Form 1040-NR), up to the yearly cap.
+If F-1 OPT or CPT, paid on a W-2: Partly. One of the few itemized deductions a nonresident gets: state and local income tax withheld from your pay, on Schedule A (Form 1040-NR), up to the yearly cap.
+If H-1B or another work visa, paid on a W-2: Partly. Same rule as any tax resident. It only helps if your itemized deductions beat the standard deduction.
+Also: IRS Instructions for Form 1040-NR (2025) https://www.irs.gov/instructions/i1040nr
+Also: IRS: Nonresident, figuring your tax https://www.irs.gov/individuals/international-taxpayers/nonresident-figuring-your-tax
+Page: https://mfa-advisory.com/tools/is-it-deductible/#state-income-tax
+
+### Visa, OPT and green card fees: Usually not (Not deductible)
+In plain English: Generally no. Fees for a visa, an OPT or STEM OPT work permit, SEVIS or a green card, and the lawyer who files them, are personal costs. They aren't a cost of running your business, and there is no separate deduction for them.
+Keep as proof: Receipts, for your own records
+Common mistake: Listing visa or work-permit fees as a business expense because you need the status to work.
+Rule: Personal, living and family expenses aren't deductible unless the tax code specifically allows them, and personal legal expenses are on the IRS list of nondeductible items.
+Limits: 0% for fees you pay for your own status. A business that pays these costs for a worker follows its own rules.
+Records to keep: None required for a deduction.
+Applies to: Individuals paying for their own immigration status.
+Source: 26 U.S.C. § 262, Personal, living, and family expenses https://www.law.cornell.edu/uscode/text/26/262
+If F-1 OPT or CPT, paid on a 1099: Usually not. Same answer. Your visa or tax status doesn't change it.
+If F-1 OPT or CPT, paid on a W-2: Usually not. Same answer. Your visa or tax status doesn't change it.
+If H-1B or another work visa, paid on a W-2: Usually not. Same answer. Your visa or tax status doesn't change it.
+Also: IRS Publication 529 (Rev. 12/2026), Miscellaneous Deductions https://www.irs.gov/publications/p529
+Page: https://mfa-advisory.com/tools/is-it-deductible/#visa-immigration-fees
+
+### Tuition for your degree: Usually not (Not deductible)
+In plain English: Not as a business expense. A degree that qualifies you for a new line of work, or that you need to enter your field, doesn't count, even if you freelance in the same field. On a resident's personal return, tuition can earn an education credit instead.
+Keep as proof: Form 1098-T and tuition receipts, in case a credit applies
+Common mistake: Putting degree tuition on Schedule C because the degree is in the field you work in.
+Rule: Education that is part of a program qualifying you for a new trade or business, or that meets the minimum educational requirements of your present one, isn't deductible as a business expense.
+Limits: 0% as a business expense. Education credits, such as the American Opportunity and Lifetime Learning credits, are claimed on the personal return and aren't available to nonresident aliens.
+Records to keep: Form 1098-T and payment records.
+Applies to: All taxpayers.
+Source: IRS Topic no. 513, Work-related education expenses https://www.irs.gov/taxtopics/tc513
+If F-1 OPT or CPT, paid on a 1099: Usually not. Not a business expense, and nonresidents can't claim the education credits (American Opportunity or Lifetime Learning) either.
+If F-1 OPT or CPT, paid on a W-2: Usually not. Not deductible, and nonresidents can't claim the education credits (American Opportunity or Lifetime Learning) either.
+If H-1B or another work visa, paid on a W-2: Usually not. Not a job expense. As a tax resident you may qualify for an education credit on your personal return.
+Also: IRS Publication 4011 (Rev. 10-2026), Foreign Student and Scholar Volunteer Resource Guide https://www.irs.gov/pub/irs-access/p4011_accessible.pdf
+Page: https://mfa-advisory.com/tools/is-it-deductible/#degree-tuition
+
+### Moving and relocation costs: Usually not (Not deductible)
+In plain English: The cost of moving for a job or to start work, including a move to or within the U.S., isn't deductible. The only exception is for active-duty members of the U.S. Armed Forces moving under orders.
+Keep as proof: Nothing to keep for taxes
+Common mistake: Claiming a moving deduction that ended for most people years ago.
+Rule: The moving expense deduction is available only to members of the U.S. Armed Forces on active duty who move because of a permanent change of station.
+Limits: 0% for everyone else.
+Records to keep: None.
+Applies to: All taxpayers except active-duty military moving under orders.
+Source: IRS Publication 519 (2025), U.S. Tax Guide for Aliens https://www.irs.gov/publications/p519
+If F-1 OPT or CPT, paid on a 1099: Usually not. Same answer. Your visa or tax status doesn't change it.
+If F-1 OPT or CPT, paid on a W-2: Usually not. Same answer. Your visa or tax status doesn't change it.
+If H-1B or another work visa, paid on a W-2: Usually not. Same answer. Your visa or tax status doesn't change it.
+Page: https://mfa-advisory.com/tools/is-it-deductible/#moving-expenses
+
+### Money sent to family abroad: Usually not (Not deductible)
+In plain English: Money you send to parents or other family is a personal gift, not a deduction, however much you send. Supporting someone doesn't create a write-off by itself.
+Keep as proof: Transfer records, for your own files
+Common mistake: Listing family support as a business expense or a charitable gift.
+Rule: Personal, living and family expenses aren't deductible. Nonresident aliens generally can't claim dependents, with narrow exceptions for U.S. nationals, residents of Canada, Mexico and South Korea, and students and business apprentices from India.
+Limits: 0%.
+Records to keep: None.
+Applies to: All taxpayers.
+Source: 26 U.S.C. § 262, Personal, living, and family expenses https://www.law.cornell.edu/uscode/text/26/262
+If F-1 OPT or CPT, paid on a 1099: Usually not. Same answer. Your visa or tax status doesn't change it.
+If F-1 OPT or CPT, paid on a W-2: Usually not. Same answer. Your visa or tax status doesn't change it.
+If H-1B or another work visa, paid on a W-2: Usually not. Same answer. Your visa or tax status doesn't change it.
+Also: IRS Publication 519 (2025), U.S. Tax Guide for Aliens https://www.irs.gov/publications/p519
+Page: https://mfa-advisory.com/tools/is-it-deductible/#money-sent-home
+
+### Flights home to visit family: Usually not (Not deductible)
+In plain English: A trip to see family is personal, even if you answer email or take a few calls while you're there. A trip counts only when its main purpose is business.
+Keep as proof: Nothing to keep for taxes
+Common mistake: Treating a family visit as a business trip because you worked remotely during it.
+Rule: Travel expenses are deductible only when the trip is for your business. Travel for personal purposes isn't deductible.
+Limits: 0% for a personal trip. A trip that is mainly business with a few personal days follows the business travel rules.
+Records to keep: None for a personal trip.
+Applies to: All taxpayers.
+Source: IRS Topic no. 511, Business travel expenses https://www.irs.gov/taxtopics/tc511
+If F-1 OPT or CPT, paid on a 1099: Usually not. Same answer. Your visa or tax status doesn't change it.
+If F-1 OPT or CPT, paid on a W-2: Usually not. Same answer. Your visa or tax status doesn't change it.
+If H-1B or another work visa, paid on a W-2: Usually not. Same answer. Your visa or tax status doesn't change it.
+Also: IRS Publication 463 (2025), Travel, Gift, and Car Expenses https://www.irs.gov/publications/p463
+Page: https://mfa-advisory.com/tools/is-it-deductible/#flights-home
 
 ### Commuting: Usually not (Not deductible)
 In plain English: Getting from home to your regular workplace is personal, however far it is. But if your home office is your main place of business, trips from there to clients or job sites can count.
@@ -939,6 +1486,9 @@ Limits: 0%. Exceptions: trips from a home office that is your principal place of
 Records to keep: If you claim trips as business, a mileage log showing they weren't commutes.
 Applies to: All taxpayers.
 Source: IRS Publication 463 (2025), Travel, Gift, and Car Expenses https://www.irs.gov/publications/p463
+If F-1 OPT or CPT, paid on a 1099: Usually not. Same answer. Your visa or tax status doesn't change it.
+If F-1 OPT or CPT, paid on a W-2: Usually not. Same answer. Your visa or tax status doesn't change it.
+If H-1B or another work visa, paid on a W-2: Usually not. Same answer. Your visa or tax status doesn't change it.
 Page: https://mfa-advisory.com/tools/is-it-deductible/#commuting
 
 ### Fines and penalties: Usually not (Not deductible)
@@ -950,6 +1500,9 @@ Limits: 0%. A narrow exception covers amounts a court order or settlement specif
 Records to keep: The order or settlement, if you rely on the restitution exception.
 Applies to: All taxpayers.
 Source: IRS Instructions for Schedule C (Form 1040) (2025) https://www.irs.gov/instructions/i1040sc
+If F-1 OPT or CPT, paid on a 1099: Usually not. Same answer. Your visa or tax status doesn't change it.
+If F-1 OPT or CPT, paid on a W-2: Usually not. Same answer. Your visa or tax status doesn't change it.
+If H-1B or another work visa, paid on a W-2: Usually not. Same answer. Your visa or tax status doesn't change it.
 Also: 26 U.S.C. § 162, Trade or business expenses https://www.law.cornell.edu/uscode/text/26/162
 Page: https://mfa-advisory.com/tools/is-it-deductible/#fines-penalties
 
@@ -962,7 +1515,10 @@ Limits: 0%. Part of your trade association dues may also be nondeductible if the
 Records to keep: Nothing to keep for a deduction.
 Applies to: All taxpayers.
 Source: 26 U.S.C. § 162, Trade or business expenses https://www.law.cornell.edu/uscode/text/26/162
-Also: IRS Publication 529 (Rev. 12/2020), Miscellaneous Deductions https://www.irs.gov/publications/p529
+If F-1 OPT or CPT, paid on a 1099: Usually not. Same answer. Your visa or tax status doesn't change it.
+If F-1 OPT or CPT, paid on a W-2: Usually not. Same answer. Your visa or tax status doesn't change it.
+If H-1B or another work visa, paid on a W-2: Usually not. Same answer. Your visa or tax status doesn't change it.
+Also: IRS Publication 529 (Rev. 12/2026), Miscellaneous Deductions https://www.irs.gov/publications/p529
 Page: https://mfa-advisory.com/tools/is-it-deductible/#political-lobbying
 
 ### Club memberships: Usually not (Not deductible)
@@ -974,6 +1530,9 @@ Limits: 0%. Professional and trade associations, chambers of commerce and civic 
 Records to keep: Nothing to keep for a deduction.
 Applies to: All taxpayers.
 Source: IRS Publication 463 (2025), Travel, Gift, and Car Expenses https://www.irs.gov/publications/p463
+If F-1 OPT or CPT, paid on a 1099: Usually not. Same answer. Your visa or tax status doesn't change it.
+If F-1 OPT or CPT, paid on a W-2: Usually not. Same answer. Your visa or tax status doesn't change it.
+If H-1B or another work visa, paid on a W-2: Usually not. Same answer. Your visa or tax status doesn't change it.
 Also: 26 CFR § 1.274-2, Entertainment expenses (club dues) https://www.law.cornell.edu/cfr/text/26/1.274-2
 Also: 26 U.S.C. § 274, Disallowance of certain entertainment, etc., expenses https://www.law.cornell.edu/uscode/text/26/274
 Page: https://mfa-advisory.com/tools/is-it-deductible/#club-dues
@@ -987,6 +1546,9 @@ Limits: 0%. Professional and trade associations, chambers of commerce and civic 
 Records to keep: None needed for a deduction.
 Applies to: All taxpayers.
 Source: IRS Publication 463 (2025), Travel, Gift, and Car Expenses https://www.irs.gov/publications/p463
+If F-1 OPT or CPT, paid on a 1099: Usually not. Same answer. Your visa or tax status doesn't change it.
+If F-1 OPT or CPT, paid on a W-2: Usually not. Same answer. Your visa or tax status doesn't change it.
+If H-1B or another work visa, paid on a W-2: Usually not. Same answer. Your visa or tax status doesn't change it.
 Also: IRS Instructions for Schedule C (Form 1040) (2025) https://www.irs.gov/instructions/i1040sc
 Page: https://mfa-advisory.com/tools/is-it-deductible/#gym
 
@@ -999,6 +1561,9 @@ Limits: 0% for the personal part. Paying a personal bill from the business accou
 Records to keep: Keep business and personal spending in separate accounts.
 Applies to: All taxpayers.
 Source: IRS Instructions for Schedule C (Form 1040) (2025) https://www.irs.gov/instructions/i1040sc
+If F-1 OPT or CPT, paid on a 1099: Usually not. Same answer. Your visa or tax status doesn't change it.
+If F-1 OPT or CPT, paid on a W-2: Usually not. Same answer. Your visa or tax status doesn't change it.
+If H-1B or another work visa, paid on a W-2: Usually not. Same answer. Your visa or tax status doesn't change it.
 Page: https://mfa-advisory.com/tools/is-it-deductible/#personal-expenses
 
 ### Charitable donations by your business: Usually not (Not deductible)
@@ -1010,6 +1575,9 @@ Limits: Not on Schedule C. On your personal return, itemize on Schedule A, or, s
 Records to keep: Written acknowledgments from the charity and proof of payment.
 Applies to: Sole proprietors and single-member LLCs. Corporations follow their own charitable deduction rules.
 Source: IRS Instructions for Schedule C (Form 1040) (2025) https://www.irs.gov/instructions/i1040sc
+If F-1 OPT or CPT, paid on a 1099: Usually not. Not a business expense for you either. On Form 1040-NR you can itemize gifts to U.S. charities. Gifts made directly to a foreign charity generally don't count.
+If F-1 OPT or CPT, paid on a W-2: Partly. Not a job expense, but nonresidents can itemize gifts to U.S. charities on Schedule A (Form 1040-NR). Gifts made directly to a foreign charity generally don't count.
+If H-1B or another work visa, paid on a W-2: Partly. Not a job expense. As a tax resident you follow the personal-return rules in the answer below.
 Also: IRS Publication 526 (2025), Charitable Contributions https://www.irs.gov/publications/p526
 Also: IRS Publication 6196 (10-2026), Charitable Contribution Deduction Tips for Non-Itemizers https://www.irs.gov/pub/irs-pdf/p6196.pdf
 Page: https://mfa-advisory.com/tools/is-it-deductible/#charitable-contributions
