@@ -13,7 +13,7 @@ const Q = {
   // answered, still to be booked in QuickBooks (v11: replaces the old Finance Review board)
   toPost: "SELECT id, question, zain_answer, agent_note, answered_at FROM finance_questions WHERE qbo = 'to_post' ORDER BY id LIMIT 300",
   financeOpen: "SELECT id, created_at, question, suggested_answer, suggestions, status, zain_answer, answered_at, agent_note, kind, confidence, auto_posted_at FROM finance_questions WHERE status IN ('open','new','seen') ORDER BY CASE status WHEN 'open' THEN 0 ELSE 1 END, id LIMIT 500",
-  agents: "SELECT id, ref, agent, title, status, at, data, updated_at FROM board_items WHERE kind = 'agent' ORDER BY agent",
+  agents: "SELECT id, ref, agent, title, status, at, data, updated_at FROM board_items WHERE kind = 'agent' AND COALESCE(status, '') <> 'Closed' ORDER BY agent",
   ideas: "SELECT id, ref, agent, title, status, at, data, updated_at FROM board_items WHERE kind = 'idea' ORDER BY at DESC LIMIT 500",
   activity: "SELECT id, ref, agent, title, at FROM board_items WHERE kind = 'activity' AND at >= datetime('now','-62 days') ORDER BY at DESC LIMIT 1000",
   topPosts: "SELECT id, date, platform, title, impressions, clicks, engagements, leads, link FROM calendar_items WHERE impressions IS NOT NULL AND date >= date('now','-31 days') ORDER BY impressions DESC LIMIT 500",

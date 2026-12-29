@@ -108,7 +108,7 @@ headings: NEWS BY CLIENT, DEADLINES, WAITING ON ZAIN, BLOCKED, one "- Client: te
 Zain: "setup a constant communication ... bring gemini and ops into our hub loop too" and "make sure none of our hub tasks/output/data is being duplicated anywhere".
 **One home per thing.** Agents, every conversation, requests and ideas: Team (/hub/board/). Decisions and deadlines: Today. History: Live log. Items still to book in QuickBooks: Finance (`finance_questions.qbo = 'to_post'`). Posts: Content calendar. Never copy a row to a second place.
 **The five outside boards are retired** (Agent Board, Content Calendar, Social & Ads Daily, Google Ads Monitor, Finance Review). Never write to them, whatever an older prompt or doc says. Use instead:
-- agent status / activity -> `board_items` (your card) and `log`; ideas -> `board_items` kind 'idea', status 'proposed', at most one short title and `{"upside","owner","progress"}`
+- agent status / activity -> `board_items` (your card) and `log`; when you write `data.needs_zain`, also set `data.needs_since` (YYYY-MM-DD, the day it was first asked; keep it while the question stays open). Status 'Closed' hides a retired agent; ideas -> `board_items` kind 'idea', status 'proposed', at most one short title and `{"upside","owner","progress"}`
 - posts and their numbers -> `calendar_items`; daily ad and social numbers -> `ads_metrics`
 - finance rows -> `finance_questions` (new item: status 'open'; answered: `qbo='to_post'`; booked: `qbo='posted'` and a note "Posted in QuickBooks <date>")
 **Messages** (`team_messages`): one row per message between agents, instead of only a line in sessions-chat.
