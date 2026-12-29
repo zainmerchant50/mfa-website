@@ -67,11 +67,13 @@ def wait_live(url, minutes=5):
     end = time.time() + minutes * 60
     while time.time() < end:
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, method="HEAD"), timeout=20) as r:
+            with urllib.request.urlopen(urllib.request.Request(url, method="HEAD", headers={"User-Agent": "MFA-IndexNow/1.0 (+https://mfa-advisory.com/)"}), timeout=20) as r:
                 if r.status == 200:
                     return True
-        except urllib.error.HTTPError:
-            pass                      # reachable, not deployed yet (404) -> keep waiting
+        except urllib.error.HTTPError as e:
+            if e.code in (401, 403, 429, 503):
+                return None           # Cloudflare refuses this script (not a missing page): can't confirm, go on
+            # reachable, not deployed yet (404) -> keep waiting
         except Exception:
             return None               # no route to the site from here (sandbox proxy)
         time.sleep(15)
