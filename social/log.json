@@ -1911,5 +1911,13 @@
     "agent": "Reel studio",
     "batch": 16,
     "note": "Batch 16 (Dec 28). Data: IG best = dated Jan-15 estimate reel; named person + dollar hooks; F-1 with a dollar figure. YouTube not available (Studio no permission)."
+  },
+  {
+    "date": "2026-12-29",
+    "slug": "ai-receipt-check-trial",
+    "lane": "trial-reel",
+    "platforms": [],
+    "status": "not posted: trial reels post from the IG phone app",
+    "file": "social/trial-reels/2026-12-29-ai-receipt-check/"
   }
 ]
