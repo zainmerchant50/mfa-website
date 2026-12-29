@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Merchant Financial Advisory//MFA Insights//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:california-sales-tax-due-dates-2027-cdtfa-return-1@mfa-advisory.com
+DTSTAMP:20261229T195657Z
+DTSTART;VALUE=DATE:20270430
+DTEND;VALUE=DATE:20270501
+SUMMARY:CA: sales tax return due\, January to March 2027
+DESCRIPTION:File with the CDTFA even if you had no sales.\n\nDetails: htt
+ ps://mfa-advisory.com/blog/california-sales-tax-due-dates-2027-cdtfa-retu
+ rn/\nGeneral information\, not tax advice. Merchant Financial Advisory\, 
+ mfa-advisory.com
+URL:https://mfa-advisory.com/blog/california-sales-tax-due-dates-2027-cdt
+ fa-return/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CA: sales tax return due\, January to March 2027
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -861,7 +861,7 @@ PAGE_GUIDES = {
     "/trades-taxes/": ["section-179-bonus-depreciation-2026", "1099-income-filing-threshold", "schedule-c-guide-single-member-llc"],
     "/accounting-firm-support/": ["ai-in-accounting-and-tax-2026", "2027-tax-calendar", "hiring-overseas-contractors-taxes-w8ben"],
     "/saas-founder-books/": ["stripe-payouts-vs-revenue-saas-bookkeeping-2026", "hiring-overseas-contractors-taxes-w8ben", "which-tax-form-llc-corporation"],
-    "/online-seller-bookkeeping/": ["etsy-shopify-seller-taxes-1099-k-vs-revenue-2026", "nj-sales-tax-st50-filing-guide", "small-business-tax-write-offs-2026"],
+    "/online-seller-bookkeeping/": ["california-sales-tax-due-dates-2027-cdtfa-return", "nj-sales-tax-st50-filing-guide", "etsy-shopify-seller-taxes-1099-k-vs-revenue-2026", "small-business-tax-write-offs-2026"],
     "/content-creator-taxes/": ["small-business-tax-write-offs-2026", "1099-income-filing-threshold", "internet-deduction-business-use"],
     "/rental-property-taxes/": ["rental-property-repairs-vs-improvements-2026", "section-179-bonus-depreciation-2026", "how-long-to-keep-business-records"],
     "/princeton-nj/": ["nj-property-tax-relief-anchor-stay-nj-2026", "nj-sales-tax-st50-filing-guide", "salt-cap-2026-nj-ny-pte-tax", "2027-tax-calendar"],

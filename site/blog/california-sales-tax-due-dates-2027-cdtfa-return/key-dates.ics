@@ -1,0 +1,87 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Merchant Financial Advisory//MFA Insights//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:California Sales Tax Due Dates 2027: When to File and Pay
+X-WR-TIMEZONE:America/New_York
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:california-sales-tax-due-dates-2027-cdtfa-return-0@mfa-advisory.com
+DTSTAMP:20261229T195657Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:CA: sales tax return due\, October to December 2026
+DESCRIPTION:January 31 is a Sunday\, so the due date moves to Monday. Yea
+ rly sales tax accounts for 2026 are due the same day.\n\nDetails: https:/
+ /mfa-advisory.com/blog/california-sales-tax-due-dates-2027-cdtfa-return/\
+ nGeneral information\, not tax advice. Merchant Financial Advisory\, mfa-
+ advisory.com
+URL:https://mfa-advisory.com/blog/california-sales-tax-due-dates-2027-cdt
+ fa-return/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CA: sales tax return due\, October to December 2026
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:california-sales-tax-due-dates-2027-cdtfa-return-1@mfa-advisory.com
+DTSTAMP:20261229T195657Z
+DTSTART;VALUE=DATE:20270430
+DTEND;VALUE=DATE:20270501
+SUMMARY:CA: sales tax return due\, January to March 2027
+DESCRIPTION:File with the CDTFA even if you had no sales.\n\nDetails: htt
+ ps://mfa-advisory.com/blog/california-sales-tax-due-dates-2027-cdtfa-retu
+ rn/\nGeneral information\, not tax advice. Merchant Financial Advisory\, 
+ mfa-advisory.com
+URL:https://mfa-advisory.com/blog/california-sales-tax-due-dates-2027-cdt
+ fa-return/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CA: sales tax return due\, January to March 2027
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:california-sales-tax-due-dates-2027-cdtfa-return-2@mfa-advisory.com
+DTSTAMP:20261229T195657Z
+DTSTART;VALUE=DATE:20270802
+DTEND;VALUE=DATE:20270803
+SUMMARY:CA: sales tax return due\, April to June 2027
+DESCRIPTION:July 31 is a Saturday\, so the due date moves to Monday.\n\nD
+ etails: https://mfa-advisory.com/blog/california-sales-tax-due-dates-2027
+ -cdtfa-return/\nGeneral information\, not tax advice. Merchant Financial 
+ Advisory\, mfa-advisory.com
+URL:https://mfa-advisory.com/blog/california-sales-tax-due-dates-2027-cdt
+ fa-return/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CA: sales tax return due\, April to June 2027
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:california-sales-tax-due-dates-2027-cdtfa-return-3@mfa-advisory.com
+DTSTAMP:20261229T195657Z
+DTSTART;VALUE=DATE:20271101
+DTEND;VALUE=DATE:20271102
+SUMMARY:CA: sales tax return due\, July to September 2027
+DESCRIPTION:October 31 is a Sunday\, so the due date moves to Monday.\n\n
+ Details: https://mfa-advisory.com/blog/california-sales-tax-due-dates-202
+ 7-cdtfa-return/\nGeneral information\, not tax advice. Merchant Financial
+  Advisory\, mfa-advisory.com
+URL:https://mfa-advisory.com/blog/california-sales-tax-due-dates-2027-cdt
+ fa-return/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CA: sales tax return due\, July to September 2027
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -4,8 +4,13 @@ on:
   push:
     branches: [main]
     paths: ["site/**"]
+  schedule:
+    - cron: "41 11 * * *"   # every day, 6:41 AM New York (winter): catches anything a publish missed
   workflow_dispatch:
     inputs:
+      days:
+        description: "Submit pages dated within this many days"
+        required: false
       since:
         description: "Submit pages changed since this commit"
         required: false
@@ -20,10 +25,13 @@ jobs:
         with:
           fetch-depth: 0
       - name: Give Cloudflare Pages time to publish
+        if: github.event_name == 'push'
         run: sleep 120
       - name: Submit changed pages
         env:
           SINCE: ${{ inputs.since || github.event.before }}
+          DAYS: ${{ inputs.days || (github.event_name == 'schedule' && '1') || '' }}
         run: |
+          if [ -n "$DAYS" ]; then python3 tools/indexnow.py --send --days "$DAYS"; exit $?; fi
           git cat-file -e "$SINCE^{commit}" 2>/dev/null || SINCE=HEAD~1
           python3 tools/indexnow.py --send --wait --changed "$SINCE"

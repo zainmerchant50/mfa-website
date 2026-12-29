@@ -8,6 +8,7 @@ https://mfa-advisory.com/<key>.txt (it ships in site/ and is live since Oct 2026
     python3 tools/indexnow.py                     # dry run: every URL in sitemap.xml
     python3 tools/indexnow.py --changed            # dry run: pages whose built files changed in the last commit
     python3 tools/indexnow.py --changed abc123     # ... changed since commit abc123 (e.g. the commit before a publish)
+    python3 tools/indexnow.py --days 2              # dry run: pages with a sitemap date in the last 2 days
     python3 tools/indexnow.py --send --changed     # submit them (run AFTER the Cloudflare Pages deploy is live)
     python3 tools/indexnow.py --send --wait --changed   # first wait (up to 5 min) until the first URL answers 200 live
     python3 tools/indexnow.py --send https://mfa-advisory.com/shop/ https://mfa-advisory.com/services/   # just these
@@ -39,6 +40,14 @@ KEYS = [p for p in SITE.glob("*.txt") if re.fullmatch(r"[0-9a-f]{32}", p.stem)]
 
 def sitemap_urls():
     return re.findall(r"<loc>(.*?)</loc>", (SITE / "sitemap.xml").read_text(encoding="utf-8"))
+
+
+def recent_urls(days):
+    """Pages whose sitemap lastmod is within the last `days` days (daily catch-up in .github/workflows/indexnow.yml)."""
+    import datetime
+    cut = (datetime.date.today() - datetime.timedelta(days=days)).isoformat()
+    xml = (SITE / "sitemap.xml").read_text(encoding="utf-8")
+    return sorted({u for u, d in re.findall(r"<loc>(.*?)</loc>\s*<lastmod>(.*?)</lastmod>", xml) if d[:10] >= cut})
 
 
 def file_url(rel):
@@ -92,7 +101,9 @@ def main():
     argv = sys.argv[1:]
     send, wait = "--send" in argv, "--wait" in argv
     argv = [a for a in argv if a not in ("--send", "--wait")]
-    if "--changed" in argv:
+    if "--days" in argv:
+        urls = recent_urls(int(argv[argv.index("--days") + 1]))
+    elif "--changed" in argv:
         i = argv.index("--changed")
         since = argv[i + 1] if i + 1 < len(argv) and not argv[i + 1].startswith("http") else "HEAD~1"
         urls = changed_urls(since)
