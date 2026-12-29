@@ -172,6 +172,9 @@ export async function onRequest(ctx) {
     if (onHubHost && (url.pathname === "/" || url.pathname === "")) {
       return new Response(null, { status: 302, headers: { ...PRIVATE, Location: "/hub/" } });
     }
+    if (/^\/hub\/(tasks|team)\/?$/i.test(url.pathname)) { // folded into the Team page (Zain 2026-12-29: nothing twice on the hub)
+      return new Response(null, { status: 302, headers: { ...PRIVATE, Location: "/hub/board/" } });
+    }
     const out = await ctx.next();
     const ct = out.headers.get("Content-Type") || "";
     return withHeaders(out, ct.includes("text/html") ? { "Content-Security-Policy": CSP } : {});

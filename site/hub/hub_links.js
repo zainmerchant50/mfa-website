@@ -100,7 +100,7 @@
     if (/^need:/.test(ref)) return route("home");
     m = /^platform:(.+)$/.exec(ref); if (m) return route("ads", { platform: slug(m[1]), range: "7d" });
     m = /^lead:(.+)$/.exec(ref); if (m) return route("leads", { lead: m[1] });
-    if (/^request:/.test(ref)) return route("tasks");
+    if (/^request:/.test(ref)) return route("board", { tab: "hub" });
     if (ref === "finance:general") return route("finance");
     if (page === "finance") return route("finance", { q: ref });
     if (page === "calendar") return route("calendar", { item: ref });

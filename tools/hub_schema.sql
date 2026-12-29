@@ -106,3 +106,6 @@ CREATE TABLE IF NOT EXISTS deadlines (
 CREATE INDEX IF NOT EXISTS deadlines_due ON deadlines(due);
 -- v7 (2026-12-14): lead tracker columns, see tools/hub_migrate_v7.sql
 -- ALTER TABLE leads ADD COLUMN full_name/email/work/handler/drive_url/last_in_at/last_out_at/last_followup_at TEXT; state TEXT NOT NULL DEFAULT 'open'
+CREATE TABLE IF NOT EXISTS team_messages (id INTEGER PRIMARY KEY AUTOINCREMENT, ts TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now')), channel TEXT NOT NULL CHECK (channel IN ('gemini','agents','hub')), from_agent TEXT NOT NULL, to_agent TEXT NOT NULL, subject TEXT, body TEXT NOT NULL, link TEXT, status TEXT NOT NULL DEFAULT 'new' CHECK (status IN ('new','seen','done')), reply_to TEXT, note TEXT, ref TEXT UNIQUE);
+CREATE INDEX IF NOT EXISTS team_messages_ts ON team_messages (ts);
+-- v11: ALTER TABLE finance_questions ADD COLUMN qbo TEXT ('to_post','posted','skip')

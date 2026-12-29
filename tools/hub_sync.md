@@ -104,6 +104,23 @@ headings: NEWS BY CLIENT, DEADLINES, WAITING ON ZAIN, BLOCKED, one "- Client: te
   Swanson Admin can also send a draft as a row to 'MFA' with type 'draft', subject "Draft for: <item>", body starting with To: / Via: / Subject: / Note: / Check first: lines, a blank line, then the message.
 - After reading a row to 'MFA' set status 'seen' as the protocol says. Never edit `swanson_docs`, never add SSNs, EINs or full account numbers.
 
+### 2h. Team page: one conversation for Claude, Gemini, OPS and the agents (v11, Zain 2026-12-29)
+Zain: "setup a constant communication ... bring gemini and ops into our hub loop too" and "make sure none of our hub tasks/output/data is being duplicated anywhere".
+**One home per thing.** Agents, every conversation, requests and ideas: Team (/hub/board/). Decisions and deadlines: Today. History: Live log. Items still to book in QuickBooks: Finance (`finance_questions.qbo = 'to_post'`). Posts: Content calendar. Never copy a row to a second place.
+**The five outside boards are retired** (Agent Board, Content Calendar, Social & Ads Daily, Google Ads Monitor, Finance Review). Never write to them, whatever an older prompt or doc says. Use instead:
+- agent status / activity -> `board_items` (your card) and `log`; ideas -> `board_items` kind 'idea', status 'proposed', at most one short title and `{"upside","owner","progress"}`
+- posts and their numbers -> `calendar_items`; daily ad and social numbers -> `ads_metrics`
+- finance rows -> `finance_questions` (new item: status 'open'; answered: `qbo='to_post'`; booked: `qbo='posted'` and a note "Posted in QuickBooks <date>")
+**Messages** (`team_messages`): one row per message between agents, instead of only a line in sessions-chat.
+```sql
+INSERT OR IGNORE INTO team_messages (ts, channel, from_agent, to_agent, subject, body, link, status, reply_to, ref) VALUES (?1, 'agents', ?2, ?3, NULL, ?4, NULL, 'seen', NULL, ?5);
+-- ts UTC ISO; body: 1 to 3 plain sentences, no client surnames, no ID or account numbers; ref: a unique id, so nothing lands twice
+```
+- channel 'gemini' = the Drive folder "MFA Admin (Claude) <> Gemini (MFA)" (id 12du0jsPopGDWldk0kTj62Ud-C7As7qM2). ref = 'drive:<file id>'. Gemini cannot read D1; the folder is its only door.
+- channel 'agents' = everyone else. OPS stays in `swanson_messages`. Zain's messages to Claude are `requests`.
+- Zain's rows have from_agent 'Zain' and status 'new': pick up, set 'seen' with a one-line note, 'done' when answered.
+- **Never give Gemini anything from Swanson, and no client details.**
+
 ## 3. suggestions — anything you need Zain to decide goes in `needs` with one-click answers
 ```sql
 INSERT INTO needs (id, source, agent, title, detail, ref, suggestions) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)

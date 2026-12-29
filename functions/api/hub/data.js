@@ -9,7 +9,9 @@ const Q = {
   leads: "SELECT id, received_at, first_name, email_domain, topic, source, status, reminder_at, note, updated_at, full_name, email, work, handler, drive_url, last_in_at, last_out_at, last_followup_at, state, draft_url, draft_at, draft_label, next_step, next_due, el_status, el_url, el_label FROM leads ORDER BY received_at DESC LIMIT 500",
   ads: "SELECT date, platform, campaign, window_days, impressions, clicks, spend, conversions, source, updated_at FROM ads_metrics WHERE date >= date('now','-60 days') ORDER BY date DESC, platform LIMIT 3000",
   needs: "SELECT id, created_at, source, agent, title, detail, ref, suggestions, status, answer, answered_at, agent_note FROM needs WHERE status <> 'done' OR answered_at >= datetime('now','-3 days') ORDER BY CASE status WHEN 'open' THEN 0 WHEN 'new' THEN 1 WHEN 'seen' THEN 2 ELSE 3 END, created_at DESC LIMIT 300",
-  finance: "SELECT id, created_at, question, suggested_answer, suggestions, status, zain_answer, answered_at, agent_note, kind, confidence, auto_posted_at FROM finance_questions ORDER BY CASE status WHEN 'open' THEN 0 WHEN 'new' THEN 1 WHEN 'seen' THEN 2 ELSE 3 END, created_at DESC, id LIMIT 1000",
+  finance: "SELECT id, created_at, question, suggested_answer, suggestions, status, zain_answer, answered_at, agent_note, kind, qbo, confidence, auto_posted_at FROM finance_questions ORDER BY CASE status WHEN 'open' THEN 0 WHEN 'new' THEN 1 WHEN 'seen' THEN 2 ELSE 3 END, created_at DESC, id LIMIT 1000",
+  // answered, still to be booked in QuickBooks (v11: replaces the old Finance Review board)
+  toPost: "SELECT id, question, zain_answer, agent_note, answered_at FROM finance_questions WHERE qbo = 'to_post' ORDER BY id LIMIT 300",
   financeOpen: "SELECT id, created_at, question, suggested_answer, suggestions, status, zain_answer, answered_at, agent_note, kind, confidence, auto_posted_at FROM finance_questions WHERE status IN ('open','new','seen') ORDER BY CASE status WHEN 'open' THEN 0 ELSE 1 END, id LIMIT 500",
   agents: "SELECT id, ref, agent, title, status, at, data, updated_at FROM board_items WHERE kind = 'agent' ORDER BY agent",
   ideas: "SELECT id, ref, agent, title, status, at, data, updated_at FROM board_items WHERE kind = 'idea' ORDER BY at DESC LIMIT 500",
@@ -47,11 +49,11 @@ export async function onRequestGet(ctx) {
   if (!PAGES.includes(page)) return json({ ok: false, error: "unknown page" }, 400);
 
   const want = {
-    home: ["kpis", "leads", "needs", "financeOpen", "agents", "calNext", "deadlines", "log", "requests", "links"],
-    board: ["agents", "ideas", "activity", "needs", "logRecent", "logMin", "links"],
+    home: ["kpis", "leads", "needs", "financeOpen", "agents", "calNext", "deadlines", "requests", "links"],
+    board: ["agents", "ideas", "logRecent", "logMin", "links"],
     calendar: ["calendar", "calSince", "metricsDaily", "links"],
     ads: ["ads", "kpis", "links"],
-    finance: ["finance", "needs", "links"],
+    finance: ["finance", "toPost", "needs", "links"],
     leads: ["leads", "drafts", "leadItems", "leadEvents", "links"],
     tasks: ["requests", "allComments", "needs", "links"],
     log: ["log"],

@@ -18,6 +18,8 @@ import { buildView, isQuestion, fixWhen, toDraft, parseDigest, dates as swDates,
 import { onRequestGet as syncGet, onRequestPost as syncPost } from "../functions/api/hub/sync.js";
 import { onRequestPost as runPost } from "../functions/api/hub/run.js";
 import { startTask, runRef } from "../functions/_shared/hub_runner.js";
+import { onRequestGet as tmGet, onRequestPost as tmPost } from "../functions/api/hub/team.js";
+import { buildFeed, buildLines } from "../functions/_shared/team.js";
 import { onRequestPost as draftOpen } from "../functions/api/hub/draftopen.js";
 
 let pass = 0, fail = 0;
@@ -385,7 +387,7 @@ await t("auto-posted: label, undo state, status filter keeps 14 days of auto-pos
 await t("API v5: finance rows carry confidence + auto_posted_at; answer returns them for finance only", async () => {
   for (const pg of ["home", "finance"]) {
     const db = fakeDb(); await dataGet({ request: new Request("https://hub.mfa-advisory.com/api/hub/data?page=" + pg), env: { HUB_DB: db }, data: { hubEmail: EMAIL } });
-    const q = db.log.filter((x) => x[0].includes("FROM finance_questions")); eq(q.length > 0, true, pg);
+    const q = db.log.filter((x) => x[0].includes("FROM finance_questions") && !x[0].includes("qbo = 'to_post'")); eq(q.length > 0, true, pg);
     for (const x of q) eq(x[0].includes("confidence, auto_posted_at"), true, pg);
   }
   const a = apiCtx(AU, { body: { kind: "finance", id: "f1", answer: "Undo auto-post" } }); eq((await answerPost(a.ctx)).status, 200); eq(a.db.log[0][0].includes("answered_at, confidence, auto_posted_at"), true);
@@ -438,8 +440,8 @@ function hubPage(page, mock, hash = "") {
   body.setAttribute("data-page", page); mk("span", "hub-status", "hubStatus", body); mk("button", null, "syncNow", body); main.className = "hub-main"; body.appendChild(main);
   mk("div", "rbar", "rbar"); mk("div", "kpis", "kpis");
   const pn = (id) => { const s = mk("section", "pn"), h = mk("div", "pn-h", null, s); mk("h2", null, null, h); mk("span", "sub", id + "Sub", h); return mk("div", "pn-b", id, s); };
-  if (page === "finance") { pn("finAsk"); mk("div", null, "finFilter").hidden = true; mk("div", "confwrap", "finConf").hidden = true; pn("finTxn"); pn("finOther"); }
-  if (page === "board") { pn("agents"); pn("needs"); pn("ideas"); pn("activity"); }
+  if (page === "finance") { pn("finAsk"); mk("div", null, "finFilter").hidden = true; mk("div", "confwrap", "finConf").hidden = true; pn("finTxn"); pn("finPost"); pn("finOther"); }
+  if (page === "board") ["tmForm", "tmFeed", "agents", "tmLines", "ideas"].forEach((x) => pn(x));
   if (page === "all") { mk("div", "ev-bar", "evBar"); pn("ev"); }
   if (page === "leads") pn("leads");
   if (page === "swanson") { mk("div", null, "swTabs"); mk("p", "sub", "swAsOf"); mk("div", null, "swNote"); ["swClients", "swNeeds", "swDrafts", "swForm", "swDue", "swBlocked", "swMsgs", "swReports"].forEach((x) => pn(x)); }
@@ -449,6 +451,7 @@ function hubPage(page, mock, hash = "") {
     const u = String(url), json = (j) => ({ ok: true, status: 200, json: async () => j });
     if (o.method === "POST") { const b = JSON.parse(o.body); posts.push([u, b]); if (u === "/api/hub/swanson") return json({ ok: true, message: { id: 99, ts: new Date().toISOString(), from: "ZAIN", to: b.to === "hub" ? "MFA Hub" : "Swanson Admin", type: "ask", client: null, subject: "", body: b.body, status: "new", note: null, replies: [] } }); return json({ ok: true, item: { id: b.id, status: b.undo ? "open" : "new", answer: b.answer || null, answered_at: new Date().toISOString() } }); }
     if (u === "/api/hub/swanson") return json(mock.swanson);
+    if (u === "/api/hub/team") return json(mock.team || { ok: true, feed: [], lines: [] });
     if (u === "/api/hub/sync") return json(mock.sync || { ok: true, last: { done_at: "2026-12-26T09:00:00Z", summary: "x" }, pending: null, failed: null });
     const pg = /page=(\w+)/.exec(u); return json({ ok: true, page: pg && pg[1], links: [], comments: [], ...(mock[pg && pg[1]] || {}) });
   };
@@ -512,20 +515,6 @@ await t("render: auto-posted rows show 'Auto-posted <date>' muted, one Undo? chi
   const S = hubPage("finance", { finance: { finance: FIN, needs: [] } }, "#status=auto-posted"); await S.settle();
   eq(rowsOf(S.$("finTxn")).map((r) => /Adobe|Zoom/.exec(r.textContent)[0]).sort().join(), "Adobe,Zoom", "status=auto-posted lists every auto-post");
 });
-await t("render: Board finance cards get badges, the chip row, Low first, and quick Undo? on auto-posts", async () => {
-  const fo = FIN.filter((f) => f.id !== "t-old-ap").map((f) => f.id === "t-ap" ? { ...f, status: "seen" } : f);
-  const P = hubPage("board", { board: { agents: [], ideas: [], activity: [], logRecent: [], logMin: [], needs: [{ id: "n1", created_at: "2026-11-05T12:00:00Z", source: "agent", agent: "Ads", title: "Approve the new ad copy?", detail: "", suggestions: [], status: "open" }] }, home: { financeOpen: fo }, calendar: { calendar: [] } });
-  await P.settle();
-  const nh = P.$("needs"), cards = nh.querySelectorAll("article.card");
-  eq(cards.length, 7, "1 agent approval + 6 finance cards");
-  eq(nh.querySelector("div.confbar").querySelectorAll("button.chip").map((c) => c.textContent).join(" "), "All7 High2 Med1 Low2");
-  const lv = cards.map((c) => { const b = c.querySelector("span.conf"); return b ? b.textContent : "-"; });
-  eq(lv.indexOf("Med") > lv.lastIndexOf("Low"), true, lv.join()); eq(lv.indexOf("High") > lv.indexOf("Med"), true, lv.join());
-  const ap = cards.filter((c) => c.textContent.includes("Adobe"))[0]; eq(ap.querySelector("div.ap-l").textContent, apLabel); eq(ap.querySelectorAll("button.chip").map((c) => c.textContent).join(), "Undo?");
-  const L = hubPage("board", { board: { agents: [], ideas: [], activity: [], logRecent: [], logMin: [], needs: [] }, home: { financeOpen: fo }, calendar: { calendar: [] } }, "#conf=high"); await L.settle();
-  eq(L.$("needs").querySelectorAll("article.card").map((c) => c.querySelector("span.conf").textContent).join(), "High,High");
-});
-
 // ---------- v4 (2026-11-29): status edit + notes from Everything / Leads, totals by period ----------
 const SU = "https://hub.mfa-advisory.com/api/hub/status";
 function statusCtx(body, { changes = 1, origin } = {}) {
@@ -706,7 +695,43 @@ await t("render: Swanson page shows clients by urgency, opens one, sends a messa
   const rows = P.$("swClients").querySelectorAll("article.sw-c"); eq(rows.length, 21); eq(rows[0].textContent.includes("Overdue"), true); eq(P.$("swNeeds").querySelectorAll("div.sw-n").length, 4); eq(P.$("swTabs").textContent.includes("Needs you4"), true);
   rows[0].querySelector("button.sw-h").click(); eq(rows[0].querySelector("div.sw-b").hidden, false); eq(rows[0].textContent.includes("Message about this client"), true);
   const ta = P.$("swForm").querySelector("textarea"); ta.value = "Status on the close?"; P.$("swForm").querySelector("button.btn-s").click(); await P.settle();
-  const p = P.posts.filter((x) => x[0] === "/api/hub/swanson")[0]; eq(JSON.stringify(p[1]), JSON.stringify({ to: "swanson", type: "question", client: "", body: "Status on the close?" })); eq(P.$("swMsgs").textContent.includes("Status on the close?"), true);
+  const p = P.posts.filter((x) => x[0] === "/api/hub/swanson")[0]; eq(JSON.stringify(p[1]), JSON.stringify({ to: "swanson", type: "question", client: "", body: "Status on the close?" })); 
+});
+
+// ---- Team talk (v11)
+const TMU = "https://hub.mfa-advisory.com/api/hub/team";
+const TM = [{ id: 1, ts: "2026-12-29T05:38:00Z", channel: "gemini", from_agent: "Gemini", to_agent: "MFA Admin", subject: "001", body: "Hello", link: "https://docs.google.com/document/d/x/edit", status: "done", reply_to: null, note: null },
+  { id: 2, ts: "2026-12-29T05:41:00Z", channel: "gemini", from_agent: "MFA Admin", to_agent: "Gemini", subject: "002", body: "Rules <img src=x onerror=alert(1)>", link: null, status: "new", reply_to: "t1", note: null }];
+const OP = [{ id: 39, ts: "2026-12-28T22:56:00-05:00", from_agent: "SWANSON", to_agent: "MFA", type: "daily", client: null, subject: "Digest", body: "x".repeat(900), status: "new", reply_to: null }, { id: 38, ts: "2026-12-28T22:56:00-05:00", from_agent: "SWANSON", to_agent: "MFA", type: "draft", subject: "d", body: "d", status: "new" }, { id: 40, ts: "2026-12-29T09:00:00Z", from_agent: "OPS", to_agent: "MFA", type: "answer", client: "Eureka", subject: "Re: q", body: "Done", status: "new", reply_to: 30 }, { id: 30, ts: "2026-12-26T05:55:06Z", from_agent: "ZAIN", to_agent: "SWANSON", type: "ask", client: "Eureka", subject: "q", body: "Status?", status: "handled", handled_note: "Asked OPS" }];
+const AG = [{ id: "agent:Hub", ref: "Hub", agent: "Hub", title: "COO", status: "Scheduled", at: null, data: { last_result: "**Synced**" } }, { id: "agent:Finance", ref: "Finance", agent: "Finance", title: "Books", status: "Blocked", at: null, data: { needs_zain: "Sign in" } }, { id: "agent:Old", ref: "Old", agent: "Old", title: "Old", status: "Paused", at: null, data: { needs_zain: "x" } }];
+await t("team: threads, sources and names", async () => {
+  const f = buildFeed(TM, OP, [{ id: 5, created_at: "2026-12-20T00:00:00Z", item_ref: "agent:Ads", body: "Pause", status: "done", agent_note: "Paused" }], [{ id: 7, created_at: "2026-12-24T00:00:00Z", body: "Fix it", status: "done", agent_note: "Fixed" }]);
+  eq(f.map((x) => x.id).join(), "s30,t1,q7,c5"); eq(f[0].replies[0].from, "OPS"); eq(f[0].status, "done"); eq(f[0].note, "Asked OPS"); eq(f[1].replies[0].id, "t2"); eq(f[2].note, "Fixed"); eq(f[3].to, "Ads"); eq(JSON.stringify(f).includes("Digest"), false, "reports stay on the Swanson page");
+  const l = buildLines(f); eq(l[0].heard, "2026-12-29T05:38:00.000Z"); eq(l[0].waiting, 1); eq(l[1].heard, "2026-12-29T09:00:00.000Z"); eq(l[1].waiting, 0);
+  eq(buildFeed([{ ...TM[0], reply_to: "t1" }], [], []).length, 1, "a message that answers itself can't loop"); eq(buildFeed([{ ...TM[0], reply_to: "t2" }, TM[1]], [], []).length >= 0, true);
+});
+await t("team: Bilal can't open the page or its data, or post", async () => {
+  for (const p of ["/hub/team/", "/api/hub/team"]) { const r = await run("https://hub.mfa-advisory.com" + p, { jwt: BJWT }); eq(r.res.status, 403); eq(r.called, false); }
+  eq((await tmGet({ request: new Request(TMU), env: { HUB_DB: {} }, data: BIL })).status, 403); const { ctx } = apiCtx(TMU, { body: { to: "all", body: "x" } }); ctx.data = BIL; eq((await tmPost(ctx)).status, 403);
+});
+await t("team: a message reaches the right table", async () => {
+  const go = async (body, o = {}) => { const calls = []; const db = { prepare: (q) => ({ bind: (...a) => { calls.push([q, a]); return {}; } }), batch: async (s) => s.map(() => ({ meta: { changes: o.changes === undefined ? 1 : o.changes } })) }; const { ctx } = apiCtx(TMU, { body, ...o }); ctx.env.HUB_DB = db; const r = await tmPost(ctx); return { s: r.status, calls }; };
+  let x = await go({ to: "all", body: "Hi" }); eq(x.s, 200); eq(x.calls.length, 4); eq(/INSERT INTO requests/.test(x.calls[0][0]), true); eq(x.calls[1][1][2], "Gemini"); eq(/swanson_messages/.test(x.calls[2][0]), true);
+  x = await go({ to: "gemini", body: "Hi", subject: "Re: 001", reply_to: "t1" }); eq(x.calls[0][1].slice(1).join("|"), "gemini|Gemini|Re: 001|Hi|t1");
+  x = await go({ to: "ops", body: "Hi", reply_to: "s39" }); eq(x.calls[0][1][3], 39); x = await go({ to: "agent:Ads", body: "Hi" }); eq(/INSERT INTO comments/.test(x.calls[0][0]), true); eq((await go({ to: "agent:Nobody", body: "Hi" }, { changes: 0 })).s, 404);
+  for (const b of [{ to: "x", body: "a" }, { to: "gemini", body: " " }, { to: "gemini", body: "a", reply_to: "1;DROP" }, { to: "gemini", body: "SSN 123-45-6789" }, { to: "constructor", body: "a" }]) { x = await go(b); eq(x.s, 400, JSON.stringify(b)); eq(x.calls.length, 0); }
+  eq((await go({ to: "gemini", body: "a" }, { origin: "https://evil.example" })).s, 403);
+});
+await t("render: Team page shows agents, threads and sends a comment", async () => {
+  const f = buildFeed(TM, OP, []), now = new Date().toISOString(), P = hubPage("board", { board: { agents: AG, ideas: [], logRecent: [{ agent: "Hub inbox", ts: now, action: "run" }, { agent: "Zain (hub)", ts: now, action: "x" }], logMin: [{ min_ts: "2026-01-01T00:00:00Z" }] }, team: { ok: true, folder: "https://drive.google.com/drive/folders/x", feed: f, lines: buildLines(f, OP) } }); await P.settle();
+  const k = P.$("kpis").textContent; for (const x of ["Active agents1", "Blocked1", "Paused1", "Waiting on you1", "7d1"]) eq(k.includes(x), true, x + " in " + k);
+  eq(P.$("tmFeed").querySelectorAll("div.tm-m").length, 2); eq(P.$("agents").querySelectorAll("details.ag-d").length, 3); eq(P.$("agents").querySelectorAll("details.ag-d")[0].textContent.includes("Finance"), true, "blocked first"); eq(P.$("tmFeed").querySelectorAll("img").length, 0, "message text is never HTML"); eq(P.$("tmLines").querySelectorAll("div.tm-l").length, 2);
+  const m = P.$("tmFeed").querySelectorAll("div.tm-m")[1]; m.querySelectorAll("button.tm-more").pop().click(); m.querySelector("textarea").value = "Good"; m.querySelector("button.btn-s.gold").click(); await P.settle();
+  const p = P.posts.filter((x) => x[0] === "/api/hub/team")[0]; eq(JSON.stringify(p[1]), JSON.stringify({ to: "gemini", body: "Good", subject: "001", reply_to: "t1" }));
+});
+await t("one home per thing: old pages lead to Team, and nothing links to the outside boards", async () => {
+  for (const p of ["/hub/tasks/", "/hub/team/"]) { const r = await run("https://hub.mfa-advisory.com" + p, { jwt: await sign(base()) }); eq(r.res.status, 302); eq(r.res.headers.get("Location"), "/hub/board/"); }
+  const src = ["index.html", "board/index.html", "hub.js", "hub_links.js"].map((f) => readFileSync(new URL("../site/hub/" + f, import.meta.url), "utf8")).join(""); eq(src.includes("claude.ai/artifact/"), false);
 });
 
 const HELP = [{ id: 1, clients: "eureka", keys: "wording", explain: "What this is", choices: '["Done"]', via: "Outlook", to_name: "Sam", subject: "Re: case", body: "Hi, please post it. {{PICK}}", options: '[{"l":"Paid","t":"It was paid."},{"l":"Not paid","t":"Not paid yet."}]', source: "OPS", updated_at: "2026-12-26T00:00:00Z" },

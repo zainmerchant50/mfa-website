@@ -13,25 +13,20 @@ SITE = Path(__file__).resolve().parent.parent / "site"
 # knock off"): grouped left sidebar with live counts, one search box, every external board in one place, an
 # Everything page that lists all items from every table. Finance stays reachable (Money group) but out of the way.
 NAV_GROUPS = [
-    ("Start here", [("", "Today", "home", None), ("health/", "Business health", "controls", None), ("all/", "Everything", "all", None)]),
-    ("Clients", [("leads/", "Leads", "leads", "leads"), ("all/#type=deadline", "Deadlines", "-", "due7"), ("tasks/", "Requests", "tasks", "reqs")]),
-    ("Swanson", [("swanson/", "Swanson clients", "swanson", None)]),
+    ("Start here", [("", "Today", "home", "needs"), ("health/", "Business health", "controls", None), ("all/", "Everything", "all", None)]),
+    ("Clients", [("leads/", "Leads", "leads", "leads"), ("swanson/", "Swanson clients", "swanson", None)]),
     ("Marketing", [("calendar/", "Content calendar", "calendar", "posts7"), ("ads/", "Ads", "ads", None)]),
-    ("Team", [("board/", "Agents", "board", "needs"), ("log/", "Live log", "log", None)]),
+    ("Team", [("board/", "Team", "board", "reqs"), ("log/", "Live log", "log", None)]),
     ("Money", [("finance/", "Finance questions", "finance", None)]),
 ]
-BOARDS = [("Agent Board", "https://claude.ai/artifact/7PGKtjMDLUPFLx2TKGPRnV"),
-          ("Content Calendar", "https://claude.ai/artifact/MAVJc78qTBWyGdtBnaXtdd"),
-          ("Social & Ads Daily", "https://claude.ai/artifact/Bbrv5AQuGdY1P8oBg3rVML"),
-          ("Google Ads Monitor", "https://claude.ai/artifact/JAtVn9cFznHVcSJeup8PWM"),
-          ("Finance Review", "https://claude.ai/artifact/92M5Pg4A1ArwvSeFjUerE4")]
+# Zain 2026-12-29: "get rid of the artifacts after building them into the hub ... make sure none of our hub tasks/output/data is being duplicated anywhere".
+# One home per thing: agents + every conversation + requests + ideas = Team; decisions + deadlines = Today; history = Live log. The five outside boards are gone.
 NAV = [(path, label) for _, items in NAV_GROUPS for path, label, _, _ in items]   # kept for older tools
 BLURB = {"home": "What needs you, what's due and what's going out.", "all": "Every deadline, lead, request, decision and post in one list.",
-         "board": "What each agent is doing, what's blocked, and ideas waiting for you.", "calendar": "Every scheduled and published post, by channel.",
+         "board": "Every agent, what they say to each other, and your line to them.", "calendar": "Every scheduled and published post, by channel.",
          "ads": "Paid and organic numbers, today and the last 7 days.", "finance": "Questions the Finance agent needs you to answer.",
          "leads": "Every lead: open or closed, the work they need, who has it, last contact and days with no reply.",
-         "controls": "Scorecard, weekly controls, approval rules and open issues: how the business is running.", "tasks": "Ask the agents for something and see their replies.",
-         "log": "Everything the agents did, newest first.",
+         "controls": "Scorecard, weekly controls, approval rules and open issues: how the business is running.",          "log": "Everything the agents did, newest first.",
          "swanson": "Where each Swanson client stands, what needs you, and a line to Swanson Admin."}
 
 HEAD = """<!doctype html><html lang="en"><head>
@@ -45,13 +40,12 @@ HEAD = """<!doctype html><html lang="en"><head>
 <link rel="manifest" href="/hub/app.webmanifest" crossorigin="use-credentials"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="/blog/blog.css"/><link rel="stylesheet" href="/hub/hub.css?v=37"/>
+<link rel="stylesheet" href="/blog/blog.css"/><link rel="stylesheet" href="/hub/hub.css?v=38"/>
 </head><body class="hub v3" data-page="{page}">
 <aside class="hs" id="hubSide" aria-label="Hub menu">
 <a class="hs-brand" href="/hub/"><img src="/hub/hub-logo.png" alt=""/><span><b>MFA Hub</b><i>Private workspace</i></span></a>
 <form class="hs-search" action="/hub/all/" method="get" role="search"><input type="search" name="q" id="hubQ" placeholder="Search everything…" aria-label="Search everything" autocomplete="off"/></form>
 <nav class="hs-nav">{nav}</nav>
-<div class="hs-grp"><span class="hs-gl">Boards</span>{boards}</div>
 <div class="hs-grp" id="sideLinksGrp"><span class="hs-gl">Accounts</span><div id="sideLinks"></div></div>
 </aside>
 <div class="hs-scrim" id="hubScrim" hidden></div>
@@ -64,7 +58,7 @@ HEAD = """<!doctype html><html lang="en"><head>
 """
 FOOT = """</main></div>
 {tabs}<script src="/hub/hub_links.js?v=13"></script>
-<script src="/hub/hub.js?v=38"></script>
+<script src="/hub/hub.js?v=39"></script>
 </body></html>
 """
 
@@ -105,15 +99,16 @@ def chart(title, cid, sub=""):
 
 PAGES = {
     "home": ("", "Today", f"""<div class="rbar" id="rbar" hidden></div><div class="kpis" id="kpis"></div>
-<div class="g2 g-main today"><div class="stack">{pn("Needs you", "needs", "one click answers; Undo for 10 s")}{pn("Next 7 days · every channel", "chm", "click a cell for the posts · red = nothing scheduled")}{pn("Lead pipeline", "pipe", "by stage · days since first contact")}</div><div class="stack">{pn("Deadlines & follow-ups", "dls", "next 14 days · hover for notes")}{pn("Agents", "agl", "what each one is doing · last run")}</div></div>
-<div class="g2 g-main">{pn("Niche lanes · next 14 days", "lanes", "posts per niche across channels")}{pn("Live log", "log", "", extra='<span class="sub" id="logUpd"></span>')}</div>
-<details class="more-pn"><summary>Search &amp; AI visibility</summary>{pn("Search & AI visibility", "srch", "Google, Bing, AI assistants · updated by AI-SEO")}</details>
-{pn("Ask the agents", "reqForm", "goes to Requests", np=False)}
+<div class="g2 g-main today">{pn("Needs you", "needs", "one click answers; Undo for 10 s")}{pn("Deadlines & follow-ups", "dls", "next 14 days · hover for notes")}</div>
+{pn("Next 7 days · every channel", "chm", "click a cell for the posts · red = nothing scheduled")}
+<details class="more-pn"><summary>Search visibility and niche lanes</summary>{pn("Search & AI visibility", "srch", "Google, Bing, AI assistants")}{pn("Niche lanes · next 14 days", "lanes", "posts per niche across channels")}</details>
 """),
-    "board": ("board/", "Agent Board", f"""<div class="rbar" id="rbar"></div><div class="kpis" id="kpis"></div>
-{pn("Agents", "agents", "status, last run, next run, what blocks them")}
-{pn("Needs you", "needs", "approvals and blocks from the agents")}
-<div class="g2">{pn("Ideas", "ideas", "approve or comment on any row")}{pn("Activity · 30 days", "activity")}</div>"""),
+    "board": ("board/", "Team", f"""<div class="kpis" id="kpis"></div>
+{pn("Write to the team", "tmForm", "goes to the one you pick", np=False)}
+{pn("Conversation", "tmFeed", "Claude, Gemini, OPS and the other agents · newest first")}
+{pn("Agents", "agents", "tap one for its output, jobs and a note box")}
+{pn("How they stay in touch", "tmLines", "who checks what, and when they last spoke")}
+{pn("Ideas", "ideas", "approve or comment on any row")}"""),
     "calendar": ("calendar/", "Content Calendar", f"""<div class="rbar" id="rbar"></div><div class="kpis" id="kpis"></div>
 <section class="pn"><div class="pn-h"><h2>Totals by period</h2><span class="sub" id="totSub"></span></div><div class="ev-bar tot-bar" id="totBar"></div><div class="pn-b np" id="tot"></div></section>
 <section class="pn"><div class="pn-h"><h2>Content matrix</h2><span class="sub" id="calMeta"></span></div>
@@ -126,6 +121,7 @@ PAGES = {
 {pn("Ask Finance a question", "finAsk", "the Finance agent answers here", np=False)}
 <div id="finFilter" hidden></div><div class="confwrap" id="finConf" hidden></div>
 {pn("Transaction questions", "finTxn", "bank/card items: date, payee, amount, account")}
+{pn("Answered, waiting to be posted", "finPost", "Finance books these in QuickBooks")}
 {pn("Other finance questions", "finOther", "decisions and setup not tied to one transaction")}"""),
     "leads": ("leads/", "Lead tracker", f"""<div class="rbar" id="rbar"></div><div class="kpis" id="kpis"></div>
 {pn("Drafts ready to send", "drafts", "open in your Gmail · marked sent only after Gmail confirms", np=False)}
@@ -134,9 +130,6 @@ PAGES = {
 {pn("Scorecard", "score", "this month vs target · green on target, red off target")}
 <div class="g2">{pn("Weekly controls", "ctl", "each check, its owner and when it last ran")}{pn("Open issues", "issues", "what's off track, who owns it, what to do")}</div>
 {pn("Who approves what", "dao", "agents prepare; these need a yes first")}"""),
-    "tasks": ("tasks/", "Tasks", f"""{pn("New request", "reqForm", "the agents pick it up on their next run", np=False)}
-{pn("Requests", "reqs")}
-{pn("Everything you sent from the hub", "inputs", "comments and answers, with the agents' replies")}"""),
     "all": ("all/", "Everything", f"""<div class="ev-bar" id="evBar"></div>{pn("All items", "ev", "deadlines, leads, decisions, requests, posts and agents")}"""),
     "swanson": ("swanson/", "Swanson clients", f"""<div class="sw-top"><div class="sw-tabs" id="swTabs" role="tablist" aria-label="Swanson"></div><p class="sub" id="swAsOf"></p></div>
 <div id="swNote" hidden></div>
@@ -146,7 +139,6 @@ PAGES = {
 {pn("Deadlines", "swDue", "late first")}
 {pn("Blocked", "swBlocked", "can't move yet")}
 {pn("Send a message", "swForm", "question, task or comment", np=False)}
-{pn("Messages and replies", "swMsgs", "newest first")}
 {pn("Daily reports", "swReports", "the full text Swanson Admin sent")}"""),
     "log": ("log/", "Live log", f"""<section class="pn"><div class="pn-h"><h2>Live log</h2><span class="sub" id="logUpd"></span>
 <select class="fld" id="logAgent" aria-label="Agent"><option value="">All agents</option></select></div><div class="pn-b np" id="log"></div></section>"""),
@@ -154,9 +146,8 @@ PAGES = {
 
 
 def main():
-    boards = "".join(f'<a href="{u}" target="_blank" rel="noopener"><span>{t}</span><em class="ext-i">↗</em></a>' for t, u in BOARDS)
     for page, (path, title, body) in PAGES.items():
-        html = HEAD.format(title=title, page=page, nav=nav_html(page), boards=boards, blurb=BLURB.get(page, "")) + body.replace(' style=""', "") + FOOT.replace("{tabs}", tabs_html(page))
+        html = HEAD.format(title=title, page=page, nav=nav_html(page), blurb=BLURB.get(page, "")) + body.replace(' style=""', "") + FOOT.replace("{tabs}", tabs_html(page))
         out = SITE / "hub" / path / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(html, encoding="utf-8")

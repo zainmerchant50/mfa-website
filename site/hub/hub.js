@@ -716,8 +716,8 @@
     kpi(strip, "Open leads", String(openLeads.length), waiting ? waiting + " waiting for a reply" : "all answered", { bad: waiting > 0, href: HL.route("leads", { range: "all" }) });
     kpi(strip, "Posts next 7 days", String(posts), "scheduled across " + CHANNELS.length + " channels", { scrollTo: "chm" });
     kpi(strip, "Schedule gaps", gapDays ? gapDays + " empty days" : "none", gapCh.join(" · ") || "every scheduled channel covered", { bad: gapDays > 0, scrollTo: "chm", title: "Days with nothing scheduled on YouTube, IG/FB, LinkedIn or TikTok" });
-    kpi(strip, "Agents to check", String(stale.length), stale.map(function (a) { return a.agent; }).join(", ") || "all ran in the last 3 days", { bad: stale.length > 0, scrollTo: "agl" });
-    kpi(strip, "Your requests", reqOpen + " open", "sent from the hub", { href: HL.route("tasks") });
+    kpi(strip, "Agents to check", String(stale.length), stale.map(function (a) { return a.agent; }).join(", ") || "all ran in the last 3 days", { bad: stale.length > 0, href: HL.route("board") });
+    kpi(strip, "Your requests", reqOpen + " open", "sent from the hub", { href: HL.route("board", { tab: "hub" }) });
     // channel x day matrix
     var hm = clear($("chm")), tb = el("table", "chm"), hr = el("tr");
     hr.appendChild(el("th", null, ""));
@@ -752,26 +752,6 @@
     });
     dh.appendChild(ul);
     var later = items.length - soon.length; if (later > 0) dh.appendChild(el("p", "chm-note", later + " more after " + fmtD(horizon) + "."));
-    // lead pipeline
-    var ph = clear($("pipe")), stages = [["new", "New"], ["drafted", "Drafted"], ["sent", "Contacted"], ["quoted", "Quoted"], ["won", "Won"], ["closed", "Closed"]], pw = el("div", "pipe");
-    stages.forEach(function (s) {
-      var rows = L.filter(function (x) { return (x.status || "new") === s[0] || (s[0] === "closed" && /^(lost|archived)$/i.test(x.status || "")); });
-      var col = el("a", "pcol" + (rows.length ? "" : " zero")); col.href = HL.route("leads", { range: "all" });
-      add(col, el("b", null, String(rows.length)), el("span", "pl", s[1]));
-      rows.slice(0, 4).forEach(function (x) { var age = daysBetween(ymdET(x.received_at), t); col.appendChild(el("span", "pn-lead", (x.first_name || "Lead") + " · " + age + "d")); });
-      pw.appendChild(col);
-    });
-    ph.appendChild(pw);
-    // agents
-    var ah = clear($("agl")), al = el("ul", "ag-list");
-    AG.slice().sort(function (a, b) { var la = agentLevel(a), lb = agentLevel(b), r = { bad: 0, warn: 1, ok: 2 }; return r[la] - r[lb] || (a.agent < b.agent ? -1 : 1); }).forEach(function (a) {
-      var lv = agentLevel(a), old = !a.at || daysBetween(ymdET(a.at), t) > 3, li = el("li");
-      var name = hl(a.agent, HL.route("board", { agent: a.agent }));
-      var now = (a.data && a.data.now) || "";
-      add(li, dot(old && lv === "ok" ? "warn" : lv), name, el("span", "ag-now", now), el("span", "ag-at" + (old ? " old" : ""), a.at ? fmtD(a.at) : "never"));
-      al.appendChild(li);
-    });
-    ah.appendChild(al);
     // niche lanes: calendar notes carry "lane: <niche>"
     var lh = clear($("lanes")), LN = {}, end14 = addDays(t, 14);
     C.forEach(function (r) { if (r.date < t || r.date > end14) return; var m = /lane:\s*([a-z0-9 \-\/]+)/i.exec(r.note || ""); var k = m ? m[1].trim().toLowerCase() : "general"; (LN[k] = LN[k] || { n: 0, ch: {} }).n++; var c = chOf(r.platform); if (c) LN[k].ch[c] = 1; });
@@ -788,91 +768,27 @@
     if (!sg.childNodes.length) sg.appendChild(el("p", "empty", "No search numbers yet; the AI-SEO run fills these Tue + Fri."));
     sh.appendChild(sg);
     needsGroups($("needs"), d, true);   // Today: agent approvals only (finance lives on /hub/finance/)
-    logTable($("log"), d.log || [], true); pollLog($("log"));
-    tasksForm($("reqForm"));
   };
 
   function agentLevel(a) { return a.status === "Blocked" ? "bad" : a.data && a.data.needs_zain ? "warn" : "ok"; }
   function failedLine(r) { return /^(blocked|fail|failed|error)$/i.test(r.action || "") || /\b(failed|error|couldn'?t|could not)\b/i.test(r.detail || ""); }
-  // the Board strip also reads the Home and Calendar feeds (same API, read only); a tile with no data is left out
-  var BX = null, STRIP_ANIM = true;
-  function boardExtras() { if (!BX) BX = Promise.all(["home", "calendar"].map(function (pg) { return getJSON("/api/hub/data?page=" + pg).catch(function () { return null; }); })); return BX; }
-  function boardStrip(strip, d, home, cal, c) {
-    var anim = STRIP_ANIM; STRIP_ANIM = false; clear(strip);
-    var t = today(), w = WIN(), rl = RL(), days7 = lastDays(7), K = function (l, v, s, o) { kpi(strip, l, v, s, merge(o || {}, { anim: anim })); };
-    var perDay = function (list, k) { return days7.map(function (dd) { return list.filter(function (x) { return x[k] && ymdET(x[k]) === dd; }).length; }); };
-    // 1. needs waiting + the oldest one's age
-    var open = (d.needs || []).filter(function (n) { return n.status === "open"; });
-    var oldest = open.map(function (n) { return HL.waitAge(n.created_at); }).filter(Boolean).sort(function (a, b) { return b.h - a.h; })[0];
-    K("Needs you", null, open.length ? (oldest ? "oldest " + oldest.label : "waiting") : "all answered", { count: open.length, dot: !open.length ? "ok" : oldest && oldest.level === "bad" ? "bad" : "warn", bad: !!(oldest && oldest.level === "bad"), scrollTo: "needs", title: "Jump to Needs you" });
-    // 2. agent log lines today: OK vs failed
-    var LR = d.logRecent || [];
-    if (LR.length || c.logMin) {
-      var lt = LR.filter(function (r) { return ymdET(r.ts) === t; }), fl = lt.filter(failedLine).length;
-      K("Agent actions today", null, fl ? fl + " failed" : "none failed", { count: lt.length - fl, unit: " OK", dot: fl ? "bad" : "ok", bad: fl > 0, href: HL.route("log"), spark: perDay(LR, "ts"), title: "Live log lines today (failed = blocked / failed / error)" });
-    }
-    // 3. blog posts this week (Mon-Sun ET) vs the 4-a-week goal
-    var blog = ((cal && cal.calendar) || []).filter(function (i) { return /^blog$/i.test(i.platform || ""); });
-    if (blog.length) {
-      var wd = new Date(t + "T12:00:00Z").getUTCDay(), mon = HL.addDays(t, -((wd + 6) % 7)), sun = HL.addDays(mon, 6);
-      var wk = blog.filter(function (i) { return i.date >= mon && i.date <= sun; }), pub = wk.filter(function (i) { return i.status === "published"; }).length, sch = wk.filter(function (i) { return i.status === "scheduled"; }).length;
-      K("Blog posts this week", null, "goal 4 · " + sch + " more scheduled", { count: pub, unit: " / 4", ring: { value: pub, goal: 4 }, dot: pub >= 4 ? "ok" : "warn", href: HL.route("calendar", { plat: "Blog", from: mon, to: sun }), title: "Published blog posts " + fmtD(mon) + " – " + fmtD(sun) });
-    }
-    // 4. leads, last 7 days vs the 7 before
-    var L = (home && home.leads) || [];
-    if (L.length) {
-      var w7 = HL.win(t, 7), lin = function (x, a, b) { var y = ymdET(x.received_at); return y >= a && y <= b; };
-      var lc = L.filter(function (x) { return lin(x, w7.from, w7.to); }).length, lp = L.filter(function (x) { return lin(x, w7.pFrom, w7.pTo); }).length;
-      K("Leads · 7 days", null, "prior 7 days: " + lp, { count: lc, delta: delta(lc, lp), href: HL.route("leads", { range: "7d" }), spark: perDay(L, "received_at") });
-    }
-    // 5. paid ad spend, 7 days (only when every paid platform has the full 7 days)
-    if (home && home.ads && home.ads.length) {
-      var P = HL.adsModel(home.ads, 7, t), paid = Object.keys(P).filter(function (k) { return P[k].paid; }), have = paid.filter(function (k) { return P[k].s; });
-      if (have.length && paid.every(function (k) { return P[k].s || P[k].naKind === "nr"; })) {
-        var sp = 0, ps = 0, pOk = true; have.forEach(function (k) { sp += P[k].s.s; if (P[k].p) ps += P[k].p.s; else pOk = false; });
-        K("Ad spend · 7 days", null, have.filter(function (k) { return P[k].s.s; }).map(function (k) { return k.replace(" Ads", "") + " " + money(P[k].s.s); }).join(" · ") || "no spend", { count: sp, fmt: money, delta: pOk ? delta(sp, ps) : null, href: HL.route("ads", { type: "Paid", range: "7d" }),
-          spark: days7.map(function (dd) { return have.reduce(function (a, k) { return a + P[k].daily.filter(function (r) { return r.date === dd; }).reduce(function (b, r) { return b + (r.spend || 0); }, 0); }, 0); }) });
-      }
-    }
-    // 6. the range-driven counts the Board always had
-    var ag = d.agents || [], bl = ag.filter(function (a) { return a.status === "Blocked"; }).length, act = d.activity || [], ideas = d.ideas || [];
-    K("Blocked agents", null, ag.length + " agents", { count: bl, dot: bl ? "bad" : "ok", bad: bl > 0, href: HL.route("board", { status: "Blocked", range: H.range }) });
-    var cnt = function (list, k) { return list.filter(function (x) { return x[k] && inWin(ymdET(x[k]), w); }).length; }, pcnt = function (list, k) { return list.filter(function (x) { return x[k] && inPrior(ymdET(x[k]), w); }).length; };
-    // a range tile only shows when the data covers the whole range (no "n/a" tiles)
-    if (c.logOk) K("Log lines · " + rl, null, HL.covered(c.logMin ? ymdET(c.logMin) : null, w.pFrom) ? "prior " + pcnt(LR, "ts") : "Live log lines", { count: cnt(LR, "ts"), href: HL.route("log") });
-    if (c.actOk) K("Activity · " + rl, null, "Agent Board events", { count: cnt(act, "at") });
-    if (c.ideaOk) K("Ideas added · " + rl, null, ideas.length + " ideas synced", { count: cnt(ideas, "at") });
-  }
-
   R.board = function (d) {
-    var ag = d.agents || [], w = WIN(), rl = RL(), t = today(), strip = $("kpis");
-    rangeBar({ note: "drives runs, activity and ideas counts and the agent detail" });
-    var LR = d.logRecent || [], logMin = (d.logMin || [])[0] && d.logMin[0].min_ts, act = d.activity || [], ideas = d.ideas || [];
-    var minOf = function (list, k) { return list.map(function (x) { return x[k] ? ymdET(x[k]) : ""; }).filter(Boolean).sort()[0] || null; };
-    var logOk = HL.covered(logMin ? ymdET(logMin) : null, w.from), actOk = HL.covered(minOf(act, "at"), w.from), ideaOk = HL.covered(minOf(ideas, "at"), w.from);
-    var runs = {}; LR.forEach(function (r) { if (inWin(ymdET(r.ts), w)) runs[r.agent] = (runs[r.agent] || 0) + 1; });
-    if (strip) boardExtras().then(function (x) { boardStrip(strip, d, x[0], x[1], { logOk: logOk, actOk: actOk, ideaOk: ideaOk, logMin: logMin, minOf: minOf }); });
-    table($("agents"), {
-      rows: ag, cards: true, sort: { k: "st", dir: "asc" }, selects: [{ l: "Status", k: "status", value: H.status || "" }], level: agentLevel,
-      cols: [
-        { k: "agent", l: "Agent", cls: "nw", card: "head", cell: function (a) { return add(el("div"), dot(agentLevel(a), a.status), hl(a.agent, HL.route("board", { agent: a.agent, range: H.range }), "b"), el("div", "muted", a.title || "")); } },
-        { k: "st", l: "Status", get: function (a) { return { Blocked: 0, Working: 1, Scheduled: 2, Idle: 3 }[a.status] + ""; }, cell: function (a) { var x = el("div"); add(x, pill(a.status)); if (isStale(a.data.updated_at || a.at, 48)) x.appendChild(el("span", "stale-tag", "no update 48h")); return x; } },
-        { k: "at", l: "Last run", cls: "nw", cell: function (a) { return hl(fmtD(a.at, true), HL.route("log", { agent: a.agent })); } },
-        { k: "runs", l: "Runs · " + rl, num: true, get: function (a) { return logOk ? (runs[a.agent] || 0) : -1; }, cell: function (a) { if (!logOk) { var s = el("span", "muted", "n/a"); s.title = NA("log starts " + fmtD(logMin, true)); return s; } return hl(String(runs[a.agent] || 0), HL.route("board", { agent: a.agent, range: H.range })); } },
-        { k: "res", l: "Last result", cls: "w", get: function (a) { return a.data.last_result || ""; }, cell: function (a) { return rich(a.data.last_result || ""); } },
-        { k: "next", l: "Next run", cls: "nw", get: function (a) { return a.data.next_run || ""; }, cell: function (a) { return fmtD(a.data.next_run, true); } },
-        { k: "need", l: "Needs you / blocked by", cls: "w", get: function (a) { return a.data.needs_zain || ""; }, cell: function (a) { return a.data.needs_zain ? add(el("div"), rich(a.data.needs_zain), chipLinks(HL.itemLinks(null, null, a.data.needs_zain))) : ""; } },
-        { k: "sched", l: "Schedule", cls: "ww", card: "meta", get: function (a) { return a.data.schedule || ""; } },
-        { k: "rev", l: "Review", cls: "nw", sortable: false, get: function () { return ""; }, cell: function (a) { return reviewCell(HL.route("board", { agent: a.agent, range: H.range }), HL.agentLink(a.agent, LINKS), a.agent); } }
-      ], ref: function (a) { return a.id; }
-    });
-    var nHost = $("needs");
-    if (nHost) boardExtras().then(function (x) {
-      var rows = needsRows({ needs: d.needs || [], financeOpen: (x[0] && x[0].financeOpen) || [] }), cf = HL.confKey(H.conf), bar = el("div"), list = el("div");
-      clear(nHost); add(nHost, bar, list);
-      if (rows.some(function (r) { return r.kind === "finance"; })) confBar(bar, rows.filter(function (r) { return r.status === "open" || (r.kind === "finance" && HL.autoPosted(r.item)); }).map(function (r) { return r.item; }), cf);
-      needsTable(list, cf ? rows.filter(function (r) { return HL.confMatch(r.item, cf); }) : rows, { cards: true, empty: cf ? "Nothing at " + HL.confBadge({ confidence: cf }).label + " confidence is waiting." : null });
-    });
+    var ag = d.agents || [], w = WIN(), rl = RL(), t = today(), strip = clear($("kpis"));
+    var LR = d.logRecent || [], logMin = (d.logMin || [])[0] && d.logMin[0].min_ts, ideas = d.ideas || [];
+    var logOk = HL.covered(logMin ? ymdET(logMin) : null, w.from);
+    // some agents log under several names; one card counts them all
+    var CARD = { "hub inbox": "Hub", "hub keeper": "Hub", "stuck-item sweep": "Hub", hub: "Hub", "lead-followup": "Leads", "lead handler": "Leads", "ai-seo": "AI citations", "reel studio": "Social", "ads analytics": "Ads", "price check": "Site", "forms qa": "Site" };
+    var cardOf = function (n) { return CARD[String(n || "").toLowerCase()] || n; }, runs = {}, lastLog = {};
+    LR.forEach(function (r) { var c = cardOf(r.agent); if (inWin(ymdET(r.ts), w)) runs[c] = (runs[c] || 0) + 1; if (!lastLog[c] || r.ts > lastLog[c]) lastLog[c] = r.ts; });
+    ag.forEach(function (a) { if (lastLog[a.agent] && (!a.at || Date.parse(lastLog[a.agent]) > Date.parse(a.at))) a.at = lastLog[a.agent]; });
+    var off = ag.filter(function (a) { return a.status === "Paused"; }).length, bl = ag.filter(function (a) { return a.status === "Blocked"; }).length, wait = ag.filter(function (a) { return a.data.needs_zain && a.status !== "Paused"; }).length, tot = Object.keys(runs).reduce(function (n, k) { return n + (/^zain/i.test(k) ? 0 : runs[k]); }, 0);
+    kpi(strip, "Active agents", String(ag.length - off - bl), "of " + ag.length, { scrollTo: "agents" });
+    kpi(strip, "Blocked", String(bl), bl ? "can't move yet" : "none stuck", { bad: bl > 0, href: HL.route("board", { status: "Blocked" }) });
+    kpi(strip, "Paused", String(off), "switched off", { href: HL.route("board", { status: "Paused" }) });
+    kpi(strip, "Waiting on you", String(wait), "agents", { scrollTo: "agents" });
+    if (logOk) kpi(strip, "Jobs logged · " + rl, String(tot), "by all agents", { href: HL.route("log") });
+    teamTalk(ag);
+    agentList($("agents"), ag, runs, LR, cardOf, logOk ? rl : "");
     table($("ideas"), {
       rows: ideas, cards: true, sort: { k: "at", dir: "desc" }, selects: [{ l: "Status", k: "status" }, { l: "Owner", get: function (i) { return i.data.owner || ""; } }],
       cols: [
@@ -884,28 +800,29 @@
         { k: "up", l: "Upside", cls: "ww", get: function (i) { return i.data.upside || ""; }, cell: function (i) { return rich(i.data.upside || ""); } }
       ], ref: function (i) { return i.id; }, empty: "No ideas synced yet. Agents add them with tools/hub_sync.md."
     });
-    setTitle("activity", "Activity · " + rl);
-    table($("activity"), {
-      rows: act.filter(function (a) { return inWin(ymdET(a.at), w); }), short: true, cards: true, sort: { k: "at", dir: "desc" }, selects: [{ l: "Agent", k: "agent" }],
-      cols: [{ k: "at", l: "Time", cls: "nw", cell: function (a) { return fmtD(a.at, true); } }, { k: "agent", l: "Agent", cls: "nw", cell: function (a) { return a.agent ? hl(a.agent, HL.route("board", { agent: a.agent, range: H.range })) : ""; } }, { k: "title", l: "What happened", cls: "w", card: "head", cell: function (a) { return rich(a.title, { head: true }); } }],
-      ref: function (a) { return a.id; }, empty: actOk ? "No activity in this range." : NA("activity synced from " + fmtD(minOf(act, "at")))
-    });
-    // agent drill-down: card + runs/activity in the range, platform + doc
-    var a = H.agent && ag.filter(function (x) { return x.agent === H.agent; })[0];
-    if (!H.agent) { hideDetail(); return; }
-    var rr = LR.filter(function (r) { return r.agent === H.agent && inWin(ymdET(r.ts), w); }).map(function (r) { return { ts: r.ts, what: r.action + ": " + (r.detail || ""), link: r.link }; })
-      .concat(act.filter(function (x) { return x.agent === H.agent && inWin(ymdET(x.at), w); }).map(function (x) { return { ts: x.at, what: x.title || "", link: null }; }));
-    var close = merge(H, {}); delete close.agent;
-    var al = HL.agentLink(H.agent, LINKS);
-    showDetail({
-      title: H.agent + (a ? " · " + (a.title || "") : ""), sub: (a ? a.status : "not on the Agent Board") + " · " + rl, close: close,
-      links: [hl("All log lines", HL.route("log", { agent: H.agent })), ext(al, "Open " + ((al || {}).label || "")), docTag(H.agent)],
-      fields: (a ? [["Status", a.status], ["Last run", fmtD(a.at, true)], ["Next run", fmtD(a.data.next_run, true)], ["Schedule", a.data.schedule], ["Doing now", a.data.now], ["Last result", a.data.last_result], ["Next steps", a.data.next_steps], ["Needs you", a.data.needs_zain]].map(function (f) { return f[1] && f[0] !== "Status" && /Doing|result|steps|Needs/.test(f[0]) ? [f[0], rich(f[1], { cls: "v" })] : f; }) : [])
-        .concat([["Runs · " + rl, logOk ? String(runs[H.agent] || 0) : NA("log starts " + fmtD(logMin, true))]]),
-      table: { rows: rr, short: true, search: true, sort: { k: "ts", dir: "desc" }, cols: [{ k: "ts", l: "When (ET)", cls: "nw", cell: function (r) { return fmtD(r.ts, true); } }, { k: "what", l: "Run / activity", cls: "w", cell: function (r) { var x = el("div"); add(x, clip(r.what)); var l = link(r.link, "link"); if (l) x.appendChild(l); return x; } }], empty: "No runs or activity logged for this agent in " + rl + "." },
-      ref: a ? a.id : "agent:" + H.agent
-    });
   };
+
+  // One short row per agent; a tap opens the full output, what it needs and its last jobs. Paused agents sit in one closed group.
+  function agentList(host, ag, runs, LR, cardOf, rl) {
+    if (!host) return; clear(host); var R0 = { Blocked: 0 }, quiet = el("details", "sw-old ag-q"), nq = 0;
+    var plain = function (t) { return String(t || "").split("\n")[0].replace(/\*\*/g, "").replace(/^- /, ""); }, day = function (t) { return /^\d{4}-\d\d-\d\dT/.test(t || "") ? fmtD(t, true) : t || ""; };
+    ag.slice().sort(function (a, b) { return (a.status in R0 ? 0 : a.data.needs_zain ? 1 : 2) - (b.status in R0 ? 0 : b.data.needs_zain ? 1 : 2) || String(a.agent).localeCompare(String(b.agent)); }).forEach(function (a) {
+      var off = a.status === "Paused", st = off ? ["Paused", "g-closed"] : a.status === "Blocked" ? ["Blocked", "g-blocked"] : ["Active", "g-done"], n = runs[a.agent] || 0;
+      var box = el("details", "ag-d"), sm = el("summary"), body = el("div", "ag-b"), drawn = false;
+      add(sm, el("b", "", { TaxSavings: "Tax savings", SocialComments: "Social comments", LeadEngine: "Lead engine" }[a.agent] || a.agent), el("span", "pill " + st[1], st[0]), el("span", "ag-o", plain(a.data.last_result) || a.title || ""), el("span", "ag-w", off ? "" : a.data.needs_zain ? "Needs you: " + plain(a.data.needs_zain) : (rl && n ? n + (n === 1 ? " job" : " jobs") + " in " + rl.replace("d", " days") : "")));
+      var draw = function () {
+        if (drawn) return; drawn = true; var sec = function (t, x) { return add(el("div", "sw-s"), el("h3", "", t), x); }, l = el("div", "sw-col"), r = el("div", "sw-col");
+        add(l, el("p", "muted", a.title || ""), a.data.last_result ? sec("Last output", rich(a.data.last_result)) : null, a.data.now ? sec("Now", el("p", "", a.data.now)) : null, a.data.next_steps ? sec("Next steps", rich(a.data.next_steps)) : null);
+        if (a.data.needs_zain && !off) add(r, sec("Needs you", add(el("div"), rich(a.data.needs_zain), chipLinks(HL.itemLinks(null, null, a.data.needs_zain)))));
+        add(r, sec("Schedule", el("p", "", [a.data.schedule, a.data.next_run && !off ? "Next: " + day(a.data.next_run) : "", a.at ? "Last: " + fmtD(a.at, true) : ""].filter(Boolean).join(" · ") || "Not scheduled")));
+        var jobs = LR.filter(function (x) { return cardOf(x.agent) === a.agent; }).slice(0, 5); if (jobs.length) { var ul = el("ul", "sw-pts"); jobs.forEach(function (x) { ul.appendChild(add(lt("li", "", x.detail || x.action), el("span", "muted", " · " + fmtD(x.ts, true)))); }); add(r, sec("Last jobs", ul)); }
+        add(r, commentBox(a.id, "comment", "Tell " + a.agent + " something")); add(body, l, r);
+      };
+      box.addEventListener("toggle", function () { if (box.open) draw(); }); if (H.agent === a.agent) { draw(); box.open = true; }
+      add(box, sm, body); if (off) { quiet.appendChild(box); nq++; if (H.agent === a.agent) quiet.open = true; } else host.appendChild(box);
+    });
+    if (nq) { quiet.insertBefore(el("summary", "", "Paused (" + nq + ")"), quiet.firstChild); host.appendChild(quiet); }
+  }
 
   // ----- Calendar: one row per piece of content, one cell group per platform (matrix) -----
   var PCOLS = [["LI", "LinkedIn"], ["IG/FB", "Instagram + Facebook (Meta shows the Facebook copy's numbers)"], ["TT", "TikTok"], ["YT", "YouTube Shorts"], ["Pin", "Pinterest"], ["Blog", "Blog"], ["NL", "Newsletter"]];
@@ -1217,7 +1134,8 @@
     kpi(strip, "Transaction questions", open(txn) + " open", txn.length + " total", { bad: open(txn) > 0, href: F({ group: "txn", range: H.range }) });
     kpi(strip, "Other finance questions", open(otherRows) + " open", "decisions and setup", { bad: open(otherRows) > 0, href: F({ group: "other", range: H.range }) });
     kpi(strip, "Answered · " + rl, String(answered), "by you, here on the hub");
-    kpi(strip, "Done", String(f.filter(function (x) { return x.status === "done"; }).length), "posted in QuickBooks (all time)", { href: F({ group: "txn", status: "done", range: H.range }) });
+    kpi(strip, "To post in QuickBooks", String((d.toPost || []).length), "answered, not booked yet", { scrollTo: "finPost" });
+    kpi(strip, "Posted", String(f.filter(function (x) { return x.qbo === "posted"; }).length), "booked in QuickBooks (all time)", { href: F({ group: "txn", status: "done", range: H.range }) });
     var qb = HL.platformLink("QuickBooks", LINKS); kpi(strip, "QuickBooks", "Banking ↗", "bank feed and categories", { ext: qb });
     var g = H.group === "txn" || H.group === "other" ? H.group : "", one = H.q || "";
     var sec = function (id) { var n = $(id); return n && n.closest(".pn"); }, st = ["open", "new", "seen", "done", "auto-posted"].indexOf(H.status) >= 0 ? H.status : one ? "" : "open";
@@ -1238,6 +1156,9 @@
     needsTable(oHost, oList, { empty: cf ? "No " + HL.confBadge({ confidence: cf }).label + " confidence questions here." : "No other finance questions right now. Finance adds them with kind 'other' (tools/hub_sync.md)." });
     if (g) { var c = merge(H, {}); delete c.group; delete c.q; var fb = $("finFilter"); if (fb) { clear(fb); fb.hidden = false; fb.appendChild(filterChip("Showing " + (g === "txn" ? "transaction questions" : "other finance questions") + " only", "#" + HL.qs(c))); } }
     else { var fb2 = $("finFilter"); if (fb2) { clear(fb2); fb2.hidden = true; } }
+    var ph = $("finPost"); if (ph) table(ph, { rows: d.toPost || [], short: true, sort: { k: "q", dir: "asc" }, cols: [
+      { k: "q", l: "Item", cls: "w", get: function (r) { return r.question; }, cell: function (r) { return add(el("div"), clip(String(r.question).replace(/ Note: [\s\S]*$/, "")), linkRow("fin:" + r.id, "")); } },
+      { k: "a", l: "Your answer", cls: "ww", get: function (r) { return r.zain_answer || ""; } }, { k: "n", l: "How Finance books it", cls: "w", get: function (r) { return r.agent_note || ""; }, cell: function (r) { return clip(r.agent_note || ""); } }], empty: "Everything you answered is booked." });
     var ga = $("finAsk"); if (ga) { clear(ga).appendChild(commentBox("finance:general", "question", "Ask Finance anything (not tied to a row)")); }
   };
 
@@ -1411,17 +1332,6 @@
       ref: "lead:" + x.id });
   };
 
-  function tasksForm(host) {
-    if (!host) return; clear(host);
-    var area = el("select", "fld"); ["general", "site", "blog", "social", "ads", "store", "finance", "leads", "freelance"].forEach(function (a) { area.appendChild(new Option(a, a)); }); area.setAttribute("aria-label", "Area");
-    var ta = el("textarea", "fld"); ta.maxLength = 4000; ta.rows = 2; ta.placeholder = "Ask the agents for anything: a change, a post, a report…"; ta.setAttribute("aria-label", "New request");
-    var msg = el("span", ""), send = btn("btn-s gold", "Send request", function () {
-      var b = ta.value.trim(); if (!b) { msg.className = "err-msg"; msg.textContent = "Write the request first."; return; }
-      send.disabled = true; post("/api/hub/request", { area: area.value, body: b }).then(function (j) { msg.className = "ok-msg"; msg.textContent = "Sent ✓ request #" + j.request.id; ta.value = ""; })
-        .catch(function (e) { msg.className = "err-msg"; msg.textContent = "Not sent (" + e.message + ")"; }).then(function () { send.disabled = false; });
-    });
-    add(host, add(el("div", "cbox"), ta, add(el("div", "row-acts"), area, send, msg)));
-  }
   R.controls = function (d) {
     // Business health (Zain 2026-12-15: "build the hub for a small business ... with the proper things and controls set in place").
     // Scorecard with targets, weekly controls with evidence from the log, open issues, and who approves what.
@@ -1448,7 +1358,7 @@
     kpi(k, "Open leads", open.length, onUs.length + " waiting on us", { bad: onUsLate.length > 0, scrollTo: "issues" });
     kpi(k, "New leads · 30 days", d30.length, won30.length + " signed");
     kpi(k, "Overdue", overItems.length + overDl.length, "client work + deadlines", { bad: overItems.length + overDl.length > 0, scrollTo: "issues" });
-    kpi(k, "Decisions waiting on you", NE.length + FO.length, oldNeeds.length + " older than 3 days", { bad: oldNeeds.length > 0, href: "/hub/board/" });
+    kpi(k, "Decisions waiting on you", NE.length + FO.length, oldNeeds.length + " older than 3 days", { bad: oldNeeds.length > 0, href: "/hub/" });
 
     // Scorecard: measure, target, actual, status
     var conv = d30.length ? Math.round(100 * won30.length / d30.length) : null;
@@ -1486,7 +1396,7 @@
     onUsLate.forEach(function (x) { IS.push(["Reply to " + (x.full_name || x.first_name || "lead"), "Zain", "They wrote " + ago(ms(x.last_in_at)) + ". Draft is in Lead tracker.", "/hub/leads/"]); });
     overItems.forEach(function (i) { var x = L.filter(function (l) { return l.id === i.lead_id; })[0] || {}; IS.push(["Overdue: " + i.title, i.owner || "Zain", (x.full_name || x.first_name || "") + " · was due " + i.due, "/hub/leads/"]); });
     overDl.forEach(function (x) { IS.push(["Overdue deadline: " + x.title, x.owner || "Zain", "Was due " + x.due, "/hub/all/#type=deadline", linkRow("deadline:" + x.id, x.title)]); });
-    oldNeeds.forEach(function (n) { IS.push(["Decision: " + n.title, "Zain", (n.agent || "Agent") + " asked " + ago(ms(n.created_at)), "/hub/board/", linkRow("need:" + n.id, n.title + "\n" + (n.detail || ""))]); });
+    oldNeeds.forEach(function (n) { IS.push(["Decision: " + n.title, "Zain", (n.agent || "Agent") + " asked " + ago(ms(n.created_at)), "/hub/", linkRow("need:" + n.id, n.title + "\n" + (n.detail || ""))]); });
     noBilal.forEach(function (x) { IS.push(["Add Bilal to CC: " + x.subject, "Hub", "Every client draft copies Bilal", "/hub/leads/", chipLinks([{ label: "Open draft", url: x.gmail_url }])]); });
     stale.forEach(function (c) { IS.push(["No recent evidence: " + c[0], c[1], "Expected " + c[2].toLowerCase() + ". Check the agent's last run.", "/hub/board/"]); });
     var host = clear($("issues"));
@@ -1510,25 +1420,6 @@
     add(clear($("dao")), add(el("div", "tw"), t3));
   };
 
-  R.tasks = function (d) {
-    tasksForm($("reqForm"));
-    table($("reqs"), {
-      rows: d.requests || [], sort: { k: "id", dir: "desc" }, selects: [{ l: "Status", k: "status" }, { l: "Area", k: "area" }],
-      cols: [{ k: "id", l: "#", num: true }, { k: "created_at", l: "Asked (ET)", cls: "nw", cell: function (r) { return fmtD(r.created_at, true); } }, { k: "area", l: "Area", cell: function (r) { var ar = { ads: "ads", finance: "finance", leads: "leads", social: "calendar", blog: "calendar" }[r.area]; return ar ? hl(r.area, HL.route(ar)) : r.area; } },
-        { k: "body", l: "Request", cls: "w", cell: function (r) { return add(el("div"), clip(r.body), linkRow("request:" + r.id, "")); } }, { k: "status", l: "Status", cell: function (r) { return mpill(r.status); } },
-        { k: "agent_note", l: "Agent reply", cls: "w", cell: function (r) { return r.agent_note ? lt("div", "note", r.agent_note) : el("span", "muted", "—"); } }],
-      ref: function (r) { return "request:" + r.id; }, empty: "No requests yet. Use the box above."
-    });
-    var inputs = (d.allComments || []).map(function (c) { return { t: c.created_at, type: c.kind || "comment", where: c.page + " · " + c.item_ref, href: HL.refHref(c.page, c.item_ref), body: c.body, status: c.status, note: c.agent_note }; });
-    (d.needs || []).filter(function (n) { return n.answer; }).forEach(function (n) { inputs.push({ t: n.answered_at, type: "answer", where: "needs · " + n.id, href: n.ref ? HL.refHref("home", n.ref) : HL.route("home"), body: n.answer, status: n.status, note: n.agent_note }); });
-    table($("inputs"), {
-      rows: inputs, sort: { k: "t", dir: "desc" }, selects: [{ l: "Type", k: "type" }, { l: "Status", k: "status" }],
-      cols: [{ k: "t", l: "When (ET)", cls: "nw", cell: function (r) { return fmtD(r.t, true); } }, { k: "type", l: "Type" }, { k: "where", l: "On", cls: "ww", cell: function (r) { return hl(r.where, r.href); } }, { k: "body", l: "What you said", cls: "w", cell: function (r) { return clip(r.body); } },
-        { k: "status", l: "Status", cell: function (r) { return mpill(r.status); } }, { k: "note", l: "Agent reply", cls: "w", cell: function (r) { return r.note ? lt("div", "note", r.note) : el("span", "muted", "—"); } }],
-      empty: "Nothing sent from the hub yet."
-    });
-  };
-
   R.log = function () { pollLog($("log"), $("logAgent")); };
 
   // ---------- v3: Everything page (Zain 2026-11-20: "i dont see everything") ----------
@@ -1540,8 +1431,8 @@
     }
     (d.deadlinesAll || []).forEach(function (r) { push("deadline", r.id, r.due, r.title, r.status, r.owner || r.area, r.note, HL.route("home"), r.link, "deadline:" + r.id, r.action); });
     (d.leadsAll || []).forEach(function (r) { push("lead", r.id, (r.received_at || "").slice(0, 10), (r.full_name || r.first_name || "Lead") + (r.topic ? " · " + r.topic : ""), r.state === "closed" ? "closed" : r.status, r.source, (r.note || "") + (r.reminder_at ? " · next: " + r.reminder_at : ""), HL.route("leads", { lead: r.id, range: "all" }), null, "lead:" + r.id); });
-    (d.needsAll || []).forEach(function (r) { push("decision", r.id, (r.created_at || "").slice(0, 10), r.title, r.status === "new" || r.status === "seen" ? "done" : r.status, r.agent, r.agent_note || r.detail, HL.route("board"), null, "need:" + r.id); });
-    (d.requests || []).forEach(function (r) { push("request", r.id, (r.created_at || "").slice(0, 10), r.body, r.status, r.area, r.agent_note, HL.route("tasks"), null, "request:" + r.id); });
+    (d.needsAll || []).forEach(function (r) { push("decision", r.id, (r.created_at || "").slice(0, 10), r.title, r.status === "new" || r.status === "seen" ? "done" : r.status, r.agent, r.agent_note || r.detail, HL.route("home"), null, "need:" + r.id); });
+    (d.requests || []).forEach(function (r) { push("request", r.id, (r.created_at || "").slice(0, 10), r.body, r.status, r.area, r.agent_note, HL.route("board", { tab: "hub" }), null, "request:" + r.id); });
     (d.calNext || []).forEach(function (r) { push("post", r.id, r.date + (r.time ? " " + r.time : ""), r.title, r.status, r.platform, r.note, HL.route("calendar", { item: r.id }), r.link, r.id); });
     (d.agents || []).forEach(function (r) { var x = r.data || {}; push("agent", null, (r.updated_at || r.at || "").slice(0, 10), r.agent + (x.now ? " · " + x.now : ""), r.status, x.next_run, x.needs_zain || x.last_result, HL.route("board", { agent: r.agent }), null, "agent:" + r.agent); });
     (d.ideas || []).slice(0, 60).forEach(function (r) { push("idea", r.id, (r.at || "").slice(0, 10), r.title, r.status, r.agent, (r.data || {}).progress, HL.route("board"), null, r.id); });
@@ -1591,9 +1482,9 @@
     var isOpen = function (w) { return !(w.answer && w.answer.fresh); };
     var bullets = function (list) { var ul = el("ul", "sw-pts"); list.forEach(function (t) { ul.appendChild(lt("li", "", t)); }); return ul; };
     function send(p, keep) {
-      return post("/api/hub/swanson", p, keep).then(function (j) { d.messages.unshift(j.message); msgs(); kpis(); return j; });
+      return post("/api/hub/swanson", p, keep).then(function (j) { d.messages.unshift(j.message); kpis(); return j; });
     }
-    var TABS = [["clients", "Clients", ["swClients"]], ["needs", "Needs you", ["swNeeds"]], ["drafts", "Drafts", ["swDrafts"]], ["dates", "Deadlines", ["swDue", "swBlocked"]], ["messages", "Messages", ["swForm", "swMsgs"]], ["reports", "Daily reports", ["swReports"]]];
+    var TABS = [["clients", "Clients", ["swClients"]], ["needs", "Needs you", ["swNeeds"]], ["drafts", "Drafts", ["swDrafts"]], ["dates", "Deadlines", ["swDue", "swBlocked"]], ["messages", "Send a message", ["swForm"]], ["reports", "Daily reports", ["swReports"]]];
     var TAB = TABS.some(function (x) { return x[0] === H.tab; }) ? H.tab : "clients";
     function kpis() {
       var W = (d.waiting || []).filter(isOpen).length, late = (d.deadlines || []).filter(function (x) { return x.late; }).length, open = (d.messages || []).filter(function (m) { return m.from !== "Swanson Admin" && /^(new|seen|in_progress|part answered)$/.test(m.status); }).length;
@@ -1754,30 +1645,76 @@
       (d.blocked || []).forEach(function (x) { b.appendChild(add(el("div", "sw-r one"), add(el("div"), lt("div", "", x.text), el("div", "muted", names(x.clients)), chipLinks(x.links)))); });
       if (!b.childNodes.length) b.appendChild(el("div", "empty", "Nothing blocked."));
     }
-    function msgs() {
-      var h = clear($("swMsgs")), M = d.messages || [], shown = el("div");
-      if (!M.length) { h.appendChild(el("div", "empty", "No messages yet.")); return; }
-      M.forEach(function (m, i) {
-        var c = el("div", "sw-m"), st = SW_MS[m.status] || [m.status, "g-open"], sub = String(m.subject || "").replace(/^(Question|Task|Comment|Decision): .*$/, "");
-        var from = m.from === "ZAIN" ? "You" : m.from === "MFA HUB" ? "MFA Hub, for you" : m.from;
-        add(c, add(el("div", "sw-mh"), tag(st), el("b", "", from + " → " + m.to), el("span", "muted", [m.client, fmtD(m.ts, true)].filter(Boolean).join(" · "))), sub ? el("div", "sw-t", sub) : null, more(lt("div", "sw-x", m.body)));
-        m.replies.forEach(function (r) { add(c, add(el("div", "sw-re"), el("div", "th-h", (r.from || "Swanson Admin") + " · " + fmtD(r.ts, true)), more(lt("div", "sw-x", r.body)))); });
-        if (!m.replies.length && m.note) add(c, el("div", "note", (m.to === "MFA Hub" ? "MFA Hub: " : "Swanson Admin: ") + m.note));
-        else if (m.status === "new") add(c, el("div", "muted", m.to === "MFA Hub" ? "Waiting for the MFA Hub to pick it up" : "Waiting for Swanson Admin's nightly pickup, about 10:50 PM ET"));
-        if (i >= 6) c.hidden = true; shown.appendChild(c);
-      });
-      h.appendChild(shown);
-      if (M.length > 6) { var mb = btn("btn-s line sw-all", "Show all " + M.length, function () { [].forEach.call(shown.children, function (x) { x.hidden = false; }); mb.parentNode.removeChild(mb); fitMore(h); }); h.appendChild(mb); }
-      fitMore(h);
-    }
     function reports() {
       var h = clear($("swReports")); (d.reports || []).forEach(function (r) { var de = el("details", "sw-rep"); add(de, el("summary", "", fmtD(r.day) + " report"), lt("div", "sw-x", r.body)); h.appendChild(de); });
       if (!h.childNodes.length) h.appendChild(el("div", "empty", "No reports yet."));
     }
     function refresh() { needs(); clients(); }
     var note = $("swNote"); if (note) { clear(note); note.hidden = d.parsedOk !== false; if (d.parsedOk === false) note.appendChild(el("div", "empty", "The newest report came in a layout this page couldn't sort. Read it in full under Daily reports.")); }
-    kpis(); refresh(); lists(); drafts(); clear($("swForm")).appendChild(form(null)); msgs(); reports();
+    kpis(); refresh(); lists(); drafts(); clear($("swForm")).appendChild(form(null)); reports();
   };
+
+  // ---------- Team talk (Dec 29, 2026): Claude, Gemini, OPS and the other agents in one conversation ----------
+  // Part of the Team page. Data: GET /api/hub/team. Zain only.
+  var TT = null;
+  function teamTalk(agents) {
+    if (!$("tmFeed")) return;
+    if (TT) { talk(TT, agents); return; }
+    getJSON("/api/hub/team").then(function (d) { TT = d; talk(d, agents); }).catch(function (e) { clear($("tmFeed")).appendChild(el("div", "empty", "Couldn't load the messages (" + e.message + "). Refresh to try again.")); });
+  }
+  function talk(d, agents) {
+    var CH = [["all", "All"], ["gemini", "Gemini"], ["ops", "OPS"], ["agents", "Other agents"], ["hub", "You and Claude"]], cur = CH.some(function (c) { return c[0] === H.tab; }) ? H.tab : "all", limit = 6;
+    var ST = { "new": ["Sent", "g-open"], seen: ["Picked up", "g-in_progress"], in_progress: ["In progress", "g-in_progress"], done: ["Answered", "g-done"] };
+    var feed = d.feed || [], L = {}; (d.lines || []).forEach(function (x) { L[x.channel] = x; });
+    // ---- connections
+    var LN = [["gemini", "Claude and Gemini", "Claude reads the shared Drive folder at 8:27 AM, 12:27, 4:27 and 8:27 PM. Gemini reads it on its own schedule.", d.folder, "Open the folder"],
+      ["ops", "Claude and OPS", "Swanson Admin carries messages to and from OPS every 2 hours, weekdays 8:50 AM to 6:50 PM.", "/hub/swanson/", "Open Swanson"]], lh = clear($("tmLines"));
+    LN.forEach(function (x) {
+      var s = L[x[0]] || {}, r = el("div", "tm-l"), a = el("a", "ext", x[4]); a.href = x[3]; if (/^https/.test(x[3])) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+      add(r, el("b", "", x[1]), el("span", "", x[2]), add(el("span", "tm-w"), s.heard ? "Last heard " + when(s.heard) : "Nothing received yet", s.waiting ? el("em", "", s.waiting + " waiting to be picked up") : null), a); lh.appendChild(r);
+    });
+    // ---- composer (also used for replies)
+    function form(o) {
+      var box = el("div", "cbox tm-f"), ta = el("textarea", "fld"), row = el("div", "row-acts"), msg = el("span", ""), to = null;
+      if (!o.to) {
+        to = el("select", "fld"); to.id = "tmTo"; to.setAttribute("aria-label", "Send to");
+        [["claude", "Claude (MFA Admin)"], ["gemini", "Gemini"], ["ops", "OPS"], ["all", "All three"]].forEach(function (x) { to.appendChild(new Option(x[1], x[0])); });
+        agents.forEach(function (a) { if (!/^(Hub|Gemini|OPS)$/.test(a.agent) && a.status !== "Paused") to.appendChild(new Option("Agent: " + a.agent, "agent:" + a.agent)); }); to.value = "claude";
+      }
+      ta.rows = o.to ? 2 : 3; ta.maxLength = 4000; ta.placeholder = o.to ? "Your comment" : "Ask, assign or comment"; ta.setAttribute("aria-label", "Message");
+      var b = btn("btn-s gold", "Send", function () {
+        var v = ta.value.trim(); if (!v) { msg.className = "err-msg"; msg.textContent = "Write the message first."; return; }
+        b.disabled = true; msg.className = "muted"; msg.textContent = "Sending…"; var p = { to: o.to || to.value, body: v }; if (o.subject) p.subject = o.subject; if (o.reply_to) p.reply_to = o.reply_to;
+        post("/api/hub/team", p).then(function () { ta.value = ""; msg.className = "ok-msg"; msg.textContent = "Sent ✓"; return getJSON("/api/hub/team").then(function (n) { TT = n; feed = n.feed || feed; draw(); }).catch(function () { /* it is saved; the next refresh shows it */ }); })
+          .catch(function (e) { msg.className = "err-msg"; msg.textContent = "Not sent (" + e.message + ")"; }).then(function () { b.disabled = false; });
+      });
+      add(row, to, b, msg); add(box, ta, row); return box;
+    }
+    clear($("tmForm")).appendChild(form({}));
+    // ---- conversation
+    function one(m, top) {
+      var c = el("div", top ? "tm-m" : "tm-r"), h = el("div", "sw-mh"), st = ST[m.status] || [m.status, "g-open"], zain = m.from === "Zain", txt = String(m.body || "");
+      add(h, el("b", "", zain ? "You" : m.from), el("span", "muted", "to " + (m.to === "Zain" ? "you" : m.to)), el("span", "muted", m.ts ? when(m.ts) : ""), zain ? el("span", "pill " + st[1], st[0]) : null);
+      add(c, h, m.subject ? el("div", "sw-t", m.subject) : null); var x = lt("div", "sw-x tm-x", txt); c.appendChild(x);
+      if (txt.length > 420 || txt.split("\n").length > 6) { x.classList.add("cut"); var b = btn("tm-more", "Show all", function () { var on = x.classList.toggle("cut"); b.textContent = on ? "Show all" : "Show less"; }); c.appendChild(b); }
+      if (m.link) { var a = el("a", "ext", /^\/hub/.test(m.link) ? "Open the full report" : "Open the document"); a.href = /^\/hub\//.test(m.link) ? m.link : HL.safeUrl(m.link) || "#"; if (/^https/.test(m.link)) { a.target = "_blank"; a.rel = "noopener noreferrer"; } c.appendChild(a); }
+      if (m.note) add(c, add(el("div", "sw-re"), el("div", "th-h", "Reply"), lt("div", "sw-x", m.note)));
+      return c;
+    }
+    function draw() {
+      var h = clear($("tmFeed")), bar = el("div", "sw-tabs tm-tabs"), list = feed.filter(function (m) { return cur === "all" || m.channel === cur; });
+      CH.forEach(function (c) { var n = feed.filter(function (m) { return c[0] === "all" || m.channel === c[0]; }).length, a = btn("sw-tab" + (c[0] === cur ? " on" : ""), c[1], function () { cur = c[0]; limit = 6; draw(); }); a.setAttribute("aria-pressed", String(c[0] === cur)); if (n) a.appendChild(el("em", "", String(n))); bar.appendChild(a); });
+      h.appendChild(bar);
+      if (!list.length) h.appendChild(el("div", "empty", "No messages here yet."));
+      list.slice(0, limit).forEach(function (m) {
+        var c = one(m, true); m.replies.forEach(function (r) { c.appendChild(one(r, false)); });
+        var to = m.channel === "gemini" ? "gemini" : m.channel === "ops" ? "ops" : "claude", f = null, b = btn("tm-more", "Comment", function () { if (f) { f.remove(); f = null; return; } f = form({ to: to, subject: (m.subject || String(m.body).split("\n")[0]).slice(0, 200), reply_to: /^[ts]/.test(m.id) ? m.id : null }); c.appendChild(f); f.querySelector("textarea").focus(); });
+        c.appendChild(b); h.appendChild(c);
+      });
+      if (list.length > limit) h.appendChild(btn("btn-s line sw-all", "Show older (" + (list.length - limit) + ")", function () { limit += 30; draw(); }));
+    }
+    draw();
+  }
 
   // ---------- v3 shell: sidebar counts, account links, mobile menu ----------
   function shell(d) {
@@ -1805,7 +1742,7 @@
   // ---------- iPhone app layout (Dec 28, 2026) ----------
   // On phones: long secondary panels start closed (a tap opens them and the choice is kept), and long deadline lists show 5 first.
   var PHONE = window.matchMedia && window.matchMedia("(max-width:760px)").matches;
-  var SHUT = { home: ["chm", "pipe", "agl", "lanes", "log", "reqForm"], board: ["ideas", "activity"], calendar: ["tot"], tasks: ["inputs"], finance: ["finOther", "finAsk"], controls: ["dao"] };
+  var SHUT = { home: ["chm"], board: ["tmLines", "ideas"], calendar: ["tot"], finance: ["finOther", "finAsk"], controls: ["dao"] };
   function phoneFolds() {
     if (!PHONE) return;
     (SHUT[PAGE] || []).forEach(function (id) {
@@ -1830,7 +1767,6 @@
     status("Loading…");
     if (PAGE === "log") { R.log(); syncLabel(); getJSON("/api/hub/data?page=leads").then(shell).catch(function () {}); return; }
     if (PAGE === "swanson") getJSON("/api/hub/data?page=leads").then(shell).catch(function () {});
-    if (PAGE === "board") boardExtras(); // fetched in parallel for the Board's metric tiles
     getJSON(PAGE === "swanson" ? "/api/hub/swanson" : "/api/hub/data?page=" + encodeURIComponent(PAGE)).then(function (d) {
       DATA = d; LINKS = HL.index(d.links); indexComments(d.comments); phoneFolds(); shell(d); R[PAGE](d); phoneShorten();
       syncLabel();
