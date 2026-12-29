@@ -140,10 +140,11 @@
   ],
   "visa_checked": "2026-12-29T16:40-05:00",
   "profiles": {
-   "se": "Self-employed or 1099 (U.S. citizen, green card holder or tax resident)",
-   "f1c": "F-1 student on OPT or CPT, paid as a contractor (1099), nonresident for tax",
-   "f1w": "F-1 student on OPT or CPT, paid on a W-2, nonresident for tax",
-   "h1b": "H-1B or other work visa, paid on a W-2, tax resident"
+   "se": "Self-employed U.S. citizen or green card holder",
+   "f1c": "Student or exchange visa (F, J, M, Q, including OPT and CPT) on a 1099, nonresident for tax",
+   "f1w": "Student or exchange visa (F, J, M, Q, including OPT and CPT) on a W-2, nonresident for tax",
+   "h1b": "Work visa (H, L, O, P, R, TN, E-3) on a W-2, tax resident",
+   "ead": "Work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed, tax resident; same answers as se"
   },
   "url": "https://mfa-advisory.com/tools/is-it-deductible/deductions.json",
   "page": "https://mfa-advisory.com/tools/is-it-deductible/",
@@ -3280,10 +3281,10 @@
    ],
    "verdict": "deductible",
    "percent": null,
-   "rule": "U.S. citizens and resident aliens can take the standard deduction instead of itemizing. Nonresident aliens can't, except students and business apprentices from India under Article 21(2) of the U.S.–India tax treaty.",
+   "rule": "U.S. citizens and resident aliens can take the standard deduction instead of itemizing. Nonresident aliens can't, unless an income tax treaty with their home country specifically allows it.",
    "limits": "2026: $16,100 for single filers and married people filing separately, $32,200 for married couples filing jointly.",
    "records": "None.",
-   "applies_to": "U.S. citizens and resident aliens; Indian students and business apprentices under the treaty.",
+   "applies_to": "U.S. citizens and resident aliens, and nonresidents whose tax treaty specifically allows it.",
    "source_url": "https://www.irs.gov/publications/p519",
    "source_title": "IRS Publication 519 (2025), U.S. Tax Guide for Aliens",
    "also": [
@@ -3311,11 +3312,11 @@
    "visa": {
     "f1c": [
      "no",
-     "Not while you're a nonresident. You itemize the few deductions nonresidents are allowed instead. The one exception is students and business apprentices from India, who can claim it under the U.S.–India tax treaty ($16,100 for a single filer for 2026)."
+     "Not while you're a nonresident. You itemize the few deductions nonresidents are allowed instead. The only exception is when the tax treaty with your home country specifically allows it, so check yours before you file."
     ],
     "f1w": [
      "no",
-     "Not while you're a nonresident. You itemize the few deductions nonresidents are allowed instead. The one exception is students and business apprentices from India, who can claim it under the U.S.–India tax treaty ($16,100 for a single filer for 2026)."
+     "Not while you're a nonresident. You itemize the few deductions nonresidents are allowed instead. The only exception is when the tax treaty with your home country specifically allows it, so check yours before you file."
     ],
     "h1b": [
      "yes",
@@ -3593,7 +3594,7 @@
    ],
    "verdict": "not",
    "percent": 0,
-   "rule": "Personal, living and family expenses aren't deductible. Nonresident aliens generally can't claim dependents, with narrow exceptions for U.S. nationals, residents of Canada, Mexico and South Korea, and students and business apprentices from India.",
+   "rule": "Personal, living and family expenses aren't deductible. Nonresident aliens generally can't claim dependents, with narrow exceptions that depend on your home country (Publication 519 lists them).",
    "limits": "0%.",
    "records": "None.",
    "applies_to": "All taxpayers.",

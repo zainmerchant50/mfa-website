@@ -47,15 +47,19 @@ ANSWERS = {
 }
 # Extra answer used only for a visa status (never as an entry's own answer)
 STATUS_ANSWERS = {**ANSWERS, "check": {"label": "Check first", "line": "It can count for your status, but there's a catch. Read the note before you claim it."}}
-# The four situations of the "Show answers for" filter: id, chip line 1, chip line 2, name used in sentences
-PROFILES = [("se", "Self-employed", "Citizen or tax resident", "self-employed (U.S. citizen or tax resident)"),
-            ("f1c", "F-1 OPT or CPT", "Paid on a 1099", "F-1 OPT or CPT, paid on a 1099"),
-            ("f1w", "F-1 OPT or CPT", "Paid on a W-2", "F-1 OPT or CPT, paid on a W-2"),
-            ("h1b", "H-1B, other work visa", "Paid on a W-2", "H-1B or another work visa, paid on a W-2")]
+# The five situations of the "Show answers for" filter: id, chip line 1, chip line 2, name used in sentences
+PROFILES = [("se", "Self-employed", "Citizen or green card", "self-employed (U.S. citizen or green card holder)"),
+            ("f1c", "Student or exchange visa", "F, J, M, Q, on a 1099", "student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099"),
+            ("f1w", "Student or exchange visa", "F, J, M, Q, on a W-2", "student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2"),
+            ("h1b", "Work visa", "H, L, O, P, R, TN, E, on a W-2", "work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2"),
+            ("ead", "Work permit or investor", "1099 or your own business", "work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed")]
+VPS = tuple(p[0] for p in PROFILES[1:])
 PNAME = {p[0]: p[3] for p in PROFILES}
 NOTE_NR = "Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income."
 NOTE_NR_NO = "Same answer as for any self-employed person."
 NOTE_SAME_NO = "Same answer. Your visa or tax status doesn't change it."
+NOTE_EAD = "Same rule as for a citizen, once you're a tax resident. You claim it on Schedule C with Form 1040."
+NOTE_EAD_P = "Same rule as for a citizen, once you're a tax resident. It goes on your personal return, Form 1040."
 NOTE_W2 = ("Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a "
            "federal return. If you paid it for your job, ask your employer to reimburse you.")
 TECH = {"deductible": "Deductible", "partly": "Partly deductible", "depends": "Depends on the facts", "not": "Not deductible"}
@@ -219,7 +223,7 @@ def check_data():
         assert e.get("scope") in ("biz", "biz_no", "se_adj", "personal"), f'{e["slug"]}: scope missing'
         for p, v in e.get("visa", {}).items():
             assert p in PNAME and p != "se" and v[0] in STATUS_ANSWERS and v[1].strip(), f'{e["slug"]}: bad visa note for {p}'
-        for p in ("f1c", "f1w", "h1b"):
+        for p in VPS:
             status(e, p)   # raises when a personal-return or self-employed-only entry has no note for a status
 
 
@@ -231,6 +235,8 @@ def status(e, p):
     if v:
         return v[0], v[1]
     sc = e["scope"]
+    if p == "ead":
+        return e["answer"], (NOTE_SAME_NO if e["answer"] == "no" else NOTE_EAD if sc == "biz" else NOTE_EAD_P)
     if sc == "biz_no":
         return "no", NOTE_SAME_NO
     assert sc == "biz", f'{e["slug"]}: a {sc} entry needs its own note for {p}'
@@ -272,10 +278,10 @@ def pill(e, big=False, live=False):
 
 
 def visa_fold(e):
-    """The three status notes for one expense, always in the HTML (readable without JavaScript)."""
+    """The status notes for one expense, always in the HTML (readable without JavaScript)."""
     rows = "".join(f'<div class="vz-r" data-p="{p}"><dt>{esc(PNAME[p][0].upper() + PNAME[p][1:])}</dt>'
-                   f'<dd>{pill({"answer": status(e, p)[0]})}<span>{esc(status(e, p)[1])}</span></dd></div>' for p in ("f1c", "f1w", "h1b"))
-    return (f'<details class="acct vz"><summary>On a student or work visa?</summary><div class="acct-in"><dl>{rows}</dl>'
+                   f'<dd>{pill({"answer": status(e, p)[0]})}<span>{esc(status(e, p)[1])}</span></dd></div>' for p in VPS)
+    return (f'<details class="acct vz"><summary>On a visa or work permit?</summary><div class="acct-in"><dl>{rows}</dl>'
             f'<p class="vz-more"><a href="#visa">What changes on a visa</a></p></div></details>')
 
 
@@ -346,25 +352,30 @@ FAQ = [
      "It's written for self-employed people and small businesses. W-2 employees generally can't deduct unreimbursed job costs such as car expenses "
      "or a home office. Pick a W-2 option under “Show answers for” to see the few personal-return items that can still count, such as student loan "
      "interest and state income tax."),
-    ("Can F-1 students on OPT or CPT deduct business expenses?",
+    ("Can students on an F-1, J-1 or M-1 visa deduct business expenses?",
      "If you're paid as a contractor on a 1099, yes: ordinary and necessary costs connected with your U.S. business income go on Schedule C, which a "
      "nonresident files with Form 1040-NR. If you're paid on a W-2, no: employees can't deduct job costs they pay themselves on a federal return. "
-     "Whether your work authorization allows contract work is a separate immigration question, so check with your DSO."),
+     "That covers OPT and CPT work too. Whether your status allows contract work is a separate immigration question, so check with your school or program "
+     "sponsor."),
     ("Do F-1 students pay self-employment tax on 1099 income?",
      "Generally not while they are nonresident aliens for tax. The IRS says a nonresident alien isn't liable for self-employment tax, unless a Social "
      "Security (totalization) agreement puts them under the U.S. system. F-1 students are usually nonresidents for their first 5 calendar years in the "
      "U.S. Once you become a tax resident, self-employment tax applies the same way it does for a citizen."),
     ("Can a nonresident take the standard deduction?",
      "No. Nonresident aliens itemize the few deductions they're allowed: state and local income tax, gifts to U.S. charities and certain disaster "
-     "losses. The exception is students and business apprentices from India, who can claim the standard deduction under Article 21(2) of the "
-     "U.S.–India tax treaty ($16,100 for a single filer for 2026)."),
-    ("Can I deduct visa, OPT or H-1B fees?",
+     "losses. The only way around that is a tax treaty between the U.S. and your home country that specifically allows it, so check your own treaty "
+     "before you file."),
+    ("Can I deduct visa, work permit or green card fees?",
      "Generally no. Fees for your own visa, work permit or green card, and the lawyer who files them, are personal costs, and there is no separate "
      "deduction for them."),
-    ("Can an H-1B employee deduct a laptop or a home office?",
+    ("Can an employee on an H-1B, L-1, O-1 or TN visa deduct a laptop or a home office?",
      "Not against W-2 wages. Unreimbursed job costs can't be deducted on a federal return, and the home office deduction isn't available to "
      "employees. Ask your employer to reimburse work costs under its expense policy. If you also have self-employment income, business expenses "
      "for that work follow the self-employed answers."),
+    ("I have a work permit (H-4, L-2, asylum or a pending green card). What can I write off?",
+     "If you're self-employed and a tax resident, the same business expenses as a U.S. citizen, on Schedule C with Form 1040, and you pay self-employment "
+     "tax the same way. Most people with these permits count every day in the U.S. toward tax residency. If you're an employee on a W-2, use the work visa "
+     "answers instead."),
     ("I work from a room I rent. How much of my rent counts?",
      "Only the share for a space you use regularly and only for work. With the regular method, divide the work area by the size of your home and "
      "apply that percentage to rent and utilities: a 60-square-foot work area in a 400-square-foot studio is 15%. With the simplified method you "
@@ -393,45 +404,71 @@ VISA_SOURCES = [
     ("DHS Study in the States: F-1 Add, Edit, Delete OPT Employer (SEVIS Help Hub)",
      "https://studyinthestates.dhs.gov/sevis-help-hub/student-records/fm-student-employment/add-edit-delete-opt-employer"),
 ]
+VISA_SOURCES += [
+    ("IRS: Taxation of alien individuals by immigration status, J-1", "https://www.irs.gov/individuals/taxation-of-alien-individuals-by-immigration-status-j-1"),
+    ("IRS: Aliens employed in the U.S., Social Security taxes", "https://www.irs.gov/individuals/international-taxpayers/aliens-employed-in-the-us-social-security-taxes"),
+    ("IRS: Taxation of aliens by visa type and immigration status", "https://www.irs.gov/individuals/international-taxpayers/taxation-of-aliens-by-visa-type-and-immigration-status"),
+]
 # What shows under the hero when a status is picked: heading, bullets (HTML allowed), most-asked entries
 STATUS_CARDS = {
-    "f1c": ("F-1 on OPT or CPT, paid on a 1099", [
+    "f1c": ("Student or exchange visa, paid on a 1099", [
+        "This covers F-1 (including OPT and CPT), J-1, M-1 and Q-1 while you're a nonresident for tax.",
         "You file Form 1040-NR with Schedule C. Business expenses count when they relate to your U.S. business income, so most answers below stay the same.",
-        "No self-employment tax while you're a nonresident for tax, and no standard deduction. Students from India are the exception for the standard deduction.",
-        "Most F-1 students are nonresidents for their first 5 calendar years in the U.S. After that, the self-employed answers usually apply.",
-        "Work authorization is a separate question from tax. Check with your DSO that your OPT or CPT covers contract work.",
+        "No self-employment tax while you're a nonresident for tax, and no standard deduction unless your home country's tax treaty allows it.",
+        "Students are usually nonresidents for their first 5 calendar years in the U.S. For J-1 teachers, researchers and trainees it's generally 2. After that, the self-employed answers usually apply.",
+        "Work authorization is a separate question from tax. Check with your school or program sponsor that your status covers contract work.",
     ], ["standard-deduction", "self-employment-tax", "home-rent", "computer", "qbi-deduction", "visa-immigration-fees", "degree-tuition", "student-loan-interest"]),
-    "f1w": ("F-1 on OPT or CPT, paid on a W-2", [
+    "f1w": ("Student or exchange visa, paid on a W-2", [
+        "This covers F-1 (including OPT and CPT), J-1, M-1 and Q-1 while you're a nonresident for tax.",
         "Job costs you pay yourself aren't deductible against W-2 pay, so most answers below read “Usually not”. Ask your employer to reimburse work costs.",
-        "You file Form 1040-NR. There's no standard deduction (students from India are the exception), but you can itemize state income tax and gifts to U.S. charities.",
-        'Authorized OPT or CPT pay isn\'t subject to Social Security or Medicare tax while you\'re a nonresident for tax. If it was withheld, <a href="/international-students/#fica-h">here\'s how to get it back</a>.',
+        "You file Form 1040-NR. There's no standard deduction unless your home country's tax treaty allows it, but you can itemize state income tax and gifts to U.S. charities.",
+        'Pay for work your visa allows, including OPT and CPT, isn\'t subject to Social Security or Medicare tax while you\'re a nonresident for tax. If it was withheld, <a href="/international-students/#fica-h">here\'s how to get it back</a>.',
         "Also earning on a 1099? Switch to the 1099 option for that work, and check your work authorization first.",
     ], ["standard-deduction", "state-income-tax", "student-loan-interest", "charitable-contributions", "visa-immigration-fees", "degree-tuition", "moving-expenses", "traditional-ira"]),
-    "h1b": ("H-1B or another work visa, paid on a W-2", [
-        "Most H-1B workers are tax residents: about 122 days a year in the U.S. over three years, or 183 days in one year, meets the test. Residents file Form 1040 like a citizen.",
+    "h1b": ("Work visa, paid on a W-2", [
+        "This covers H-1B, H-1B1, H-2B, H-3, L-1, O-1, P, R-1, TN, E-3 and similar visas, and anyone with a work permit who is paid on a W-2.",
+        "Most people on these visas are tax residents: about 122 days a year in the U.S. over three years, or 183 days in one year, meets the test. Residents file Form 1040 like a citizen.",
         "Job costs you pay yourself aren't deductible against W-2 pay, so most answers below read “Usually not”. Ask your employer to reimburse work costs.",
         "As a resident you get the standard deduction and the usual personal deductions. Social Security and Medicare come out of your pay.",
         "First year in the U.S.? You may be a nonresident or dual-status for that year, and the rules differ.",
         "Thinking about 1099 side work? For tax, the self-employed answers apply to it, but your visa may not allow it. Check with an immigration attorney first.",
     ], ["standard-deduction", "state-income-tax", "student-loan-interest", "traditional-ira", "charitable-contributions", "visa-immigration-fees", "moving-expenses", "tax-prep-fees"]),
+    "ead": ("Work permit or investor visa, self-employed", [
+        "This covers contractors and owners on E-1 and E-2 visas, and people with a work permit through H-4, L-2, asylum, refugee status, TPS, DACA, a K-1 or a pending green card.",
+        "Once you're a tax resident you file Form 1040 with Schedule C like a citizen, so the answers below are the standard self-employed ones.",
+        "That includes the standard deduction, the 20% deduction on business profit and self-employment tax.",
+        "First year in the U.S.? You may be a nonresident or dual-status for that year, and the rules differ.",
+        "On J-2? Your days usually don't count while the J-1 holder's don't, so you may be a nonresident. Start with the student and exchange answers, but Social Security and Medicare do apply to J-2 wages.",
+    ], ["self-employment-tax", "qbi-deduction", "standard-deduction", "home-office", "startup-costs", "self-employed-health-insurance", "visa-immigration-fees", "money-sent-home"]),
 }
 # The comparison table: row label, then one cell per status in PROFILES order
 VISA_ROWS = [
     ("Federal return", "Form 1040 with Schedule C", "Form 1040-NR with Schedule C, plus Form 8843", "Form 1040-NR, plus Form 8843", "Form 1040"),
     ("Business expenses", "Yes, on Schedule C", "Yes, when tied to your U.S. business income", "No. Job costs aren't deductible", "No. Job costs aren't deductible"),
-    ("Standard deduction", "Yes: $16,100 if single (2026)", "No. Exception: students from India", "No. Exception: students from India", "Yes: $16,100 if single (2026)"),
-    ("Social Security and Medicare", "Self-employment tax on your profit", "None while you're a nonresident", "Exempt on authorized work while you're a nonresident", "Withheld from every paycheck"),
+    ("Standard deduction", "Yes: $16,100 if single (2026)", "No, unless a tax treaty allows it", "No, unless a tax treaty allows it", "Yes: $16,100 if single (2026)"),
+    ("Social Security and Medicare", "Self-employment tax on your profit", "None while you're a nonresident", "Exempt on authorized work while you're a nonresident", "Withheld from your pay. H-2A farm work is exempt"),
     ("20% deduction on business profit", "Yes", "Yes", "No", "No"),
     ("Itemized deductions", "All the usual ones", "State and local income tax, gifts to U.S. charities, disaster losses", "State and local income tax, gifts to U.S. charities, disaster losses", "All the usual ones"),
     ("Student loan interest", "Up to $2,500", "Up to $2,500, unless you're married", "Up to $2,500, unless you're married", "Up to $2,500"),
     ("Education credits", "Yes, if you qualify", "No", "No", "Yes, if you qualify"),
     ("Return due for 2026", "April 15, 2027", "June 15, 2027, or April 15 if you also had wages with tax withheld", "April 15, 2027", "April 15, 2027"),
 ]
-VISA_HEAD = ["Self-employed, citizen or tax resident", "F-1 OPT or CPT on a 1099", "F-1 OPT or CPT on a W-2", "H-1B or other work visa on a W-2"]
+VISA_HEAD = ["Self-employed citizen or tax resident, including work permits and E-2", "Student or exchange visa on a 1099", "Student or exchange visa on a W-2", "Work visa on a W-2"]
+# Which option to pick: visas, option, how days count toward tax residency
+VISA_LOOKUP = [
+    ("F-1 (OPT, STEM OPT, CPT), M-1, J-1 and Q-1 students", "Student or exchange visa", "Usually not counted for your first 5 calendar years"),
+    ("J-1 and Q-1 teachers, researchers and trainees", "Student or exchange visa", "Generally not counted until you've had 2 exempt years in the last 6"),
+    ("J-2 with a work permit", "Student or exchange visa, but Social Security and Medicare apply", "Usually follow the J-1 holder"),
+    ("H-1B, H-1B1, H-2A, H-2B, H-3, L-1, O-1, P, R-1, TN, E-3, I", "Work visa", "Counted from day one"),
+    ("E-1 and E-2 owners", "Work permit or investor", "Counted from day one"),
+    ("H-4, L-2, E spouse, K-1, asylum, refugee, TPS, DACA or pending green card, with permission to work", "Work permit if you're on a 1099, work visa if you're on a W-2", "Counted from day one"),
+    ("Green card", "Self-employed", "You're a tax resident"),
+    ("A, G and NATO", "Special rules. Ask before you file", "Often not counted for official duties"),
+]
 VISA_MISTAKES = [
-    ("Filing Form 1040 with the standard deduction while you're still a nonresident.", "Nonresidents file Form 1040-NR and can't take the standard deduction, apart from the India treaty exception."),
+    ("Filing Form 1040 with the standard deduction while you're still a nonresident.", "Nonresidents file Form 1040-NR and can't take the standard deduction, unless a tax treaty allows it."),
     ("Paying self-employment tax on 1099 income as a nonresident.", "A nonresident alien generally isn't liable for it."),
-    ("Leaving Social Security and Medicare tax that was withheld from OPT or CPT pay.", "Ask your employer for a refund first. If that fails, the claim goes to the IRS on Forms 843 and 8316."),
+    ("Leaving Social Security and Medicare tax that was withheld from student or exchange visa pay.", "Ask your employer for a refund first. If that fails, the claim goes to the IRS on Forms 843 and 8316."),
     ("Deducting work costs against W-2 wages.", "Unreimbursed job costs aren't deductible on a federal return, whatever your visa."),
     ("Claiming an education credit as a nonresident.", "The American Opportunity and Lifetime Learning credits aren't available to nonresident aliens."),
     ("Skipping Form 8843.", "F-1 and J-1 nonresidents file it every year they're in the U.S., even with no income."),
@@ -456,20 +493,23 @@ def visa_section():
     body = "".join(f'<tr><th scope="row">{esc(r[0])}</th>' + "".join(
         f'<td data-p="{PROFILES[i][0]}" data-l="{esc(VISA_HEAD[i])}">{esc(c)}</td>' for i, c in enumerate(r[1:])) + "</tr>" for r in VISA_ROWS)
     mistakes = "".join(f"<li><b>{esc(a)}</b> {esc(b)}</li>" for a, b in VISA_MISTAKES)
+    lookup = "".join(f'<tr><th scope="row">{esc(a)}</th><td data-l="Pick this option">{esc(b)}</td><td data-l="Days toward tax residency">{esc(c)}</td></tr>' for a, b, c in VISA_LOOKUP)
     return f"""<section class="dd-visa wrap" id="visa" aria-labelledby="visa-h">
-  <div class="dd-all-hd"><h2 id="visa-h">On a student or work visa? What changes</h2>
+  <div class="dd-all-hd"><h2 id="visa-h">On a visa or work permit? What changes</h2>
   <p>Your visa doesn't decide what you can write off. Two things do: whether you're a resident or a nonresident for tax, and whether you're paid as a contractor (1099) or an employee (W-2). Pick your situation under “Show answers for” at the top and every answer on this page follows it.</p></div>
-  <div class="vt-wrap"><table class="vt"><caption class="sr">How the main rules compare across four situations</caption>
+  <div class="vt-wrap"><table class="vt"><caption class="sr">How the main rules compare across situations</caption>
   <thead><tr><td></td>{head}</tr></thead><tbody>{body}</tbody></table></div>
+  <h3 class="vl-h">Which option is mine?</h3>
+  <div class="vt-wrap"><table class="vt vl"><thead><tr><th scope="col">Your visa or status</th><th scope="col">Pick this option</th><th scope="col">Days toward tax residency</th></tr></thead><tbody>{lookup}</tbody></table></div>
   <div class="vg">
     <div class="vc"><h3>Resident or nonresident for tax?</h3>
-      <ul><li><b>F-1 and J-1 students:</b> your days in the U.S. generally don't count toward tax residency for your first 5 calendar years, so you're usually a nonresident during that time.</li>
-      <li><b>J-1 teachers, researchers and trainees:</b> days generally stop being excluded once you've been exempt in 2 of the last 6 calendar years.</li>
-      <li><b>H-1B and other work visas:</b> every day counts from the start. You're a resident for the year once you have 31 days in the U.S. this year and 183 days counting all of this year's days, one-third of last year's and one-sixth of the year before.</li></ul>
-      <p>Visa status and tax status are different things: a student can be a tax resident, and a new H-1B worker can be a nonresident for part of a year.</p></div>
+      <ul><li><b>F, J, M and Q students:</b> your days in the U.S. generally don't count toward tax residency for your first 5 calendar years, so you're usually a nonresident during that time.</li>
+      <li><b>J and Q teachers, researchers and trainees:</b> days generally stop being excluded once you've been exempt in 2 of the last 6 calendar years.</li>
+      <li><b>Work visas and work permits:</b> every day counts from the start. You're a resident for the year once you have 31 days in the U.S. this year and 183 days counting all of this year's days, one-third of last year's and one-sixth of the year before.</li></ul>
+      <p>Visa status and tax status are different things: a student can be a tax resident, and a new worker can be a nonresident for part of a year. A tax treaty with your home country can also change some of these answers, so check yours.</p></div>
     <div class="vc"><h3>Six mistakes we see</h3><ol>{mistakes}</ol></div>
   </div>
-  <p class="vn">{svg("info")}<span><strong>Tax and work authorization are separate.</strong> The IRS notes that immigration rules generally don't allow nonimmigrants to earn self-employment income, and that such income is taxed either way. DHS's SEVIS guidance has a reporting option for OPT students who are self-employed or independent contractors, and says students on the STEM OPT extension can't be self-employed. Ask your DSO or an immigration attorney before you take 1099 work. We prepare <a href="/international-students/">Form 1040-NR and Form 8843 for students and visa holders</a>.</span></p>
+  <p class="vn">{svg("info")}<span><strong>Tax and work authorization are separate.</strong> The IRS notes that immigration rules generally don't allow nonimmigrants to earn self-employment income, and that such income is taxed either way. DHS's SEVIS guidance has a reporting option for OPT students who are self-employed or independent contractors, and says students on the STEM OPT extension can't be self-employed. Ask your school, program sponsor or an immigration attorney before you take 1099 work. We prepare <a href="/international-students/">Form 1040-NR and Form 8843 for students and visa holders</a>.</span></p>
 </section>"""
 
 
@@ -511,13 +551,13 @@ def structured_data(title, desc, n):
            "inLanguage": "en-US", "publisher": {"@id": seo.ORG_ID}, "creator": {"@id": seo.ORG_ID},
            "featureList": [f"Search {n} common business expenses in everyday words",
                            "Tap everyday categories such as car, phone, home office, rent, meals, travel and gym",
-                           "Switch every answer to your situation: self-employed, F-1 OPT or CPT on a 1099 or a W-2, or H-1B on a W-2",
+                           "Switch every answer to your situation: self-employed, a student or exchange visa, a work visa, or a work permit or investor visa",
                            "A plain answer (yes, partly or usually not), what to keep as proof, a common mistake and the IRS source for each expense"],
            "isBasedOn": {"@id": URL + "#dataset"}}
     dataset = {"@type": "Dataset", "@id": URL + "#dataset", "name": f"Is It Deductible? {meta['tax_year']} business expense deductions",
                "description": (f"{n} common small business expenses and personal-return deductions with a plain-English answer (yes, partly, usually not), the technical verdict, "
                                f"the percentage where one applies, the rule, limits, records to keep, a common mistake and who it applies to, each sourced "
-                               f"to IRS publications, instructions or the Internal Revenue Code, plus how each answer changes for F-1 students on OPT or CPT and H-1B workers. "
+                               f"to IRS publications, instructions or the Internal Revenue Code, plus how each answer changes for people on student, exchange and work visas or work permits. "
                                f"Facts checked {nice(meta['checked'])}; visa notes checked {nice(meta['visa_checked'])}."),
                "url": URL, "sameAs": JSON_URL, "inLanguage": "en-US",
                "keywords": ["tax deductions", "business expenses", "self-employed", "Schedule C", "write-offs", "F-1 OPT", "CPT", "H-1B", "Form 1040-NR", str(meta["tax_year"])],
@@ -562,7 +602,7 @@ def llms_lines(full_text=False):
               f"Keep as proof: {'; '.join(e['keep'])}", f"Common mistake: {e['mistake']}",
               f"Rule: {e['rule']}", f"Limits: {e['limits']}", f"Records to keep: {e['records']}",
               f"Applies to: {e['applies_to']}", f"Source: {e['source_title']} {e['source_url']}"]
-        o += [f"If {PNAME[p]}: {STATUS_ANSWERS[status(e, p)[0]]['label']}. {status(e, p)[1]}" for p in ("f1c", "f1w", "h1b")]
+        o += [f"If {PNAME[p]}: {STATUS_ANSWERS[status(e, p)[0]]['label']}. {status(e, p)[1]}" for p in VPS]
         o += [f"Also: {a['title']} {a['url']}" for a in e.get("also", [])]
         o += [f"Page: {URL}#{e['slug']}", ""]
     return o
@@ -618,7 +658,7 @@ def build():
     n = len(E)
     title = "Tax Write-Offs for Small Business: Is It Deductible? | MFA"
     desc = (f"Search {n} expenses for a plain answer on 2026 tax write-offs, the proof to keep and the mistake to avoid. "
-            "With answers for F-1 OPT, CPT and H-1B.")
+            "With answers for F-1, J-1, H-1B and more.")
     assert len(title) <= 60 and len(desc) <= 155, (len(title), len(desc))
 
     tiles = "".join(
@@ -643,7 +683,7 @@ def build():
     <div class="dd-res" id="dd-res" hidden><p class="dd-count" id="dd-count" role="status" aria-live="polite"></p><ul id="dd-hits"></ul></div>
   </div>
   <fieldset class="dd-for" id="dd-for"><legend>Show answers for</legend><div class="fcs">{chips}</div>
-  <p class="for-n">On a student or work visa? Pick your situation and every answer changes to match. <a href="#visa">What changes on a visa</a></p></fieldset>
+  <p class="for-n">On a visa or work permit? Pick your situation and every answer changes to match. <a href="#visa">What changes on a visa</a></p></fieldset>
   <p class="gen" id="dd-gen">{svg("info")}<span><strong>{GENERAL}</strong> Answers are written for small business owners and the self-employed unless you pick another situation.</span></p>
 </div>{peek}</div></div></header>"""
 
@@ -675,7 +715,7 @@ def build():
     info = f"""<div class="tinfo dd-info"><article class="article">
 <h2>How the answers work</h2>
 <p>Each answer starts with <strong>Yes</strong>, <strong>Partly</strong> or <strong>Usually not</strong>, then says why in a sentence or two, what to keep as proof and the mistake people make most. The exact rule, limits, form references and the official source sit under “For your accountant” in every answer.</p>
-<p>Under “Show answers for” you can switch every answer to one of three visa situations: F-1 on OPT or CPT paid on a 1099, F-1 on OPT or CPT paid on a W-2, and H-1B or another work visa paid on a W-2. The same notes sit in every answer under “On a student or work visa?”. The student answers assume you're still a nonresident for tax, and the H-1B answers assume you're a tax resident.</p>
+<p>Under “Show answers for” you can switch every answer to your own situation: a student or exchange visa on a 1099 or a W-2, a work visa on a W-2, or a work permit or investor visa with your own business. The same notes sit in every answer under “On a visa or work permit?”. The student and exchange answers assume you're still a nonresident for tax. The work visa and work permit answers assume you're a tax resident.</p>
 <p>Answers are written for sole proprietors and single-member LLCs, and most apply the same way to partnerships and corporations. Figures are for the {meta["tax_year"]} tax year where the IRS has published them. To see what a deduction is worth, try the <a href="/tools/home-office-deduction-calculator/">home office calculator</a>, the <a href="/tools/mileage-deduction-calculator/">mileage calculator</a> or the <a href="/tools/1099-tax-calculator/">1099 tax calculator</a>.</p>
 <p class="rev">Reviewed by <a href="/authors/zain-merchant/">Zain Merchant, ACCA</a> on {reviewed}. Facts last checked {checked}; visa notes and the expenses added in December checked {nice(meta["visa_checked"])}.</p>
 <p>Building something with this? The full list is published as a dataset at <a href="/tools/{SLUG}/deductions.json">deductions.json</a>. Cite it with a link to this page.</p>
@@ -691,7 +731,7 @@ def build():
     # Search index only: everything a reader sees is in the HTML above.
     # "s" = the answer under each visa status, one letter each for f1c, f1w, h1b (y, p, n or c = check first).
     payload = {"entries": [{"slug": e["slug"], "name": e["name"], "aliases": e["aliases"], "answer": e["answer"],
-                            "s": "".join(status(e, p)[0][0] for p in ("f1c", "f1w", "h1b")),
+                            "s": "".join(status(e, p)[0][0] for p in VPS),
                             "group": GROUPS[e["category"]]} for e in E],
                "labels": {k: v["label"] for k, v in STATUS_ANSWERS.items()},
                "pills": {k: pill({"answer": k}, live=True) for k in STATUS_ANSWERS},

@@ -215,7 +215,7 @@ Page: https://mfa-advisory.com/services/#business-advisory
 - Break-Even Calculator for Small Businesses: Find your break-even point in sales and units from monthly fixed costs, price and variable cost. For product and service businesses, with a profit goal. https://mfa-advisory.com/tools/break-even-calculator/
 - Do I Need to Send a 1099? 2026 Payments Checker: Four questions show whether a 2026 payment needs a Form 1099-NEC or 1099-MISC: the $2,000 threshold, card and corporation exceptions, and deadlines. https://mfa-advisory.com/tools/do-i-need-to-send-a-1099/
 - Home Office Deduction Calculator 2026: Compare the simplified ($5 per square foot, up to 300) and regular home office deduction methods for 2026 side by side. https://mfa-advisory.com/tools/home-office-deduction-calculator/
-- Tax Write-Offs for Small Business: Is It Deductible?: Search 85 expenses for a plain answer on 2026 tax write-offs, the proof to keep and the mistake to avoid. With answers for F-1 OPT, CPT and H-1B. https://mfa-advisory.com/tools/is-it-deductible/
+- Tax Write-Offs for Small Business: Is It Deductible?: Search 85 expenses for a plain answer on 2026 tax write-offs, the proof to keep and the mistake to avoid. With answers for F-1, J-1, H-1B and more. https://mfa-advisory.com/tools/is-it-deductible/
 - IRS Late Filing Penalty Calculator (2025–2027): Estimate IRS late filing and late payment penalties plus interest, including the $525 and $535 minimums and the per-owner S corp penalty. https://mfa-advisory.com/tools/late-filing-penalty-calculator/
 - IRS Mileage Rate 2027: 76.5¢, 2026: 72.5¢ and 76¢: The IRS business mileage rate is 76.5 cents a mile for 2027. For 2026 it is 72.5 cents to June 30, then 76 cents. Get your deduction. https://mfa-advisory.com/tools/mileage-deduction-calculator/
 - No Tax on Tips Calculator (2025–2028 Deduction): Estimate the no tax on tips deduction: up to $25,000 of qualified tips, the $150,000 phase-out and the rules for booth renters. https://mfa-advisory.com/tools/no-tax-on-tips-calculator/
@@ -302,9 +302,10 @@ Limits: Simplified method: $5 per square foot, up to 300 square feet, so $1,500 
 Records to keep: Measurements or a floor plan of the office and the whole home, photos showing exclusive use, and the bills, receipts and canceled checks for every home expense you deduct (and your home's basis if you claim depreciation).
 Applies to: Self-employed people. W-2 employees can't claim a home office deduction.
 Source: IRS Publication 587 (2025), Business Use of Your Home https://www.irs.gov/publications/p587
-If F-1 OPT or CPT, paid on a 1099: Partly. Same rule, on Schedule C with Form 1040-NR. The space still has to be used regularly and only for your work.
-If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
-If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Partly. Same rule, on Schedule C with Form 1040-NR. The space still has to be used regularly and only for your work.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Partly. Same rule as for a citizen, once you're a tax resident. You claim it on Schedule C with Form 1040.
 Also: IRS: Simplified option for home office deduction https://www.irs.gov/businesses/small-businesses-self-employed/simplified-option-for-home-office-deduction
 Page: https://mfa-advisory.com/tools/is-it-deductible/#home-office
 
@@ -317,9 +318,10 @@ Limits: The business percentage of rent, limited to the income from the business
 Records to keep: Lease, rent payments, measurements of the office and the whole home, and photos showing exclusive use.
 Applies to: Self-employed people. Employees can't claim a home office.
 Source: IRS Publication 587 (2025), Business Use of Your Home https://www.irs.gov/publications/p587
-If F-1 OPT or CPT, paid on a 1099: Partly. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
-If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
-If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Partly. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Partly. Same rule as for a citizen, once you're a tax resident. You claim it on Schedule C with Form 1040.
 Page: https://mfa-advisory.com/tools/is-it-deductible/#home-rent
 
 ### Renter's or homeowner's insurance (home office share): Partly (Partly deductible)
@@ -331,9 +333,10 @@ Limits: Business percentage only, and not with the simplified method. Insurance 
 Records to keep: Policy declarations page, premium payments and the home office percentage calculation.
 Applies to: Self-employed people with a qualifying home office.
 Source: IRS Publication 587 (2025), Business Use of Your Home https://www.irs.gov/publications/p587
-If F-1 OPT or CPT, paid on a 1099: Partly. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
-If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
-If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Partly. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Partly. Same rule as for a citizen, once you're a tax resident. You claim it on Schedule C with Form 1040.
 Page: https://mfa-advisory.com/tools/is-it-deductible/#renters-insurance
 
 ### Office rent: Yes (100% deductible)
@@ -345,9 +348,10 @@ Limits: No dollar limit. For rented vehicles, machinery and equipment, only the 
 Records to keep: The signed lease, monthly invoices or statements, and proof of payment.
 Applies to: Sole proprietors and single-member LLCs (Schedule C); the same rule generally applies to partnerships and corporations.
 Source: IRS Instructions for Schedule C (Form 1040) (2025) https://www.irs.gov/instructions/i1040sc
-If F-1 OPT or CPT, paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
-If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
-If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Yes. Same rule as for a citizen, once you're a tax resident. You claim it on Schedule C with Form 1040.
 Also: 26 CFR § 1.162-1, Business expenses https://www.law.cornell.edu/cfr/text/26/1.162-1
 Page: https://mfa-advisory.com/tools/is-it-deductible/#office-rent
 
@@ -360,9 +364,10 @@ Limits: Only the business share counts if part of the membership is for personal
 Records to keep: Membership agreement, monthly invoices and proof of payment. A short note of what the space is used for helps.
 Applies to: Sole proprietors and single-member LLCs (Schedule C); the same rule generally applies to partnerships and corporations.
 Source: IRS Instructions for Schedule C (Form 1040) (2025) https://www.irs.gov/instructions/i1040sc
-If F-1 OPT or CPT, paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
-If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
-If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Yes. Same rule as for a citizen, once you're a tax resident. You claim it on Schedule C with Form 1040.
 Also: 26 CFR § 1.162-1, Business expenses https://www.law.cornell.edu/cfr/text/26/1.162-1
 Page: https://mfa-advisory.com/tools/is-it-deductible/#coworking
 
@@ -375,9 +380,10 @@ Limits: No dollar limit for a business location. At home, only the business-use 
 Records to keep: Utility bills and proof of payment; for a home office, your square-footage calculation.
 Applies to: Sole proprietors and single-member LLCs (Schedule C); the same rule generally applies to partnerships and corporations.
 Source: IRS Instructions for Schedule C (Form 1040) (2025) https://www.irs.gov/instructions/i1040sc
-If F-1 OPT or CPT, paid on a 1099: Partly. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
-If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
-If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Partly. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Partly. Same rule as for a citizen, once you're a tax resident. You claim it on Schedule C with Form 1040.
 Also: IRS Publication 587 (2025), Business Use of Your Home https://www.irs.gov/publications/p587
 Page: https://mfa-advisory.com/tools/is-it-deductible/#utilities
 
@@ -390,9 +396,10 @@ Limits: Items that last substantially longer than a year are generally depreciat
 Records to keep: Receipts or invoices showing what you bought and when.
 Applies to: Sole proprietors and single-member LLCs (Schedule C); the same rule generally applies to partnerships and corporations.
 Source: IRS Instructions for Schedule C (Form 1040) (2025) https://www.irs.gov/instructions/i1040sc
-If F-1 OPT or CPT, paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
-If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
-If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Yes. Same rule as for a citizen, once you're a tax resident. You claim it on Schedule C with Form 1040.
 Page: https://mfa-advisory.com/tools/is-it-deductible/#office-supplies
 
 ### Work clothes and uniforms: Usually not (It depends)
@@ -404,9 +411,10 @@ Limits: No dollar limit. The test is objective: if the item could be worn as ord
 Records to keep: Receipts, plus a note of why the item is required for your work and not suitable for everyday wear (photos help).
 Applies to: Self-employed people.
 Source: IRS Federal, State and Local Governments directive: Tax treatment of uniforms (2015) https://www.irs.gov/pub/irs-tege/FSLG_Directive_Tax_Treatment_of_Uniforms.pdf
-If F-1 OPT or CPT, paid on a 1099: Usually not. Same answer as for any self-employed person.
-If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
-If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Usually not. Same answer as for any self-employed person.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Usually not. Same answer. Your visa or tax status doesn't change it.
 Also: IRS Instructions for Schedule C (Form 1040) (2025) https://www.irs.gov/instructions/i1040sc
 Also: 26 U.S.C. § 162, Trade or business expenses https://www.law.cornell.edu/uscode/text/26/162
 Page: https://mfa-advisory.com/tools/is-it-deductible/#uniforms
@@ -420,9 +428,10 @@ Limits: 2026 business rate: 72.5 cents a mile for Jan. 1 to June 30 and 76 cents
 Records to keep: A mileage log kept as you go: date, destination, business purpose and miles for each trip, plus total miles for the year and odometer readings.
 Applies to: Self-employed people who own or lease the car. W-2 employees generally can't deduct unreimbursed car costs.
 Source: IRS: Standard mileage rates https://www.irs.gov/tax-professionals/standard-mileage-rates
-If F-1 OPT or CPT, paid on a 1099: Partly. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
-If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
-If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Partly. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Partly. Same rule as for a citizen, once you're a tax resident. You claim it on Schedule C with Form 1040.
 Also: IRS Topic no. 510, Business use of car https://www.irs.gov/taxtopics/tc510
 Also: IRS Publication 463 (2025), Travel, Gift, and Car Expenses https://www.irs.gov/publications/p463
 Page: https://mfa-advisory.com/tools/is-it-deductible/#mileage
@@ -436,9 +445,10 @@ Limits: Business-use percentage = business miles divided by total miles. Depreci
 Records to keep: Every receipt for car costs, the purchase or lease papers, and a mileage log showing business and total miles.
 Applies to: Self-employed people. W-2 employees generally can't deduct unreimbursed car costs.
 Source: IRS Topic no. 510, Business use of car https://www.irs.gov/taxtopics/tc510
-If F-1 OPT or CPT, paid on a 1099: Partly. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
-If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
-If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Partly. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Partly. Same rule as for a citizen, once you're a tax resident. You claim it on Schedule C with Form 1040.
 Also: IRS Publication 946 (2025), How To Depreciate Property https://www.irs.gov/publications/p946
 Also: IRS Publication 463 (2025), Travel, Gift, and Car Expenses https://www.irs.gov/publications/p463
 Page: https://mfa-advisory.com/tools/is-it-deductible/#vehicle-actual-expenses
@@ -452,9 +462,10 @@ Limits: Parking at your own regular place of business is a commuting cost and is
 Records to keep: Receipts or toll statements, matched to trips in your mileage log.
 Applies to: Self-employed people; employees only in limited cases.
 Source: IRS Topic no. 510, Business use of car https://www.irs.gov/taxtopics/tc510
-If F-1 OPT or CPT, paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
-If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
-If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Yes. Same rule as for a citizen, once you're a tax resident. You claim it on Schedule C with Form 1040.
 Also: IRS Publication 463 (2025), Travel, Gift, and Car Expenses https://www.irs.gov/publications/p463
 Page: https://mfa-advisory.com/tools/is-it-deductible/#parking-tolls
 
@@ -467,9 +478,10 @@ Limits: A temporary workplace is one expected to last, and that does last, one y
 Records to keep: Cost, date, destination and business purpose for each trip.
 Applies to: Self-employed people. Employees generally can't deduct unreimbursed transport.
 Source: IRS Publication 463 (2025), Travel, Gift, and Car Expenses https://www.irs.gov/publications/p463
-If F-1 OPT or CPT, paid on a 1099: Partly. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
-If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
-If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Partly. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Partly. Same rule as for a citizen, once you're a tax resident. You claim it on Schedule C with Form 1040.
 Page: https://mfa-advisory.com/tools/is-it-deductible/#rideshare-transit
 
 ### Business travel (flights, hotels): Yes (Deductible)
@@ -481,9 +493,10 @@ Limits: The trip has to take you away from your tax home (the general area of yo
 Records to keep: Receipts for lodging and anything $75 or more, plus the dates, destination and business purpose of the trip.
 Applies to: Self-employed people. W-2 employees generally can't deduct unreimbursed travel.
 Source: IRS Topic no. 511, Business travel expenses https://www.irs.gov/taxtopics/tc511
-If F-1 OPT or CPT, paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
-If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
-If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Yes. Same rule as for a citizen, once you're a tax resident. You claim it on Schedule C with Form 1040.
 Also: IRS Publication 463 (2025), Travel, Gift, and Car Expenses https://www.irs.gov/publications/p463
 Also: 26 CFR § 1.274-5, Substantiation requirements https://www.law.cornell.edu/cfr/text/26/1.274-5
 Page: https://mfa-advisory.com/tools/is-it-deductible/#business-travel
@@ -497,9 +510,10 @@ Limits: 50% of the cost (80% for workers subject to Department of Transportation
 Records to keep: Receipts if you deduct actual costs; with the standard meal allowance, records of the time, place and business purpose of the trip.
 Applies to: Self-employed people traveling overnight for business.
 Source: IRS Publication 463 (2025), Travel, Gift, and Car Expenses https://www.irs.gov/publications/p463
-If F-1 OPT or CPT, paid on a 1099: Partly. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
-If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
-If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Partly. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Partly. Same rule as for a citizen, once you're a tax resident. You claim it on Schedule C with Form 1040.
 Also: IRS Instructions for Schedule C (Form 1040) (2025) https://www.irs.gov/instructions/i1040sc
 Also: 26 U.S.C. § 274, Disallowance of certain entertainment, etc., expenses https://www.law.cornell.edu/uscode/text/26/274
 Page: https://mfa-advisory.com/tools/is-it-deductible/#travel-meals
@@ -513,9 +527,10 @@ Limits: 50% of the cost, including tax and tip. Food and drinks at an entertainm
 Records to keep: Receipt (required for $75 or more), plus a note of the date, place, who attended, their business relationship to you and what you discussed. Write it down at or near the time.
 Applies to: Sole proprietors and single-member LLCs (Schedule C); the same rule generally applies to partnerships and corporations.
 Source: IRS Publication 463 (2025), Travel, Gift, and Car Expenses https://www.irs.gov/publications/p463
-If F-1 OPT or CPT, paid on a 1099: Partly. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
-If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
-If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Partly. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Partly. Same rule as for a citizen, once you're a tax resident. You claim it on Schedule C with Form 1040.
 Also: 26 U.S.C. § 274, Disallowance of certain entertainment, etc., expenses https://www.law.cornell.edu/uscode/text/26/274
 Also: 26 CFR § 1.274-5, Substantiation requirements https://www.law.cornell.edu/cfr/text/26/1.274-5
 Page: https://mfa-advisory.com/tools/is-it-deductible/#meals
@@ -529,9 +544,10 @@ Limits: 0% for everyday meals. The IRS lists lunches with co-workers and meals w
 Records to keep: For qualifying business meals: amount, date, place, business purpose and who attended.
 Applies to: All taxpayers.
 Source: IRS Publication 463 (2025), Travel, Gift, and Car Expenses https://www.irs.gov/publications/p463
-If F-1 OPT or CPT, paid on a 1099: Usually not. Same answer. Your visa or tax status doesn't change it.
-If F-1 OPT or CPT, paid on a W-2: Usually not. Same answer. Your visa or tax status doesn't change it.
-If H-1B or another work visa, paid on a W-2: Usually not. Same answer. Your visa or tax status doesn't change it.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Usually not. Same answer. Your visa or tax status doesn't change it.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Same answer. Your visa or tax status doesn't change it.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Same answer. Your visa or tax status doesn't change it.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Usually not. Same answer. Your visa or tax status doesn't change it.
 Also: IRS Publication 529 (Rev. 12/2026), Miscellaneous Deductions https://www.irs.gov/publications/p529
 Page: https://mfa-advisory.com/tools/is-it-deductible/#solo-meals
 
@@ -544,9 +560,10 @@ Limits: 0%. Food and drinks bought separately at an entertainment event, or list
 Records to keep: Keep records anyway if a separately billed meal was involved.
 Applies to: Sole proprietors and single-member LLCs (Schedule C); the same rule generally applies to partnerships and corporations.
 Source: IRS Publication 463 (2025), Travel, Gift, and Car Expenses https://www.irs.gov/publications/p463
-If F-1 OPT or CPT, paid on a 1099: Usually not. Same answer. Your visa or tax status doesn't change it.
-If F-1 OPT or CPT, paid on a W-2: Usually not. Same answer. Your visa or tax status doesn't change it.
-If H-1B or another work visa, paid on a W-2: Usually not. Same answer. Your visa or tax status doesn't change it.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Usually not. Same answer. Your visa or tax status doesn't change it.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Same answer. Your visa or tax status doesn't change it.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Same answer. Your visa or tax status doesn't change it.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Usually not. Same answer. Your visa or tax status doesn't change it.
 Also: 26 U.S.C. § 274, Disallowance of certain entertainment, etc., expenses https://www.law.cornell.edu/uscode/text/26/274
 Page: https://mfa-advisory.com/tools/is-it-deductible/#entertainment
 
@@ -559,9 +576,10 @@ Limits: 100%, as long as the event is mainly for employees in general rather tha
 Records to keep: Invoices and receipts, the date, and a guest list showing it was for staff.
 Applies to: Businesses with employees.
 Source: IRS Publication 463 (2025), Travel, Gift, and Car Expenses https://www.irs.gov/publications/p463
-If F-1 OPT or CPT, paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
-If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
-If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Yes. Same rule as for a citizen, once you're a tax resident. You claim it on Schedule C with Form 1040.
 Also: 26 U.S.C. § 274, Disallowance of certain entertainment, etc., expenses https://www.law.cornell.edu/uscode/text/26/274
 Page: https://mfa-advisory.com/tools/is-it-deductible/#employee-parties
 
@@ -574,9 +592,10 @@ Limits: 0% for amounts paid or incurred after Dec. 31, 2025. Staff parties and o
 Records to keep: Invoices, plus what the food was for, so the right rule can be applied.
 Applies to: Businesses with employees.
 Source: IRS Publication 15-B (2026), Employer's Tax Guide to Fringe Benefits https://www.irs.gov/publications/p15b
-If F-1 OPT or CPT, paid on a 1099: Usually not. Same answer as for any self-employed person.
-If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
-If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Usually not. Same answer as for any self-employed person.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Usually not. Same answer. Your visa or tax status doesn't change it.
 Also: 26 U.S.C. § 274, Disallowance of certain entertainment, etc., expenses https://www.law.cornell.edu/uscode/text/26/274
 Page: https://mfa-advisory.com/tools/is-it-deductible/#employee-meals
 
@@ -589,9 +608,10 @@ Limits: Only the business-use percentage of a mixed-use phone. The phone itself 
 Records to keep: Phone bills, plus a reasonable basis for your business-use percentage (for example, a sample month of itemized usage).
 Applies to: Sole proprietors and single-member LLCs (Schedule C); the same rule generally applies to partnerships and corporations.
 Source: IRS Publication 587 (2025), Business Use of Your Home https://www.irs.gov/publications/p587
-If F-1 OPT or CPT, paid on a 1099: Partly. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
-If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
-If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Partly. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Partly. Same rule as for a citizen, once you're a tax resident. You claim it on Schedule C with Form 1040.
 Also: IRS Instructions for Schedule C (Form 1040) (2025) https://www.irs.gov/instructions/i1040sc
 Page: https://mfa-advisory.com/tools/is-it-deductible/#cell-phone
 
@@ -604,9 +624,10 @@ Limits: Only the business-use percentage when you also use it personally.
 Records to keep: Monthly bills and how you worked out the business percentage.
 Applies to: Sole proprietors and single-member LLCs (Schedule C); the same rule generally applies to partnerships and corporations.
 Source: IRS Instructions for Schedule C (Form 1040) (2025) https://www.irs.gov/instructions/i1040sc
-If F-1 OPT or CPT, paid on a 1099: Partly. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
-If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
-If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Partly. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Partly. Same rule as for a citizen, once you're a tax resident. You claim it on Schedule C with Form 1040.
 Also: IRS Publication 587 (2025), Business Use of Your Home https://www.irs.gov/publications/p587
 Page: https://mfa-advisory.com/tools/is-it-deductible/#internet
 
@@ -619,9 +640,10 @@ Limits: Only the business share if you also use the subscription personally.
 Records to keep: Invoices or receipts, and the account showing it's used for the business.
 Applies to: Sole proprietors and single-member LLCs (Schedule C); the same rule generally applies to partnerships and corporations.
 Source: IRS Instructions for Schedule C (Form 1040) (2025) https://www.irs.gov/instructions/i1040sc
-If F-1 OPT or CPT, paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
-If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
-If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Yes. Same rule as for a citizen, once you're a tax resident. You claim it on Schedule C with Form 1040.
 Also: 26 U.S.C. § 179, Election to expense certain depreciable business assets https://www.law.cornell.edu/uscode/text/26/179
 Also: 26 U.S.C. § 162, Trade or business expenses https://www.law.cornell.edu/uscode/text/26/162
 Page: https://mfa-advisory.com/tools/is-it-deductible/#software-subscriptions
@@ -635,9 +657,10 @@ Limits: Business share only when an account is also used personally.
 Records to keep: Invoices and billing statements.
 Applies to: Sole proprietors and single-member LLCs (Schedule C); the same rule generally applies to partnerships and corporations.
 Source: 26 U.S.C. § 162, Trade or business expenses https://www.law.cornell.edu/uscode/text/26/162
-If F-1 OPT or CPT, paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
-If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
-If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Yes. Same rule as for a citizen, once you're a tax resident. You claim it on Schedule C with Form 1040.
 Also: IRS Publication 334 (2025), Tax Guide for Small Business https://www.irs.gov/publications/p334
 Page: https://mfa-advisory.com/tools/is-it-deductible/#ai-tools
 
@@ -650,9 +673,10 @@ Limits: Business share only if an account also hosts personal projects. Buying a
 Records to keep: Invoices and billing statements.
 Applies to: Sole proprietors and single-member LLCs (Schedule C); the same rule generally applies to partnerships and corporations.
 Source: 26 U.S.C. § 162, Trade or business expenses https://www.law.cornell.edu/uscode/text/26/162
-If F-1 OPT or CPT, paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
-If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
-If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Yes. Same rule as for a citizen, once you're a tax resident. You claim it on Schedule C with Form 1040.
 Also: IRS Publication 334 (2025), Tax Guide for Small Business https://www.irs.gov/publications/p334
 Page: https://mfa-advisory.com/tools/is-it-deductible/#cloud-hosting
 
@@ -665,9 +689,10 @@ Limits: Since 2018 computers are no longer "listed property," but personal use s
 Records to keep: The receipt or invoice, the date you started using it for business, and a record of business versus personal use.
 Applies to: Sole proprietors and single-member LLCs (Schedule C); the same rule generally applies to partnerships and corporations.
 Source: IRS Publication 946 (2025), How To Depreciate Property https://www.irs.gov/publications/p946
-If F-1 OPT or CPT, paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
-If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
-If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Yes. Same rule as for a citizen, once you're a tax resident. You claim it on Schedule C with Form 1040.
 Also: 26 U.S.C. § 280F, Limitation on depreciation for luxury automobiles; listed property https://www.law.cornell.edu/uscode/text/26/280F
 Also: IRS: Tangible property final regulations (FAQs) https://www.irs.gov/businesses/small-businesses-self-employed/tangible-property-final-regulations
 Also: 26 U.S.C. § 179, Election to expense certain depreciable business assets https://www.law.cornell.edu/uscode/text/26/179
@@ -682,9 +707,10 @@ Limits: $2,500 per invoice or item for the election, which covers every qualifyi
 Records to keep: Invoices, the date you started using each item and its business use.
 Applies to: Sole proprietors and single-member LLCs (Schedule C); the same rule generally applies to partnerships and corporations.
 Source: IRS: Tangible property final regulations (FAQs) https://www.irs.gov/businesses/small-businesses-self-employed/tangible-property-final-regulations
-If F-1 OPT or CPT, paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
-If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
-If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Yes. Same rule as for a citizen, once you're a tax resident. You claim it on Schedule C with Form 1040.
 Also: IRS Publication 946 (2025), How To Depreciate Property https://www.irs.gov/publications/p946
 Page: https://mfa-advisory.com/tools/is-it-deductible/#monitor-peripherals
 
@@ -697,9 +723,10 @@ Limits: Business-use share only. Depreciation and expensing are based on busines
 Records to keep: Receipt and a reasonable record of business use.
 Applies to: Sole proprietors and single-member LLCs (Schedule C); the same rule generally applies to partnerships and corporations.
 Source: IRS: Tangible property final regulations (FAQs) https://www.irs.gov/businesses/small-businesses-self-employed/tangible-property-final-regulations
-If F-1 OPT or CPT, paid on a 1099: Partly. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
-If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
-If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Partly. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Partly. Same rule as for a citizen, once you're a tax resident. You claim it on Schedule C with Form 1040.
 Also: IRS Publication 946 (2025), How To Depreciate Property https://www.irs.gov/publications/p946
 Page: https://mfa-advisory.com/tools/is-it-deductible/#headphones
 
@@ -712,9 +739,10 @@ Limits: Business share only for mixed use.
 Records to keep: Receipts and business-use notes.
 Applies to: Sole proprietors and single-member LLCs (Schedule C); the same rule generally applies to partnerships and corporations.
 Source: IRS: Tangible property final regulations (FAQs) https://www.irs.gov/businesses/small-businesses-self-employed/tangible-property-final-regulations
-If F-1 OPT or CPT, paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
-If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
-If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Yes. Same rule as for a citizen, once you're a tax resident. You claim it on Schedule C with Form 1040.
 Also: IRS Publication 334 (2025), Tax Guide for Small Business https://www.irs.gov/publications/p334
 Page: https://mfa-advisory.com/tools/is-it-deductible/#printer
 
@@ -727,9 +755,10 @@ Limits: Business-use share only.
 Records to keep: Receipt and support for the business-use percentage.
 Applies to: Sole proprietors and single-member LLCs (Schedule C); the same rule generally applies to partnerships and corporations.
 Source: IRS: Tangible property final regulations (FAQs) https://www.irs.gov/businesses/small-businesses-self-employed/tangible-property-final-regulations
-If F-1 OPT or CPT, paid on a 1099: Partly. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
-If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
-If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Partly. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Partly. Same rule as for a citizen, once you're a tax resident. You claim it on Schedule C with Form 1040.
 Also: IRS Publication 946 (2025), How To Depreciate Property https://www.irs.gov/publications/p946
 Page: https://mfa-advisory.com/tools/is-it-deductible/#phone-handset
 
@@ -742,9 +771,10 @@ Limits: Tax years beginning in 2026: up to $2,560,000, reduced dollar for dollar
 Records to keep: Invoices, the placed-in-service date, business-use percentage, and Form 4562.
 Applies to: Businesses of any type that buy qualifying property for active business use.
 Source: IRS Publication 946 (2025), How To Depreciate Property https://www.irs.gov/publications/p946
-If F-1 OPT or CPT, paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
-If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
-If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Yes. Same rule as for a citizen, once you're a tax resident. You claim it on Schedule C with Form 1040.
 Also: IRS Rev. Proc. 2025-32: 2026 inflation-adjusted figures https://www.irs.gov/pub/irs-drop/rp-25-32.pdf
 Also: 26 U.S.C. § 179, Election to expense certain depreciable business assets https://www.law.cornell.edu/uscode/text/26/179
 Page: https://mfa-advisory.com/tools/is-it-deductible/#section-179
@@ -758,9 +788,10 @@ Limits: 100% for property acquired after Jan. 19, 2025. Property acquired before
 Records to keep: Purchase contracts showing the acquisition date, invoices, placed-in-service date and Form 4562.
 Applies to: Businesses of any type.
 Source: IRS IR-2026-06: Guidance on the 100% additional first-year depreciation deduction (Notice 2026-11) https://www.irs.gov/newsroom/treasury-irs-issue-guidance-on-the-additional-first-year-depreciation-deduction-amended-as-part-of-the-one-big-beautiful-bill
-If F-1 OPT or CPT, paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
-If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
-If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Yes. Same rule as for a citizen, once you're a tax resident. You claim it on Schedule C with Form 1040.
 Also: IRS Publication 946 (2025), How To Depreciate Property https://www.irs.gov/publications/p946
 Page: https://mfa-advisory.com/tools/is-it-deductible/#bonus-depreciation
 
@@ -773,9 +804,10 @@ Limits: $2,500 per invoice or item ($5,000 if you have an applicable financial s
 Records to keep: Invoices and the election statement filed with your return.
 Applies to: Businesses of any type, including sole proprietors.
 Source: IRS: Tangible property final regulations (FAQs) https://www.irs.gov/businesses/small-businesses-self-employed/tangible-property-final-regulations
-If F-1 OPT or CPT, paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
-If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
-If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Yes. Same rule as for a citizen, once you're a tax resident. You claim it on Schedule C with Form 1040.
 Also: IRS Publication 946 (2025), How To Depreciate Property https://www.irs.gov/publications/p946
 Page: https://mfa-advisory.com/tools/is-it-deductible/#de-minimis-safe-harbor
 
@@ -788,9 +820,10 @@ Limits: Only the business share if you also use them personally.
 Records to keep: Receipts or invoices and, for larger items, the date you started using them.
 Applies to: Sole proprietors and single-member LLCs (Schedule C); the same rule generally applies to partnerships and corporations.
 Source: IRS Instructions for Schedule C (Form 1040) (2025) https://www.irs.gov/instructions/i1040sc
-If F-1 OPT or CPT, paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
-If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
-If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Yes. Same rule as for a citizen, once you're a tax resident. You claim it on Schedule C with Form 1040.
 Also: IRS: Tangible property final regulations (FAQs) https://www.irs.gov/businesses/small-businesses-self-employed/tangible-property-final-regulations
 Page: https://mfa-advisory.com/tools/is-it-deductible/#tools-equipment
 
@@ -803,9 +836,10 @@ Limits: The election is made on your return each year and covers every qualifyin
 Records to keep: Invoices and the date each item was first used for business.
 Applies to: Sole proprietors and single-member LLCs (Schedule C); the same rule generally applies to partnerships and corporations.
 Source: IRS: Tangible property final regulations (FAQs) https://www.irs.gov/businesses/small-businesses-self-employed/tangible-property-final-regulations
-If F-1 OPT or CPT, paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
-If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
-If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Yes. Same rule as for a citizen, once you're a tax resident. You claim it on Schedule C with Form 1040.
 Also: IRS Publication 587 (2025), Business Use of Your Home https://www.irs.gov/publications/p587
 Also: IRS Publication 946 (2025), How To Depreciate Property https://www.irs.gov/publications/p946
 Page: https://mfa-advisory.com/tools/is-it-deductible/#office-furniture
@@ -819,9 +853,10 @@ Limits: Small taxpayer safe harbor: buildings with an unadjusted basis of $1 mil
 Records to keep: Contractor invoices describing the work done, before-and-after photos, and any safe harbor election statements.
 Applies to: Sole proprietors and single-member LLCs (Schedule C); the same rule generally applies to partnerships and corporations.
 Source: IRS: Tangible property final regulations (FAQs) https://www.irs.gov/businesses/small-businesses-self-employed/tangible-property-final-regulations
-If F-1 OPT or CPT, paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
-If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
-If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Yes. Same rule as for a citizen, once you're a tax resident. You claim it on Schedule C with Form 1040.
 Also: IRS Instructions for Schedule C (Form 1040) (2025) https://www.irs.gov/instructions/i1040sc
 Page: https://mfa-advisory.com/tools/is-it-deductible/#repairs-vs-improvements
 
@@ -834,9 +869,10 @@ Limits: No deduction limit. For payments made in 2026, you generally must file F
 Records to keep: A signed Form W-9 from each contractor, invoices, proof of payment and copies of the 1099s you filed.
 Applies to: Sole proprietors and single-member LLCs (Schedule C); the same rule generally applies to partnerships and corporations.
 Source: IRS Instructions for Schedule C (Form 1040) (2025) https://www.irs.gov/instructions/i1040sc
-If F-1 OPT or CPT, paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
-If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
-If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Yes. Same rule as for a citizen, once you're a tax resident. You claim it on Schedule C with Form 1040.
 Also: IRS Instructions for Forms 1099-MISC and 1099-NEC https://www.irs.gov/instructions/i1099mec
 Page: https://mfa-advisory.com/tools/is-it-deductible/#contractors
 
@@ -849,9 +885,10 @@ Limits: Pay must be reasonable for the services. Reduce the deduction by certain
 Records to keep: Payroll records, Forms W-2 and W-4, timesheets and payroll tax filings. Keep employment tax records at least 4 years.
 Applies to: Businesses with employees.
 Source: IRS Instructions for Schedule C (Form 1040) (2025) https://www.irs.gov/instructions/i1040sc
-If F-1 OPT or CPT, paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
-If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
-If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Yes. Same rule as for a citizen, once you're a tax resident. You claim it on Schedule C with Form 1040.
 Also: 26 U.S.C. § 162, Trade or business expenses https://www.law.cornell.edu/uscode/text/26/162
 Also: IRS Topic no. 305, Recordkeeping https://www.irs.gov/taxtopics/tc305
 Page: https://mfa-advisory.com/tools/is-it-deductible/#wages
@@ -865,9 +902,10 @@ Limits: Only your share as the employer. Taxes you withhold from employees' pay 
 Records to keep: Forms 941 and 940, state payroll filings and deposit confirmations.
 Applies to: Businesses with employees.
 Source: IRS Instructions for Schedule C (Form 1040) (2025) https://www.irs.gov/instructions/i1040sc
-If F-1 OPT or CPT, paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
-If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
-If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Yes. Same rule as for a citizen, once you're a tax resident. You claim it on Schedule C with Form 1040.
 Also: IRS Topic no. 305, Recordkeeping https://www.irs.gov/taxtopics/tc305
 Page: https://mfa-advisory.com/tools/is-it-deductible/#payroll-taxes
 
@@ -880,9 +918,10 @@ Limits: Reduce the deduction by any small employer health insurance credit. Bene
 Records to keep: Plan documents, invoices and payment records, and who was covered.
 Applies to: Businesses with employees.
 Source: IRS Instructions for Schedule C (Form 1040) (2025) https://www.irs.gov/instructions/i1040sc
-If F-1 OPT or CPT, paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
-If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
-If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Yes. Same rule as for a citizen, once you're a tax resident. You claim it on Schedule C with Form 1040.
 Also: IRS Publication 15-B (2026), Employer's Tax Guide to Fringe Benefits https://www.irs.gov/publications/p15b
 Page: https://mfa-advisory.com/tools/is-it-deductible/#employee-benefits
 
@@ -895,9 +934,10 @@ Limits: Achievement awards: up to $400 per employee a year, or $1,600 under a qu
 Records to keep: What was given, to whom, its cost, the reason for the award and the presentation date.
 Applies to: Businesses with employees.
 Source: IRS Publication 15-B (2026), Employer's Tax Guide to Fringe Benefits https://www.irs.gov/publications/p15b
-If F-1 OPT or CPT, paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
-If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
-If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Yes. Same rule as for a citizen, once you're a tax resident. You claim it on Schedule C with Form 1040.
 Page: https://mfa-advisory.com/tools/is-it-deductible/#achievement-awards
 
 ### Business insurance: Yes (100% deductible)
@@ -909,9 +949,10 @@ Limits: Employee health coverage is an employee benefit program, and your own he
 Records to keep: Policy declarations pages, invoices and proof of payment.
 Applies to: Sole proprietors and single-member LLCs (Schedule C); the same rule generally applies to partnerships and corporations.
 Source: IRS Instructions for Schedule C (Form 1040) (2025) https://www.irs.gov/instructions/i1040sc
-If F-1 OPT or CPT, paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
-If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
-If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Yes. Same rule as for a citizen, once you're a tax resident. You claim it on Schedule C with Form 1040.
 Also: 26 CFR § 1.162-1, Business expenses https://www.law.cornell.edu/cfr/text/26/1.162-1
 Page: https://mfa-advisory.com/tools/is-it-deductible/#business-insurance
 
@@ -924,9 +965,10 @@ Limits: Health, life and disability insurance on yourself follow different rules
 Records to keep: Policy, invoice and payment record.
 Applies to: Sole proprietors and single-member LLCs (Schedule C); the same rule generally applies to partnerships and corporations.
 Source: IRS Publication 334 (2025), Tax Guide for Small Business https://www.irs.gov/publications/p334
-If F-1 OPT or CPT, paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
-If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
-If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Yes. Same rule as for a citizen, once you're a tax resident. You claim it on Schedule C with Form 1040.
 Page: https://mfa-advisory.com/tools/is-it-deductible/#cyber-liability-insurance
 
 ### Health insurance (self-employed): Yes (It depends)
@@ -938,9 +980,10 @@ Limits: Can't exceed your net earnings from the business. No deduction for any m
 Records to keep: Premium statements, proof of payment and which months you had coverage and employer-plan eligibility.
 Applies to: Sole proprietors, partners with self-employment earnings and more-than-2% S corporation shareholders (through their W-2 wages).
 Source: IRS Instructions for Form 7206 (2025), Self-Employed Health Insurance Deduction https://www.irs.gov/instructions/i7206
-If F-1 OPT or CPT, paid on a 1099: Yes. Same rule. The deduction goes on Schedule 1, which is filed with Form 1040-NR too, and it can't be more than your business profit.
-If F-1 OPT or CPT, paid on a W-2: Usually not. Doesn't apply. This is only for people with self-employment income.
-If H-1B or another work visa, paid on a W-2: Usually not. Doesn't apply. This is only for people with self-employment income.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Yes. Same rule. The deduction goes on Schedule 1, which is filed with Form 1040-NR too, and it can't be more than your business profit.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Doesn't apply. This is only for people with self-employment income.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Doesn't apply. This is only for people with self-employment income.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Yes. Same rule as for a citizen, once you're a tax resident. It goes on your personal return, Form 1040.
 Also: 26 U.S.C. § 162, Trade or business expenses https://www.law.cornell.edu/uscode/text/26/162
 Page: https://mfa-advisory.com/tools/is-it-deductible/#self-employed-health-insurance
 
@@ -953,9 +996,10 @@ Limits: Group-term life insurance for employees can be deductible as an employee
 Records to keep: The policy, showing the owner and beneficiaries.
 Applies to: All taxpayers.
 Source: 26 U.S.C. § 264, Certain amounts paid in connection with insurance contracts https://www.law.cornell.edu/uscode/text/26/264
-If F-1 OPT or CPT, paid on a 1099: Usually not. Same answer. Your visa or tax status doesn't change it.
-If F-1 OPT or CPT, paid on a W-2: Usually not. Same answer. Your visa or tax status doesn't change it.
-If H-1B or another work visa, paid on a W-2: Usually not. Same answer. Your visa or tax status doesn't change it.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Usually not. Same answer. Your visa or tax status doesn't change it.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Same answer. Your visa or tax status doesn't change it.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Same answer. Your visa or tax status doesn't change it.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Usually not. Same answer. Your visa or tax status doesn't change it.
 Also: IRS Instructions for Schedule C (Form 1040) (2025) https://www.irs.gov/instructions/i1040sc
 Also: IRS Publication 529 (Rev. 12/2026), Miscellaneous Deductions https://www.irs.gov/publications/p529
 Page: https://mfa-advisory.com/tools/is-it-deductible/#life-insurance
@@ -969,9 +1013,10 @@ Limits: 2026: the lesser of 25% of compensation or $72,000 per person (2025: $70
 Records to keep: Plan document (for example, Form 5305-SEP), contribution confirmations and your calculation of the limit.
 Applies to: Self-employed people and businesses of any size.
 Source: IRS Publication 560 (2025), Retirement Plans for Small Business https://www.irs.gov/publications/p560
-If F-1 OPT or CPT, paid on a 1099: Check first. Possible: Publication 519 allows the deduction when your self-employment earnings are connected with your U.S. business. Talk to a preparer before you open a plan.
-If F-1 OPT or CPT, paid on a W-2: Usually not. Doesn't apply. This is only for people with self-employment income.
-If H-1B or another work visa, paid on a W-2: Usually not. Doesn't apply. This is only for people with self-employment income.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Check first. Possible: Publication 519 allows the deduction when your self-employment earnings are connected with your U.S. business. Talk to a preparer before you open a plan.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Doesn't apply. This is only for people with self-employment income.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Doesn't apply. This is only for people with self-employment income.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Yes. Same rule as for a citizen, once you're a tax resident. It goes on your personal return, Form 1040.
 Also: IRS: 401(k) and profit-sharing plan contribution limits https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-401k-and-profit-sharing-plan-contribution-limits
 Page: https://mfa-advisory.com/tools/is-it-deductible/#sep-ira
 
@@ -984,9 +1029,10 @@ Limits: 2026: elective deferrals up to $24,500, plus $8,000 catch-up at 50 or ol
 Records to keep: Plan document, deferral elections, contribution confirmations and your limit calculation.
 Applies to: Self-employed people and owner-only businesses.
 Source: IRS: 401(k) and profit-sharing plan contribution limits https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-401k-and-profit-sharing-plan-contribution-limits
-If F-1 OPT or CPT, paid on a 1099: Check first. Possible: Publication 519 allows the deduction when your self-employment earnings are connected with your U.S. business. Talk to a preparer before you open a plan.
-If F-1 OPT or CPT, paid on a W-2: Usually not. Doesn't apply. This is only for people with self-employment income.
-If H-1B or another work visa, paid on a W-2: Usually not. Doesn't apply. This is only for people with self-employment income.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Check first. Possible: Publication 519 allows the deduction when your self-employment earnings are connected with your U.S. business. Talk to a preparer before you open a plan.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Doesn't apply. This is only for people with self-employment income.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Doesn't apply. This is only for people with self-employment income.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Yes. Same rule as for a citizen, once you're a tax resident. It goes on your personal return, Form 1040.
 Also: IRS IR-2025-111: 401(k) limit increases to $24,500 for 2026 https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500
 Also: IRS Publication 560 (2025), Retirement Plans for Small Business https://www.irs.gov/publications/p560
 Page: https://mfa-advisory.com/tools/is-it-deductible/#solo-401k
@@ -1000,9 +1046,10 @@ Limits: 2026: $7,500, plus $1,100 if you're 50 or older. If you're covered by a 
 Records to keep: Form 5498 and contribution records.
 Applies to: Individuals with taxable compensation.
 Source: IRS IR-2025-111: 401(k) limit increases to $24,500 for 2026, IRA limit increases to $7,500 https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500
-If F-1 OPT or CPT, paid on a 1099: Check first. Allowed only when you have taxable pay or self-employment earnings connected with U.S. work (Publication 519). Talk to a preparer before you open one.
-If F-1 OPT or CPT, paid on a W-2: Check first. Allowed only when you have taxable pay connected with U.S. work (Publication 519). Talk to a preparer before you open one.
-If H-1B or another work visa, paid on a W-2: Partly. Same rule as any tax resident. If you have a 401(k) at work, the income limits in the answer apply.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Check first. Allowed only when you have taxable pay or self-employment earnings connected with U.S. work (Publication 519). Talk to a preparer before you open one.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Check first. Allowed only when you have taxable pay connected with U.S. work (Publication 519). Talk to a preparer before you open one.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Partly. Same rule as any tax resident. If you have a 401(k) at work, the income limits in the answer apply.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Partly. Same rule as for a citizen, once you're a tax resident. It goes on your personal return, Form 1040.
 Also: IRS Publication 519 (2025), U.S. Tax Guide for Aliens https://www.irs.gov/publications/p519
 Page: https://mfa-advisory.com/tools/is-it-deductible/#traditional-ira
 
@@ -1015,9 +1062,10 @@ Limits: Plan limits apply. For 2026, SIMPLE IRA deferrals are up to $17,000 and 
 Records to keep: Plan documents, contribution records and annual plan filings.
 Applies to: Businesses with employees.
 Source: IRS Instructions for Schedule C (Form 1040) (2025) https://www.irs.gov/instructions/i1040sc
-If F-1 OPT or CPT, paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
-If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
-If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Yes. Same rule as for a citizen, once you're a tax resident. You claim it on Schedule C with Form 1040.
 Also: IRS IR-2025-111: 401(k) limit increases to $24,500 for 2026 https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500
 Also: IRS Publication 560 (2025), Retirement Plans for Small Business https://www.irs.gov/publications/p560
 Page: https://mfa-advisory.com/tools/is-it-deductible/#employee-retirement
@@ -1031,9 +1079,10 @@ Limits: Personal legal fees (a will, a divorce) aren't deductible.
 Records to keep: Engagement letters, invoices and proof of payment.
 Applies to: Sole proprietors and single-member LLCs (Schedule C); the same rule generally applies to partnerships and corporations.
 Source: IRS Instructions for Schedule C (Form 1040) (2025) https://www.irs.gov/instructions/i1040sc
-If F-1 OPT or CPT, paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
-If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
-If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Yes. Same rule as for a citizen, once you're a tax resident. You claim it on Schedule C with Form 1040.
 Also: IRS Publication 529 (Rev. 12/2026), Miscellaneous Deductions https://www.irs.gov/publications/p529
 Page: https://mfa-advisory.com/tools/is-it-deductible/#legal-professional-fees
 
@@ -1046,9 +1095,10 @@ Limits: Ask your preparer to split the invoice between business schedules and th
 Records to keep: The preparer's invoice showing the business portion, and proof of payment.
 Applies to: Sole proprietors and single-member LLCs; businesses deduct the cost of their own returns.
 Source: IRS Instructions for Schedule C (Form 1040) (2025) https://www.irs.gov/instructions/i1040sc
-If F-1 OPT or CPT, paid on a 1099: Partly. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
-If F-1 OPT or CPT, paid on a W-2: Usually not. Not deductible. Fees for preparing a personal return can no longer be claimed (Publication 529).
-If H-1B or another work visa, paid on a W-2: Usually not. Not deductible. Fees for preparing a personal return can no longer be claimed (Publication 529).
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Partly. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Not deductible. Fees for preparing a personal return can no longer be claimed (Publication 529).
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Not deductible. Fees for preparing a personal return can no longer be claimed (Publication 529).
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Partly. Same rule as for a citizen, once you're a tax resident. You claim it on Schedule C with Form 1040.
 Page: https://mfa-advisory.com/tools/is-it-deductible/#tax-prep-fees
 
 ### Professional and trade association dues: Yes (Deductible)
@@ -1060,9 +1110,10 @@ Limits: The part of dues a tax-exempt group tells you goes to lobbying or politi
 Records to keep: Membership invoices and any statement from the group showing the nondeductible lobbying share.
 Applies to: Sole proprietors and single-member LLCs (Schedule C); the same rule generally applies to partnerships and corporations.
 Source: 26 CFR § 1.274-2, Entertainment expenses (club dues) https://www.law.cornell.edu/cfr/text/26/1.274-2
-If F-1 OPT or CPT, paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
-If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
-If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Yes. Same rule as for a citizen, once you're a tax resident. You claim it on Schedule C with Form 1040.
 Also: 26 U.S.C. § 162, Trade or business expenses https://www.law.cornell.edu/uscode/text/26/162
 Page: https://mfa-advisory.com/tools/is-it-deductible/#professional-dues
 
@@ -1075,9 +1126,10 @@ Limits: No dollar limit. Political advertising and lobbying are not deductible.
 Records to keep: Invoices, ad platform receipts and statements.
 Applies to: Sole proprietors and single-member LLCs (Schedule C); the same rule generally applies to partnerships and corporations.
 Source: 26 CFR § 1.162-1, Business expenses https://www.law.cornell.edu/cfr/text/26/1.162-1
-If F-1 OPT or CPT, paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
-If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
-If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Yes. Same rule as for a citizen, once you're a tax resident. You claim it on Schedule C with Form 1040.
 Also: 26 U.S.C. § 162, Trade or business expenses https://www.law.cornell.edu/uscode/text/26/162
 Page: https://mfa-advisory.com/tools/is-it-deductible/#advertising
 
@@ -1090,9 +1142,10 @@ Limits: $25 per recipient per year. Incidental costs such as engraving, packagin
 Records to keep: Receipts, the date, a description and cost of each gift, the recipient's name and their business relationship to you.
 Applies to: Sole proprietors and single-member LLCs (Schedule C); the same rule generally applies to partnerships and corporations.
 Source: IRS Publication 463 (2025), Travel, Gift, and Car Expenses https://www.irs.gov/publications/p463
-If F-1 OPT or CPT, paid on a 1099: Partly. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
-If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
-If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Partly. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Partly. Same rule as for a citizen, once you're a tax resident. You claim it on Schedule C with Form 1040.
 Also: 26 U.S.C. § 274, Disallowance of certain entertainment, etc., expenses https://www.law.cornell.edu/uscode/text/26/274
 Page: https://mfa-advisory.com/tools/is-it-deductible/#client-gifts
 
@@ -1105,9 +1158,10 @@ Limits: Items must cost $4 or less each and be one of a number of identical item
 Records to keep: Invoices showing the unit cost and quantity.
 Applies to: Sole proprietors and single-member LLCs (Schedule C); the same rule generally applies to partnerships and corporations.
 Source: IRS Publication 463 (2025), Travel, Gift, and Car Expenses https://www.irs.gov/publications/p463
-If F-1 OPT or CPT, paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
-If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
-If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Yes. Same rule as for a citizen, once you're a tax resident. You claim it on Schedule C with Form 1040.
 Also: 26 U.S.C. § 274, Disallowance of certain entertainment, etc., expenses https://www.law.cornell.edu/uscode/text/26/274
 Page: https://mfa-advisory.com/tools/is-it-deductible/#promotional-items
 
@@ -1120,9 +1174,10 @@ Limits: No dollar limit for qualifying education. Books and materials you normal
 Records to keep: Receipts, course descriptions or agendas, and a note of how the course relates to your current work.
 Applies to: Self-employed people. Employers can also provide employees up to $5,250 a year of excludable educational assistance.
 Source: 26 CFR § 1.162-5, Expenses for education https://www.law.cornell.edu/cfr/text/26/1.162-5
-If F-1 OPT or CPT, paid on a 1099: Yes. Same rule for courses that keep up skills for the work you already do. Tuition for the degree you're studying for isn't a business expense.
-If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
-If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Yes. Same rule for courses that keep up skills for the work you already do. Tuition for the degree you're studying for isn't a business expense.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Yes. Same rule as for a citizen, once you're a tax resident. You claim it on Schedule C with Form 1040.
 Also: IRS Instructions for Schedule C (Form 1040) (2025) https://www.irs.gov/instructions/i1040sc
 Also: IRS Publication 15-B (2026), Employer's Tax Guide to Fringe Benefits https://www.irs.gov/publications/p15b
 Page: https://mfa-advisory.com/tools/is-it-deductible/#business-education
@@ -1136,9 +1191,10 @@ Limits: Must relate to your current trade or business. Materials for education t
 Records to keep: Receipts and business purpose.
 Applies to: Self-employed people.
 Source: IRS Publication 946 (2025), How To Depreciate Property https://www.irs.gov/publications/p946
-If F-1 OPT or CPT, paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
-If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
-If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Yes. Same rule as for a citizen, once you're a tax resident. You claim it on Schedule C with Form 1040.
 Also: IRS Topic no. 513, Work-related education expenses https://www.irs.gov/taxtopics/tc513
 Page: https://mfa-advisory.com/tools/is-it-deductible/#books-publications
 
@@ -1151,9 +1207,10 @@ Limits: The IRS lists professional accreditation fees, such as initial licensing
 Records to keep: Receipts and a description of the program.
 Applies to: Self-employed people.
 Source: IRS Topic no. 513, Work-related education expenses https://www.irs.gov/taxtopics/tc513
-If F-1 OPT or CPT, paid on a 1099: Partly. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
-If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
-If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Partly. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Partly. Same rule as for a citizen, once you're a tax resident. You claim it on Schedule C with Form 1040.
 Also: IRS Publication 529 (Rev. 12/2026), Miscellaneous Deductions https://www.irs.gov/publications/p529
 Also: IRS Publication 334 (2025), Tax Guide for Small Business https://www.irs.gov/publications/p334
 Page: https://mfa-advisory.com/tools/is-it-deductible/#certifications-exams
@@ -1167,9 +1224,10 @@ Limits: Conventions held outside North America must be directly related to your 
 Records to keep: Registration, agenda, travel receipts and business purpose.
 Applies to: Self-employed people.
 Source: IRS Publication 463 (2025), Travel, Gift, and Car Expenses https://www.irs.gov/publications/p463
-If F-1 OPT or CPT, paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
-If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
-If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Yes. Same rule as for a citizen, once you're a tax resident. You claim it on Schedule C with Form 1040.
 Also: IRS Topic no. 511, Business travel expenses https://www.irs.gov/taxtopics/tc511
 Page: https://mfa-advisory.com/tools/is-it-deductible/#conferences
 
@@ -1182,9 +1240,10 @@ Limits: Only fees on business accounts and transactions. Fees on personal accoun
 Records to keep: Bank and processor statements (they show the fees taken).
 Applies to: Sole proprietors and single-member LLCs (Schedule C); the same rule generally applies to partnerships and corporations.
 Source: 26 U.S.C. § 162, Trade or business expenses https://www.law.cornell.edu/uscode/text/26/162
-If F-1 OPT or CPT, paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
-If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
-If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Yes. Same rule as for a citizen, once you're a tax resident. You claim it on Schedule C with Form 1040.
 Page: https://mfa-advisory.com/tools/is-it-deductible/#bank-card-fees
 
 ### Freelance platform and marketplace fees: Yes (100% deductible)
@@ -1196,9 +1255,10 @@ Limits: Business transactions only.
 Records to keep: Platform statements showing gross earnings and fees.
 Applies to: Sole proprietors and single-member LLCs (Schedule C); the same rule generally applies to partnerships and corporations.
 Source: 26 U.S.C. § 162, Trade or business expenses https://www.law.cornell.edu/uscode/text/26/162
-If F-1 OPT or CPT, paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
-If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
-If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Yes. Same rule as for a citizen, once you're a tax resident. You claim it on Schedule C with Form 1040.
 Also: IRS Publication 334 (2025), Tax Guide for Small Business https://www.irs.gov/publications/p334
 Page: https://mfa-advisory.com/tools/is-it-deductible/#platform-fees
 
@@ -1211,9 +1271,10 @@ Limits: Small businesses that meet the gross receipts test ($32 million average 
 Records to keep: Loan agreements, Forms 1098 and statements, and records tracing how loan proceeds were spent.
 Applies to: Sole proprietors and single-member LLCs (Schedule C); the same rule generally applies to partnerships and corporations.
 Source: IRS Instructions for Schedule C (Form 1040) (2025) https://www.irs.gov/instructions/i1040sc
-If F-1 OPT or CPT, paid on a 1099: Partly. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
-If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
-If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Partly. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Partly. Same rule as for a citizen, once you're a tax resident. You claim it on Schedule C with Form 1040.
 Also: 26 U.S.C. § 163, Interest https://www.law.cornell.edu/uscode/text/26/163
 Also: IRS Rev. Proc. 2025-32: 2026 inflation-adjusted figures https://www.irs.gov/pub/irs-drop/rp-25-32.pdf
 Page: https://mfa-advisory.com/tools/is-it-deductible/#business-interest
@@ -1227,9 +1288,10 @@ Limits: Deduct it only in the year it becomes wholly or partly worthless, after 
 Records to keep: The invoice, proof it was included in income, collection attempts and why it became worthless.
 Applies to: Mostly accrual-method businesses, and loans or credit sales made in the business.
 Source: IRS Topic no. 453, Bad debt deduction https://www.irs.gov/taxtopics/tc453
-If F-1 OPT or CPT, paid on a 1099: Usually not. Same answer as for any self-employed person.
-If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
-If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Usually not. Same answer as for any self-employed person.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Usually not. Same answer. Your visa or tax status doesn't change it.
 Also: IRS Publication 334 (2025), Tax Guide for Small Business https://www.irs.gov/publications/p334
 Also: IRS Topic no. 305, Recordkeeping https://www.irs.gov/taxtopics/tc305
 Page: https://mfa-advisory.com/tools/is-it-deductible/#bad-debts
@@ -1243,9 +1305,10 @@ Limits: $5,000 deduction, reduced dollar for dollar once total startup costs exc
 Records to keep: Receipts and invoices dated before opening, and the date the business began.
 Applies to: Any new active trade or business.
 Source: 26 U.S.C. § 195, Start-up expenditures https://www.law.cornell.edu/uscode/text/26/195
-If F-1 OPT or CPT, paid on a 1099: Partly. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
-If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
-If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Partly. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Partly. Same rule as for a citizen, once you're a tax resident. You claim it on Schedule C with Form 1040.
 Also: IRS Instructions for Schedule C (Form 1040) (2025) https://www.irs.gov/instructions/i1040sc
 Page: https://mfa-advisory.com/tools/is-it-deductible/#startup-costs
 
@@ -1258,9 +1321,10 @@ Limits: $5,000, reduced dollar for dollar once these costs exceed $50,000; the r
 Records to keep: State filing receipts, attorney invoices and the date the business began.
 Applies to: Corporations and partnerships, including multi-member LLCs taxed as partnerships.
 Source: 26 U.S.C. § 248, Organizational expenditures (corporations) https://www.law.cornell.edu/uscode/text/26/248
-If F-1 OPT or CPT, paid on a 1099: Partly. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
-If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
-If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Partly. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Partly. Same rule as for a citizen, once you're a tax resident. You claim it on Schedule C with Form 1040.
 Also: 26 U.S.C. § 709, Organization and syndication fees (partnerships) https://www.law.cornell.edu/uscode/text/26/709
 Also: 26 U.S.C. § 195, Start-up expenditures https://www.law.cornell.edu/uscode/text/26/195
 Page: https://mfa-advisory.com/tools/is-it-deductible/#organizational-costs
@@ -1274,9 +1338,10 @@ Limits: The small business option is available if average annual gross receipts 
 Records to keep: Purchase invoices, beginning and ending inventory counts, and your inventory method.
 Applies to: Businesses that sell products.
 Source: IRS Instructions for Schedule C (Form 1040) (2025) https://www.irs.gov/instructions/i1040sc
-If F-1 OPT or CPT, paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
-If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
-If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Yes. Same rule as for a citizen, once you're a tax resident. You claim it on Schedule C with Form 1040.
 Also: IRS Rev. Proc. 2025-32: 2026 inflation-adjusted figures https://www.irs.gov/pub/irs-drop/rp-25-32.pdf
 Page: https://mfa-advisory.com/tools/is-it-deductible/#inventory-cogs
 
@@ -1289,9 +1354,10 @@ Limits: Only shipments for the business. Postage is reported with office expense
 Records to keep: Carrier receipts or account statements.
 Applies to: Sole proprietors and single-member LLCs (Schedule C); the same rule generally applies to partnerships and corporations.
 Source: IRS Instructions for Schedule C (Form 1040) (2025) https://www.irs.gov/instructions/i1040sc
-If F-1 OPT or CPT, paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
-If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
-If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Yes. Same rule as for a citizen, once you're a tax resident. You claim it on Schedule C with Form 1040.
 Also: 26 U.S.C. § 162, Trade or business expenses https://www.law.cornell.edu/uscode/text/26/162
 Page: https://mfa-advisory.com/tools/is-it-deductible/#shipping-postage
 
@@ -1304,9 +1370,10 @@ Limits: 50% of SE tax. SE tax is 15.3% on 92.35% of net self-employment earnings
 Records to keep: Schedule SE and your Schedule C.
 Applies to: Self-employed people who owe SE tax (net earnings of $400 or more).
 Source: IRS Form 1040-ES (2026), Estimated Tax for Individuals https://www.irs.gov/pub/irs-pdf/f1040es.pdf
-If F-1 OPT or CPT, paid on a 1099: Usually not. Doesn't apply. Nonresident aliens generally don't owe self-employment tax, so there is nothing to deduct. The exception is a Social Security (totalization) agreement that puts you under the U.S. system. If your return shows this tax, ask why before you file.
-If F-1 OPT or CPT, paid on a W-2: Usually not. Doesn't apply. This is only for people with self-employment income.
-If H-1B or another work visa, paid on a W-2: Usually not. Doesn't apply. This is only for people with self-employment income.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Usually not. Doesn't apply. Nonresident aliens generally don't owe self-employment tax, so there is nothing to deduct. The exception is a Social Security (totalization) agreement that puts you under the U.S. system. If your return shows this tax, ask why before you file.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Doesn't apply. This is only for people with self-employment income.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Doesn't apply. This is only for people with self-employment income.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Partly. Same rule as for a citizen, once you're a tax resident. It goes on your personal return, Form 1040.
 Also: IRS: Self-employment tax (Social Security and Medicare taxes) https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes
 Also: IRS Instructions for Schedule C (Form 1040) (2025) https://www.irs.gov/instructions/i1040sc
 Page: https://mfa-advisory.com/tools/is-it-deductible/#self-employment-tax
@@ -1320,9 +1387,10 @@ Limits: Sales tax you pay on property bought for the business is added to its co
 Records to keep: Tax bills, returns and proof of payment.
 Applies to: Sole proprietors and single-member LLCs (Schedule C); the same rule generally applies to partnerships and corporations.
 Source: IRS Instructions for Schedule C (Form 1040) (2025) https://www.irs.gov/instructions/i1040sc
-If F-1 OPT or CPT, paid on a 1099: Partly. Same rule for business taxes. State income tax on your profit is separate: it's an itemized deduction on Schedule A (Form 1040-NR).
-If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
-If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Partly. Same rule for business taxes. State income tax on your profit is separate: it's an itemized deduction on Schedule A (Form 1040-NR).
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Partly. Same rule as for a citizen, once you're a tax resident. You claim it on Schedule C with Form 1040.
 Page: https://mfa-advisory.com/tools/is-it-deductible/#business-taxes
 
 ### Business licenses and permits: Yes (100% deductible)
@@ -1334,9 +1402,10 @@ Limits: Fees to form an entity follow the startup or organizational cost rules i
 Records to keep: Receipts and renewal notices.
 Applies to: Sole proprietors and single-member LLCs (Schedule C); the same rule generally applies to partnerships and corporations.
 Source: IRS Instructions for Schedule C (Form 1040) (2025) https://www.irs.gov/instructions/i1040sc
-If F-1 OPT or CPT, paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
-If F-1 OPT or CPT, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
-If H-1B or another work visa, paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Yes. Same rule. You claim it on Schedule C with Form 1040-NR, as long as the cost relates to your U.S. business income.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Not on W-2 pay. This is a cost of running a business, and employees can't deduct job costs they pay themselves on a federal return. If you paid it for your job, ask your employer to reimburse you.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Yes. Same rule as for a citizen, once you're a tax resident. You claim it on Schedule C with Form 1040.
 Page: https://mfa-advisory.com/tools/is-it-deductible/#licenses-permits
 
 ### The 20% deduction on business profit (QBI): Yes (Deductible)
@@ -1348,9 +1417,10 @@ Limits: The deduction can't be more than 20% of your taxable income minus net ca
 Records to keep: Schedule C and Form 8995 or 8995-A.
 Applies to: Self-employed people and owners of pass-through businesses.
 Source: IRS: Qualified business income deduction https://www.irs.gov/newsroom/qualified-business-income-deduction
-If F-1 OPT or CPT, paid on a 1099: Yes. Same rule. Nonresidents can take it when the business income is connected with a U.S. business (Form 1040-NR, line 13a).
-If F-1 OPT or CPT, paid on a W-2: Usually not. Doesn't apply. Wages from a job aren't business income.
-If H-1B or another work visa, paid on a W-2: Usually not. Doesn't apply. Wages from a job aren't business income.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Yes. Same rule. Nonresidents can take it when the business income is connected with a U.S. business (Form 1040-NR, line 13a).
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Doesn't apply. Wages from a job aren't business income.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Doesn't apply. Wages from a job aren't business income.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Yes. Same rule as for a citizen, once you're a tax resident. It goes on your personal return, Form 1040.
 Also: IRS Publication 519 (2025), U.S. Tax Guide for Aliens https://www.irs.gov/publications/p519
 Also: IRS Instructions for Form 1040-NR (2025) https://www.irs.gov/instructions/i1040nr
 Page: https://mfa-advisory.com/tools/is-it-deductible/#qbi-deduction
@@ -1359,14 +1429,15 @@ Page: https://mfa-advisory.com/tools/is-it-deductible/#qbi-deduction
 In plain English: Yes, if you're a U.S. citizen or tax resident. It's a flat amount taken off your income instead of itemizing: $16,100 for 2026 if you're single. Your business write-offs come on top of it.
 Keep as proof: Nothing. You claim it on your return
 Common mistake: Thinking you must choose between business write-offs and the standard deduction. You get both.
-Rule: U.S. citizens and resident aliens can take the standard deduction instead of itemizing. Nonresident aliens can't, except students and business apprentices from India under Article 21(2) of the U.S.–India tax treaty.
+Rule: U.S. citizens and resident aliens can take the standard deduction instead of itemizing. Nonresident aliens can't, unless an income tax treaty with their home country specifically allows it.
 Limits: 2026: $16,100 for single filers and married people filing separately, $32,200 for married couples filing jointly.
 Records to keep: None.
-Applies to: U.S. citizens and resident aliens; Indian students and business apprentices under the treaty.
+Applies to: U.S. citizens and resident aliens, and nonresidents whose tax treaty specifically allows it.
 Source: IRS Publication 519 (2025), U.S. Tax Guide for Aliens https://www.irs.gov/publications/p519
-If F-1 OPT or CPT, paid on a 1099: Usually not. Not while you're a nonresident. You itemize the few deductions nonresidents are allowed instead. The one exception is students and business apprentices from India, who can claim it under the U.S.–India tax treaty ($16,100 for a single filer for 2026).
-If F-1 OPT or CPT, paid on a W-2: Usually not. Not while you're a nonresident. You itemize the few deductions nonresidents are allowed instead. The one exception is students and business apprentices from India, who can claim it under the U.S.–India tax treaty ($16,100 for a single filer for 2026).
-If H-1B or another work visa, paid on a W-2: Yes. Yes, once you're a tax resident. In your first year, confirm whether you're a resident, a nonresident or dual-status before you rely on it.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Usually not. Not while you're a nonresident. You itemize the few deductions nonresidents are allowed instead. The only exception is when the tax treaty with your home country specifically allows it, so check yours before you file.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Not while you're a nonresident. You itemize the few deductions nonresidents are allowed instead. The only exception is when the tax treaty with your home country specifically allows it, so check yours before you file.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Yes. Yes, once you're a tax resident. In your first year, confirm whether you're a resident, a nonresident or dual-status before you rely on it.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Yes. Same rule as for a citizen, once you're a tax resident. It goes on your personal return, Form 1040.
 Also: IRS Publication 4011 (Rev. 10-2026), Foreign Student and Scholar Volunteer Resource Guide https://www.irs.gov/pub/irs-access/p4011_accessible.pdf
 Also: IRS: Nonresident, figuring your tax https://www.irs.gov/individuals/international-taxpayers/nonresident-figuring-your-tax
 Page: https://mfa-advisory.com/tools/is-it-deductible/#standard-deduction
@@ -1380,9 +1451,10 @@ Limits: For 2026 the deduction phases out between $85,000 and $100,000 of modifi
 Records to keep: Lender statements showing interest paid.
 Applies to: Individuals, on Schedule 1.
 Source: IRS Publication 519 (2025), U.S. Tax Guide for Aliens https://www.irs.gov/publications/p519
-If F-1 OPT or CPT, paid on a 1099: Partly. Nonresidents can take it, on Schedule 1 with Form 1040-NR. Not if you're married: married nonresidents must file separately, and that filing status can't claim it.
-If F-1 OPT or CPT, paid on a W-2: Partly. Nonresidents can take it, on Schedule 1 with Form 1040-NR. Not if you're married: married nonresidents must file separately, and that filing status can't claim it.
-If H-1B or another work visa, paid on a W-2: Partly. Same rule as any tax resident: up to $2,500, with the income phase-out.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Partly. Nonresidents can take it, on Schedule 1 with Form 1040-NR. Not if you're married: married nonresidents must file separately, and that filing status can't claim it.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Partly. Nonresidents can take it, on Schedule 1 with Form 1040-NR. Not if you're married: married nonresidents must file separately, and that filing status can't claim it.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Partly. Same rule as any tax resident: up to $2,500, with the income phase-out.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Partly. Same rule as for a citizen, once you're a tax resident. It goes on your personal return, Form 1040.
 Also: IRS Instructions for Form 1040-NR (2025) https://www.irs.gov/instructions/i1040nr
 Also: IRS Publication 4011 (Rev. 10-2026), Foreign Student and Scholar Volunteer Resource Guide https://www.irs.gov/pub/irs-access/p4011_accessible.pdf
 Page: https://mfa-advisory.com/tools/is-it-deductible/#student-loan-interest
@@ -1396,9 +1468,10 @@ Limits: Combined state and local taxes are capped at $40,400 for 2026 ($20,200 m
 Records to keep: State returns, payment confirmations and withholding statements.
 Applies to: Individuals who itemize.
 Source: 26 U.S.C. § 164, Taxes https://www.law.cornell.edu/uscode/text/26/164
-If F-1 OPT or CPT, paid on a 1099: Partly. One of the few itemized deductions a nonresident gets: state and local income tax on your U.S. income, on Schedule A (Form 1040-NR), up to the yearly cap.
-If F-1 OPT or CPT, paid on a W-2: Partly. One of the few itemized deductions a nonresident gets: state and local income tax withheld from your pay, on Schedule A (Form 1040-NR), up to the yearly cap.
-If H-1B or another work visa, paid on a W-2: Partly. Same rule as any tax resident. It only helps if your itemized deductions beat the standard deduction.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Partly. One of the few itemized deductions a nonresident gets: state and local income tax on your U.S. income, on Schedule A (Form 1040-NR), up to the yearly cap.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Partly. One of the few itemized deductions a nonresident gets: state and local income tax withheld from your pay, on Schedule A (Form 1040-NR), up to the yearly cap.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Partly. Same rule as any tax resident. It only helps if your itemized deductions beat the standard deduction.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Partly. Same rule as for a citizen, once you're a tax resident. It goes on your personal return, Form 1040.
 Also: IRS Instructions for Form 1040-NR (2025) https://www.irs.gov/instructions/i1040nr
 Also: IRS: Nonresident, figuring your tax https://www.irs.gov/individuals/international-taxpayers/nonresident-figuring-your-tax
 Page: https://mfa-advisory.com/tools/is-it-deductible/#state-income-tax
@@ -1412,9 +1485,10 @@ Limits: 0% for fees you pay for your own status. A business that pays these cost
 Records to keep: None required for a deduction.
 Applies to: Individuals paying for their own immigration status.
 Source: 26 U.S.C. § 262, Personal, living, and family expenses https://www.law.cornell.edu/uscode/text/26/262
-If F-1 OPT or CPT, paid on a 1099: Usually not. Same answer. Your visa or tax status doesn't change it.
-If F-1 OPT or CPT, paid on a W-2: Usually not. Same answer. Your visa or tax status doesn't change it.
-If H-1B or another work visa, paid on a W-2: Usually not. Same answer. Your visa or tax status doesn't change it.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Usually not. Same answer. Your visa or tax status doesn't change it.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Same answer. Your visa or tax status doesn't change it.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Same answer. Your visa or tax status doesn't change it.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Usually not. Same answer. Your visa or tax status doesn't change it.
 Also: IRS Publication 529 (Rev. 12/2026), Miscellaneous Deductions https://www.irs.gov/publications/p529
 Page: https://mfa-advisory.com/tools/is-it-deductible/#visa-immigration-fees
 
@@ -1427,9 +1501,10 @@ Limits: 0% as a business expense. Education credits, such as the American Opport
 Records to keep: Form 1098-T and payment records.
 Applies to: All taxpayers.
 Source: IRS Topic no. 513, Work-related education expenses https://www.irs.gov/taxtopics/tc513
-If F-1 OPT or CPT, paid on a 1099: Usually not. Not a business expense, and nonresidents can't claim the education credits (American Opportunity or Lifetime Learning) either.
-If F-1 OPT or CPT, paid on a W-2: Usually not. Not deductible, and nonresidents can't claim the education credits (American Opportunity or Lifetime Learning) either.
-If H-1B or another work visa, paid on a W-2: Usually not. Not a job expense. As a tax resident you may qualify for an education credit on your personal return.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Usually not. Not a business expense, and nonresidents can't claim the education credits (American Opportunity or Lifetime Learning) either.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Not deductible, and nonresidents can't claim the education credits (American Opportunity or Lifetime Learning) either.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Not a job expense. As a tax resident you may qualify for an education credit on your personal return.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Usually not. Same answer. Your visa or tax status doesn't change it.
 Also: IRS Publication 4011 (Rev. 10-2026), Foreign Student and Scholar Volunteer Resource Guide https://www.irs.gov/pub/irs-access/p4011_accessible.pdf
 Page: https://mfa-advisory.com/tools/is-it-deductible/#degree-tuition
 
@@ -1442,23 +1517,25 @@ Limits: 0% for everyone else.
 Records to keep: None.
 Applies to: All taxpayers except active-duty military moving under orders.
 Source: IRS Publication 519 (2025), U.S. Tax Guide for Aliens https://www.irs.gov/publications/p519
-If F-1 OPT or CPT, paid on a 1099: Usually not. Same answer. Your visa or tax status doesn't change it.
-If F-1 OPT or CPT, paid on a W-2: Usually not. Same answer. Your visa or tax status doesn't change it.
-If H-1B or another work visa, paid on a W-2: Usually not. Same answer. Your visa or tax status doesn't change it.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Usually not. Same answer. Your visa or tax status doesn't change it.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Same answer. Your visa or tax status doesn't change it.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Same answer. Your visa or tax status doesn't change it.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Usually not. Same answer. Your visa or tax status doesn't change it.
 Page: https://mfa-advisory.com/tools/is-it-deductible/#moving-expenses
 
 ### Money sent to family abroad: Usually not (Not deductible)
 In plain English: Money you send to parents or other family is a personal gift, not a deduction, however much you send. Supporting someone doesn't create a write-off by itself.
 Keep as proof: Transfer records, for your own files
 Common mistake: Listing family support as a business expense or a charitable gift.
-Rule: Personal, living and family expenses aren't deductible. Nonresident aliens generally can't claim dependents, with narrow exceptions for U.S. nationals, residents of Canada, Mexico and South Korea, and students and business apprentices from India.
+Rule: Personal, living and family expenses aren't deductible. Nonresident aliens generally can't claim dependents, with narrow exceptions that depend on your home country (Publication 519 lists them).
 Limits: 0%.
 Records to keep: None.
 Applies to: All taxpayers.
 Source: 26 U.S.C. § 262, Personal, living, and family expenses https://www.law.cornell.edu/uscode/text/26/262
-If F-1 OPT or CPT, paid on a 1099: Usually not. Same answer. Your visa or tax status doesn't change it.
-If F-1 OPT or CPT, paid on a W-2: Usually not. Same answer. Your visa or tax status doesn't change it.
-If H-1B or another work visa, paid on a W-2: Usually not. Same answer. Your visa or tax status doesn't change it.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Usually not. Same answer. Your visa or tax status doesn't change it.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Same answer. Your visa or tax status doesn't change it.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Same answer. Your visa or tax status doesn't change it.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Usually not. Same answer. Your visa or tax status doesn't change it.
 Also: IRS Publication 519 (2025), U.S. Tax Guide for Aliens https://www.irs.gov/publications/p519
 Page: https://mfa-advisory.com/tools/is-it-deductible/#money-sent-home
 
@@ -1471,9 +1548,10 @@ Limits: 0% for a personal trip. A trip that is mainly business with a few person
 Records to keep: None for a personal trip.
 Applies to: All taxpayers.
 Source: IRS Topic no. 511, Business travel expenses https://www.irs.gov/taxtopics/tc511
-If F-1 OPT or CPT, paid on a 1099: Usually not. Same answer. Your visa or tax status doesn't change it.
-If F-1 OPT or CPT, paid on a W-2: Usually not. Same answer. Your visa or tax status doesn't change it.
-If H-1B or another work visa, paid on a W-2: Usually not. Same answer. Your visa or tax status doesn't change it.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Usually not. Same answer. Your visa or tax status doesn't change it.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Same answer. Your visa or tax status doesn't change it.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Same answer. Your visa or tax status doesn't change it.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Usually not. Same answer. Your visa or tax status doesn't change it.
 Also: IRS Publication 463 (2025), Travel, Gift, and Car Expenses https://www.irs.gov/publications/p463
 Page: https://mfa-advisory.com/tools/is-it-deductible/#flights-home
 
@@ -1486,9 +1564,10 @@ Limits: 0%. Exceptions: trips from a home office that is your principal place of
 Records to keep: If you claim trips as business, a mileage log showing they weren't commutes.
 Applies to: All taxpayers.
 Source: IRS Publication 463 (2025), Travel, Gift, and Car Expenses https://www.irs.gov/publications/p463
-If F-1 OPT or CPT, paid on a 1099: Usually not. Same answer. Your visa or tax status doesn't change it.
-If F-1 OPT or CPT, paid on a W-2: Usually not. Same answer. Your visa or tax status doesn't change it.
-If H-1B or another work visa, paid on a W-2: Usually not. Same answer. Your visa or tax status doesn't change it.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Usually not. Same answer. Your visa or tax status doesn't change it.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Same answer. Your visa or tax status doesn't change it.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Same answer. Your visa or tax status doesn't change it.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Usually not. Same answer. Your visa or tax status doesn't change it.
 Page: https://mfa-advisory.com/tools/is-it-deductible/#commuting
 
 ### Fines and penalties: Usually not (Not deductible)
@@ -1500,9 +1579,10 @@ Limits: 0%. A narrow exception covers amounts a court order or settlement specif
 Records to keep: The order or settlement, if you rely on the restitution exception.
 Applies to: All taxpayers.
 Source: IRS Instructions for Schedule C (Form 1040) (2025) https://www.irs.gov/instructions/i1040sc
-If F-1 OPT or CPT, paid on a 1099: Usually not. Same answer. Your visa or tax status doesn't change it.
-If F-1 OPT or CPT, paid on a W-2: Usually not. Same answer. Your visa or tax status doesn't change it.
-If H-1B or another work visa, paid on a W-2: Usually not. Same answer. Your visa or tax status doesn't change it.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Usually not. Same answer. Your visa or tax status doesn't change it.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Same answer. Your visa or tax status doesn't change it.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Same answer. Your visa or tax status doesn't change it.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Usually not. Same answer. Your visa or tax status doesn't change it.
 Also: 26 U.S.C. § 162, Trade or business expenses https://www.law.cornell.edu/uscode/text/26/162
 Page: https://mfa-advisory.com/tools/is-it-deductible/#fines-penalties
 
@@ -1515,9 +1595,10 @@ Limits: 0%. Part of your trade association dues may also be nondeductible if the
 Records to keep: Nothing to keep for a deduction.
 Applies to: All taxpayers.
 Source: 26 U.S.C. § 162, Trade or business expenses https://www.law.cornell.edu/uscode/text/26/162
-If F-1 OPT or CPT, paid on a 1099: Usually not. Same answer. Your visa or tax status doesn't change it.
-If F-1 OPT or CPT, paid on a W-2: Usually not. Same answer. Your visa or tax status doesn't change it.
-If H-1B or another work visa, paid on a W-2: Usually not. Same answer. Your visa or tax status doesn't change it.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Usually not. Same answer. Your visa or tax status doesn't change it.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Same answer. Your visa or tax status doesn't change it.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Same answer. Your visa or tax status doesn't change it.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Usually not. Same answer. Your visa or tax status doesn't change it.
 Also: IRS Publication 529 (Rev. 12/2026), Miscellaneous Deductions https://www.irs.gov/publications/p529
 Page: https://mfa-advisory.com/tools/is-it-deductible/#political-lobbying
 
@@ -1530,9 +1611,10 @@ Limits: 0%. Professional and trade associations, chambers of commerce and civic 
 Records to keep: Nothing to keep for a deduction.
 Applies to: All taxpayers.
 Source: IRS Publication 463 (2025), Travel, Gift, and Car Expenses https://www.irs.gov/publications/p463
-If F-1 OPT or CPT, paid on a 1099: Usually not. Same answer. Your visa or tax status doesn't change it.
-If F-1 OPT or CPT, paid on a W-2: Usually not. Same answer. Your visa or tax status doesn't change it.
-If H-1B or another work visa, paid on a W-2: Usually not. Same answer. Your visa or tax status doesn't change it.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Usually not. Same answer. Your visa or tax status doesn't change it.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Same answer. Your visa or tax status doesn't change it.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Same answer. Your visa or tax status doesn't change it.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Usually not. Same answer. Your visa or tax status doesn't change it.
 Also: 26 CFR § 1.274-2, Entertainment expenses (club dues) https://www.law.cornell.edu/cfr/text/26/1.274-2
 Also: 26 U.S.C. § 274, Disallowance of certain entertainment, etc., expenses https://www.law.cornell.edu/uscode/text/26/274
 Page: https://mfa-advisory.com/tools/is-it-deductible/#club-dues
@@ -1546,9 +1628,10 @@ Limits: 0%. Professional and trade associations, chambers of commerce and civic 
 Records to keep: None needed for a deduction.
 Applies to: All taxpayers.
 Source: IRS Publication 463 (2025), Travel, Gift, and Car Expenses https://www.irs.gov/publications/p463
-If F-1 OPT or CPT, paid on a 1099: Usually not. Same answer. Your visa or tax status doesn't change it.
-If F-1 OPT or CPT, paid on a W-2: Usually not. Same answer. Your visa or tax status doesn't change it.
-If H-1B or another work visa, paid on a W-2: Usually not. Same answer. Your visa or tax status doesn't change it.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Usually not. Same answer. Your visa or tax status doesn't change it.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Same answer. Your visa or tax status doesn't change it.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Same answer. Your visa or tax status doesn't change it.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Usually not. Same answer. Your visa or tax status doesn't change it.
 Also: IRS Instructions for Schedule C (Form 1040) (2025) https://www.irs.gov/instructions/i1040sc
 Page: https://mfa-advisory.com/tools/is-it-deductible/#gym
 
@@ -1561,9 +1644,10 @@ Limits: 0% for the personal part. Paying a personal bill from the business accou
 Records to keep: Keep business and personal spending in separate accounts.
 Applies to: All taxpayers.
 Source: IRS Instructions for Schedule C (Form 1040) (2025) https://www.irs.gov/instructions/i1040sc
-If F-1 OPT or CPT, paid on a 1099: Usually not. Same answer. Your visa or tax status doesn't change it.
-If F-1 OPT or CPT, paid on a W-2: Usually not. Same answer. Your visa or tax status doesn't change it.
-If H-1B or another work visa, paid on a W-2: Usually not. Same answer. Your visa or tax status doesn't change it.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Usually not. Same answer. Your visa or tax status doesn't change it.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Usually not. Same answer. Your visa or tax status doesn't change it.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Usually not. Same answer. Your visa or tax status doesn't change it.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Usually not. Same answer. Your visa or tax status doesn't change it.
 Page: https://mfa-advisory.com/tools/is-it-deductible/#personal-expenses
 
 ### Charitable donations by your business: Usually not (Not deductible)
@@ -1575,9 +1659,10 @@ Limits: Not on Schedule C. On your personal return, itemize on Schedule A, or, s
 Records to keep: Written acknowledgments from the charity and proof of payment.
 Applies to: Sole proprietors and single-member LLCs. Corporations follow their own charitable deduction rules.
 Source: IRS Instructions for Schedule C (Form 1040) (2025) https://www.irs.gov/instructions/i1040sc
-If F-1 OPT or CPT, paid on a 1099: Usually not. Not a business expense for you either. On Form 1040-NR you can itemize gifts to U.S. charities. Gifts made directly to a foreign charity generally don't count.
-If F-1 OPT or CPT, paid on a W-2: Partly. Not a job expense, but nonresidents can itemize gifts to U.S. charities on Schedule A (Form 1040-NR). Gifts made directly to a foreign charity generally don't count.
-If H-1B or another work visa, paid on a W-2: Partly. Not a job expense. As a tax resident you follow the personal-return rules in the answer below.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a 1099: Usually not. Not a business expense for you either. On Form 1040-NR you can itemize gifts to U.S. charities. Gifts made directly to a foreign charity generally don't count.
+If student or exchange visa (F, J, M or Q, including OPT and CPT), paid on a W-2: Partly. Not a job expense, but nonresidents can itemize gifts to U.S. charities on Schedule A (Form 1040-NR). Gifts made directly to a foreign charity generally don't count.
+If work visa (H-1B, L-1, O-1, TN, E-3 and others), paid on a W-2: Partly. Not a job expense. As a tax resident you follow the personal-return rules in the answer below.
+If work permit or investor visa (H-4, L-2, E-2, asylum, pending green card and others), self-employed: Usually not. Same answer. Your visa or tax status doesn't change it.
 Also: IRS Publication 526 (2025), Charitable Contributions https://www.irs.gov/publications/p526
 Also: IRS Publication 6196 (10-2026), Charitable Contribution Deduction Tips for Non-Itemizers https://www.irs.gov/pub/irs-pdf/p6196.pdf
 Page: https://mfa-advisory.com/tools/is-it-deductible/#charitable-contributions

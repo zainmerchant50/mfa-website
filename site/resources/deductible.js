@@ -2,7 +2,7 @@
    Every answer is already in the HTML (tools/build_deductible.py). This script adds: search (name, everyday words and topic
    from #dd-data) with a results list, and the answer sheet (a native <dialog>) that shows a copy of an answer when a card,
    a result or a list row is tapped, or when the page opens with #slug. No tax figures live here.
-   2026-12-29: "Show answers for" (self-employed, F-1 OPT/CPT on a 1099 or W-2, H-1B on a W-2). Picking one swaps every pill to
+   2026-12-29: "Show answers for" (self-employed, student/exchange visa on a 1099 or W-2, work visa, work permit/investor). Picking one swaps every pill to
    that status's answer (from #dd-data), shows its status card and puts the status note (already in each answer's HTML) on top
    of the answer sheet. The choice is kept in ?for= and, where storage works, for the next visit. */
 (function () {
@@ -20,8 +20,8 @@
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
 
   /* ---------- who the answers are for ---------- */
-  var IDX = { f1c: 0, f1w: 1, h1b: 2 }, LET = { y: 'yes', p: 'partly', n: 'no', c: 'check' };
-  var URLP = { 'opt-1099': 'f1c', 'opt-w2': 'f1w', 'h1b': 'h1b', 'self-employed': 'se' }, PURL = { f1c: 'opt-1099', f1w: 'opt-w2', h1b: 'h1b' };
+  var IDX = { f1c: 0, f1w: 1, h1b: 2, ead: 3 }, LET = { y: 'yes', p: 'partly', n: 'no', c: 'check' };
+  var URLP = { 'opt-1099': 'f1c', 'opt-w2': 'f1w', 'student-1099': 'f1c', 'student-w2': 'f1w', 'h1b': 'h1b', 'work-visa': 'h1b', 'work-permit': 'ead', 'self-employed': 'se' }, PURL = { f1c: 'student-1099', f1w: 'student-w2', h1b: 'work-visa', ead: 'work-permit' };
   var P = 'se', only = $('dd-only');
   function ans(e) { return P === 'se' ? e.answer : LET[e.s.charAt(IDX[P])]; }
   function paint() {

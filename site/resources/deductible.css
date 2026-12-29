@@ -277,9 +277,9 @@ html:not(.dd-js) .dd-for,html:not(.dd-js) .dd-only{display:none}
 .vt thead td{background:var(--navy)}
 .vt tbody th{padding:10px 12px;width:19%;font-weight:600;text-align:left;color:var(--navy);background:var(--soft);border-bottom:1px solid var(--line);vertical-align:top}
 .vt tbody td{padding:10px 12px;border-bottom:1px solid var(--line);color:var(--txt);vertical-align:top}
-html[data-ddp="se"] .vt tbody td[data-p="se"],html[data-ddp="f1c"] .vt tbody td[data-p="f1c"],
+html[data-ddp="se"] .vt tbody td[data-p="se"],html[data-ddp="ead"] .vt tbody td[data-p="se"],html[data-ddp="f1c"] .vt tbody td[data-p="f1c"],
 html[data-ddp="f1w"] .vt tbody td[data-p="f1w"],html[data-ddp="h1b"] .vt tbody td[data-p="h1b"]{background:#FBF6E9;font-weight:500}
-html[data-ddp="se"] .vt thead th[data-p="se"],html[data-ddp="f1c"] .vt thead th[data-p="f1c"],
+html[data-ddp="se"] .vt thead th[data-p="se"],html[data-ddp="ead"] .vt thead th[data-p="se"],html[data-ddp="f1c"] .vt thead th[data-p="f1c"],
 html[data-ddp="f1w"] .vt thead th[data-p="f1w"],html[data-ddp="h1b"] .vt thead th[data-p="h1b"]{box-shadow:inset 0 -3px 0 var(--gold-b)}
 @media (max-width:759px){
   .vt,.vt tbody,.vt tr,.vt tbody th,.vt tbody td{display:block;width:auto}
@@ -313,3 +313,11 @@ html[data-ddp="f1c"] .vz-r[data-p="f1c"] dt,html[data-ddp="f1w"] .vz-r[data-p="f
 .yb{display:flex;gap:10px;align-items:flex-start;margin-top:8px;font-size:15px;line-height:1.55;color:var(--txt)}
 .yg{margin-top:8px;font-size:12.5px;color:var(--sub)}
 .dd-page #shop-products{margin-top:56px}
+
+/* 2026-12-29 (2): five situations and the "Which option is mine?" table */
+.fc:first-child{grid-column:1/-1}
+@media (min-width:760px){.dd-for,.dd-htext:has(.dd-for){max-width:none}.dd-htext .dd-find{max-width:640px}.fcs{grid-template-columns:repeat(5,minmax(0,1fr))}.fc:first-child{grid-column:auto}}
+.vl-h{margin-top:28px;font-size:18px;font-weight:600;color:var(--navy)}
+.vl-h+.vt-wrap{margin-top:12px}
+@media (min-width:760px){.vl tbody th{width:44%}}
+@media (max-width:759px){.vl tbody th{width:auto}}
