@@ -779,6 +779,8 @@ def build_post(p):
     sources = "".join(f'<li><a href="{esc(s["url"])}" target="_blank" rel="noopener">{esc(s["title"])}</a></li>'
                       for s in p["sources"])
     nice = p["dt"].strftime("%B %-d, %Y")
+    if p.get("updated", p["date"]) > p["date"]:  # readers and AI answers both look for a visible, current date
+        nice += "</span><span><b>Updated " + datetime.fromisoformat(p["updated"]).strftime("%B %-d, %Y") + "</b>"
     asof = datetime.fromisoformat(p.get("factsAsOf", p["date"])).strftime("%B %-d, %Y")
     page = f'''{head(ttl, mdesc, url, img, extra, p.get("keywords"), "article")}
 <body>{nav("blog")}

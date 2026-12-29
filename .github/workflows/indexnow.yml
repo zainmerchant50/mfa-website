@@ -1,0 +1,29 @@
+# Tells Bing (Copilot, ChatGPT search) about every changed page after each publish. No secrets: the IndexNow key file is public by design.
+name: IndexNow
+on:
+  push:
+    branches: [main]
+    paths: ["site/**"]
+  workflow_dispatch:
+    inputs:
+      since:
+        description: "Submit pages changed since this commit"
+        required: false
+permissions:
+  contents: read
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Give Cloudflare Pages time to publish
+        run: sleep 120
+      - name: Submit changed pages
+        env:
+          SINCE: ${{ inputs.since || github.event.before }}
+        run: |
+          git cat-file -e "$SINCE^{commit}" 2>/dev/null || SINCE=HEAD~1
+          python3 tools/indexnow.py --send --wait --changed "$SINCE"
