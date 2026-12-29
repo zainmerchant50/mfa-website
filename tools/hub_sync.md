@@ -33,9 +33,9 @@ UPDATE requests SET status = 'done',        agent_note = ?2, updated_at = strfti
 **Finance questions** (`page='finance'`, `kind='question'`, item_ref = the bank item id or `finance:general`): Finance answers in `agent_note`
 using claude/finance/zain-transactions.md and claude/finance/decisions.md (cite the line you used; never guess; if the docs don't say, say so and
 ask one short question). Set `status='done'` when answered; the row stays open for Zain's business/personal answer.
-Finance answers (`finance_questions.status='new'`): post in QuickBooks, mirror on the Finance Review board, then
+Finance answers (`finance_questions.status='new'`): check QuickBooks for the same date, amount and payee first; post only if it is not there; then
 ```sql
-UPDATE finance_questions SET status = 'done', agent_note = ?2 WHERE id = ?1;
+UPDATE finance_questions SET status = 'done', qbo = 'posted', agent_note = ?2 WHERE id = ?1;
 ```
 
 ### 2b. Shared lead threads (Zain + Bilal, v7c 2026-12-14)
@@ -226,22 +226,22 @@ sorts Low first and filters All / High / Med / Low; a row with no confidence get
 - `'med'` = likely but not certain (one earlier match, a close amount, a rule that roughly fits). Put the likely answer first in `suggestions`.
 - `'low'` = unsure. Always ask exactly ONE short question in the `Note:` part, with 2–4 `suggestions`.
 ```sql
-INSERT INTO finance_questions (id, created_at, question, suggested_answer, suggestions, status, source, kind, confidence) VALUES (?1, ?2, ?3, ?4, ?5, 'open', 'Finance Review board', ?6, ?7)
+INSERT INTO finance_questions (id, created_at, question, suggested_answer, suggestions, status, source, kind, confidence) VALUES (?1, ?2, ?3, ?4, ?5, 'open', 'QBO For review', ?6, ?7)
 ON CONFLICT(id) DO UPDATE SET question=excluded.question, suggested_answer=excluded.suggested_answer, suggestions=excluded.suggestions, kind=excluded.kind, confidence=excluded.confidence
   WHERE finance_questions.auto_posted_at IS NULL;
 ```
-**High rows are auto-posted** (Zain's standing yes, 2026-11-06): Finance posts a High row in QuickBooks itself, mirrors it on the Finance
-Review board, then writes it with `auto_posted_at` (the hub shows "Auto-posted <date>" and an "Undo?" chip; it stays in the default view
+**High rows are auto-posted** (Zain's standing yes, 2026-11-06): Finance posts a High row in QuickBooks itself (after the duplicate check),
+then writes it with `auto_posted_at` (the hub shows "Auto-posted <date>" and an "Undo?" chip; it stays in the default view
 for 14 days). `suggested_answer` = the account it went to; `agent_note` = why it was High (the rule line, the 2 earlier postings, or the invoice #).
 Med and Low rows are never auto-posted; they wait for Zain.
 ```sql
 INSERT INTO finance_questions (id, created_at, question, suggested_answer, suggestions, status, source, kind, confidence, auto_posted_at, agent_note)
-VALUES (?1, ?2, ?3, ?4, '[]', 'done', 'Finance Review board', ?5, 'high', strftime('%Y-%m-%dT%H:%M:%SZ','now'), ?6)
+VALUES (?1, ?2, ?3, ?4, '[]', 'done', 'QBO For review', ?5, 'high', strftime('%Y-%m-%dT%H:%M:%SZ','now'), ?6)
 ON CONFLICT(id) DO UPDATE SET status='done', confidence='high', suggested_answer=excluded.suggested_answer, auto_posted_at=excluded.auto_posted_at,
   agent_note=excluded.agent_note WHERE finance_questions.zain_answer IS NULL;
 ```
 **"Undo auto-post"** (the hub's Undo? chip; arrives as `zain_answer='Undo auto-post'`, `status='new'` in the inbox): reverse the QuickBooks
-posting (back to For review), mirror it on the Finance Review board, then reopen the row as a Low question (one question, 2–4 chips), and
+posting (back to For review), then reopen the row as a Low question (one question, 2–4 chips), and
 do not auto-post that payee again until Zain answers:
 ```sql
 UPDATE finance_questions SET status='open', confidence='low', auto_posted_at=NULL, zain_answer=NULL, answered_at=NULL, agent_note=?2, suggestions=?3 WHERE id=?1;
@@ -307,7 +307,7 @@ The hub header shows `syncs.done_at`, so write it only after the sources were re
 2. Read claude/sessions-chat.md and each agent's latest run file; update the agent cards (`board_items` kind 'agent': `at` = the real last run, `data.now`, `data.last_result`, `data.next_run`, `data.needs_zain`). Never carry an old line forward as if it were new.
 3. Leads, drafts, deadlines, calendar rows, Swanson rows: compare with Gmail, Calendar, QuickBooks and the chat; close what is done. Answer his new comments and requests (section 2).
 4. End: `UPDATE syncs SET status='done', done_at=strftime('%Y-%m-%dT%H:%M:%SZ','now'), summary='what changed; what could not be read' WHERE id=?`. If most sources could not be read, set 'failed' and say why.
-Runner: Zain approved a button task on Dec 28, "MFA Hub button (Sync now, no schedule)". It belongs to the website repository, so it has an API key; its guide is tools/hub_runner.md. The key is the Cloudflare Pages secret HUB_RUN_TOKEN, stored by Zain only. Until the key is stored, or if a start fails, Sync now opens the older project task https://claude.ai/scheduled-task/trig_01BWNzAVerKZk96iSi2i2ifg and Zain presses Run now there.
+Runner: Zain approved a button task on Dec 28, "MFA Hub button (Sync now, no schedule)". It belongs to the website repository, so it has an API key; its guide is tools/hub_runner.md. The key is the Cloudflare Pages secret HUB_RUN_TOKEN, stored by Zain only. The key was stored on Dec 29, 2026 and the button starts trig_013hDLX8c4vQ83mpkDWyLqFn. If a start fails, Sync now opens the older project task https://claude.ai/scheduled-task/trig_01BWNzAVerKZk96iSi2i2ifg and Zain presses Run now there.
 "Do it" (deadline rows) adds a `requests` row "[Do it] title (deadline:id)": set 'in_progress', do it, check it, then 'done' with a plain `agent_note`; if a step is Zain's, set 'seen' and say exactly what he must do.
 Every deadline row needs `owner` (Zain only if he truly must act; otherwise Claude or the agent) and `action`: one plain sentence saying what happens next.
 

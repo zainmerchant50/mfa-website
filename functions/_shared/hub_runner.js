@@ -1,7 +1,7 @@
-// Starts the "MFA Hub runner" task (Zain 2026-12-26: a button he clicks, no schedule).
+// Starts the "MFA Hub button (Sync now, no schedule)" task (Zain 2026-12-26: a button he clicks, no schedule).
 // The key can only start that one task. Zain stores it himself as the Cloudflare Pages secret HUB_RUN_TOKEN;
 // it is never in this repo, in the database or in any response.
-export const RUN_TASK = "trig_01BWNzAVerKZk96iSi2i2ifg";
+export const RUN_TASK = "trig_013hDLX8c4vQ83mpkDWyLqFn";
 
 // True once Zain has stored the key: the button then starts the task without leaving the hub.
 export const hasKey = (env) => !!String((env && env.HUB_RUN_TOKEN) || "").trim();
