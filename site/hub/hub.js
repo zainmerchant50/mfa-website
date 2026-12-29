@@ -1725,10 +1725,8 @@
       if (n.getAttribute("data-count") === "needs" && v) n.classList.add("hot");
     });
     var sl = $("sideLinks");
-    if (sl && d && d.links && !sl.firstChild) {
-      var seen = {};
-      d.links.forEach(function (l) { var u = HL.safeUrl(l.url); if (!u || seen[u]) return; seen[u] = 1; var a = el("a"); a.href = u; a.target = "_blank"; a.rel = "noopener"; add(a, el("span", null, l.label || l.key), el("em", "ext-i", "↗")); sl.appendChild(a); });
-    }
+    // Accounts: only the tools Zain opens himself, short names, fixed order. Links saved on an item (receipts, invoices, drafts) stay on that item.
+    if (sl && !sl.firstChild) HL.accountLinks(LINKS).forEach(function (l) { var a = el("a"); a.href = l.url; a.target = "_blank"; a.rel = "noopener"; add(a, el("span", null, l.label), el("em", "ext-i", "↗")); sl.appendChild(a); });
   }
   (function () {
     var b = $("hubMenu"), side = $("hubSide"), scrim = $("hubScrim"); if (!b || !side) return;

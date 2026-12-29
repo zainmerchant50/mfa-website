@@ -247,6 +247,11 @@ await t("links: only safe https URLs pass", async () => {
   eq(HL.safeUrl("https://ads.google.com/aw/campaigns?ocid=8595837773"), "https://ads.google.com/aw/campaigns?ocid=8595837773");
   eq(HL.known("https://studio.youtube.com/x"), true); eq(HL.known("https://evil-google.com/x"), false); eq(HL.known("https://google.com.evil.io/"), false);
 });
+await t("links: the Accounts menu shows only his tools, never links saved on an item", async () => {
+  const L = HL.index([{ key: "fin:2039-1", label: "Receipt", url: "https://drive.google.com/file/d/a/view" }, { key: "need:x", label: "Invoice 1044", url: "https://qbo.intuit.com/app/invoice?txnId=1" }, { key: "sw:dc:1", label: "Double", url: "https://app.doublehq.com/close?cid=1" }, { key: "Gmail", label: "Gmail", url: "https://mail.google.com/mail/?authuser=z@mfa-advisory.com" }]);
+  const a = HL.accountLinks(L), n = a.map((x) => x.label);
+  eq(n.includes("Receipt") || n.includes("Invoice 1044") || n.includes("Double"), false); eq(n[0], "Gmail"); eq(n.length <= 14, true); eq(new Set(a.map((x) => x.url)).size, a.length);
+});
 await t("links: platform deep links, aliases, D1 override, unsafe override ignored", async () => {
   eq(HL.platformLink("Google Ads").url, "https://ads.google.com/aw/campaigns?ocid=8595837773");
   eq(HL.platformLink("Instagram+Facebook").label, "Meta Business Suite"); eq(HL.platformLink("Newsletter").label, "MailerLite sent campaigns");

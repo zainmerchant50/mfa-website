@@ -64,6 +64,8 @@
   }
   function canon(name) { return ALIAS[name] || name; }
   function platformLink(name, L) { if (!name) return null; return pick(L, name) || pick(L, canon(name)); }
+  var ACCOUNTS = [["Gmail"], ["QuickBooks"], ["Upwork"], ["Fiverr"], ["Etsy"], ["Gumroad"], ["MailerLite"], ["Google Ads"], ["Meta", "Instagram + Facebook"], ["LinkedIn"], ["TikTok"], ["YouTube Shorts", "YouTube"], ["Pinterest"], ["Site", "mfa-advisory.com"]];
+  function accountLinks(L) { return ACCOUNTS.map(function (x) { var l = platformLink(x[0], L); return l && { label: x[1] || x[0], url: l.url }; }).filter(Boolean); }
   function campaignLink(platform, campaign, L) { return (campaign && pick(L, "campaign:" + platform + ":" + campaign)) || platformLink(platform, L); }
   function agentLink(agent, L) { return pick(L, "agent:" + agent) || (AGENT[agent] ? platformLink(AGENT[agent], L) : null); }
   function doc(name, L) { var r = L && L["doc:" + name]; return (r && r.label) || DOCS[name] || DOCS[canon(name)] || null; }
@@ -312,7 +314,7 @@
     return ((now === undefined ? Date.now() : now) - new Date(x.auto_posted_at).getTime()) <= 14 * 864e5;
   }
 
-  root.HubLinks = { safeUrl: safeUrl, known: known, host: host, index: index, platformLink: platformLink, campaignLink: campaignLink, agentLink: agentLink,
+  root.HubLinks = { safeUrl: safeUrl, known: known, host: host, index: index, platformLink: platformLink, accountLinks: accountLinks, campaignLink: campaignLink, agentLink: agentLink,
     doc: doc, slug: slug, matchSlug: matchSlug, parseHash: parseHash, qs: qs, route: route, refHref: refHref, gmailSearch: gmailSearch, gmailFind: gmailFind, itemLinks: itemLinks, linkify: linkify, DEF: DEF,
     RANGE: RANGE, rangeKey: rangeKey, addDays: addDays, win: win, covered: covered, adsModel: adsModel, parseTxn: parseTxn, financeKind: financeKind,
     rich: rich, suggestionsFor: suggestionsFor, waitAge: waitAge, urgent: urgent,
