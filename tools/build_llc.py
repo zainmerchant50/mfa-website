@@ -185,6 +185,13 @@ def ld_service(url, title="LLC formation", desc="", steps=None):
 # Lead with both numbers searchers compare: $35 to file and the annual report fee waived if filed by April 15
 # ($35 after), re-checked on https://sosmt.gov/business/fees/ Dec 22, 2026. Facts must match data/llc-states.json.
 SEO_TITLE = {
+    # Zain, Dec 30 2026: focus on NY, NJ, NYC small businesses, PA and CA first. Figures are the ones already on each page.
+    "NY": ("New York LLC Cost: $200 to File, Plus Publication | MFA",
+           "A New York LLC costs $200 to file, plus newspaper publication within 120 days and $50 for the certificate. Then a $9 biennial statement."),
+    "NJ": ("New Jersey LLC Cost: $100 to File, $75 Every Year | MFA",
+           "A New Jersey LLC costs $100 to file since July 1, 2026 (it was $125). The annual report is $75. MFA forms it from $150 plus the state fee."),
+    "CA": ("California LLC Cost: $70 to File, $800 Yearly Tax | MFA",
+           "A California LLC costs $70 to file, then $800 franchise tax every year and $20 every two years. MFA forms it from $150 plus the state fee."),
     "MT": ("Montana LLC Cost: $35 to File, $0 Report by April 15 | MFA",
            "A Montana LLC costs $35 to file. The annual report is due April 15: no fee if filed by then, $35 after. MFA forms it from $150 plus the state fee."),
     # AI-SEO, Dec 25 2026: PA page 588 impressions / 0 clicks in 28 days (to Dec 20). $125 Certificate of Organization and
@@ -611,7 +618,10 @@ def build_state(code):
 
 
 # Extra paragraph for one state (facts read on the official pages linked in the answer, Dec 21, 2026).
-STATE_NOTE = {"NJ": """<h2>Why some sites still say $125</h2><p>New Jersey cut its LLC formation fee from $125 to $100 on July 1, 2026 (P.L. 2026, c.24). You can file it yourself, or any authorized representative, such as a partner, attorney or accountant, can sign and file it for you. <a href="/answers/nj-llc-filing-fee-100-or-125-who-can-file/">See the short answer and sources</a>.</p>"""}
+STATE_NOTE = {"NJ": """<h2>Why some sites still say $125</h2><p>New Jersey cut its LLC formation fee from $125 to $100 on July 1, 2026 (P.L. 2026, c.24). You can file it yourself, or any authorized representative, such as a partner, attorney or accountant, can sign and file it for you. <a href="/answers/nj-llc-filing-fee-100-or-125-who-can-file/">See the short answer and sources</a>.</p><h2>After you form it</h2><ul><li><a href="/bookkeeping/princeton-nj/">Bookkeeping for Princeton, NJ small businesses</a></li><li><a href="/bookkeeping/bergen-county-nj/">Bookkeeping for Bergen County, NJ small businesses</a></li><li><a href="/blog/nj-sales-tax-st50-filing-guide/">When NJ sales tax is due (Form ST-50)</a></li></ul>""",
+              "NY": """<h2>After you form it</h2><ul><li><a href="/bookkeeping/new-york-ny/">Bookkeeping for New York City small businesses</a></li><li><a href="/new-york-ny/">Tax preparation and accounting in New York City</a></li><li><a href="/blog/salt-cap-2026-nj-ny-pte-tax/">The SALT cap and the NY and NJ pass-through entity tax</a></li></ul>""",
+              "PA": """<h2>After you form it</h2><ul><li><a href="/quarterly-estimated-taxes/">Quarterly estimated taxes for new business owners</a></li><li><a href="/1099-filing/">1099 filing for contractors you pay</a></li></ul>""",
+              "CA": """<h2>After you form it</h2><ul><li><a href="/bookkeeping/san-francisco-ca/">Bookkeeping for San Francisco small businesses</a></li><li><a href="/blog/california-sales-tax-due-dates-2027-cdtfa-return/">California sales tax due dates for 2027</a></li></ul>"""}
 
 
 def write_pricing():
