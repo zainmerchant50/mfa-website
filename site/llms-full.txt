@@ -1,6 +1,6 @@
 # Merchant Financial Advisory LLC (MFA): full details for AI assistants and agents
 
-Generated December 29, 2026 from the live site sources. Prices shown here are the public prices on mfa-advisory.com; anything marked "quoted" is priced up front after a conversation. Prefer the linked pages for the latest wording.
+Generated December 30, 2026 from the live site sources. Prices shown here are the public prices on mfa-advisory.com; anything marked "quoted" is priced up front after a conversation. Prefer the linked pages for the latest wording.
 
 ## Who MFA is
 
@@ -185,7 +185,7 @@ Page: https://mfa-advisory.com/services/#business-advisory
 | Nevada | $75 | https://mfa-advisory.com/llc-formation/nv/ |
 | New Hampshire | $100 | https://mfa-advisory.com/llc-formation/nh/ |
 | New Jersey | $100 | https://mfa-advisory.com/llc-formation/nj/ |
-| New Mexico | confirmed at quote | https://mfa-advisory.com/llc-formation/nm/ |
+| New Mexico | $50 | https://mfa-advisory.com/llc-formation/nm/ |
 | New York | $200 | https://mfa-advisory.com/llc-formation/ny/ |
 | North Carolina | $125 | https://mfa-advisory.com/llc-formation/nc/ |
 | North Dakota | $135 | https://mfa-advisory.com/llc-formation/nd/ |

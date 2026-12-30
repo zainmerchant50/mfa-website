@@ -266,7 +266,7 @@ export default {
   "NM": {
    "code": "NM",
    "name": "New Mexico",
-   "fee": null,
+   "fee": 50,
    "extra": 0,
    "pub_fee": null,
    "pub": false

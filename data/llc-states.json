@@ -2081,10 +2081,10 @@
     "checked": "2026-10-20T20:54-04:00"
    },
    "filing_fee": {
-    "value": null,
-    "source_url": "https://www.srca.nm.gov/parts/title12/12.003.0004.html",
-    "checked": "2026-10-20T20:54-04:00",
-    "note": "not confirmed on an official page. 12.3.4.11 NMAC says the fee is set by NMSA 1978 Section 53-19-63 but states no amount, and the Secretary of State's pages say fees are shown on each form in the online portal (enterprise.sos.nm.gov)."
+    "value": 50,
+    "source_url": "https://www.nmlegis.gov/Sessions/15%20Regular/final/HB0287.pdf",
+    "checked": "2026-12-30T01:45-05:00",
+    "note": "NMSA 1978 Section 53-19-63(A): $50 for filing original articles of organization. The Secretary of State's own LLC form prints 'Non-Refundable Application Fee: $50.00'. Zain approved showing it, Dec 30, 2026."
    },
    "name_reservation_fee": {
     "value": null,
@@ -2132,7 +2132,7 @@
    },
    "special_rules": [
     "All business filings are online-only; the Secretary of State no longer accepts paper filings.",
-    "Filing fee amount is set by NMSA 53-19-63 and shown on the portal form; not confirmed on an official page during this check."
+    "The $50 fee is set by state law (NMSA 1978, Section 53-19-63) and is non-refundable."
    ]
   },
   "NC": {
