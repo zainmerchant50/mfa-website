@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Merchant Financial Advisory//MFA Insights//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:opt-1099-self-employment-tax-f1-students-2026-0@mfa-advisory.com
+DTSTAMP:20261230T204342Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:Federal: last 2026 estimated tax payment\, Form 1040-ES (NR)
+DESCRIPTION:For nonresidents who expect to owe at least $1\,000 for 2026 
+ after withholding and refundable credits.\n\nDetails: https://mfa-advisor
+ y.com/blog/opt-1099-self-employment-tax-f1-students-2026/\nGeneral inform
+ ation\, not tax advice. Merchant Financial Advisory\, mfa-advisory.com
+URL:https://mfa-advisory.com/blog/opt-1099-self-employment-tax-f1-student
+ s-2026/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Federal: last 2026 estimated tax payment\, Form 1040-ES (NR)
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+END:VCALENDAR
