@@ -1,0 +1,74 @@
+{
+  "date": "2026-12-30",
+  "slug": "business-meal-receipt-trial",
+  "lane": "trial-reel",
+  "title": "Client dinner on the business card? Check the receipt",
+  "type": "value",
+  "accent": "gold",
+  "theme": "paper",
+  "label": "Books + Tax",
+  "checked": "December 30, 2026",
+  "series": "1-minute bookkeeping fix",
+  "link": {
+    "path": "/tools/is-it-deductible/",
+    "label": "Is It Deductible? (MFA tool)"
+  },
+  "hook": {
+    "text": "Client dinner? Only *50%* counts.",
+    "sub": "And the receipt needs four things."
+  },
+  "beats": [
+    {
+      "type": "list",
+      "kicker": "The receipt should show",
+      "items": [
+        {"t": "Restaurant name and location"},
+        {"t": "How many people"},
+        {"t": "The date"},
+        {"t": "The amount"}
+      ]
+    },
+    {
+      "type": "text",
+      "kicker": "Then write down",
+      "text": "Why it was for business",
+      "sub": "One short line on the receipt or in your app."
+    },
+    {
+      "type": "text",
+      "kicker": "In your books",
+      "text": "Book the full bill to Meals",
+      "sub": "The 50% limit is applied at tax time."
+    },
+    {
+      "type": "text",
+      "kicker": "Keep separate",
+      "text": "Tickets and shows",
+      "sub": "Entertainment generally isn't deductible."
+    }
+  ],
+  "cta": {
+    "big": "Comment *MEALS*",
+    "url": "mfa-advisory.com/tools",
+    "sub": "Check 85 expenses in our Is It Deductible tool."
+  },
+  "captions": {
+    "comment_word": "MEALS",
+    "instagram": "Took a client to dinner on the business card? In general, only 50% of a business meal is deductible.\n\nThe IRS says a restaurant receipt should show:\n✔️ The restaurant's name and location\n✔️ The number of people served\n✔️ The date\n✔️ The amount\n\nAdd one line on why it was for business.\n\nIn your books, record the full bill under Meals. The 50% limit is applied on the tax return. Keep tickets and shows separate: entertainment generally isn't deductible.",
+    "hashtags": ["#bookkeeping", "#bookkeepingtips", "#businessmeals", "#taxdeductions", "#smallbusinesstips", "#selfemployed", "#smallbusinessowner", "#recordkeeping"],
+    "youtube_hashtags": ["#shorts", "#bookkeeping", "#smallbusiness"],
+    "youtube_title": "Business Meals: 50% Rule and What the Receipt Needs",
+    "youtube_description": "In general you can deduct only 50% of business meal expenses. A restaurant receipt should show the name and location, the number of people served, and the date and amount. Add the business purpose. Entertainment generally isn't deductible. Source: IRS Publication 463. General information, not tax advice.",
+    "pinterest_title": "Business Meals: The 50% Rule and 4 Things Your Receipt Needs",
+    "pinterest_description": "In general only 50% of a business meal is deductible. A restaurant receipt should show the name and location, number of people, date and amount. Add the business purpose. Source: IRS Publication 463. General information, not tax advice.",
+    "pinterest_alt": "Card: Client dinner? Only 50% counts.",
+    "pinterest_board": "Small Business Tax Tips"
+  },
+  "sync": {"ads_keywords": [], "blog": "/blog/small-business-tax-write-offs-2026/", "pin_ids": []},
+  "sources": [
+    {"fact": "In general, you can deduct only 50% of your business-related meal expenses, unless an exception applies", "url": "https://www.irs.gov/pub/irs-pdf/p463.pdf"},
+    {"fact": "Restaurant receipt must show the name and location of the restaurant, the number of people served, and the date and amount of the expense", "url": "https://www.irs.gov/pub/irs-pdf/p463.pdf"},
+    {"fact": "Records should show the business purpose for the expense (Table 5-1)", "url": "https://www.irs.gov/pub/irs-pdf/p463.pdf"},
+    {"fact": "Generally, you can't deduct any expense for an entertainment event", "url": "https://www.irs.gov/pub/irs-pdf/p463.pdf"}
+  ]
+}

@@ -1936,5 +1936,14 @@
     "file": "social/shorts/specs/2026-12-30-ai-receipt-check-tt.json",
     "agent": "Hub",
     "note": "Extra post, Zain asked in chat Dec 30. Kokoro voice, AI label on."
+  },
+  {
+    "date": "2026-12-30",
+    "slug": "business-meal-receipt-trial",
+    "lane": "trial-reel",
+    "format": "short",
+    "title": "Client dinner? Only 50% counts",
+    "platforms": [],
+    "status": "not posted: trial reels post from the IG phone app"
   }
 ]
