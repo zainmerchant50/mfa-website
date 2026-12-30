@@ -1919,5 +1919,22 @@
     "platforms": [],
     "status": "not posted: trial reels post from the IG phone app",
     "file": "social/trial-reels/2026-12-29-ai-receipt-check/"
+  },
+  {
+    "date": "2026-12-30",
+    "slug": "ai-receipt-check-tt",
+    "title": "AI read the receipt. Did you?",
+    "lane": "ai-books",
+    "format": "reel",
+    "status": "scheduled",
+    "platforms": [
+      "tiktok"
+    ],
+    "time": "Wed Dec 30 2026 5:00 PM ET",
+    "link": "https://mfa-advisory.com/blog/ai-in-accounting-and-tax-2026/",
+    "cta": "Link in bio",
+    "file": "social/shorts/specs/2026-12-30-ai-receipt-check-tt.json",
+    "agent": "Hub",
+    "note": "Extra post, Zain asked in chat Dec 30. Kokoro voice, AI label on."
   }
 ]

@@ -1,0 +1,104 @@
+{
+  "date": "2026-12-30",
+  "slug": "ai-receipt-check-tt",
+  "lane": "ai-books",
+  "title": "Your app read the receipt. Did you check it?",
+  "type": "value",
+  "accent": "teal",
+  "theme": "neon",
+  "label": "AI + Books",
+  "checked": "December 29, 2026",
+  "series": "1-minute bookkeeping fix",
+  "link": {
+    "path": "/blog/ai-in-accounting-and-tax-2026/",
+    "label": "AI in accounting and tax (MFA guide)"
+  },
+  "hook": {
+    "text": "AI read the *receipt*. Did you?",
+    "sub": "The app files it. You still check it."
+  },
+  "beats": [
+    {
+      "type": "list",
+      "kicker": "Each record should show",
+      "items": [
+        {
+          "t": "Who you paid"
+        },
+        {
+          "t": "How much"
+        },
+        {
+          "t": "The date"
+        },
+        {
+          "t": "What you bought"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "kicker": "Then add",
+      "text": "Proof you paid",
+      "sub": "Card or bank statement, invoice or receipt."
+    },
+    {
+      "type": "text",
+      "kicker": "What we check",
+      "text": "Vendor, total and date match",
+      "sub": "Fix it before you close the month."
+    },
+    {
+      "type": "text",
+      "kicker": "Last step",
+      "text": "Note why it was for business",
+      "sub": "One short line per expense."
+    }
+  ],
+  "cta": {
+    "big": "Link in *bio*",
+    "url": "mfa-advisory.com",
+    "sub": "Our guide to AI in accounting and tax."
+  },
+  "captions": {
+    "comment_word": "RECEIPT",
+    "instagram": "Your app read the receipt and filed the expense. Did anyone check it?\n\nThe IRS says your records should show:\n- Who you paid\n- How much you paid\n- Proof of payment\n- The date\n- What you bought, so it shows the expense was for business\n\nOnce a month, match what the app captured to your card or bank statement: vendor, total and date. Fix mistakes before you close the month.\n\nThe same rules apply to electronic records as to paper ones.\n\nLink in bio for our guide.",
+    "hashtags": [
+      "#bookkeeping",
+      "#aiforbusiness",
+      "#smallbusinesstips",
+      "#selfemployed",
+      "#receipts"
+    ],
+    "youtube_hashtags": [
+      "#shorts",
+      "#bookkeeping",
+      "#smallbusiness"
+    ],
+    "youtube_title": "AI Read Your Receipt. Here's What You Still Check",
+    "youtube_description": "IRS records for an expense should show the payee, the amount, proof of payment, the date and a description that shows it was for business. Once a month, match what your app captured to your statement. Source: IRS, What kind of records should I keep. General information, not tax advice.",
+    "pinterest_title": "AI Receipt Scanning: 5 Things Your Records Still Need",
+    "pinterest_description": "IRS records for an expense should show the payee, the amount, proof of payment, the date and a description that shows it was for business. Match what your app captured to your statement each month. General information, not tax advice.",
+    "pinterest_alt": "Card: AI read the receipt. Did you check it?",
+    "pinterest_board": "Small Business Tax Tips"
+  },
+  "sync": {
+    "ads_keywords": [],
+    "blog": "/blog/ai-in-accounting-and-tax-2026/",
+    "pin_ids": []
+  },
+  "sources": [
+    {
+      "fact": "Supporting documents should identify the payee, the amount paid, proof of payment, the date incurred, and a description showing the amount was for a business expense",
+      "url": "https://www.irs.gov/businesses/small-businesses-self-employed/what-kind-of-records-should-i-keep"
+    },
+    {
+      "fact": "Expense documents include canceled checks/EFT proof, cash register tapes, account statements, credit card receipts and statements, invoices",
+      "url": "https://www.irs.gov/businesses/small-businesses-self-employed/what-kind-of-records-should-i-keep"
+    },
+    {
+      "fact": "All requirements that apply to hard copy books and records also apply to electronic records",
+      "url": "https://www.irs.gov/businesses/small-businesses-self-employed/what-kind-of-records-should-i-keep"
+    }
+  ]
+}
