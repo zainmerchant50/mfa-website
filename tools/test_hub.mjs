@@ -19,7 +19,7 @@ import { onRequestGet as syncGet, onRequestPost as syncPost } from "../functions
 import { onRequestPost as runPost } from "../functions/api/hub/run.js";
 import { startTask, runRef } from "../functions/_shared/hub_runner.js";
 import { onRequestGet as tmGet, onRequestPost as tmPost } from "../functions/api/hub/team.js";
-import { buildFeed, buildLines } from "../functions/_shared/team.js";
+import { buildGraph, buildFeed, buildLines } from "../functions/_shared/team.js";
 import { onRequestPost as draftOpen } from "../functions/api/hub/draftopen.js";
 
 let pass = 0, fail = 0;
@@ -446,7 +446,7 @@ function hubPage(page, mock, hash = "") {
   mk("div", "rbar", "rbar"); mk("div", "kpis", "kpis");
   const pn = (id) => { const s = mk("section", "pn"), h = mk("div", "pn-h", null, s); mk("h2", null, null, h); mk("span", "sub", id + "Sub", h); return mk("div", "pn-b", id, s); };
   if (page === "finance") { pn("finAsk"); mk("div", null, "finFilter").hidden = true; mk("div", "confwrap", "finConf").hidden = true; pn("finTxn"); pn("finPost"); pn("finOther"); }
-  if (page === "board") ["tmForm", "tmFeed", "agents", "tmLines", "ideas"].forEach((x) => pn(x));
+  if (page === "board") ["tmMap", "tmForm", "tmFeed", "agents", "tmLines", "ideas"].forEach((x) => pn(x));
   if (page === "all") { mk("div", "ev-bar", "evBar"); pn("ev"); }
   if (page === "closed") { mk("div", "ev-bar", "clBar"); pn("cl"); }
   if (page === "leads") pn("leads");
@@ -741,6 +741,11 @@ await t("render: Team page shows agents, threads and sends a comment", async () 
   eq(P.$("tmFeed").querySelectorAll("div.tm-m").length, 2); eq(P.$("agents").querySelectorAll("details.ag-d").length, 3); eq(P.$("agents").querySelectorAll("details.ag-d")[0].textContent.includes("Finance"), true, "blocked first"); eq(P.$("tmFeed").querySelectorAll("img").length, 0, "message text is never HTML"); eq(P.$("tmLines").querySelectorAll("div.tm-l").length, 2);
   const m = P.$("tmFeed").querySelectorAll("div.tm-m")[1]; m.querySelectorAll("button.tm-more").pop().click(); m.querySelector("textarea").value = "Good"; m.querySelector("button.btn-s.gold").click(); await P.settle();
   const p = P.posts.filter((x) => x[0] === "/api/hub/team")[0]; eq(JSON.stringify(p[1]), JSON.stringify({ to: "gemini", body: "Good", subject: "001", reply_to: "t1" }));
+});
+await t("team map: one line per pair, and a new agent shows up by itself", async () => {
+  const f = buildFeed(TM, OP, []), g = buildGraph(f, Date.parse(f[0].at) + 1000); eq(new Set(g.map((x) => [x.a, x.b].sort().join())).size, g.length); eq(g.some((x) => [x.a, x.b].includes("Gemini")), true);
+  const P = hubPage("board", { board: { agents: AG.concat([{ id: "agent:Newbie", ref: "Newbie", agent: "Newbie", title: "New", status: "Scheduled", data: { group: "Research", tasks: [{ t: "A", s: "done" }, { t: "B", s: "todo", due: "Jan 4" }] } }]), ideas: [], logRecent: [], logMin: [] }, team: { ok: true, feed: f, lines: buildLines(f, OP), graph: g } }); await P.settle();
+  const m = P.$("tmMap").textContent; for (const x of ["You", "MFA Admin (Claude)", "Research", "Newbie", "1 of 2 tasks done"]) eq(m.includes(x), true, x);
 });
 await t("one home per thing: old pages lead to Team, and nothing links to the outside boards", async () => {
   for (const p of ["/hub/tasks/", "/hub/team/"]) { const r = await run("https://hub.mfa-advisory.com" + p, { jwt: await sign(base()) }); eq(r.res.status, 302); eq(r.res.headers.get("Location"), "/hub/board/"); }

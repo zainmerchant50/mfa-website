@@ -1733,6 +1733,58 @@
   // ---------- Team talk (Dec 29, 2026): Claude, Gemini, OPS and the other agents in one conversation ----------
   // Part of the Team page. Data: GET /api/hub/team. Zain only.
   var TT = null;
+  // ---------- Team map (Zain 2026-12-31: "the hub should have a graphical visual view ... that interconnectivity between you and ops and gemini and as new agents come on, them too") ----------
+  // People and agents are cards; lines are drawn between the cards after layout. A new agent card in board_items shows up by itself: in data.group, or under "New agents".
+  var MAPG = { Leads: "Clients", "Lead Engine": "Clients", Freelance: "Clients", Finance: "Money", TaxSavings: "Money", Compliance: "Money", Social: "Marketing and sales", Blog: "Marketing and sales", Pinterest: "Marketing and sales", Ads: "Marketing and sales", Store: "Marketing and sales", Site: "Website and growth", "AI citations": "Website and growth", "State guides": "Website and growth", Growth: "Website and growth" };
+  var MAPN = { "mfa admin": "Hub", hub: "Hub", "hub inbox": "Hub", "hub runner": "Hub", cfo: "Hub", "stuck-item sweep": "Hub", "swanson admin": "OPS", "reel studio": "Social", "trial reels": "Social", "price check": "Site", "tax savings": "TaxSavings", "lead handler": "Leads", "lead engine": "Lead Engine" }, MAPSEL = "Hub", MAPDRAW = null;
+  function teamMap(ag, graph) {
+    var host = $("tmMap"); if (!host) return; clear(host);
+    var by = {}, node = {}, key = function (n) { return MAPN[String(n || "").toLowerCase()] || n; }, NM = { Hub: "MFA Admin (Claude)", TaxSavings: "Tax savings", Zain: "You" };
+    ag.forEach(function (a) { if (a.status !== "Closed") by[a.agent] = a; });
+    var E = {}; (graph || []).forEach(function (g) { var a = key(g.a), b = key(g.b); if (a === b || !(by[a] || a === "Zain") || !(by[b] || b === "Zain")) return; var k = [a, b].sort().join("|"), e = E[k] || (E[k] = { a: a, b: b, n: 0, waiting: 0, last: "", from: "", text: "" }); e.n += g.n; e.waiting += g.waiting || 0; if (g.last > e.last) { e.last = g.last; e.from = key(g.from); e.text = g.text; } });
+    var edges = Object.keys(E).map(function (k) { return E[k]; }), name = function (k) { return NM[k] || k; }, one = function (t) { return String(t || "").split("\n")[0].replace(/\*\*/g, "").replace(/^- /, ""); };
+    var tasksOf = function (a) { return a && a.data && Array.isArray(a.data.tasks) ? a.data.tasks : []; }, doneN = function (t) { return t.filter(function (x) { return x.s === "done"; }).length; };
+    var map = el("div", "mp"), lines = svg("svg", { "class": "mp-l", "aria-hidden": "true" }), panel = el("div", "mp-p"); map.appendChild(lines);
+    function card(k, cls) {
+      var a = by[k], st = !a ? "you" : a.status === "Blocked" ? "bad" : a.status === "Paused" ? "off" : "on", b = btn("mp-n " + (cls || "") + " " + st, "", function () { MAPSEL = k; pick(); }), t = tasksOf(a);
+      add(b, add(el("span", "mp-h"), el("i", "mp-d"), el("b", "", name(k))), el("span", "mp-o", !a ? "Decides and approves" : st === "off" ? "Paused" : one(a.data.last_result) || a.title || ""));
+      if (t.length) { var br = el("span", "mp-b"), f = el("i"); f.style.width = Math.round(100 * doneN(t) / t.length) + "%"; add(b, add(br, f), el("span", "mp-c", doneN(t) + " of " + t.length + " tasks done")); }
+      if (a && a.data.needs_zain && st !== "off") b.appendChild(el("span", "mp-w", "Needs you"));
+      b.setAttribute("aria-label", name(k) + (a ? ", " + a.status : "")); node[k] = b; return b;
+    }
+    add(map, add(el("div", "mp-r top"), card("Zain", "you")), add(el("div", "mp-r mid"), by.Gemini ? card("Gemini", "lead") : null, card("Hub", "lead main"), by.OPS ? card("OPS", "lead") : null));
+    var G = {}, order = ["Clients", "Money", "Marketing and sales", "Website and growth"], heads = {};
+    Object.keys(by).sort().forEach(function (k) { if (/^(Hub|Gemini|OPS)$/.test(k)) return; var g = (by[k].data && by[k].data.group) || MAPG[k] || "New agents"; (G[g] = G[g] || []).push(k); if (order.indexOf(g) < 0) order.push(g); });
+    var row = el("div", "mp-r low"); order.forEach(function (g) { if (!G[g]) return; var c = el("div", "mp-g"), h = el("span", "mp-gt", g); heads[g] = h; c.appendChild(h); G[g].forEach(function (k) { c.appendChild(card(k)); }); row.appendChild(c); }); map.appendChild(row);
+    add(host, map, add(el("p", "mp-k"), el("i", "k1"), "reports to", el("i", "k2"), "messages in the last 14 days", el("i", "k3"), "waiting for an answer"), panel);
+    function box(n) { var m = map.getBoundingClientRect(), r = n.getBoundingClientRect(); return { x: r.left - m.left, y: r.top - m.top, w: r.width, h: r.height, cx: r.left - m.left + r.width / 2, cy: r.top - m.top + r.height / 2 }; }
+    function draw() {
+      if (!map.getBoundingClientRect) return; var m = map.getBoundingClientRect(); if (!m.width) return; clear(lines); lines.setAttribute("viewBox", "0 0 " + m.width + " " + m.height); lines.setAttribute("width", m.width); lines.setAttribute("height", m.height);
+      var hub = box(node.Hub), P = function (d, c) { lines.appendChild(svg("path", { d: d, "class": c })); };
+      var y = box(node.Zain); P("M" + y.cx + " " + (y.y + y.h) + "L" + y.cx + " " + hub.y, "b");
+      ["Gemini", "OPS"].forEach(function (k) { if (!node[k]) return; var q = box(node[k]); if (Math.abs(q.cy - hub.cy) < hub.h / 2) P("M" + (q.cx < hub.cx ? q.x + q.w : q.x) + " " + hub.cy + "L" + (q.cx < hub.cx ? hub.x : hub.x + hub.w) + " " + hub.cy, "b"); else P("M" + q.cx + " " + q.y + "L" + q.cx + " " + (hub.y + hub.h), "b"); });
+      Object.keys(heads).forEach(function (g) { var q = box(heads[g]), s = hub.y + hub.h, mid = (s + q.y) / 2; P("M" + hub.cx + " " + s + "L" + hub.cx + " " + mid + "L" + q.cx + " " + mid + "L" + q.cx + " " + q.y, "b"); });
+      edges.forEach(function (e) {
+        var a = box(node[e.a]), b = box(node[e.b]), on = e.a === MAPSEL || e.b === MAPSEL; if (a.cy > b.cy) { var z = a; a = b; b = z; }
+        var same = Math.abs(a.cy - b.cy) < a.h / 2, d = same ? "M" + a.cx + " " + a.y + "Q" + (a.cx + b.cx) / 2 + " " + (a.y - 34) + " " + b.cx + " " + b.y : "M" + (a.cx + 10) + " " + (a.y + a.h) + "C" + (a.cx + 10) + " " + (a.y + a.h + 40) + " " + (b.cx + 10) + " " + (b.y - 40) + " " + (b.cx + 10) + " " + b.y;
+        P(d, "m" + (on ? " on" : "") + (e.waiting ? " w" : ""));
+      });
+    }
+    function pick() {
+      if (!node[MAPSEL]) MAPSEL = "Hub"; Object.keys(node).forEach(function (k) { node[k].setAttribute("aria-pressed", k === MAPSEL ? "true" : "false"); });
+      var a = by[MAPSEL], t = tasksOf(a), L = edges.filter(function (e) { return e.a === MAPSEL || e.b === MAPSEL; }).sort(function (x, z) { return x.last < z.last ? 1 : -1; }), l = el("div", "sw-col"), r = el("div", "sw-col"), sec = function (h, x) { return add(el("div", "sw-s"), el("h3", "", h), x); }; clear(panel);
+      add(l, el("h3", "mp-pt", name(MAPSEL)), a ? el("p", "muted", a.title || "") : null, a && a.data.now ? sec("Now", el("p", "", a.data.now)) : null, a && a.data.last_result ? sec("Last output", rich(a.data.last_result)) : null);
+      if (t.length) { var ul = el("ul", "mp-t"); t.forEach(function (x) { add(ul, add(el("li", x.s === "done" ? "ok" : x.s === "late" ? "late" : ""), el("b", "", x.t), el("span", "muted", x.s === "done" ? "Done" : (x.s === "late" ? "Late, was due " : x.s === "doing" ? "Working on it, due " : "Due ") + (x.due || "")))); }); add(l, sec("Tasks", ul)); }
+      if (a && a.data.needs_zain && a.status !== "Paused") add(r, sec("Needs you", rich(a.data.needs_zain)));
+      if (a) add(r, sec("Schedule", el("p", "", [a.data.schedule, a.data.next_run ? "Next: " + a.data.next_run : ""].filter(Boolean).join(" · ") || "Not scheduled")));
+      if (L.length) { var tl = el("ul", "mp-t"); L.slice(0, 6).forEach(function (e) { var o = e.a === MAPSEL ? e.b : e.a; add(tl, add(el("li", e.waiting ? "late" : ""), el("b", "", name(o)), lt("span", "", e.text), el("span", "muted", (e.n === 1 ? "1 message" : e.n + " messages") + " · last " + when(e.last) + (e.waiting ? " · " + e.waiting + " waiting" : "")))); }); add(r, sec("Talking to, last 14 days", tl)); } else add(r, sec("Talking to, last 14 days", el("p", "muted", "No messages.")));
+      if (MAPSEL !== "Zain") add(r, btn("btn-s line", "Write to " + name(MAPSEL), function () { var s = $("tmTo"); if (!s) return; s.value = { Hub: "claude", Gemini: "gemini", OPS: "ops" }[MAPSEL] || "agent:" + MAPSEL; $("tmForm").scrollIntoView({ block: "center" }); s.focus(); }));
+      add(panel, l, r); draw();
+    }
+    pick(); MAPDRAW = draw; if (window.requestAnimationFrame) window.requestAnimationFrame(draw);
+  }
+  window.addEventListener("resize", function () { if (MAPDRAW) MAPDRAW(); });
+
   function teamTalk(agents) {
     if (!$("tmFeed")) return;
     if (TT) { talk(TT, agents); return; }
@@ -1741,6 +1793,7 @@
   function talk(d, agents) {
     var CH = [["all", "All"], ["gemini", "Gemini"], ["ops", "OPS"], ["agents", "Other agents"], ["hub", "You and Claude"]], cur = CH.some(function (c) { return c[0] === H.tab; }) ? H.tab : "all", limit = 6;
     var ST = { "new": ["Sent", "g-open"], seen: ["Picked up", "g-in_progress"], in_progress: ["In progress", "g-in_progress"], done: ["Answered", "g-done"] };
+    teamMap(agents, d.graph);
     var feed = d.feed || [], L = {}; (d.lines || []).forEach(function (x) { L[x.channel] = x; });
     // ---- connections
     var LN = [["gemini", "Claude and Gemini", "Claude reads the shared Drive folder every 2 hours, 10 AM to 2 AM. Gemini reads it at 10 AM, 2, 6 and 10 PM.", d.folder, "Open the folder"],

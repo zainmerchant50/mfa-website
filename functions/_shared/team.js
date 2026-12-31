@@ -32,6 +32,18 @@ export function buildLines(feed, ops = []) {
     waiting: flat.filter((x) => x.channel === ch && !theirs(x) && x.status === "new").length }));
 }
 
+// Who talks to whom, for the team map (Zain, Dec 31, 2026): one row per pair, last 14 days, closed messages included.
+export function buildGraph(feed, now = Date.now()) {
+  const g = {};
+  for (const x of feed.flatMap((m) => [m, ...m.replies])) {
+    if (!x.ts || !x.from || !x.to || x.from === x.to || Date.parse(x.ts) < now - 14 * 864e5) continue;
+    const k = [x.from, x.to].sort().join("|"), e = g[k] || (g[k] = { a: x.from, b: x.to, n: 0, waiting: 0, last: "", from: "", text: "" });
+    e.n++; if (x.status === "new") e.waiting++;
+    if (x.ts > e.last) { e.last = x.ts; e.from = x.from; e.text = String(x.subject || x.body || "").split("\n")[0].slice(0, 160); }
+  }
+  return Object.values(g).sort((a, b) => (a.last < b.last ? 1 : -1));
+}
+
 // Closed conversations drop off the page a day after the last message (Zain, Dec 31, 2026: no need to see closed items).
 export function openFeed(feed, now = Date.now()) {
   return feed.filter((x) => [x, ...x.replies].some((m) => m.status !== "done") || Date.parse(x.at) > now - 864e5);
