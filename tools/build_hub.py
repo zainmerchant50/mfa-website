@@ -40,7 +40,7 @@ HEAD = """<!doctype html><html lang="en"><head>
 <link rel="manifest" href="/hub/app.webmanifest" crossorigin="use-credentials"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="/blog/blog.css"/><link rel="stylesheet" href="/hub/hub.css?v=39"/>
+<link rel="stylesheet" href="/blog/blog.css"/><link rel="stylesheet" href="/hub/hub.css?v=40"/>
 </head><body class="hub v3" data-page="{page}">
 <aside class="hs" id="hubSide" aria-label="Hub menu">
 <a class="hs-brand" href="/hub/"><img src="/hub/hub-logo.png" alt=""/><span><b>MFA Hub</b><i>Private workspace</i></span></a>
@@ -58,7 +58,7 @@ HEAD = """<!doctype html><html lang="en"><head>
 """
 FOOT = """</main></div>
 {tabs}<script src="/hub/hub_links.js?v=13"></script>
-<script src="/hub/hub.js?v=42"></script>
+<script src="/hub/hub.js?v=43"></script>
 </body></html>
 """
 
@@ -104,7 +104,7 @@ PAGES = {
 <details class="more-pn"><summary>Search visibility and niche lanes</summary>{pn("Search & AI visibility", "srch", "Google, Bing, AI assistants")}{pn("Niche lanes · next 14 days", "lanes", "posts per niche across channels")}</details>
 """),
     "board": ("board/", "Team", f"""<div class="kpis" id="kpis"></div>
-{pn("Team map", "tmMap", "who works on what, and who is talking to whom · tap anyone", np=False)}
+{pn("Team map", "tmMap", "every moving dot is a real message; tap anyone to open them", np=False)}
 {pn("Write to the team", "tmForm", "goes to the one you pick", np=False)}
 {pn("Conversation", "tmFeed", "Claude, Gemini, OPS and the other agents · newest first")}
 {pn("Agents", "agents", "tap one for its output, jobs and a note box")}

@@ -19,7 +19,7 @@ import { onRequestGet as syncGet, onRequestPost as syncPost } from "../functions
 import { onRequestPost as runPost } from "../functions/api/hub/run.js";
 import { startTask, runRef } from "../functions/_shared/hub_runner.js";
 import { onRequestGet as tmGet, onRequestPost as tmPost } from "../functions/api/hub/team.js";
-import { buildGraph, buildFeed, buildLines } from "../functions/_shared/team.js";
+import { buildEvents, buildGraph, buildFeed, buildLines } from "../functions/_shared/team.js";
 import { onRequestPost as draftOpen } from "../functions/api/hub/draftopen.js";
 
 let pass = 0, fail = 0;
@@ -744,7 +744,7 @@ await t("render: Team page shows agents, threads and sends a comment", async () 
 });
 await t("team map: one line per pair, and a new agent shows up by itself", async () => {
   const f = buildFeed(TM, OP, []), g = buildGraph(f, Date.parse(f[0].at) + 1000); eq(new Set(g.map((x) => [x.a, x.b].sort().join())).size, g.length); eq(g.some((x) => [x.a, x.b].includes("Gemini")), true);
-  const P = hubPage("board", { board: { agents: AG.concat([{ id: "agent:Newbie", ref: "Newbie", agent: "Newbie", title: "New", status: "Scheduled", data: { group: "Research", tasks: [{ t: "A", s: "done" }, { t: "B", s: "todo", due: "Jan 4" }] } }]), ideas: [], logRecent: [], logMin: [] }, team: { ok: true, feed: f, lines: buildLines(f, OP), graph: g } }); await P.settle();
+  const P = hubPage("board", { board: { agents: AG.concat([{ id: "agent:Newbie", ref: "Newbie", agent: "Newbie", title: "New", status: "Scheduled", data: { group: "Research", tasks: [{ t: "A", s: "done" }, { t: "B", s: "todo", due: "Jan 4" }] } }]), ideas: [], logRecent: [], logMin: [] }, team: { ok: true, feed: f, lines: buildLines(f, OP), graph: g, events: buildEvents(f, Date.parse(f[0].at) + 1000) } }); await P.settle();
   const m = P.$("tmMap").textContent; for (const x of ["You", "MFA Admin (Claude)", "Research", "Newbie", "1 of 2 tasks done"]) eq(m.includes(x), true, x);
 });
 await t("one home per thing: old pages lead to Team, and nothing links to the outside boards", async () => {

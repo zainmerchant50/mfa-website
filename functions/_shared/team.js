@@ -44,6 +44,12 @@ export function buildGraph(feed, now = Date.now()) {
   return Object.values(g).sort((a, b) => (a.last < b.last ? 1 : -1));
 }
 
+// The messages behind the map, oldest first: they move along the lines and can be replayed.
+export function buildEvents(feed, now = Date.now(), max = 150) {
+  return feed.flatMap((m) => [m, ...m.replies]).filter((x) => x.ts && x.from && x.to && x.from !== x.to && Date.parse(x.ts) > now - 14 * 864e5)
+    .sort((a, b) => (a.ts < b.ts ? -1 : 1)).slice(-max).map((x) => ({ ts: x.ts, from: x.from, to: x.to, status: x.status, text: String(x.subject || x.body || "").slice(0, 220) }));
+}
+
 // Closed conversations drop off the page a day after the last message (Zain, Dec 31, 2026: no need to see closed items).
 export function openFeed(feed, now = Date.now()) {
   return feed.filter((x) => [x, ...x.replies].some((m) => m.status !== "done") || Date.parse(x.at) > now - 864e5);
