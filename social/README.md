@@ -255,6 +255,11 @@ so they are encouraged and then want to follow and then buy our digital products
   gigs or deliveries). Shorts may mention Fiverr reviews only as proof, never as a contact route.
 - After a short goes live, add a row to `social/log.json` with `"format": "short"` and the platforms it went to.
 
+## No duplicate posts (Zain, Dec 31, 2026)
+Before posting or scheduling, open that app's own published and scheduled lists. If the video or the same topic is there
+within 30 days, stop. One version of a video per app. In Meta Business Suite tick only the page meant to get the post, then
+count the copies on Facebook and on Instagram. Full rule: tools/hub_sync.md, last section.
+
 ## Comment-keyword replies
 Instagram auto-DMs need a tool such as ManyChat (not set up yet). Until then Zain's helper replies to "TRACKER", "GUIDE"
 etc. by hand with the link in `00_POST-NOTES.md`. For shorts, the exact DM reply text is in each `00_SHORT-NOTES.md`
