@@ -31,3 +31,8 @@ export function buildLines(feed, ops = []) {
     channel: ch, heard: [last((x) => x.channel === ch && theirs(x)), ch === "ops" ? digest : null].filter(Boolean).sort().pop() || null, told: last((x) => x.channel === ch && !theirs(x)),
     waiting: flat.filter((x) => x.channel === ch && !theirs(x) && x.status === "new").length }));
 }
+
+// Closed conversations drop off the page a day after the last message (Zain, Dec 31, 2026: no need to see closed items).
+export function openFeed(feed, now = Date.now()) {
+  return feed.filter((x) => [x, ...x.replies].some((m) => m.status !== "done") || Date.parse(x.at) > now - 864e5);
+}

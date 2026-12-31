@@ -31,7 +31,7 @@ export async function onRequestGet(ctx) {
   let items = [];
   if (leads.length) {
     const ids = leads.map((l) => l.id);
-    items = (await db.prepare(`SELECT id, lead_id, kind, title, due, owner, status, note FROM lead_items WHERE lead_id IN (${ids.map((_, i) => "?" + (i + 1)).join(",")}) AND (status = 'open' OR updated_at >= datetime('now','-14 days')) ORDER BY due LIMIT 500`).bind(...ids).all()).results || [];
+    items = (await db.prepare(`SELECT id, lead_id, kind, title, due, owner, status, note FROM lead_items WHERE lead_id IN (${ids.map((_, i) => "?" + (i + 1)).join(",")}) AND status = 'open' ORDER BY due LIMIT 500`).bind(...ids).all()).results || [];
   }
   let events = [];
   if (leads.length) {

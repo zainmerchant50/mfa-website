@@ -1,85 +1,50 @@
-import subprocess,os
-from fontTools.ttLib import TTFont
-from PIL import Image,ImageDraw,ImageFont,ImageFilter
-R='/home/claude/mfa-website/social/'
-def ttf(n):
-    o=f'{n}.ttf'
-    if not os.path.exists(o):
-        f=TTFont(R+f'fonts/{n}.woff2'); f.flavor=None; f.save(o)
-    return o
-SER=ttf('cormorant-garamond-latin-500-normal');SERI=ttf('cormorant-garamond-latin-500-italic');SB=ttf('inter-latin-600-normal');MD=ttf('inter-latin-500-normal')
-F=lambda p,s:ImageFont.truetype(p,s)
-GOLD=(222,184,106);WH=(245,246,248);MUT=(170,180,200);RED=(240,120,110);TEAL=(98,208,190)
-W,H=1080,1920; X=84
-PY,PH=760,682
-T0=1.0; END=33.0
-# background
-bg=Image.new('RGB',(W,H));d=ImageDraw.Draw(bg)
-for y in range(H):
-    t=y/H; d.line([(0,y),(W,y)],fill=(int(12+14*(1-t)),int(20+20*(1-t)),int(42+34*(1-t))))
-glow=Image.new('RGB',(W,H));ImageDraw.Draw(glow).ellipse([500,-250,1400,650],fill=(38,66,110))
-bg=Image.blend(bg,Image.composite(glow,bg,Image.new('L',(W,H),255)).filter(ImageFilter.GaussianBlur(220)),.45)
-d=ImageDraw.Draw(bg)
-logo=Image.open(R+'assets/mfa-logo-white.png').convert('RGBA'); logo.thumbnail((92,92)); bg.paste(logo,(X,196),logo)
-t='AI + YOUR BOOKS'; f=F(SB,26); d.text((W-X-d.textlength(t,f),224),t,font=f,fill=GOLD)
-d.line([(X,308),(W-X,308)],fill=(120,104,70),width=2)
-d.rectangle([0,PY-4,W,PY+PH+4],fill=GOLD)
-f=F(MD,25); t='General information, not tax advice.'; d.text(((W-d.textlength(t,f))/2,1606),t,font=f,fill=MUT)
-bg.save('bg.png')
-ov=[]  # (file,start,end)
-def layer(name,s,e,fn):
-    im=Image.new('RGBA',(W,H),(0,0,0,0)); fn(ImageDraw.Draw(im)); im.save(name+'.png'); ov.append((name+'.png',s,e))
-def rich(d,y,parts,size,center=False):
-    x=X
-    w=sum(d.textlength(t,F(SERI if it else SER,size)) for t,it in parts)
-    if center:x=(W-w)/2
-    for t,it in parts:
-        f=F(SERI if it else SER,size); d.text((x,y),t,font=f,fill=GOLD if it else WH); x+=d.textlength(t,f)
-def kick(t,c=GOLD): return lambda d:d.text((X,344),t,font=F(SB,32),fill=c)
-def row(i,t,c=TEAL,n=None):
-    y=406+i*108
-    def g(d):
-        d.rounded_rectangle([X,y,W-X,y+90],18,fill=(30,44,76,255)); d.rectangle([X,y+14,X+6,y+76],fill=c)
-        x=X+34
-        if n: d.text((x,y+20),n,font=F(SB,42),fill=GOLD); x+=52
-        d.text((x,y+23),t,font=F(SB,38),fill=WH)
-    return g
-def hook(d): rich(d,372,[('Can AI do your',0)],122); rich(d,506,[('bookkeeping?',1)],138)
-layer('a',0,4.5,hook)
-layer('b0',4.5,10.45,kick('AI IS GOOD AT THE FIRST PASS',TEAL))
-layer('b1',6.4,10.45,row(0,'Sorting transactions')); layer('b2',7.7,10.45,row(1,'Reading receipts')); layer('b3',8.85,10.45,row(2,'Drafting payment reminders'))
-layer('c0',10.45,18.65,kick('BUT IT CAN GUESS WRONG',RED))
-layer('c1',12.2,18.65,row(0,'You move $2,000 to checking')); layer('c2',14.95,18.65,row(1,'AI books it as a sale',RED)); layer('c3',16.85,18.65,row(2,'Your profit looks too high',RED))
-layer('d0',18.65,27.9,kick('CHECK THREE THINGS EVERY MONTH'))
-layer('d1',20.6,27.9,row(0,'Anything uncategorized',GOLD,'1')); layer('d2',22.75,27.9,row(1,'Transfers counted as income',GOLD,'2')); layer('d3',25.1,27.9,row(2,'Bank balance matches books',GOLD,'3'))
-def fin(d): rich(d,372,[('AI sorts.',0)],122); rich(d,506,[('You check.',1)],138); d.text((X,676),'mfa-advisory.com',font=F(SB,34),fill=MUT)
-layer('e',27.9,99,fin)
-caps=[(1.1,3.5,'Can AI do your small business bookkeeping?'),(3.6,4.5,'Part of it.'),(4.55,6.4,'AI is good at the first pass.'),(6.4,8.8,'It can sort transactions, read receipts,'),(8.8,10.45,'and draft payment reminders.'),(10.45,12.2,'But it can also guess wrong.'),(12.2,14.9,'Say you move $2,000 from savings to checking.'),(14.9,16.8,'If AI books that as a sale,'),(16.8,18.65,'your profit looks higher than it is.'),(18.65,20.55,'So check three things every month.'),(20.55,22.7,'One, anything uncategorized.'),(22.7,25.05,'Two, transfers counted as income.'),(25.05,27.9,'Three, does your bank balance match your books?'),(27.9,29.3,'Let AI do the sorting.'),(29.3,30.25,'You do the checking.'),(30.25,99,'Follow MFA for more on AI and your books.')]
-def cap(t):
-    def g(d):
-        f=F(SB,42); ws=t.split(); L=['']
-        for w in ws:
-            c=(L[-1]+' '+w).strip()
-            if d.textlength(c,f)>W-2*X: L.append(w)
-            else: L[-1]=c
-        if len(L)==2: # balance
-            best=min(range(1,len(ws)),key=lambda i:abs(d.textlength(' '.join(ws[:i]),f)-d.textlength(' '.join(ws[i:]),f))); L=[' '.join(ws[:best]),' '.join(ws[best:])]
-        y=1466 if len(L)==2 else 1492
-        for l in L: d.text(((W-d.textlength(l,f))/2,y),l,font=f,fill=WH); y+=56
-    return g
-for i,(s,e,t) in enumerate(caps): layer(f'cap{i}',s if i else 0,e,cap(t))
-def ai(d):
-    f=F(SB,24);t='AI version of Zain'; w=d.textlength(t,f); d.rounded_rectangle([24,PY+22,24+w+36,PY+66],22,fill=(10,18,36,190)); d.text((42,PY+29),t,font=f,fill=WH)
-layer('ai',0,99,ai)
+import subprocess,sys,numpy as np
+import anim as A
+from PIL import Image,ImageDraw
+T0,END=.9,36.0
+K=dict(nec=.2,misc=2.44,two=5.0,forms=8.0,con=9.75,cn=13.95,lan=17.0,lm=20.95,card=22.88,cc=24.15,ny=25.6,corp=26.5,due=29.2,w9=33.7)
+W='''1099-NEC@1.06
+or@2.44 1099-MISC?@2.94
+If@5.09 you@5.2 paid@5.3 a@5.46 contractor@5.53 and@6.14 a@6.31 landlord@6.34 in@6.92 2026,@7.03
+that@8.01 can@8.24 be@8.33 two@8.44 different@8.62 forms.@8.89
+Paid@9.77 a@9.97 contractor@10 $2,000@10.76 or@11.73 more@11.8 for@12.14 services?@12.24
+That's@13.3 generally@13.55 a@14.08 1099-NEC.@14.21
+Paid@17.03 $2,000@17.3 or@18.05 more@18.14 in@18.4 rent,@18.47
+straight@18.96 to@19.38 the@19.45 landlord?@19.53
+That's@20.25 generally@20.53 a@21.01 1099-MISC.@21.09
+Paid@22.89 by@23.1 credit@23.24 card?@23.52
+The@24.14 card@24.22 company@24.44 reports@24.77 that,@25.17 not@25.68 you.@25.92
+And@26.55 most@26.72 payments@26.99 to@27.36 corporations@27.44 don't@28.25 count.@28.54
+Your@29.23 1099-NECs@29.4 are@31.13 due@31.25 February@31.54 1st,@32.09 2027.@32.64
+So@33.95 get@34.08 those@34.23 W-9s@34.42 now.@35.14'''
+C=[[(x.rsplit('@',1)[0],float(x.rsplit('@',1)[1])) for x in l.split()] for l in W.split('\n')]
+def cap(im,t):
+    i=max([j for j,c in enumerate(C) if t>=c[0][1]-.1],default=0);c=C[i]
+    d=ImageDraw.Draw(im);f=A.F(A.SB,46);sp=A.tw(d,' ',f)
+    wd=lambda q:sum(A.tw(d,w,f) for w,_ in q)+sp*(len(q)-1)
+    L=[c]
+    if wd(c)>860:b=min(range(1,len(c)),key=lambda k:abs(wd(c[:k])-wd(c[k:])));L=[c[:b],c[b:]]
+    h=58*len(L)+28;w=int(max(map(wd,L))+60);y=A.BX[3]-26-h
+    o,dd=A.new(w,h);A.R(dd,(0,0,w-1,h-1),18,(10,18,38,228))
+    cur=max([s for _,s in c if t>=s-.04],default=None)
+    for n,l in enumerate(L):
+        x=w/2-wd(l)/2
+        for wo,s in l:x+=A.T(dd,x,12+58*n,wo,f,A.GOLD if s==cur else A.WH)+sp
+    im.alpha_composite(o,(540-w//2,y))
+_f=A.cap;A.cap=lambda im,t:cap(im,t)
+caps=lambda t:[(0,99,t)]
+def face(b):return Image.fromarray(np.frombuffer(b,'uint8').reshape(720,1280,3)).crop((107,0,1174,720)).resize((1032,696),Image.LANCZOS)
+if sys.argv[1]=='test':
+    fr=face(open('f.rgb','rb').read());ts=[1,3.4,6.6,9.3,11.4,14.6,19.6,22.2,23.3,26.2,28.4,30.9,32.8,35.3]
+    S=Image.new('RGB',(7*380,2*640))
+    for i,t in enumerate(ts):S.paste(A.frame(t,K,caps(t),fr).crop((0,120,1080,1640)).resize((380,535)),((i%7)*380,(i//7)*545))
+    S.save('prev.png');sys.exit()
 D=END-T0
-cmd=['ffmpeg','-v','error','-y','-ss',str(T0),'-t',str(D),'-i','src.mp4','-loop','1','-r','25','-t',str(D),'-i','bg.png']
-for f,_,_ in ov: cmd+=['-loop','1','-r','25','-t',str(D),'-i',f]
-fc=f'[0:v]crop=1140:720:90:0,scale=1080:{PH}:flags=lanczos,unsharp=5:5:0.4[v];[1:v][v]overlay=0:{PY}[b0];'
-for i,(f,s,e) in enumerate(ov):
-    s=max(0,s-T0); e=min(D+1,e-T0)
-    cs='cap' in f or f=='ai.png' or s==0
-    if cs: fc+=f"[b{i}][{i+2}:v]overlay=0:0:enable='between(t,{s:.2f},{e-0.02:.2f})'[b{i+1}];"
-    else: fc+=f"[{i+2}:v]format=rgba,fade=in:st={s:.2f}:d=0.25:alpha=1[l{i}];[b{i}][l{i}]overlay=x=0:y='24*max(0,1-(t-{s:.2f})/0.25)':enable='between(t,{s:.2f},{e-0.02:.2f})'[b{i+1}];"
-n=len(ov); fc+=f"[b{n}]drawbox=x=0:y=0:w=1:h=1,format=yuv420p[o];[0:a]loudnorm=I=-14:TP=-1.5:LRA=11,afade=t=out:st={D-.3:.2f}:d=0.3[a]"
-cmd+=['-filter_complex',fc,'-map','[o]','-map','[a]','-t',str(D),'-c:v','libx264','-preset','medium','-crf','20','-c:a','aac','-b:a','160k','-ar','48000','-movflags','+faststart','out.mp4']
-subprocess.run(cmd,check=True)
+rd=subprocess.Popen(['ffmpeg','-v','error','-ss',str(T0),'-i','graded.mp4','-t',str(D),'-f','rawvideo','-pix_fmt','rgb24','-'],stdout=subprocess.PIPE)
+wr=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','1080x1920','-r','25','-i','-','-ss',str(T0),'-t',str(D),'-i','src.mp4','-map','0:v','-map','1:a','-af',f'loudnorm=I=-14:TP=-1.5:LRA=11,afade=t=out:st={D-.25:.2f}:d=0.25','-c:v','libx264','-b:v','7M','-maxrate','9M','-bufsize','14M','-pix_fmt','yuv420p','-c:a','aac','-b:a','160k','-ar','48000','-movflags','+faststart','-shortest',sys.argv[1]],stdin=subprocess.PIPE)
+n=0
+while True:
+    b=rd.stdout.read(1280*720*3)
+    if len(b)<1280*720*3:break
+    t=T0+n/25;wr.stdin.write(A.frame(t,K,caps(t),face(b)).tobytes());n+=1
+wr.stdin.close();wr.wait();print('frames',n)

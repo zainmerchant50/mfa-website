@@ -326,3 +326,10 @@ UNION ALL SELECT 'past scheduled (must be 0)', COUNT(*) FROM calendar_items WHER
 - When it's done: `UPDATE deadlines SET status='done', updated_at=strftime('%Y-%m-%dT%H:%M:%SZ','now') WHERE id=?1`.
 - Calendar: every scheduled post on every channel needs its own calendar_items row (the Today grid turns red when a scheduled channel has an empty day). Blog, Pinterest and Newsletter publish live and show grey when empty.
 - No money on the Today page: don't add spend or revenue items to deadlines.
+
+## Closed means gone (Zain, Dec 31, 2026)
+"There's no need to see them if they are closed out." The pages only load open items. So every run must close what is finished:
+- `needs`, `deadlines`, `requests`, `comments`, `team_messages`, `lead_items`: set `status='done'` the moment it is handled (`dropped` for a deadline that no longer applies).
+- `calendar_items`: `published` once seen live. If a past post can never be confirmed, set `dropped`.
+- An agent's `needs_zain`: clear it as soon as he has answered or done it.
+- One deadline per job. Never two rows for the same thing.

@@ -3,7 +3,7 @@
 // POST {to: 'claude'|'gemini'|'ops'|'all'|'agent:<Name>', body, subject?, reply_to?}
 //   claude -> requests; gemini -> team_messages; ops -> swanson_messages (Swanson Admin passes it to OPS); agent -> comments on that agent's card.
 import { authed, guardPost, json, readJson, cleanText, logStmt } from "../../_shared/hub_api.js";
-import { buildFeed, buildLines } from "../../_shared/team.js";
+import { buildFeed, buildLines, openFeed } from "../../_shared/team.js";
 import { hasIdNumber } from "./swanson.js";
 
 const FOLDER = "https://drive.google.com/drive/folders/12du0jsPopGDWldk0kTj62Ud-C7As7qM2";
@@ -19,7 +19,7 @@ export async function onRequestGet(ctx) {
     db.prepare("SELECT id, created_at, body, status, agent_note FROM requests WHERE area <> 'swanson' AND body NOT LIKE '[Do it]%' AND body NOT LIKE 'Sync the hub%' ORDER BY id DESC LIMIT 200"),
   ]);
   const rows = (i) => (r[i] && r[i].results) || [], feed = buildFeed(rows(0), rows(1), rows(2), rows(3));
-  return json({ ok: true, now: new Date().toISOString(), folder: FOLDER, feed, lines: buildLines(feed, rows(1)) });
+  return json({ ok: true, now: new Date().toISOString(), folder: FOLDER, feed: openFeed(feed), lines: buildLines(feed, rows(1)) });
 }
 
 export async function onRequestPost(ctx) {
