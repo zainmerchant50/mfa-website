@@ -30,10 +30,11 @@ NOTE = ("Educational information, not tax or legal advice. Results are estimates
 # Verified figures (re-check each season). Every number used by a tool lives here with its source.
 FACTS = {
     "1099": {
-        "checked": "2026-10-20",
+        "checked": "2026-12-31",
         "nec_threshold": 2000, "misc_threshold": 2000, "royalties": 10, "attorney_proceeds": 600,
         "sources": [
             ("IRS: Instructions for Forms 1099-MISC and 1099-NEC (12/2026)", "https://www.irs.gov/instructions/i1099mec"),
+            ("IRS Rev. Proc. 2026-35, section 3.52: $2,100 reporting threshold for 2027 payments", "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf"),
             ("IRS IR-2025-107: Form 1099-K threshold reverts to $20,000 and 200 transactions",
              "https://www.irs.gov/newsroom/irs-issues-faqs-on-form-1099-k-threshold-under-the-one-big-beautiful-bill-dollar-limit-reverts-to-20000"),
             ("IRS: Backup withholding", "https://www.irs.gov/businesses/small-businesses-self-employed/backup-withholding"),
@@ -308,7 +309,7 @@ document.addEventListener('change',run);amt.addEventListener('input',run);run();
     info = f"""<div class="tinfo"><article class="article">
 <h2>How this checker decides</h2>
 <p>For payments made in 2026, a Form 1099 depends on four things: whether the payment was for your business, how you paid, who you paid, and the total for the year.</p>
-<ul><li><strong>$2,000 threshold.</strong> Nonemployee compensation, rents, medical payments and other income are reportable at $2,000 or more for 2026 payments (it was $600 for 2025). Royalties stay at $10 and gross proceeds paid to attorneys at $600.</li>
+<ul><li><strong>$2,000 threshold.</strong> Nonemployee compensation, rents, medical payments and other income are reportable at $2,000 or more for 2026 payments (it was $600 for 2025, and it is $2,100 for payments made in 2027). Royalties stay at $10 and gross proceeds paid to attorneys at $600.</li>
 <li><strong>Card and app payments are excluded.</strong> Payments by credit or debit card or through a payment network are reported by the processor on Form 1099-K.</li>
 <li><strong>Corporations are generally exempt,</strong> except for legal services and medical and health care payments.</li>
 <li><strong>Backup withholding.</strong> If you withheld federal income tax because the payee didn't provide a tax ID, you file no matter the amount.</li></ul>
