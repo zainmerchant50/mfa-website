@@ -345,3 +345,11 @@ UNION ALL SELECT 'past scheduled (must be 0)', COUNT(*) FROM calendar_items WHER
 - `calendar_items`: `published` once seen live. If a past post can never be confirmed, set `dropped`.
 - An agent's `needs_zain`: clear it as soon as he has answered or done it.
 - One deadline per job. Never two rows for the same thing.
+
+## No duplicate posts (Zain, Dec 31, 2026)
+Zain: "make sure you dont duplicate your making the company look bad". This rule is for every agent that posts or schedules.
+1. Before posting or scheduling, open that app's own list (published and scheduled) and search the topic and the video. If it is there, stop.
+2. One version of a video per app. A second version goes up only if Zain asks for it by name, after he is told the first is live.
+3. In Meta Business Suite, tick only the page that is meant to get the post. Look at the "Post to" line before pressing Publish.
+4. After posting, open both Facebook and Instagram and count the copies. A surprise copy: tell Zain at once. Deleting it needs his yes.
+5. Same topic on the same app: at least 30 days apart, with a different angle, unless Zain says otherwise.
