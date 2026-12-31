@@ -1796,7 +1796,7 @@
     teamMap(agents, d.graph);
     var feed = d.feed || [], L = {}; (d.lines || []).forEach(function (x) { L[x.channel] = x; });
     // ---- connections
-    var LN = [["gemini", "Claude and Gemini", "Claude reads the shared Drive folder every 2 hours, 10 AM to 2 AM. Gemini reads it at 10 AM, 2, 6 and 10 PM.", d.folder, "Open the folder"],
+    var LN = [["gemini", "Claude and Gemini", "One shared document, checked every hour. Gemini on the hour, Claude at half past.", d.folder, "Open the folder"],
       ["ops", "Claude and OPS", "Swanson Admin carries messages to and from OPS every 2 hours, weekdays 8:50 AM to 6:50 PM.", "/hub/swanson/", "Open Swanson"]], lh = clear($("tmLines"));
     LN.forEach(function (x) {
       var s = L[x[0]] || {}, r = el("div", "tm-l"), a = el("a", "ext", x[4]); a.href = x[3]; if (/^https/.test(x[3])) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
