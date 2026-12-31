@@ -18,6 +18,7 @@ Data: Cloudflare D1 `mfa-hub`, id `00f2f1da-1358-435d-b807-9308141647bb`. Table 
 | Google Drive client folders | New files in "01 Client Uploads" |
 | Upwork, Fiverr, Slack | New client messages that need Zain. Read only |
 | Typefully and the content calendar | Mark a post published only with proof |
+| OneDrive "02 OPS to ADMIN.md" (hub_sync.md section 2h) | The OPS card: real last report, what waits on Zain |
 | MailerLite | New subscribers and lead forms |
 | His new comments, requests and answers on the hub | Answer each one (hub_sync.md section 2) |
 
