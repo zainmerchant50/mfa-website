@@ -1,0 +1,114 @@
+{
+  "date": "2026-12-31",
+  "slug": "f1-form-8843-no-income-trial",
+  "lane": "trial-reel",
+  "title": "F-1 student with no US income? You may still need Form 8843",
+  "type": "value",
+  "accent": "gold",
+  "theme": "paper",
+  "label": "International students",
+  "checked": "December 31, 2026",
+  "series": "F-1 tax basics",
+  "link": {
+    "path": "/answers/do-f1-students-have-to-file-form-8843/",
+    "label": "Do F-1 students have to file Form 8843? (MFA answer)"
+  },
+  "hook": {
+    "text": "F-1 with *zero* US income?",
+    "sub": "You may still need one IRS form.",
+    "dur": 5.11
+  },
+  "beats": [
+    {
+      "type": "text",
+      "kicker": "As an F-1 student",
+      "text": "Your US days usually don't count",
+      "sub": "Toward the IRS residency test, if you follow your visa terms.",
+      "dur": 6.52
+    },
+    {
+      "type": "text",
+      "kicker": "To leave those days out",
+      "text": "File Form *8843*",
+      "sub": "Even with no US income.",
+      "dur": 3.47
+    },
+    {
+      "type": "list",
+      "kicker": "How to send it",
+      "items": [
+        {
+          "t": "Filing a 1040-NR?",
+          "s": "Attach Form 8843 to it."
+        },
+        {
+          "t": "No return needed?",
+          "s": "Mail Form 8843 on its own."
+        },
+        {
+          "t": "No US wages?",
+          "s": "Generally due June 15."
+        }
+      ],
+      "dur": 7.78
+    },
+    {
+      "type": "text",
+      "kicker": "If you skip it",
+      "text": "Those days can count",
+      "sub": "You could be treated as a US resident for tax.",
+      "dur": 4.01
+    }
+  ],
+  "cta": {
+    "big": "Comment *FORM*",
+    "url": "mfa-advisory.com/answers",
+    "sub": "Our short answer on Form 8843 for F-1 students.",
+    "dur": 2.6
+  },
+  "captions": {
+    "comment_word": "FORM",
+    "instagram": "F-1 student with no US income this year? You may still have one IRS form to send.\n\nIf you're on an F-1 visa and follow its terms, your days in the US generally don't count toward the substantial presence test (the IRS residency test). To leave those days out, you file Form 8843.\n\n✔️ Filing a Form 1040-NR? Attach Form 8843 to it.\n✔️ No tax return needed? Mail Form 8843 on its own to the address in its instructions.\n✔️ It's due on the same date as Form 1040-NR. With no US wages, that's generally June 15.\n\nIf you don't file it on time, those days can count, and you could be treated as a US resident for tax.",
+    "hashtags": [
+      "#f1visa",
+      "#internationalstudents",
+      "#optstudents",
+      "#studentsinusa",
+      "#studyinusa",
+      "#nonresident",
+      "#taxseason",
+      "#taxtips"
+    ],
+    "youtube_hashtags": [
+      "#shorts",
+      "#f1visa",
+      "#internationalstudents",
+      "#taxtips"
+    ],
+    "youtube_title": "F-1 Student With No US Income? You May Still Need Form 8843",
+    "youtube_description": "F-1 students who follow their visa terms are generally exempt individuals, so their days don't count toward the substantial presence test. To exclude those days, file Form 8843: attach it to Form 1040-NR, or mail it on its own if no return is required. It is due on the Form 1040-NR due date (generally June 15 with no US wages). Sources: IRS Form 8843 and the IRS substantial presence test page. General information, not tax advice.",
+    "pinterest_title": "F-1 Student With No US Income? Form 8843 Explained",
+    "pinterest_description": "F-1 students who follow their visa terms generally don't count their US days toward the substantial presence test, but they file Form 8843 to exclude them, even with no income. Attach it to Form 1040-NR or mail it alone. Sources: IRS. General information, not tax advice.",
+    "pinterest_alt": "Card: F-1 with zero US income? You may still need one IRS form.",
+    "pinterest_board": "International Student Taxes"
+  },
+  "sync": {
+    "ads_keywords": [],
+    "blog": "/answers/do-f1-students-have-to-file-form-8843/",
+    "pin_ids": []
+  },
+  "sources": [
+    {
+      "fact": "Students on F, J, M or Q visas who substantially comply with visa requirements are exempt individuals; their days are not counted for the substantial presence test (read 2026-12-31)",
+      "url": "https://www.irs.gov/individuals/international-taxpayers/substantial-presence-test"
+    },
+    {
+      "fact": "To exclude days, file Form 8843; attach it to Form 1040-NR, or if no return is required mail it alone to the address in its instructions by the return due date; late filing means the days can't be excluded and you could be considered a US resident (read 2026-12-31)",
+      "url": "https://www.irs.gov/pub/irs-pdf/f8843.pdf"
+    },
+    {
+      "fact": "Form 1040-NR is due the 15th day of the 6th month (generally June 15) if you had no wages subject to US withholding; April 15 if you did (read 2026-12-31)",
+      "url": "https://www.irs.gov/individuals/international-taxpayers/taxation-of-nonresident-aliens"
+    }
+  ]
+}
