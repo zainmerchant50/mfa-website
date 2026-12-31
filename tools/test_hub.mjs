@@ -448,6 +448,7 @@ function hubPage(page, mock, hash = "") {
   if (page === "finance") { pn("finAsk"); mk("div", null, "finFilter").hidden = true; mk("div", "confwrap", "finConf").hidden = true; pn("finTxn"); pn("finPost"); pn("finOther"); }
   if (page === "board") ["tmForm", "tmFeed", "agents", "tmLines", "ideas"].forEach((x) => pn(x));
   if (page === "all") { mk("div", "ev-bar", "evBar"); pn("ev"); }
+  if (page === "closed") { mk("div", "ev-bar", "clBar"); pn("cl"); }
   if (page === "leads") pn("leads");
   if (page === "swanson") { mk("div", null, "swTabs"); mk("p", "sub", "swAsOf"); mk("div", null, "swNote"); ["swClients", "swNeeds", "swDrafts", "swForm", "swDue", "swBlocked", "swMsgs", "swReports"].forEach((x) => pn(x)); }
   if (page === "calendar") { mk("div", "ev-bar", "totBar"); pn("tot"); }
@@ -562,6 +563,13 @@ await t("render: changing a status in the row saves it through /api/hub/status",
   sel.value = "done"; sel.dispatch("change"); await P.settle();
   const p = P.posts.filter((x) => x[0] === "/api/hub/status")[0]; eq(JSON.stringify(p[1]), JSON.stringify({ type: "deadline", id: "d-late", status: "done" }));
   eq(row.querySelector("span.pill").textContent, "Done"); eq(row.textContent.includes("Saved ✓"), true);
+});
+const CL = { closed: { closed: [{ type: "deadline", id: "d-1", at: dAdd(-1) + "T10:00:00Z", title: "Old deadline", status: "dropped", who: "Zain", note: "merged" }, { type: "message", id: 4, at: dAdd(-2) + "T10:00:00Z", title: "Hello", status: "done", who: "A to B", note: "Hello" }, { type: "lead task", id: 7, at: dAdd(-3), title: "Letter", status: "done", who: "Bilal", note: "" }] } };
+await t("render: Closed lists every closed item, filters by type and can reopen a deadline", async () => {
+  const P = hubPage("closed", CL); await P.settle(); const rows = rowsOf(P.$("cl")); eq(rows.length, 3); eq(rows[0].textContent.includes("Old deadline"), true);
+  const sel = rows[0].querySelector("select.st-sel"); sel.value = "open"; sel.dispatch("change"); await P.settle();
+  eq(JSON.stringify(P.posts.filter((x) => x[0] === "/api/hub/status")[0][1]), JSON.stringify({ type: "deadline", id: "d-1", status: "open" }));
+  const Q = hubPage("closed", CL, "#type=message"); await Q.settle(); eq(rowsOf(Q.$("cl")).length, 1);
 });
 await t("render: Everything rows have a Note box that posts to the item", async () => {
   const P = hubPage("all", ALL); await P.settle();

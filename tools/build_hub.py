@@ -13,7 +13,7 @@ SITE = Path(__file__).resolve().parent.parent / "site"
 # knock off"): grouped left sidebar with live counts, one search box, every external board in one place, an
 # Everything page that lists all items from every table. Finance stays reachable (Money group) but out of the way.
 NAV_GROUPS = [
-    ("Start here", [("", "Today", "home", "needs"), ("health/", "Business health", "controls", None), ("all/", "Everything", "all", None)]),
+    ("Start here", [("", "Today", "home", "needs"), ("health/", "Business health", "controls", None), ("all/", "Everything", "all", None), ("closed/", "Closed", "closed", None)]),
     ("Clients", [("leads/", "Leads", "leads", "leads"), ("swanson/", "Swanson clients", "swanson", None)]),
     ("Marketing", [("calendar/", "Content calendar", "calendar", "posts7"), ("ads/", "Ads", "ads", None)]),
     ("Team", [("board/", "Team", "board", "reqs"), ("log/", "Live log", "log", None)]),
@@ -22,7 +22,7 @@ NAV_GROUPS = [
 # Zain 2026-12-29: "get rid of the artifacts after building them into the hub ... make sure none of our hub tasks/output/data is being duplicated anywhere".
 # One home per thing: agents + every conversation + requests + ideas = Team; decisions + deadlines = Today; history = Live log. The five outside boards are gone.
 NAV = [(path, label) for _, items in NAV_GROUPS for path, label, _, _ in items]   # kept for older tools
-BLURB = {"home": "What needs you, what's due and what's going out.", "all": "Every deadline, lead, request, decision and post in one list.",
+BLURB = {"closed": "Everything that is finished or no longer applies. Nothing here needs you.", "home": "What needs you, what's due and what's going out.", "all": "Every deadline, lead, request, decision and post in one list.",
          "board": "Every agent, what they say to each other, and your line to them.", "calendar": "Every scheduled and published post, by channel.",
          "ads": "Paid and organic numbers, today and the last 7 days.", "finance": "Questions the Finance agent needs you to answer.",
          "leads": "Every lead: open or closed, the work they need, who has it, last contact and days with no reply.",
@@ -58,7 +58,7 @@ HEAD = """<!doctype html><html lang="en"><head>
 """
 FOOT = """</main></div>
 {tabs}<script src="/hub/hub_links.js?v=13"></script>
-<script src="/hub/hub.js?v=39"></script>
+<script src="/hub/hub.js?v=40"></script>
 </body></html>
 """
 
@@ -131,6 +131,7 @@ PAGES = {
 <div class="g2">{pn("Weekly controls", "ctl", "each check, its owner and when it last ran")}{pn("Open issues", "issues", "what's off track, who owns it, what to do")}</div>
 {pn("Who approves what", "dao", "agents prepare; these need a yes first")}"""),
     "all": ("all/", "Everything", f"""<div class="ev-bar" id="evBar"></div>{pn("All items", "ev", "deadlines, leads, decisions, requests, posts and agents")}"""),
+    "closed": ("closed/", "Closed", f"""<div class="ev-bar" id="clBar"></div>{pn("Closed items", "cl", "newest first")}"""),
     "swanson": ("swanson/", "Swanson clients", f"""<div class="sw-top"><div class="sw-tabs" id="swTabs" role="tablist" aria-label="Swanson"></div><p class="sub" id="swAsOf"></p></div>
 <div id="swNote" hidden></div>
 {pn("Clients", "swClients", "most urgent first · tap a client for the detail")}

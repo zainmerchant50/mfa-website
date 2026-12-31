@@ -1522,6 +1522,30 @@
     if (q) { var inp = $("ev").querySelector(".tb input[type=search]"); if (inp) { inp.value = q; inp.dispatchEvent(new Event("input")); } var hq = $("hubQ"); if (hq) hq.value = q; }
   };
 
+  // ---------- Closed (Zain 2026-12-31: "keep it all in a closed section so if i want to see whats closed out i can look at that") ----------
+  R.closed = function (d) {
+    var NAMES = [["deadline", "Deadlines"], ["decision", "Decisions"], ["request", "Requests"], ["note", "Notes"], ["message", "Agent messages"], ["lead", "Leads"], ["lead task", "Lead tasks"], ["finance", "Finance"], ["post", "Posts"], ["idea", "Ideas"], ["agent", "Agents"]];
+    var want = HL.parseHash(location.hash).type || "", rows = (d.closed || []).map(function (r) { return { type: r.type, id: r.id, at: r.at || "", title: String(r.title || "").replace(/\*\*/g, ""), status: r.status || "", who: r.who || "", note: r.note || "" }; }), n = {};
+    rows.forEach(function (r) { n[r.type] = (n[r.type] || 0) + 1; });
+    var bar = clear($("clBar"));
+    [["", "All"]].concat(NAMES).forEach(function (x) {
+      if (x[0] && !n[x[0]]) return;
+      var a = el("a", "ev-chip" + (want === x[0] ? " on" : ""), x[1] + " "); a.href = "#" + HL.qs(x[0] ? { type: x[0] } : {}); add(a, el("b", null, String(x[0] ? n[x[0]] : rows.length))); bar.appendChild(a);
+    });
+    var REOPEN = { deadline: 1, decision: 1, request: 1, idea: 1 };
+    table($("cl"), {
+      rows: want ? rows.filter(function (r) { return r.type === want; }) : rows, sort: { k: "at", dir: "desc" },
+      cols: [
+        { k: "at", l: "Date", cls: "nw", cell: function (r) { return fmtD(r.at); } },
+        { k: "type", l: "Type", cls: "nw", cell: function (r) { return el("span", "ev-t ev-" + r.type.replace(/ /g, "-"), r.type); } },
+        { k: "title", l: "What", cls: "ww", cell: function (r) { return clip(r.title); } },
+        { k: "status", l: "Status", cls: "nw", cell: function (r) { return add(el("div", "st-cell"), gpill(r.type, r.status), REOPEN[r.type] ? statusEdit(r.type, r.id, r.status, function (v) { r.status = v; }) : null); } },
+        { k: "who", l: "Who / where", cell: function (r) { return who(r.who); } },
+        { k: "note", l: "Notes", cls: "w", cell: function (r) { return r.note && r.note !== r.title ? clip(r.note) : el("span", "muted", "—"); } }
+      ], empty: "Nothing closed yet."
+    });
+  };
+
   // ---------- Swanson clients (Zain 2026-12-25: "the chat just keeps going on ... i cant tell whats going on without scrolling") ----------
   // Data: GET /api/hub/swanson (parsed from Swanson Admin's daily reports). Zain only.
   var SW_ST = { overdue: ["Overdue", "g-overdue"], "needs you": ["Needs you", "g-ours"], blocked: ["Blocked", "g-blocked"], "due soon": ["Due soon", "g-in_progress"], quiet: ["Quiet", "g-closed"] };

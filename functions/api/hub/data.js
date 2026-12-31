@@ -39,6 +39,17 @@ const Q = {
   // daily account totals per platform (window_days = 1) for "Totals by period" on the calendar
   metricsDaily: "SELECT date, platform, campaign, impressions, clicks FROM ads_metrics WHERE window_days = 1 AND date >= date('now','-400 days') ORDER BY date LIMIT 5000",
   needsAll: "SELECT id, created_at, source, agent, title, detail, ref, suggestions, status, answer, answered_at, agent_note FROM needs ORDER BY CASE WHEN status IN ('open','new') THEN 0 ELSE 1 END, id DESC LIMIT 300",
+  // Closed page (Zain, Dec 31, 2026: "keep it all in a closed section so if i want to see whats closed out i can look at that"). One shape for every table: type, id, at, title, status, who, note.
+  closedDeadlines: "SELECT 'deadline' AS type, id, updated_at AS at, title, status, owner AS who, note FROM deadlines WHERE status <> 'open' ORDER BY updated_at DESC LIMIT 1000",
+  closedNeeds: "SELECT 'decision' AS type, id, COALESCE(answered_at, created_at) AS at, title, status, agent AS who, COALESCE('Your answer: ' || answer || char(10), '') || COALESCE(agent_note, '') AS note FROM needs WHERE status = 'done' ORDER BY 3 DESC LIMIT 1000",
+  closedRequests: "SELECT 'request' AS type, id, COALESCE(updated_at, created_at) AS at, body AS title, status, area AS who, agent_note AS note FROM requests WHERE status = 'done' ORDER BY 3 DESC LIMIT 1000",
+  closedNotes: "SELECT 'note' AS type, id, created_at AS at, body AS title, status, item_ref AS who, agent_note AS note FROM comments WHERE status = 'done' AND body NOT LIKE '[status → %' ORDER BY created_at DESC LIMIT 1000",
+  closedMessages: "SELECT 'message' AS type, id, ts AS at, COALESCE(NULLIF(subject, ''), body) AS title, status, from_agent || ' to ' || to_agent AS who, body AS note FROM team_messages WHERE status = 'done' ORDER BY ts DESC LIMIT 1000",
+  closedLeads: "SELECT 'lead' AS type, id, COALESCE(updated_at, received_at) AS at, COALESCE(full_name, first_name, 'Lead') || COALESCE(' · ' || topic, '') AS title, status, handler AS who, note FROM leads WHERE state = 'closed' ORDER BY 3 DESC LIMIT 500",
+  closedItems: "SELECT 'lead task' AS type, i.id, i.updated_at AS at, COALESCE(l.full_name || ': ', '') || i.title AS title, i.status, i.owner AS who, i.note FROM lead_items i LEFT JOIN leads l ON l.id = i.lead_id WHERE i.status <> 'open' ORDER BY i.updated_at DESC LIMIT 1000",
+  closedPosts: "SELECT 'post' AS type, id, date AS at, title, status, platform AS who, note FROM calendar_items WHERE status = 'dropped' ORDER BY date DESC LIMIT 500",
+  closedBoard: "SELECT kind AS type, id, COALESCE(updated_at, at) AS at, CASE kind WHEN 'agent' THEN agent || COALESCE(': ' || title, '') ELSE title END AS title, status, agent AS who, '' AS note FROM board_items WHERE (kind = 'agent' AND status = 'Closed') OR (kind = 'idea' AND status IN ('declined','done','dropped','live')) ORDER BY 3 DESC LIMIT 500",
+  closedFinance: "SELECT 'finance' AS type, id, COALESCE(answered_at, created_at) AS at, question AS title, status, 'Finance' AS who, COALESCE('Your answer: ' || zain_answer || char(10), '') || COALESCE(agent_note, '') AS note FROM finance_questions WHERE status = 'done' ORDER BY 3 DESC LIMIT 1000",
 };
 
 export async function onRequestGet(ctx) {
@@ -58,6 +69,7 @@ export async function onRequestGet(ctx) {
     tasks: ["requests", "allComments", "needs", "links"],
     log: ["log"],
     controls: ["leads", "leadItems", "deadlines", "needs", "financeOpen", "drafts", "agentRuns", "links"],
+    closed: ["closedDeadlines", "closedNeeds", "closedRequests", "closedNotes", "closedMessages", "closedLeads", "closedItems", "closedPosts", "closedBoard", "closedFinance", "links"],
     all: ["deadlinesAll", "leadsAll", "needsAll", "requests", "calNext", "agents", "ideas", "links"],
   }[page];
   want.push("counts");
@@ -69,6 +81,7 @@ export async function onRequestGet(ctx) {
   const out = { ok: true, page, now: new Date().toISOString() };
   want.forEach((k, i) => { out[k] = res[i].results || []; });
   out.comments = res[res.length - 1].results || [];
+  if (page === "closed") { out.closed = want.filter((k) => /^closed/.test(k)).flatMap((k) => { const r = out[k]; delete out[k]; return r; }).sort((a, b) => String(b.at || "").localeCompare(String(a.at || ""))); }
   if (out.counts) out.counts = out.counts[0] || {};
   if (out.agents) out.agents = out.agents.map((r) => ({ ...r, data: parse(r.data) }));
   if (out.ideas) out.ideas = out.ideas.map((r) => ({ ...r, data: parse(r.data) }));
