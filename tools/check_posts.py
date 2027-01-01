@@ -8,6 +8,7 @@ Fails a post that:
   - has an H2 section that doesn't open with a short direct answer (<p> of 70 words or fewer)
   - overlaps an older post's topic too closely (keyword cannibalization)
   - has no factsAsOf date
+  - has an "updated" date (from 2027-01-01) newer than its factsAsOf (date-only refresh)
 Also fails the batch if more than 1 post is dated the same day or more than 5 fall in any 7 days.
 Usage: python3 tools/check_posts.py [--since YYYY-MM-DD]   (default: last 21 days)
 """
@@ -78,6 +79,19 @@ def main():
         week = sum(1 for x in live if 0 <= (x - d).days < 7)
         if week > 5:
             errs.append(f"pace: {week} posts in the 7 days from {d} (max 5)")
+    # Date-only refresh (reel idea Jan 1 2027, edward.builds "scaled content"): Google is hitting sites that
+    # bump "updated"/"2027" without re-checking the content. An "updated" date newer than factsAsOf means the
+    # post says it was updated but its facts were not re-read that day. Fails for updates from 2027-01-01 on;
+    # older ones are listed as WARN so the owner re-reads the facts (never just re-stamp factsAsOf).
+    for p, m, _ in posts:
+        u, f = m.get("updated", "")[:10], m.get("factsAsOf", "")[:10]
+        if m.get("status") == "draft" or not u or not f or u <= f:
+            continue
+        msg = f"{m.get('slug', p.stem)}: updated {u} but factsAsOf {f} (re-read the facts, then set factsAsOf)"
+        if u >= "2027-01-01":
+            errs.append(msg)
+        else:
+            print("WARN", msg)
     for e in errs:
         print("FAIL", e)
     print(f"check_posts: {len(errs)} issue(s) in posts since {since}")
