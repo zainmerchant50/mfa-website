@@ -1,6 +1,6 @@
 {
   "_about": "MFA product catalog: the single source of truth for every product's name, prices and links. /shop/ is built from it (tools/build_shop.py). Update it in the same commit as any launch or price change. Public data only: never put paid files, account numbers or keys here. Prices need Zain's yes.",
-  "updated": "2026-10-28 (Tax Moves Bundle 44 added first in Tax mini-guides on /shop/)",
+  "updated": "2027-01-01 (AI agents 45 and 46 added; Gumroad stopped by Zain)",
   "store": "https://mfaadvisory.gumroad.com/",
   "groups": [
     {
@@ -20,8 +20,8 @@
     },
     {
       "id": "ai",
-      "name": "AI prompt packs",
-      "lead": "Copy-paste prompts with a \"check this\" note, so AI speeds you up without guessing."
+      "name": "AI agents & prompt packs",
+      "lead": "Agents that close the month, and prompts with a \"check this\" note."
     }
   ],
   "products": [
@@ -1357,6 +1357,56 @@
         }
       },
       "note": "Tax mini-guides (6-page PDF, tax year 2026). Zain approved adding them to the site shop 2026-10-28 14:15 ET. Gumroad live 2026-10-28."
+    },
+    {
+      "id": "45",
+      "slug": "real-estate-agent-month-end-ai-agent",
+      "name": "Real Estate Agent Month-End AI Agent",
+      "status": "live",
+      "tier": "agent",
+      "gumroad": {
+        "price": "12.49",
+        "url": null,
+        "product_id": null
+      },
+      "etsy": {
+        "allowed": true,
+        "list": 24.98,
+        "sale": 12.49,
+        "url": "https://www.etsy.com/listing/4653043235"
+      },
+      "shop": {
+        "group": "ai",
+        "blurb": "Installs in your own Claude or ChatGPT account. Give it a month of bank files and commission statements, and it returns a checked Excel workbook with commission splits, profit and loss, and questions for you.",
+        "format": "ZIP + 15-page PDF",
+        "related": null
+      },
+      "note": "Zain approved price and listing 2027-01-01. Etsy only; Gumroad is stopped."
+    },
+    {
+      "id": "46",
+      "slug": "online-seller-month-end-ai-agent",
+      "name": "Online Seller Month-End AI Agent",
+      "status": "live",
+      "tier": "agent",
+      "gumroad": {
+        "price": "12.49",
+        "url": null,
+        "product_id": null
+      },
+      "etsy": {
+        "allowed": true,
+        "list": 24.98,
+        "sale": 12.49,
+        "url": "https://www.etsy.com/listing/4653036814"
+      },
+      "shop": {
+        "group": "ai",
+        "blurb": "Installs in your own Claude or ChatGPT account. Turns net payouts from Etsy, Shopify and Amazon back into sales, refunds, fees and ads, and returns a checked Excel workbook with questions for you.",
+        "format": "ZIP + 15-page PDF",
+        "related": null
+      },
+      "note": "Zain approved price and listing 2027-01-01. Etsy only; Gumroad is stopped."
     }
   ]
 }
