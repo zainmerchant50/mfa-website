@@ -1,9 +1,9 @@
 /* MFA lead-form safety net (Hub, 2026-11-04). Loaded site-wide right after ads.js (see tools/ads.py TAG).
-   Every lead form posts to FormSubmit (formsubmit.co/ajax/...). FormSubmit went down (503 / no response),
-   so leads were lost. This wraps fetch: each FormSubmit send is ALSO saved to MailerLite
+   Every lead form calls fetch('formsubmit.co/ajax/...'). FormSubmit is dead (domain NXDOMAIN since about Dec 2026),
+   so this wrapper catches those calls and sends the lead to our own /api/lead (D1 web_leads) AND to MailerLite
    (form 203186546079172505 -> group "Website leads (backup)", fields name, phone, lead_details).
-   The form reports success as soon as EITHER service accepts it; FormSubmit keeps going in the
-   background (keepalive) so the email notification still arrives when it is up.
+   The form reports success as soon as EITHER accepts it. The email to Zain comes from the MailerLite
+   automation "New website lead: <name>".
    QA: send a test from every form type after any change (see claude/site/hub-qa-checklist.md). */
 (function (w) {
   if (w.__mfaRelay || !w.fetch) return;
@@ -67,8 +67,13 @@
       var url = typeof input === 'string' ? input : (input && input.url) || '';
       if (url.indexOf('formsubmit.co/ajax/') !== -1 && init && init.body instanceof FormData) {
         var fd = init.body;
-        var fs = raw(input, Object.assign({}, init, { keepalive: true }))
-          .then(function (r) { return r.ok; }, function () { return false; });
+        // FormSubmit is gone (formsubmit.co stopped resolving, NXDOMAIN, 2027-01-01): the lead goes to our own
+        // /api/lead (D1 table web_leads) instead. The formsubmit URL in the pages is only the trigger now.
+        var fs = raw('/api/lead', { method: 'POST', body: fd, keepalive: true })
+          .then(function (r) {
+            if (!r.ok) return false;
+            return r.json().then(function (j) { return !!j && j.success === true; }, function () { return false; });
+          }, function () { return false; });
         var ml = saveToMailerLite(fd);
         return new Promise(function (resolve) {
           var done = false, left = 2;
