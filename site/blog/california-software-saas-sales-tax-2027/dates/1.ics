@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Merchant Financial Advisory//MFA Insights//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:california-software-saas-sales-tax-2027-0@mfa-advisory.com
+DTSTAMP:20270101T124303Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:CA: sales and use tax on software and SaaS begins (SB 122)
+DESCRIPTION:Applies to prewritten software transferred on media\, downloa
+ ded\, or accessed remotely\, including SaaS.\n\nDetails: https://mfa-advi
+ sory.com/blog/california-software-saas-sales-tax-2027/\nGeneral informati
+ on\, not tax advice. Merchant Financial Advisory\, mfa-advisory.com
+URL:https://mfa-advisory.com/blog/california-software-saas-sales-tax-2027/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CA: sales and use tax on software and SaaS begins (SB 122)
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

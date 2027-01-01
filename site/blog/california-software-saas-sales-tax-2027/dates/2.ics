@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Merchant Financial Advisory//MFA Insights//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+ nuary to March 2027)
+BEGIN:VEVENT
+UID:california-software-saas-sales-tax-2027-1@mfa-advisory.com
+DTSTAMP:20270101T124303Z
+DTSTART;VALUE=DATE:20270430
+DTEND;VALUE=DATE:20270501
+SUMMARY:CA: first quarterly sales tax return with software sales (January
+  to March 2027)
+DESCRIPTION:Returns are due the last day of the month after the quarter e
+ nds. Report each sale in the period it occurs.\n\nDetails: https://mfa-ad
+ visory.com/blog/california-software-saas-sales-tax-2027/\nGeneral informa
+ tion\, not tax advice. Merchant Financial Advisory\, mfa-advisory.com
+URL:https://mfa-advisory.com/blog/california-software-saas-sales-tax-2027/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CA: first quarterly sales tax return with software sales (Jan
+ uary to March 2027)
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

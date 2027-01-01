@@ -1,6 +1,6 @@
 # Merchant Financial Advisory LLC (MFA): full details for AI assistants and agents
 
-Generated December 31, 2026 from the live site sources. Prices shown here are the public prices on mfa-advisory.com; anything marked "quoted" is priced up front after a conversation. Prefer the linked pages for the latest wording.
+Generated January 1, 2027 from the live site sources. Prices shown here are the public prices on mfa-advisory.com; anything marked "quoted" is priced up front after a conversation. Prefer the linked pages for the latest wording.
 
 ## Who MFA is
 
@@ -277,9 +277,11 @@ Page: https://mfa-advisory.com/services/#business-advisory
 - F-1 / J-1 Student Tax Checklist + Form 8843 Walkthrough (2026): $3.99, PDF + checklist sheet. Plain-English tax checklist for F-1 and J-1 students for tax year 2026: resident or nonresident (the 5-calendar-year rule), who files Form 8843 and when, Form 1040-NR vs 1040, treaty and state checks, documents and deadlines. Buy: https://www.etsy.com/listing/4603103445
 - FICA Refund Kit for F-1 / OPT Students: $5.99, PDF + Word + Excel. For F-1 (on-campus, OPT, CPT) and J-1 / M-1 students who had Social Security and Medicare withheld: when FICA shouldn’t apply, an editable employer request letter, the Form 843 + Form 8316 route in plain words, a document checklist and a claim tracker. Buy: https://www.etsy.com/listing/4603127774
 
-### AI prompt packs
+### AI agents & prompt packs
 - AI Prompts for Small Business Bookkeeping & Taxes: $4.99, PDF. 130 copy-paste AI prompts for bookkeeping, month-end close, reconciliations, Schedule C prep, quarterly estimates and 1099s, each with an expected output and a "check this" note. Buy: https://mfaadvisory.gumroad.com/l/ai-prompts-small-business-bookkeeping-taxes
 - AI Prompts for Tax Preparers & Bookkeepers: $4.99, PDF. 104 copy-paste AI prompts for client intake, document requests, notices in plain English, cleanup scoping, review notes, newsletters, social posts and SOPs. Buy: https://mfaadvisory.gumroad.com/l/ai-prompts-tax-preparers-bookkeepers
+- Real Estate Agent Month-End AI Agent: $12.49, ZIP + 15-page PDF. Installs in your own Claude or ChatGPT account. Give it a month of bank files and commission statements, and it returns a checked Excel workbook with commission splits, profit and loss, and questions for you. Buy: https://www.etsy.com/listing/4653043235
+- Online Seller Month-End AI Agent: $12.49, ZIP + 15-page PDF. Installs in your own Claude or ChatGPT account. Turns net payouts from Etsy, Shopify and Amazon back into sales, refunds, fees and ads, and returns a checked Excel workbook with questions for you. Buy: https://www.etsy.com/listing/4653036814
 
 ### Tax mini-guides
 - Tax Moves Bundle 2026: 5 Plain-English Tax-Saving Guides: $9.99, 5 six-page PDFs. All 5 tax mini-guides in one download: home office, hire your kid, the Augusta rule, mileage, and self-employed health insurance + HSA, each written for tax year 2026. Buy: https://mfaadvisory.gumroad.com/l/tax-moves-bundle-2026
@@ -1772,6 +1774,7 @@ Painlessly. After a short consultation we handle the transition — requesting p
 
 ## Articles (MFA Insights)
 
+- California Software and SaaS Sales Tax 2027: What Is Taxed Now (2027-01-01): Is SaaS taxable in California? From January 1, 2027, yes: software and SaaS sales are taxable under SB 122. See what is excluded and who collects the tax. https://mfa-advisory.com/blog/california-software-saas-sales-tax-2027/
 - OPT and a 1099: Do F-1 Students Pay Self-Employment Tax? (2026) (2026-12-30): F-1 students on OPT with a 1099 generally don't owe self-employment tax while they are nonresidents. Income tax still applies. Forms and 2027 due dates. https://mfa-advisory.com/blog/opt-1099-self-employment-tax-f1-students-2026/
 - California Sales Tax Due Dates 2027: When to File and Pay (2026-12-29): California sales tax for October to December 2026 is due Feb. 1, 2027. See every 2027 due date by filing type, prepayment dates and the 10% late penalty. https://mfa-advisory.com/blog/california-sales-tax-due-dates-2027-cdtfa-return/
 - IRS Late Filing Penalty: What a Late Return Costs Month by Month (2027) (2026-12-28): The IRS late filing penalty is 5% of unpaid tax a month, up to 25%. After 60 days the minimum is $525 or $535. See the cost month by month. https://mfa-advisory.com/blog/irs-late-filing-penalty-by-month-2027/

@@ -1,6 +1,14 @@
 {
  "posts": [
   {
+   "title": "California Software and SaaS Sales Tax 2027: What Is Taxed Now",
+   "url": "/blog/california-software-saas-sales-tax-2027/",
+   "date": "2027-01-01",
+   "category": "Tax Planning",
+   "thumb": "/blog/california-software-saas-sales-tax-2027/og-card.webp",
+   "description": "Is SaaS taxable in California? From January 1, 2027, yes: software and SaaS sales are taxable under SB 122. See what is excluded and who collects the tax."
+  },
+  {
    "title": "OPT and a 1099: Do F-1 Students Pay Self-Employment Tax? (2026)",
    "url": "/blog/opt-1099-self-employment-tax-f1-students-2026/",
    "date": "2026-12-30",
@@ -31,14 +39,6 @@
    "category": "Tax Deadlines",
    "thumb": "/blog/irs-payment-plan-cant-pay-taxes-2027/og-card.webp",
    "description": "Can't pay your taxes? An IRS payment plan costs $0 to $178 to set up, cuts the late-payment penalty to 0.25% a month, and NJ and NY have their own plans."
-  },
-  {
-   "title": "F-1 Student Taxes: Form 8843 vs Form 1040-NR, Who Files (2026)",
-   "url": "/blog/f1-student-form-8843-vs-1040-nr-2026/",
-   "date": "2026-12-25",
-   "category": "Tax Deadlines",
-   "thumb": "/blog/f1-student-form-8843-vs-1040-nr-2026/og-card.webp",
-   "description": "Every F-1 student files Form 8843, even with $0 income. Add Form 1040-NR if you had wages or a taxable scholarship. 2026 due dates: April 15 or June 15, 2027."
   }
  ]
 }
