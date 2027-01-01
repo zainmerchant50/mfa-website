@@ -1,11 +1,11 @@
-import sys,subprocess,http.server,threading,base64
+import os,sys,subprocess,http.server,threading,base64
 from playwright.sync_api import sync_playwright
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(s,*a):pass
-sv=http.server.ThreadingHTTPServer(('127.0.0.1',8155),Q);threading.Thread(target=sv.serve_forever,daemon=True).start()
+sv=http.server.ThreadingHTTPServer(('127.0.0.1',int(os.environ.get('PORT',8155))),Q);threading.Thread(target=sv.serve_forever,daemon=True).start()
 def run(times,cb):
     with sync_playwright() as p:
-        b=p.chromium.launch();g=b.new_page();g.on('pageerror',lambda e:print('ERR',e));g.goto('http://127.0.0.1:8155/index.html');g.evaluate('ready')
+        b=p.chromium.launch();g=b.new_page();g.on('pageerror',lambda e:print('ERR',e));g.goto('http://127.0.0.1:'+os.environ.get('PORT','8155')+'/'+os.environ.get('PAGE','index.html'));g.evaluate('ready')
         for t in times:cb(t,base64.b64decode(g.evaluate("t=>{draw(t);return document.getElementById('c').toDataURL('image/jpeg',.95).split(',')[1]}",t)))
 if sys.argv[1]=='test':
     from PIL import Image;import io
