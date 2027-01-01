@@ -41,7 +41,11 @@ FACTS = {
             ("IRS: About Form W-9", "https://www.irs.gov/forms-pubs/about-form-w-9"),
         ],
     },
-    "w9": {"checked": "2026-10-20", "sources": [("IRS: About Form W-9 (Rev. March 2024)", "https://www.irs.gov/forms-pubs/about-form-w-9")]},
+    "w9": {"checked": "2027-01-01", "sources": [
+        ("IRS: About Form W-9 (Rev. March 2024)", "https://www.irs.gov/forms-pubs/about-form-w-9"),
+        ("IRS: Topic 307, Backup withholding", "https://www.irs.gov/taxtopics/tc307"),
+        ("IRS: Instructions for Forms 1099-MISC and 1099-NEC (Rev. December 2026)", "https://www.irs.gov/pub/irs-pdf/i1099mec.pdf"),
+        ("IRS Rev. Proc. 2026-35, section 3.52: $2,100 reporting threshold for 2027 payments", "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf")]},
     "breakeven": {"checked": "2026-10-20", "sources": [("U.S. Small Business Administration: Break-even point", "https://www.sba.gov/breakevenpointcalculator")]},
 }
 
@@ -336,7 +340,7 @@ def build_w9():
 <div class="fld"><label for="f-vendor">Vendor's name</label><input type="text" id="f-vendor" placeholder="Alex"/></div>
 <div class="fld"><label for="f-biz">Your business name</label><input type="text" id="f-biz" placeholder="Your Business LLC"/></div>
 <div class="fld"><label for="f-you">Your name</label><input type="text" id="f-you" placeholder="Your name"/></div>
-<div class="fld"><label for="f-due">Please send by</label><input type="text" id="f-due" placeholder="Friday, Dec. 11"/></div>
+<div class="fld"><label for="f-due">Please send by</label><input type="text" id="f-due" placeholder="Friday, Jan. 15"/></div>
 <div class="fld"><label for="f-upload">How they should send it</label><input type="text" id="f-upload" placeholder="our secure upload link"/><span class="hint">Use a secure upload or portal link rather than plain email, since the form contains a tax ID.</span></div></div>"""
     side = """<div class="tcard tres"><h2>Tips</h2><ol class="steps-out" style="margin-top:4px">
 <li>Ask for the W-9 <b>before</b> the first payment; it's much harder in January.</li>
@@ -364,12 +368,23 @@ if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).
         ("What does a W-9 confirm?",
          "The vendor's legal name, business type (tax classification, box 3) and taxpayer identification number, so you can report payments correctly at year-end. Check that the name and tax ID match."),
         ("What happens if a vendor doesn't send a W-9?",
-         "Without a tax ID you may be required to withhold federal income tax from future payments, and you may still need to issue a Form 1099 in January for services you paid for."),
+         "You generally have to withhold 24% of reportable payments and send it to the IRS. This is called backup withholding. You still file Form 1099-NEC for anyone you withheld from, whatever the amount."),
+        ("Which version of Form W-9 should I use in 2027?",
+         "The March 2024 revision. It was still the current Form W-9 on irs.gov on January 1, 2027."),
+        ("Do I need a W-9 from a vendor I pay less than $2,000?",
+         "Ask anyway. The 1099-NEC threshold is $2,000 for payments made in 2026 and $2,100 for payments made in 2027, and small jobs add up over the year."),
         ("When should you ask for a new W-9?",
          "When a vendor's name, address or entity type changes. Store W-9s securely, outside your inbox."),
     ]
+    rules = ("<h2>When do you need a W-9 for a 1099 in 2026 and 2027?</h2>"
+             "<p><strong>Get a W-9 before you pay anyone who could reach the 1099 threshold: $2,000 for payments made in 2026 and $2,100 for payments made in 2027.</strong> "
+             "Without a tax ID, the backup withholding rate is 24%.</p>"
+             '<table class="tbl"><thead><tr><th>Payments made in</th><th>1099-NEC threshold</th><th>1099-NEC due</th></tr></thead><tbody>'
+             "<tr><td>2026</td><td>$2,000 or more</td><td>February 1, 2027 (January 31 is a Sunday)</td></tr>"
+             "<tr><td>2027</td><td>$2,100 or more</td><td>January 31, 2028</td></tr></tbody></table>"
+             '<p>Dates, penalties and QuickBooks steps are in the <a href="/blog/form-1099-preparation-guide-2026/">Form 1099 preparation guide</a>.</p>')
     faq_html = "<h2>W-9 request FAQs</h2>" + "".join(f"<h3>{esc(q)}</h3><p>{esc(a)}</p>" for q, a in FAQ)
-    info = f'<div class="tinfo"><article class="article"><h2>The templates</h2>{tpls}{faq_html}{sources_block("w9")}</article></div>'
+    info = f'<div class="tinfo"><article class="article"><h2>The templates</h2>{tpls}{rules}{faq_html}{sources_block("w9")}</article></div>'
     body = tool_header("W-9 templates", "W-9 request email templates", "Three copy-ready emails for collecting Form W-9 from vendors: before the first payment, at year-end, and as a reminder.") + \
         f'<main><div class="tool">{form}{side}</div>{info}</main>' + js + cta("Behind on W-9s and 1099s?", "We'll chase the missing W-9s, clean up your vendor list and file your 1099s. Book a 30-minute consultation.")
     ld = clean_ld(tool_ld("W-9 request email templates", url, desc))
