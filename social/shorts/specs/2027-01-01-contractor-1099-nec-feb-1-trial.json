@@ -1,0 +1,110 @@
+{
+  "date": "2027-01-01",
+  "slug": "contractor-1099-nec-feb-1-trial",
+  "lane": "trial-reel",
+  "title": "Paid a contractor $2,000+ in 2026? Form 1099-NEC is due Feb 1",
+  "type": "value",
+  "accent": "gold",
+  "theme": "paper",
+  "label": "Bookkeeping",
+  "checked": "January 1, 2027",
+  "series": "Year-end books",
+  "link": {
+    "path": "/blog/form-1099-preparation-guide-2026/",
+    "label": "Form 1099 preparation guide (MFA)"
+  },
+  "hook": {
+    "text": "Paid a contractor *$2,000+* in 2026?",
+    "sub": "One IRS form is due Feb 1, 2027.",
+    "dur": 5.24
+  },
+  "beats": [
+    {
+      "type": "text",
+      "kicker": "New for 2026 payments",
+      "text": "The 1099-NEC line is *$2,000*",
+      "sub": "Up from $600 for payments made before 2026.",
+      "dur": 5.19
+    },
+    {
+      "type": "text",
+      "kicker": "Due to them and the IRS",
+      "text": "February *1*, 2027",
+      "sub": "January 31 falls on a Sunday this year.",
+      "dur": 5.21
+    },
+    {
+      "type": "list",
+      "kicker": "Usually not needed when",
+      "items": [
+        {
+          "t": "You paid a corporation",
+          "s": "Except legal fees: those still count."
+        },
+        {
+          "t": "You paid by credit card",
+          "s": "The card company reports it on a 1099-K."
+        }
+      ],
+      "dur": 7.37
+    },
+    {
+      "type": "text",
+      "kicker": "Do this week",
+      "text": "Get a *W-9* from each one",
+      "sub": "It gives you their correct tax ID (TIN).",
+      "dur": 3.91
+    }
+  ],
+  "cta": {
+    "big": "Comment *1099*",
+    "url": "mfa-advisory.com/blog",
+    "sub": "Our 1099 guide for filing in 2027.",
+    "dur": 2.91
+  },
+  "captions": {
+    "comment_word": "1099",
+    "instagram": "Paid a contractor $2,000 or more in 2026? Form 1099-NEC is due Monday, February 1, 2027.\n\nFor payments made in 2026, the 1099-NEC reporting line is $2,000 (it was $600 before 2026). The form goes to the contractor and to the IRS by the same date. January 31 is a Sunday this year, so the due date moves to February 1.\n\n✔️ Paid a corporation? Usually no 1099-NEC, except for legal fees.\n✔️ Paid by credit card? The card company reports it on Form 1099-K, not you.\n✔️ Missing a tax ID? Ask each contractor for a Form W-9 this week.",
+    "hashtags": [
+      "#smallbusiness",
+      "#bookkeeping",
+      "#1099",
+      "#1099nec",
+      "#contractors",
+      "#smallbusinesstaxes",
+      "#taxseason",
+      "#taxtips"
+    ],
+    "youtube_hashtags": [
+      "#shorts",
+      "#bookkeeping",
+      "#1099",
+      "#taxtips"
+    ],
+    "youtube_title": "Paid a Contractor $2,000+ in 2026? Form 1099-NEC Is Due Feb 1",
+    "youtube_description": "For payments made in 2026, Form 1099-NEC is required for nonemployee compensation of $2,000 or more (it was $600 before 2026). It is due to the recipient and the IRS by January 31, which moves to Monday, February 1, 2027 because January 31 is a Sunday. Payments to corporations are generally exempt (legal fees are an exception), and credit card payments are reported on Form 1099-K by the card company. Use Form W-9 to get each contractor's TIN. Sources: IRS Instructions for Forms 1099-MISC and 1099-NEC (Rev. December 2026), IRS 'Am I required to file a Form 1099', IRS About Form W-9. General information, not tax advice.",
+    "pinterest_title": "Paid a Contractor $2,000+ in 2026? Form 1099-NEC Due Feb 1, 2027",
+    "pinterest_description": "For 2026 payments, Form 1099-NEC applies at $2,000 or more (was $600). Due to the contractor and the IRS by Feb 1, 2027. Corporations usually exempt except legal fees; card payments go on 1099-K. Get a W-9 from each contractor. Sources: IRS. General information, not tax advice.",
+    "pinterest_alt": "Card: Paid a contractor $2,000+ in 2026? One IRS form is due Feb 1, 2027.",
+    "pinterest_board": "Small Business Bookkeeping"
+  },
+  "sync": {
+    "ads_keywords": [],
+    "blog": "/blog/form-1099-preparation-guide-2026/",
+    "pin_ids": []
+  },
+  "sources": [
+    {
+      "fact": "Form 1099-NEC box 1a: nonemployee compensation of $2,000 or more, for tax years beginning after 2025; due to recipients and the IRS January 31, next business day if on a weekend; payments to corporations generally exempt except attorneys' fees; card and third-party network payments go on Form 1099-K (Rev. December 2026; read 2027-01-01)",
+      "url": "https://www.irs.gov/instructions/i1099mec"
+    },
+    {
+      "fact": "Threshold $600 for payments made before 2026 and $2,000 for payments made in 2026; no filing for incorporated businesses unless medical or legal services (read 2027-01-01)",
+      "url": "https://www.irs.gov/businesses/small-businesses-self-employed/am-i-required-to-file-a-form-1099-or-other-information-return"
+    },
+    {
+      "fact": "Form W-9 gives the correct TIN to the person who must file an information return (read 2027-01-01)",
+      "url": "https://www.irs.gov/forms-pubs/about-form-w-9"
+    }
+  ]
+}
