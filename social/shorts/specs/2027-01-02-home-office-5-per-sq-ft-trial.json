@@ -1,0 +1,113 @@
+{
+  "date": "2027-01-02",
+  "slug": "home-office-5-per-sq-ft-trial",
+  "lane": "trial-reel",
+  "title": "Work from a spare room? The IRS simple home office method",
+  "type": "value",
+  "accent": "gold",
+  "theme": "paper",
+  "label": "Bookkeeping",
+  "checked": "January 2, 2027",
+  "series": "Year-end books",
+  "link": {
+    "path": "/tools/home-office-deduction-calculator/",
+    "label": "Home office deduction calculator (MFA)"
+  },
+  "hook": {
+    "text": "Work from a spare room? *$5* a sq ft",
+    "sub": "The IRS simplified home office method.",
+    "dur": 5.54
+  },
+  "beats": [
+    {
+      "type": "text",
+      "kicker": "Simplified method",
+      "text": "Up to *300* square feet",
+      "sub": "So the most it gives you is $1,500 a year.",
+      "dur": 4.28
+    },
+    {
+      "type": "list",
+      "kicker": "The space must be",
+      "items": [
+        {
+          "t": "Used only for business",
+          "s": "A den the family also uses doesn't count."
+        },
+        {
+          "t": "Used regularly",
+          "s": "Not just now and then."
+        }
+      ],
+      "dur": 6.29
+    },
+    {
+      "type": "text",
+      "kicker": "Who can't claim it",
+      "text": "*W-2* employees",
+      "sub": "Working from home for an employer doesn't qualify.",
+      "dur": 4.6
+    },
+    {
+      "type": "text",
+      "kicker": "Bookkeeping tip",
+      "text": "Measure the room *now*",
+      "sub": "Write the square feet in your records.",
+      "dur": 3.88
+    }
+  ],
+  "cta": {
+    "big": "Comment *OFFICE*",
+    "url": "mfa-advisory.com/tools",
+    "sub": "Our home office deduction calculator.",
+    "dur": 3.41
+  },
+  "captions": {
+    "comment_word": "OFFICE",
+    "instagram": "Work from a spare room? The IRS simplified home office method is $5 per square foot.\n\nIt counts up to 300 square feet, so the most it gives you is $1,500 a year. It works for homeowners and renters. There is no depreciation to track with this method.\n\n✔️ The space is used only for business (a den the family also uses doesn't count).\n✔️ It's used regularly, and it's your main place of business.\n✔️ You're self-employed. Working from home as a W-2 employee doesn't qualify.\n\nBookkeeping tip: measure the room now and note the square feet in your records.",
+    "hashtags": [
+      "#smallbusiness",
+      "#bookkeeping",
+      "#homeoffice",
+      "#selfemployed",
+      "#smallbusinesstaxes",
+      "#taxseason",
+      "#taxtips"
+    ],
+    "youtube_hashtags": [
+      "#shorts",
+      "#bookkeeping",
+      "#homeoffice",
+      "#taxtips"
+    ],
+    "youtube_title": "Work From a Spare Room? The IRS $5 per Square Foot Home Office Method",
+    "youtube_description": "The IRS simplified home office method lets self-employed people deduct $5 per square foot of home used for business, up to 300 square feet ($1,500 a year). The space must be used exclusively and regularly for business, and be your principal place of business. No depreciation is taken under this method. Employees can't claim a home office deduction. Sources: IRS Simplified option for home office deduction, IRS Home office deduction, IRS Publication 587 (2025). General information, not tax advice.",
+    "pinterest_title": "Home Office Deduction: The IRS $5 per Square Foot Method",
+    "pinterest_description": "IRS simplified home office method: $5 per square foot, up to 300 square feet ($1,500 a year). Space used only and regularly for business. Self-employed only, not W-2 employees. Sources: IRS. General information, not tax advice.",
+    "pinterest_alt": "Card: Work from a spare room? $5 a square foot, the IRS simplified home office method.",
+    "pinterest_board": "Small Business Bookkeeping"
+  },
+  "sync": {
+    "ads_keywords": [],
+    "blog": "/tools/home-office-deduction-calculator/",
+    "pin_ids": []
+  },
+  "sources": [
+    {
+      "fact": "$5 per square foot, maximum 300 square feet; no home depreciation under the simplified option; exclusive and regular use; employees can't claim a home office deduction; method chosen per year on the original return (page reviewed 09-Dec-2026; read 2027-01-02)",
+      "url": "https://www.irs.gov/businesses/small-businesses-self-employed/simplified-option-for-home-office-deduction"
+    },
+    {
+      "fact": "Principal place of business; available to homeowners and renters (read 2027-01-02; page marked historical)",
+      "url": "https://www.irs.gov/businesses/small-businesses-self-employed/home-office-deduction"
+    },
+    {
+      "fact": "Pub 587 (2025): $5 x area, 300 sq ft cap, $1,500 maximum; den also used by family fails exclusive use; principal place of business via administrative work (read 2027-01-02)",
+      "url": "https://www.irs.gov/publications/p587"
+    }
+  ],
+  "thumb": {
+    "title": "Home office: *$5* a square foot",
+    "sub": "The IRS simplified method"
+  }
+}
