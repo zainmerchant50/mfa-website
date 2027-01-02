@@ -797,7 +797,7 @@ await t("swanson: links from help rows, draft rows and client links; only https"
 await t("swanson: weekday always comes from the date, not the report", async () => { eq(fixWhen("Wed 12/31", "2026-12-31"), "Thu 12/31"); eq(fixWhen("~12/28", "2026-12-28"), "~12/28"); eq(fixWhen("First week Jan", "2027-01-07"), "First week Jan"); });
 await t("swanson: help and drafts attach to the right item only; unmatched drafts are marked older", async () => {
   const v = buildView(swRows(), "2026-12-26", HELP), w = v.waiting;
-  eq(w[0].draft, "h1"); eq(w[0].explain, "What this is"); eq(w[0].choices.join(), "Done"); eq(w[1].draft, null); eq(v.drafts.map((x) => x.id + x.current).join(), "h1true,h2false");
+  eq(w[0].draft, "h1"); eq(w[0].explain, "What this is"); eq(w[0].choices.join(), "Done"); eq(w[1].draft, null); eq(v.drafts.map((x) => x.id + x.current).join(), "h1true,h2true");
   const m = { id: 40, ts: "2026-12-25T23:00:00-05:00", from_agent: "SWANSON", to_agent: "MFA", type: "draft", client: "Eureka Gold Casino", subject: "Draft for: Fund the account", body: "To: Pat\nVia: Outlook\nNote: Needs cash\n\nHi Pat,\nPlease fund it.", status: "new" };
   const x = buildView(swRows([m]), "2026-12-26"); eq(x.waiting[1].draft, "m40"); eq(x.waiting[1].explain, "Needs cash"); eq(x.drafts[0].to, "Pat"); eq(x.drafts[0].body, "Hi Pat,\nPlease fund it."); eq(x.messages.length, 0, "drafts stay out of the message list"); eq(buildView(swRows([{ ...m, status: "done" }]), "2026-12-26").drafts.length, 0);
 });

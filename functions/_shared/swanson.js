@@ -169,6 +169,8 @@ export function toDraft(r) {
 }
 const fits = (d, w) => d.clients.some((c) => w.clients.includes(c)) && (d.item ? sameItem({ clients: d.clients, text: d.item }, w) : d.keys.some((k) => w.text.toLowerCase().includes(k)));
 
+// Ramp steps are OPS's work, not Zain's (Zain 2027-01-02). Paying, releasing or approving money still comes to him.
+export const isOps = (t) => /\bramp\b/i.test(t) && !/\b(pay|paying|payment|release|releas\w+|approv\w+|fund\w*)\b/i.test(t);
 // rows = swanson_messages (any order); today = YYYY-MM-DD in ET; help = live swanson_help rows
 // clinks = links rows with key "sw:<client key>:<n>" (Double, QuickBooks, tracker tab)
 export function buildView(rows, today, help = [], clinks = []) {
@@ -184,7 +186,7 @@ export function buildView(rows, today, help = [], clinks = []) {
     const hit = sent.filter((s) => /^re:/i.test(s.subject) && norm(s.subject) === norm(w.text)).sort((a, b) => b.id - a.id)[0];
     let since = null; for (const p of parsed.slice(1)) { if (!p.waiting.some((x) => sameItem(w, x))) break; since = p.day; }
     const hits = drafts.filter((d) => fits(d, w)), tip = hits.find((d) => d.explain || d.choices.length), msg = hits.find((d) => d.body); hits.forEach((d) => { d.used = true; });
-    return { ...w, id: "w" + i, since, explain: tip ? tip.explain : null, choices: tip ? tip.choices : [], draft: msg ? msg.id : null, links: joinLinks(hits), answer: hit ? { body: hit.body, ts: hit.ts, asked: isQuestion(hit.body), reply: (replies[hit.id] || []).map((r) => r.body).join("\n\n") || null, fresh: !isQuestion(hit.body) && Date.parse(hit.ts) > Date.parse(top.ts) } : null };
+    return { ...w, id: "w" + i, ops: isOps(w.text), since, explain: tip ? tip.explain : null, choices: tip ? tip.choices : [], draft: msg ? msg.id : null, links: joinLinks(hits), answer: hit ? { body: hit.body, ts: hit.ts, asked: isQuestion(hit.body), reply: (replies[hit.id] || []).map((r) => r.body).join("\n\n") || null, fresh: !isQuestion(hit.body) && Date.parse(hit.ts) > Date.parse(top.ts) } : null };
   });
   const linksFor = (x) => joinLinks(drafts.filter((d) => d.links.length && fits(d, x)));
   const blocked = (top ? top.blocked : []).map((b) => ({ ...b, links: linksFor(b) }));
@@ -196,7 +198,7 @@ export function buildView(rows, today, help = [], clinks = []) {
   const clients = CLIENTS.map((c, i) => {
     const hist = []; let owner = null;
     parsed.forEach((p) => { const n = p.news.filter((x) => has(x, c.key)); if (!owner) { const o = n.find((x) => x.owner); if (o) owner = o.owner; } if (n.length) hist.push({ day: p.day, points: n.flatMap((x) => x.points) }); });
-    const dl = deadlines.filter((d) => has(d, c.key)), late = dl.filter((d) => d.late).length, open = waiting.filter((w) => has(w, c.key) && !(w.answer && w.answer.fresh)).length;
+    const dl = deadlines.filter((d) => has(d, c.key)), late = dl.filter((d) => d.late).length, open = waiting.filter((w) => has(w, c.key) && !w.ops && !(w.answer && w.answer.fresh)).length;
     const bl = top ? top.blocked.filter((b) => has(b, c.key)) : [], next = dl.find((d) => !d.late && d.eff) || null;
     const status = late ? "overdue" : open ? "needs you" : bl.length ? "blocked" : next && next.eff <= soon ? "due soon" : "quiet";
     return { key: c.key, name: c.name, order: i, status, owner, today: !!(top && hist[0] && hist[0].day === top.day), quietToday: !!(top && top.quiet.includes(c.key)), history: hist.slice(0, 12), needs: open, late, blocked: bl.length, next, links: okLinks(clinks.filter((r) => String(r.key).startsWith("sw:" + c.key + ":")).map((r) => ({ l: r.label, u: r.url }))) };
@@ -206,7 +208,7 @@ export function buildView(rows, today, help = [], clinks = []) {
   return {
     asOf: top ? top.ts : null, day: top ? top.day : null, parsedOk: !!(top && top.news.length && top.waiting.length),
     clients, waiting, deadlines, blocked, messages,
-    drafts: drafts.filter((d) => d.body).map((d) => ({ id: d.id, clients: d.clients, via: d.via, to: d.to, subject: d.subject, body: d.body, options: d.options, check: d.check, source: d.source, links: d.links, at: d.at, current: !!d.used })),
+    drafts: drafts.filter((d) => d.body).map((d) => ({ id: d.id, clients: d.clients, via: d.via, to: d.to, subject: d.subject, body: d.body, options: d.options, check: d.check, source: d.source, links: d.links, at: d.at, current: true, listed: !!d.used })), // an unsent draft never ages out (Zain 2027-01-02)
     reports: daily.slice(0, 21).map((r, i) => ({ id: r.id, ts: r.ts, day: parsed[i].day, body: r.body })),
   };
 }

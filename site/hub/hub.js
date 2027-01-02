@@ -1581,7 +1581,7 @@
     (d.clients || []).forEach(function (c) { C[c.key] = c; });
     var names = function (ks) { return ks.map(function (k) { return C[k] ? C[k].name : k; }).join(" + "); };
     var tag = function (p) { return el("span", "pill " + p[1], p[0]); };
-    var isOpen = function (w) { return !(w.answer && w.answer.fresh); };
+    var isOpen = function (w) { return !w.ops && !(w.answer && w.answer.fresh); };
     var bullets = function (list) { var ul = el("ul", "sw-pts"); list.forEach(function (t) { ul.appendChild(lt("li", "", t)); }); return ul; };
     function send(p, keep) {
       return post("/api/hub/swanson", p, keep).then(function (j) { d.messages.unshift(j.message); kpis(); return j; });
@@ -1709,7 +1709,7 @@
           } });
         };
         var ch = el("div", "chips"), wr = el("div", "sw-a"); wr.hidden = true;
-        if (x && !x.sent) ch.appendChild(btn("chip on sw-open", "Open draft", function () { openDraft(x, w); }));
+        if (x && !x.sent) ch.appendChild(btn("chip on sw-open", "Open draft" + (x.to ? " to " + String(x.to).split(/[ ,]/)[0] : ""), function () { openDraft(x, w); }));
         (w.choices && w.choices.length ? w.choices : x ? ["Done", "Hold for now"] : ["Done", "Yes, go ahead", "Hold for now"]).forEach(function (s) { ch.appendChild(btn("chip", s, function () { go(s); })); });
         var ot = btn("chip ghost", "Reply", function () { wr.hidden = !wr.hidden; ot.setAttribute("aria-expanded", String(!wr.hidden)); if (!wr.hidden) inp.focus(); }); ot.setAttribute("aria-expanded", "false"); ch.appendChild(ot);
         if (!x) { var ask = btn("chip ghost", w.asked ? "Draft asked for ✓" : "Ask for a draft", function () {
@@ -1765,7 +1765,7 @@
           g.open = true; g.appendChild(sm);
           if (G[p].length > 1 && !G[p].some(function (x) { return PICK.test(x.edited || x.body); })) {
             var m = el("span", "st-msg"); g.appendChild(add(el("div", "sw-all"), btn("btn-s line", "Copy all " + G[p].length + " as one message", function () {
-              var ta = el("textarea"); ta.value = G[p].map(function (x) { return x.edited || x.body; }).join("\n\n"); copyText(ta.value, ta).then(function () { m.className = "st-msg ok-msg"; m.textContent = "Copied ✓"; }, function () { m.className = "st-msg err-msg"; m.textContent = "Couldn't copy. Copy them one by one."; });
+              var ta = el("textarea"); ta.value = G[p].map(function (x, i) { var b = x.edited || x.body; if (!i) return b; b = b.replace(/^(hey|hi)\b[^\n,!]{0,30}[,!]\s*/i, ""); return b.charAt(0).toUpperCase() + b.slice(1); }).join("\n\n"); copyText(ta.value, ta).then(function () { m.className = "st-msg ok-msg"; m.textContent = "Copied ✓"; }, function () { m.className = "st-msg err-msg"; m.textContent = "Couldn't copy. Copy them one by one."; });
             }), m));
           }
           G[p].forEach(function (x) { g.appendChild(sendRow(x)); }); h.appendChild(g);
@@ -1775,7 +1775,7 @@
     }
     var GO = {}; // which client groups are open
     function needs() {
-      var h = clear($("swNeeds")), W = d.waiting || [], o = W.filter(isOpen), a = W.filter(function (x) { return !isOpen(x); });
+      var h = clear($("swNeeds")), W = d.waiting || [], o = W.filter(isOpen), a = W.filter(function (x) { return !x.ops && !isOpen(x); }), ops = W.filter(function (x) { return x.ops; });
       if (!o.length) h.appendChild(el("div", "empty", "Nothing is waiting on you in the last report."));
       var G = {}, order = []; o.forEach(function (w) { var k = w.clients.join("+"); if (!G[k]) { G[k] = []; order.push(k); } G[k].push(w); });
       var near = function (k) { var l = (d.deadlines || []).filter(function (x) { return x.eff && x.clients.some(function (c) { return k.split("+").indexOf(c) >= 0; }); }); return l.filter(function (x) { return !x.late; })[0] || l[0] || null; };
@@ -1784,6 +1784,7 @@
       order.forEach(function (k, i) { var g = el("details", "sw-g"), nx = near(k); g.open = GO[k] === undefined ? i < 5 : GO[k]; g.addEventListener("toggle", function () { GO[k] = g.open; });
         g.appendChild(add(el("summary"), el("b", "", names(k.split("+"))), el("span", "sw-cnt", String(G[k].length)), lateN(k) ? null : tag(["Late", "g-overdue"]), nx && !nx.late ? el("span", "muted", "Next date: " + (nx.when || fmtD(nx.eff))) : null)); G[k].forEach(function (w) { g.appendChild(need(w)); }); h.appendChild(g); });
       if (a.length) { var de = el("details", "sw-old pad"); de.appendChild(el("summary", "", "Answered since the last report (" + a.length + ")")); a.forEach(function (w) { de.appendChild(need(w)); }); h.appendChild(de); }
+      if (ops.length) { var op = el("details", "sw-old pad"); op.appendChild(el("summary", "", "Ramp tasks with OPS, nothing for you (" + ops.length + ")")); ops.forEach(function (w) { op.appendChild(need(w)); }); h.appendChild(op); }
     }
     function lists() {
       var h = clear($("swDue")), b = clear($("swBlocked"));
