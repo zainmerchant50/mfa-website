@@ -839,7 +839,7 @@
     kpi(strip, "Paused", String(off), "switched off", { href: HL.route("board", { status: "Paused" }) });
     kpi(strip, "Waiting on you", String(wait), "agents", { scrollTo: "agents" });
     if (logOk) kpi(strip, "Jobs logged · " + rl, String(tot), "by all agents", { href: HL.route("log") });
-    teamTalk(ag);
+    TVD = d; teamTalk(ag);
     agentList($("agents"), ag, runs, LR, cardOf, logOk ? rl : "");
     table($("ideas"), {
       rows: ideas, cards: true, sort: { k: "at", dir: "desc" }, selects: [{ l: "Status", k: "status" }, { l: "Owner", get: function (i) { return i.data.owner || ""; } }],
@@ -1733,137 +1733,20 @@
   // ---------- Team talk (Dec 29, 2026): Claude, Gemini, OPS and the other agents in one conversation ----------
   // Part of the Team page. Data: GET /api/hub/team. Zain only.
   var TT = null;
-  // ---------- Live team view (Zain 2026-12-31: map of who talks to whom; then "more animated, nicer, firm branded ... innovative and futuristic") ----------
-  // One stage: agents are placed around MFA Admin, lines are message pairs, and every moving dot is a real message from the last 14 days.
-  // A new agent card in board_items shows up by itself: in data.group, or under "New agents".
-  var MAPG = { Leads: "Clients", "Lead Engine": "Clients", Freelance: "Clients", Finance: "Money", TaxSavings: "Money", Compliance: "Money", Social: "Marketing and sales", Blog: "Marketing and sales", Pinterest: "Marketing and sales", Ads: "Marketing and sales", Store: "Marketing and sales", Site: "Website and growth", "AI citations": "Website and growth", "State guides": "Website and growth", Growth: "Website and growth" };
-  var MAPN = { "mfa admin": "Hub", hub: "Hub", "hub inbox": "Hub", "hub runner": "Hub", cfo: "Hub", "stuck-item sweep": "Hub", "swanson admin": "OPS", "reel studio": "Social", "trial reels": "Social", "price check": "Site", "tax savings": "TaxSavings", "lead handler": "Leads", "lead engine": "Lead Engine" };
-  var TVI = { Gemini: "M3 7h6l2 2h10v10H3z", OPS: "M4 8h16v11H4zM9 8V5h6v3M4 13h16", Leads: "M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM3 20c0-4 3-6 6-6s6 2 6 6M18 8v6M15 11h6", "Lead Engine": "M3 6h18v12H3zM3 7l9 7 9-7", Freelance: "M5 5h14v10H5zM2 19h20", Finance: "M5 3h14v18H5zM8 7h8M8 12h2M14 12h2M8 16h2M14 16h2", TaxSavings: "M6 18L18 6M7.5 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM16.500 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z", Compliance: "M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6zM8.500 12l2.500 2.500 4.500-5", Social: "M7 3h10v18H7zM11 9.500l3 2.500-3 2.500z", Blog: "M4 20l1-4L16 5l3 3L8 19zM13 8l3 3", Pinterest: "M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11zM12 12.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z", Ads: "M4 10v4h4l8 5V5l-8 5zM19 9v6", Store: "M5 8h14l1 13H4zM9 8a3 3 0 0 1 6 0", Site: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c3.500 3 3.500 15 0 18M12 3c-3.500 3-3.500 15 0 18", "AI citations": "M5 7h5v5c0 3-2 5-4 5M14 7h5v5c0 3-2 5-4 5", "State guides": "M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14", Growth: "M3 18l6-6 4 4 8-9M15 7h6v6", Zain: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-5 4-7 8-7s8 2 8 7" };
-  var TV = null;
-  function teamMap(ag, graph, events) {
-    var host = $("tmMap"); if (!host) return;
-    if (TV) { TV.update(ag, graph, events); return; }
-    clear(host);
-    var by = {}, node = {}, edges = [], ev = [], P = {}, H = 0, W = 0, sel = null, filt = "all", q = "", pulses = [], replay = false, pos = -1, order = [], G = {}, seen = {}, timer = null, raf = 0, visible = true;
-    var NM = { Hub: "MFA Admin (Claude)", TaxSavings: "Tax savings", Zain: "You" }, calm = !window.requestAnimationFrame || (window.matchMedia && window.matchMedia("(prefers-reduced-motion:reduce)").matches);
-    var key = function (n) { return MAPN[String(n || "").toLowerCase()] || n; }, name = function (k) { return NM[k] || k; }, one = function (t) { return String(t || "").split("\n")[0].replace(/\*\*/g, "").replace(/^- /, ""); };
-    var tasksOf = function (a) { return a && a.data && Array.isArray(a.data.tasks) ? a.data.tasks : []; }, doneN = function (t) { return t.filter(function (x) { return x.s === "done"; }).length; };
-    var needs = function (k) { var a = by[k]; return !!(a && a.data.needs_zain && a.status !== "Paused"); }, waits = function (k) { return edges.some(function (e) { return e.waiting && (e.a === k || e.b === k); }); };
-    // ---- frame
-    var st = el("div", "tv"), top = el("div", "tv-top"), hd = el("div", "tv-hd"), chips = el("div", "tv-chips"), tools = el("div", "tv-tools"), body = el("div", "tv-body"), cv = el("canvas", "tv-cv"), layer = el("div", "tv-ly"), side = el("aside", "tv-side"), bar = el("div", "tv-bar");
-    cv.setAttribute("aria-hidden", "true"); side.setAttribute("aria-label", "Agent details"); side.hidden = true;
-    var line = el("p", "tv-sum"), find = el("input", "tv-find"); find.type = "search"; find.placeholder = "Find an agent"; find.setAttribute("aria-label", "Find an agent"); find.addEventListener("input", function () { q = find.value.trim().toLowerCase(); mark(); });
-    var full = btn("tv-b", "Full screen", function () { if (document.fullscreenElement) document.exitFullscreen(); else if (st.requestFullscreen) st.requestFullscreen(); });
-    add(hd, el("h3", "", "The team, live"), line); add(tools, find, st.requestFullscreen ? full : null); add(top, hd, tools);
-    var play = btn("tv-play", "Replay", function () { if (replay) stop(); else start(); }), rng = el("input", "tv-rng"), cap = el("p", "tv-cap"); rng.type = "range"; rng.min = "0"; rng.step = "1"; rng.setAttribute("aria-label", "Message history, last 14 days"); cap.setAttribute("aria-live", "off");
-    rng.addEventListener("input", function () { stop(); go(+rng.value, true); });
-    add(bar, play, rng, cap); add(body, cv, layer, side); add(st, top, chips, body, bar); host.appendChild(st);
-    // ---- data
-    function load(a0, g0, e0) {
-      by = {}; a0.forEach(function (a) { if (a.status !== "Closed") by[a.agent] = a; }); var ok = function (k) { return by[k] || k === "Zain"; }, E = {};
-      (g0 || []).forEach(function (g) { var a = key(g.a), b = key(g.b); if (a === b || !ok(a) || !ok(b)) return; var k = [a, b].sort().join("|"), e = E[k] || (E[k] = { a: a, b: b, n: 0, waiting: 0 }); e.n += g.n; e.waiting += g.waiting || 0; });
-      edges = Object.keys(E).map(function (k) { return E[k]; });
-      ev = (e0 || []).map(function (m) { return { ts: m.ts, a: key(m.from), b: key(m.to), text: m.text, status: m.status }; }).filter(function (m) { return m.a !== m.b && ok(m.a) && ok(m.b); });
-      G = {}; order = ["Website and growth", "Marketing and sales", "Money", "Clients"];
-      Object.keys(by).sort().forEach(function (k) { if (/^(Hub|Gemini|OPS)$/.test(k)) return; var g = (by[k].data && by[k].data.group) || MAPG[k] || "New agents"; (G[g] = G[g] || []).push(k); if (order.indexOf(g) < 0) order.splice(2, 0, g); });
-      order = order.filter(function (g) { return G[g]; });
-    }
-    var heads = {};
-    function ring(k) { var r = 27, c = 2 * Math.PI * r, t = tasksOf(by[k]), s = svg("svg", { "class": "tv-rg", viewBox: "0 0 60 60", "aria-hidden": "true" }), f = t.length ? doneN(t) / t.length : 1; add(s, svg("circle", { cx: 30, cy: 30, r: r, "class": "t" }), svg("circle", { cx: 30, cy: 30, r: r, "class": "v", "stroke-dasharray": (c * f).toFixed(1) + " " + c.toFixed(1), transform: "rotate(-90 30 30)" })); return s; }
-    function build() {
-      var had = {}; Object.keys(node).forEach(function (k) { had[k] = 1; if (k !== "Zain" && !by[k]) { layer.removeChild(node[k]); delete node[k]; } });
-      ["Hub", "Zain", "Gemini", "OPS"].concat([].concat.apply([], order.map(function (g) { return G[g]; }))).forEach(function (k) {
-        if (k !== "Zain" && !by[k]) return; var a = by[k], b = node[k];
-        if (!b) { b = node[k] = btn("tv-n", "", function () { open(sel === k ? null : k); }); layer.appendChild(b); }
-        var s = !a ? "you" : a.status === "Blocked" ? "bad" : a.status === "Paused" ? "off" : "on", t = tasksOf(a), i = el("span", "tv-i"); clear(b);
-        b.className = "tv-n " + s + (k === "Hub" ? " hub" : /^(Gemini|OPS|Zain)$/.test(k) ? " lead" : "");
-        if (k === "Hub") { var im = el("img"); im.src = "/hub/hub-logo.png"; im.alt = ""; i.appendChild(im); }
-        else { i.appendChild(ring(k)); if (TVI[k]) add(i, add(svg("svg", { "class": "tv-ic", viewBox: "0 0 24 24", "aria-hidden": "true" }), svg("path", { d: TVI[k] }))); else i.appendChild(el("b", "", String(k).slice(0, 2))); }
-        add(b, i, el("span", "tv-nm", k === "Hub" && st.classList.contains("small") ? "MFA Admin" : name(k)), t.length ? el("span", "tv-s", doneN(t) + " of " + t.length + " tasks done") : s === "bad" ? el("span", "tv-s", "Blocked") : s === "off" ? el("span", "tv-s", "Paused") : null, needs(k) ? el("span", "tv-w", "Needs you") : null);
-        b.title = a ? one(a.data.last_result) || a.title || "" : "What is waiting for you"; b.setAttribute("aria-pressed", sel === k ? "true" : "false");
-      });
-      Object.keys(heads).forEach(function (g) { if (!G[g]) { layer.removeChild(heads[g]); delete heads[g]; } });
-      order.forEach(function (g) { if (!heads[g]) { heads[g] = el("span", "tv-g", g); layer.appendChild(heads[g]); } });
-      var C = [["all", "Everyone", function () { return true; }], ["needs", "Needs you", needs], ["wait", "Waiting for an answer", waits], ["bad", "Blocked", function (k) { return by[k] && by[k].status === "Blocked"; }], ["off", "Paused", function (k) { return by[k] && by[k].status === "Paused"; }]];
-      clear(chips); C.forEach(function (c) { var n = Object.keys(by).filter(c[2]).length; if (!n && filt === c[0]) filt = "all"; if (!n) return; var b = btn("tv-c", c[1], function () { filt = c[0]; mark(); }); b.setAttribute("data-f", c[0]); add(b, el("b", "", String(n))); chips.appendChild(b); }); F = {}; C.forEach(function (c) { F[c[0]] = c[2]; });
-      var today = ev.filter(function (m) { return Date.parse(m.ts) > Date.now() - 864e5; }).length, nn = Object.keys(by).filter(needs).length;
-      line.textContent = (today === 1 ? "1 message" : today + " messages") + " in the last 24 hours, shown as moving dots. " + (nn ? (nn === 1 ? "1 agent needs you." : nn + " agents need you.") : "Nothing needs you.");
-      rng.max = String(Math.max(0, ev.length - 1)); play.disabled = rng.disabled = !ev.length; if (!replay) { pos = ev.length - 1; rng.value = String(pos); say(pos); } mark();
-    }
-    var F = {};
-    function mark() {
-      Object.keys(node).forEach(function (k) { var ok = (filt === "all" || (k !== "Zain" && F[filt](k))) && (!q || name(k).toLowerCase().indexOf(q) >= 0); if (sel && ok && k !== sel) ok = edges.some(function (e) { return (e.a === sel && e.b === k) || (e.b === sel && e.a === k); }); node[k].classList.toggle("dim", !ok); node[k].setAttribute("aria-pressed", sel === k ? "true" : "false"); });
-      chips.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-f") === filt ? "true" : "false"); }); if (calm) paint(0);
-    }
-    // ---- placement: a ring around MFA Admin on wide screens, rows on a phone; nodes glide to a new place
-    function place() {
-      var full0 = body.clientWidth || 1200, wide = full0 >= 760, i, k; P = {}; W = full0 - (full0 >= 1000 && sel ? 380 : 0); if (st.classList.contains("small") === wide) { st.classList.toggle("small", !wide); if (node.Hub) node.Hub.querySelector(".tv-nm").textContent = wide ? name("Hub") : "MFA Admin"; }
-      if (wide) {
-        H = Math.max(600, Math.min(document.fullscreenElement === st && window.innerHeight ? window.innerHeight - 190 : 680, W * .56)); var cx = W / 2, cy = H / 2 - 4, rx = W / 2 - 76, ry = H / 2 - 62, S = [], L = 0, px, py, n = 0, mids = [];
-        for (i = 0; i <= 720; i++) { var t = -Math.PI / 2 + i / 720 * 2 * Math.PI, x = cx + rx * Math.cos(t), y = cy + ry * Math.sin(t); if (i) L += Math.sqrt((x - px) * (x - px) + (y - py) * (y - py)); S.push([L, x, y]); px = x; py = y; }
-        order.forEach(function (g) { n += G[g].length; }); var u = L / (n + 1 + .5 * order.length), d = u * 1, at = function (v) { for (var j = 0; j < S.length; j++) if (S[j][0] >= v) return { x: S[j][1], y: S[j][2] }; return { x: cx, y: cy - ry }; };
-        P.Hub = { x: cx, y: cy }; P.Zain = { x: cx, y: cy - ry }; P.Gemini = { x: cx - W * .2, y: cy }; P.OPS = { x: cx + W * .2, y: cy }; d = u * .75;
-        order.forEach(function (g) { var a = d; G[g].forEach(function (k) { P[k] = at(d + u / 2); d += u; }); mids.push([g, at((a + d) / 2)]); d += u * .5; });
-        // each group name goes where it has the most room between the ring and the middle
-        mids.forEach(function (z) { var best = -1, all = Object.keys(P); for (var r = .4; r <= .84; r += .04) for (var o = -.3; o <= .3; o += .1) { var ex = z[1].x - cx, ey = z[1].y - cy, c = { x: cx + ex * r - ey * o * (rx / ry) * .5, y: cy + ey * r + ex * o * (ry / rx) * .5 }, m = 1e9; all.forEach(function (k) { var w = k.indexOf("g:") === 0, dx = Math.max(0, Math.abs(P[k].x - c.x) - (w ? 170 : 135)), dy = Math.max(0, Math.abs(P[k].y + (w ? 0 : 14) - c.y) - (w ? 16 : 54)), v = Math.sqrt(dx * dx + dy * dy); if (k === "Hub") v -= 24; m = Math.min(m, v); }); m -= Math.abs(o) * 12; if (m > best) { best = m; P["g:" + z[0]] = c; } } if (!P["g:" + z[0]]) P["g:" + z[0]] = { x: cx + (z[1].x - cx) * .66, y: cy + (z[1].y - cy) * .62 }; });
-      } else {
-        P.Zain = { x: W / 2, y: 44 }; P.Hub = { x: W / 2, y: 176 }; P.Gemini = { x: W * .16, y: 176 }; P.OPS = { x: W * .84, y: 176 }; var yy = 298;
-        order.forEach(function (g) { P["g:" + g] = { x: W / 2, y: yy }; yy += 62; for (i = 0; i < G[g].length; i += 3) { var r = G[g].slice(i, i + 3); r.forEach(function (k, j) { P[k] = { x: W * (r.length === 1 ? .5 : r.length === 2 ? (j ? .7 : .3) : [.17, .5, .83][j]), y: yy }; }); yy += 112; } yy += 4; }); H = yy - 34;
-      }
-      body.style.height = H + "px"; Object.keys(node).forEach(function (k) { if (P[k]) node[k].style.transform = "translate(" + P[k].x.toFixed(1) + "px," + P[k].y.toFixed(1) + "px)"; }); Object.keys(heads).forEach(function (g) { var p = P["g:" + g]; heads[g].style.transform = "translate(" + p.x.toFixed(1) + "px," + p.y.toFixed(1) + "px) translate(-50%,-50%)"; });
-      if (cv.getContext) { var dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = full0 * dpr; cv.height = H * dpr; cv.style.width = full0 + "px"; cv.style.height = H + "px"; cv.getContext("2d").setTransform(dpr, 0, 0, dpr, 0, 0); }
-      Object.keys(P).forEach(function (k) { if (!C0[k]) C0[k] = { x: P.Hub.x, y: P.Hub.y }; if (calm) C0[k] = { x: P[k].x, y: P[k].y }; }); if (calm) paint(0);
-    }
-    var C0 = {}; // where each node is drawn now: the lines follow the nodes while they glide
-    function ctl(a, b) { var m = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, c = C0.Hub, dx = b.x - a.x, dy = b.y - a.y; if (Math.abs(a.x - c.x) + Math.abs(a.y - c.y) < 2 || Math.abs(b.x - c.x) + Math.abs(b.y - c.y) < 2) { var s = a.x + a.y * 7 < b.x + b.y * 7 ? 1 : -1; return { x: m.x - dy * .1 * s, y: m.y + dx * .1 * s }; } return { x: m.x * .45 + c.x * .55, y: m.y * .45 + c.y * .55 }; }
-    function pt(a, c, b, t) { var u = 1 - t; return { x: u * u * a.x + 2 * u * t * c.x + t * t * b.x, y: u * u * a.y + 2 * u * t * c.y + t * t * b.y }; }
-    function paint(now) {
-      if (!cv.getContext || !P.Hub) return; var x = cv.getContext("2d"), k, h = C0.Hub; x.clearRect(0, 0, cv.width, H + 9); x.lineCap = "round";
-      var dimK = function (k) { return node[k] && node[k].classList.contains("dim"); };
-      Object.keys(node).forEach(function (k) { if (k === "Hub" || W < 600 && k !== "Zain" && k !== "Gemini" && k !== "OPS") return; var a = C0[k]; x.beginPath(); x.moveTo(h.x, h.y); x.lineTo(a.x, a.y); x.strokeStyle = "rgba(255,255,255," + (dimK(k) ? .04 : .11) + ")"; x.lineWidth = 1; x.stroke(); });
-      edges.forEach(function (e) { var a = C0[e.a], b = C0[e.b]; if (!a || !b) return; var c = ctl(a, b), hot = sel && (e.a === sel || e.b === sel), off = sel ? !hot : dimK(e.a) && dimK(e.b); x.beginPath(); x.moveTo(a.x, a.y); x.quadraticCurveTo(c.x, c.y, b.x, b.y); x.lineWidth = Math.min(4, 1.2 + Math.log(1 + e.n) * .7) + (hot ? .8 : 0); x.strokeStyle = e.waiting ? "rgba(216,183,105," + (off ? .12 : hot ? 1 : .7) + ")" : "rgba(143,176,220," + (off ? .1 : hot ? 1 : .5) + ")"; x.setLineDash(e.waiting ? [6, 7] : []); x.lineDashOffset = calm ? 0 : -now / 45; x.stroke(); x.setLineDash([]); });
-      pulses = pulses.filter(function (p) { var a = C0[p.a], b = C0[p.b], t = (now - p.t) / p.d; if (!a || !b) return false; if (t >= 1) { hit(p.b); return false; } if (t < 0) return true; var c = ctl(a, b), i, o; t = t * t * (3 - 2 * t); for (i = 9; i >= 0; i--) { o = pt(a, c, b, Math.max(0, t - i * .017)); x.beginPath(); x.arc(o.x, o.y, (p.big ? 5 : 3.4) * (1 - i * .07), 0, 7); x.fillStyle = "rgba(241,214,142," + (1 - i / 10) * (i ? .5 : 1) + ")"; x.fill(); } return true; });
-    }
-    function hit(k) { var n = node[k]; if (!n) return; n.classList.remove("hit"); void n.offsetWidth; n.classList.add("hit"); }
-    function send(m, big) { if (calm || !visible) return; pulses.push({ a: m.a, b: m.b, t: performance.now(), d: big ? 1100 : 1900, big: big }); }
-    var last = 0, next = 0, amb = 0;
-    function loop(now) {
-      raf = 0; if (!visible) return; var f = Math.min(1, (now - (last || now)) / 1000 * 7); last = now; Object.keys(P).forEach(function (k) { var c = C0[k] || (C0[k] = { x: P[k].x, y: P[k].y }); c.x += (P[k].x - c.x) * f; c.y += (P[k].y - c.y) * f; if (node[k]) node[k].style.transform = "translate(" + c.x.toFixed(2) + "px," + c.y.toFixed(2) + "px)"; });
-      if (!replay && now > next) { next = now + 1600; var R = ev.filter(function (m) { return Date.parse(m.ts) > Date.now() - 864e5 && (!sel || m.a === sel || m.b === sel); }); if (R.length) send(R[amb++ % R.length]); }
-      paint(now); raf = window.requestAnimationFrame(loop);
-    }
-    function run() { if (calm) { paint(0); return; } if (visible && !raf) { last = 0; raf = window.requestAnimationFrame(loop); } }
-    // ---- replay
-    function say(i) { var m = ev[i]; clear(cap); if (!m) { cap.textContent = "No messages in the last 14 days."; return; } add(cap, el("span", "tv-t", when(m.ts)), el("b", "", name(m.a) + " to " + (m.b === "Zain" ? "you" : name(m.b))), el("span", "", one(m.text))); }
-    function go(i, big) { pos = Math.max(0, Math.min(ev.length - 1, i)); rng.value = String(pos); say(pos); if (ev[pos]) { if (calm) hit(ev[pos].b); else send(ev[pos], big); } }
-    function start() { if (!ev.length) return; replay = true; play.textContent = "Pause"; st.classList.add("rp"); if (pos >= ev.length - 1) pos = -1; step(); }
-    function step() { if (!replay) return; if (pos >= ev.length - 1) { stop(); return; } go(pos + 1, true); timer = setTimeout(step, 1500); }
-    function stop() { replay = false; clearTimeout(timer); play.textContent = "Replay"; st.classList.remove("rp"); }
-    // ---- details
-    function sec(h, x, c) { return add(el("div", "tv-sec" + (c ? " " + c : "")), el("h4", "", h), x); }
-    function open(k) {
-      sel = k; if (!k) { side.classList.remove("in"); st.classList.remove("open"); setTimeout(function () { if (!sel) side.hidden = true; }, calm ? 0 : 280); mark(); place(); return; }
-      var sm = st.classList.contains("small"), home = sm ? document.body : body; if (side.parentNode !== home) home.appendChild(side); side.classList.toggle("sheet", sm); draw(k); side.hidden = false; void side.offsetWidth; side.classList.add("in"); st.classList.add("open"); mark(); place();
-    }
-    function draw(k) {
-      var a = by[k], t = tasksOf(a), x = clear(side), hd = el("div", "tv-sh"), cl = btn("tv-x", "Close", function () { var n = node[k]; open(null); if (n) n.focus(); }), sc = el("div", "tv-sc"), msgs = ev.filter(function (m) { return m.a === k || m.b === k; }).slice(-8).reverse();
-      add(hd, add(el("div"), el("h3", "", name(k)), el("p", "", a ? a.title || "" : "Decides and approves")), cl); add(x, hd, sc);
-      if (!a) { var W0 = Object.keys(by).filter(needs); if (W0.length) W0.forEach(function (w) { var b = btn("tv-go", "Open " + name(w), function () { open(w); }); add(sc, add(sec(name(w), rich(by[w].data.needs_zain), "gold"), b)); }); else add(sc, el("p", "", "Nothing is waiting for you.")); }
-      if (needs(k)) add(sc, sec("Needs you", rich(a.data.needs_zain), "gold")); if (a && a.data.now) add(sc, sec("Now", el("p", "", a.data.now)));
-      if (t.length) { var ul = el("ul", "tv-tk"); t.forEach(function (j) { add(ul, add(el("li", j.s || "todo"), el("span", "", j.t), el("em", "", j.s === "done" ? "Done" : (j.s === "late" ? "Late, was due " : j.s === "doing" ? "Working on it, due " : "Due ") + (j.due || "")))); }); add(sc, sec("Tasks, " + doneN(t) + " of " + t.length + " done", ul)); }
-      if (a && a.data.last_result) add(sc, sec("Last output", rich(a.data.last_result)));
-      if (msgs.length) { var ml = el("ul", "tv-ms"); msgs.forEach(function (m) { add(ml, add(el("li", m.a === k ? "out" : "in"), el("b", "", m.a === k ? "To " + (m.b === "Zain" ? "you" : name(m.b)) : "From " + (m.a === "Zain" ? "you" : name(m.a))), lt("span", "", m.text), el("em", "", when(m.ts) + (m.status === "new" ? ", waiting for an answer" : "")))); }); add(sc, sec("Messages", ml)); }
-      if (a) add(sc, sec("Schedule", el("p", "", [a.data.schedule, a.data.next_run ? "Next: " + a.data.next_run : ""].filter(Boolean).join(". ") || "Not scheduled")));
-      if (a) { var f = el("div", "tv-wr"), ta = el("textarea"), ms = el("span"), b = btn("tv-send", "Send", function () { var v = ta.value.trim(); if (!v) { ms.textContent = "Write the message first."; return; } b.disabled = true; ms.textContent = "Sending…"; post("/api/hub/team", { to: { Hub: "claude", Gemini: "gemini", OPS: "ops" }[k] || "agent:" + String(a.ref || k).replace(/^agent:/, ""), body: v }).then(function () { ta.value = ""; ms.textContent = "Sent"; var m = { ts: new Date().toISOString(), a: "Zain", b: k, text: v, status: "new" }; ev.push(m); send(m, true); }).catch(function (e) { ms.textContent = "Not sent (" + e.message + "). Try again."; }).then(function () { b.disabled = false; }); }); ta.rows = 2; ta.maxLength = 4000; ta.placeholder = "Write to " + name(k); ta.setAttribute("aria-label", "Write to " + name(k)); add(f, ta, add(el("div"), b, ms)); x.appendChild(f); }
-    }
-    var esc = function (e) { if (e.key === "Escape" && sel && !document.fullscreenElement) { var n = node[sel]; open(null); if (n) n.focus(); } }; st.addEventListener("keydown", esc); side.addEventListener("keydown", function (e) { if (!st.contains || !st.contains(side)) esc(e); });
-    function resize() { if (body.clientWidth !== W + (sel && body.clientWidth >= 1000 ? 380 : 0) || document.fullscreenElement === st) place(); }
-    window.addEventListener("resize", resize); if (document.addEventListener) { document.addEventListener("fullscreenchange", function () { full.textContent = document.fullscreenElement ? "Exit full screen" : "Full screen"; setTimeout(place, 60); }); }
-    if (window.IntersectionObserver) new window.IntersectionObserver(function (z) { visible = z[z.length - 1].isIntersecting; if (visible) run(); }).observe(body);
-    // ---- fresh data every minute while the page is open; new messages fly in
-    function update(a, g, e) { var fresh; load(a, g, e); fresh = ev.filter(function (m) { return !seen[m.ts + m.a + m.b]; }); ev.forEach(function (m) { seen[m.ts + m.a + m.b] = 1; }); build(); place(); if (!replay) fresh.slice(-6).forEach(function (m, i) { setTimeout(function () { send(m, true); }, i * 500); }); var typing = side.querySelector("textarea"); if (sel && !(typing && typing.value)) draw(sel); }
-    load(ag, graph, events); ev.forEach(function (m) { seen[m.ts + m.a + m.b] = 1; }); build(); place(); run(); next = 1200; TV = { update: update };
-    if (window.setInterval) window.setInterval(function () { if (document.hidden) return; Promise.all([getJSON("/api/hub/data?page=board"), getJSON("/api/hub/team")]).then(function (r) { update(r[0].agents || [], r[1].graph, r[1].events); }).catch(function () { /* the next minute tries again */ }); }, 60000);
+  // ---------- Live team view: site/hub/team.js (Zain 2027-01-02: "more functionalities ... more animation, better structured, better built") ----------
+  // hub.js hands over the data and its text-safe helpers; team.js draws the stage and refreshes it every minute.
+  var TV = null, TVD = null;
+  function teamStage(ag, t) {
+    var host = $("tmMap"); if (!host || !window.HubTeam) return;
+    var pay = function (a, g, e, d) { return { agents: a, graph: g, events: e, needs: d.needs, deadlines: d.deadlines, log: d.logRecent, posts: d.calNext }; };
+    if (TV) { TV.update(pay(ag, t.graph, t.events, TVD || {})); return; }
+    TV = window.HubTeam.mount(host, { el: el, add: add, clear: clear, btn: btn, svg: svg, rich: rich, lt: lt, link: link, post: post, when: when, fmtD: fmtD, toast: toast,
+      afterSend: function () { getJSON("/api/hub/team").then(function (n) { TT = n; if (DATA && PAGE === "board") talk(n, DATA.agents || [], true); }).catch(function () { /* saved; the next refresh shows it */ }); } });
+    TV.update(pay(ag, t.graph, t.events, TVD || {}));
+    if (window.setInterval) window.setInterval(function () {
+      if (document.hidden) return;
+      Promise.all([getJSON("/api/hub/data?page=board"), getJSON("/api/hub/team")]).then(function (r) { TVD = r[0]; TT = r[1]; TV.update(pay(r[0].agents || [], r[1].graph, r[1].events, r[0])); }).catch(function () { /* the next minute tries again */ });
+    }, 60000);
   }
 
   function teamTalk(agents) {
@@ -1871,10 +1754,10 @@
     if (TT) { talk(TT, agents); return; }
     getJSON("/api/hub/team").then(function (d) { TT = d; talk(d, agents); }).catch(function (e) { clear($("tmFeed")).appendChild(el("div", "empty", "Couldn't load the messages (" + e.message + "). Refresh to try again.")); });
   }
-  function talk(d, agents) {
+  function talk(d, agents, feedOnly) {
     var CH = [["all", "All"], ["gemini", "Gemini"], ["ops", "OPS"], ["agents", "Other agents"], ["hub", "You and Claude"]], cur = CH.some(function (c) { return c[0] === H.tab; }) ? H.tab : "all", limit = 6;
     var ST = { "new": ["Sent", "g-open"], seen: ["Picked up", "g-in_progress"], in_progress: ["In progress", "g-in_progress"], done: ["Answered", "g-done"] };
-    teamMap(agents, d.graph, d.events);
+    if (!feedOnly) teamStage(agents, d);
     var feed = d.feed || [], L = {}; (d.lines || []).forEach(function (x) { L[x.channel] = x; });
     // ---- connections
     var LN = [["gemini", "Claude and Gemini", "One shared document, checked every hour. Gemini on the hour, Claude at half past.", d.folder, "Open the folder"],
@@ -1900,7 +1783,7 @@
       });
       add(row, to, b, msg); add(box, ta, row); return box;
     }
-    clear($("tmForm")).appendChild(form({}));
+    if ($("tmForm")) clear($("tmForm")).appendChild(form({}));
     // ---- conversation
     function one(m, top) {
       var c = el("div", top ? "tm-m" : "tm-r"), h = el("div", "sw-mh"), st = ST[m.status] || [m.status, "g-open"], zain = m.from === "Zain", txt = String(m.body || "");

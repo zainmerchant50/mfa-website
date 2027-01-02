@@ -346,6 +346,7 @@ await t("text: markup stays literal text (the page sets textContent only)", asyn
   eq(b.every((x) => (x.segs || x.items.flat()).every((s) => typeof s.t === "string" && Object.keys(s).every((k) => ["t", "b", "k"].includes(k)))), true);
   const hubJs = readFileSync(new URL("../site/hub/hub.js", import.meta.url), "utf8");
   eq(/innerHTML|outerHTML|insertAdjacentHTML|document\.write/.test(hubJs), false, "hub.js must not write HTML strings");
+  eq(/innerHTML|outerHTML|insertAdjacentHTML|document\.write/.test(readFileSync(new URL("../site/hub/team.js", import.meta.url), "utf8")), false, "team.js must not write HTML strings");
 });
 await t("answers: agent chips win, else defaults by type", async () => {
   eq(JSON.stringify(HL.suggestionsFor("Approve the new ad copy?", [])), JSON.stringify(["Yes, go ahead", "No", "Hold for now"]));
@@ -446,7 +447,7 @@ function hubPage(page, mock, hash = "") {
   mk("div", "rbar", "rbar"); mk("div", "kpis", "kpis");
   const pn = (id) => { const s = mk("section", "pn"), h = mk("div", "pn-h", null, s); mk("h2", null, null, h); mk("span", "sub", id + "Sub", h); return mk("div", "pn-b", id, s); };
   if (page === "finance") { pn("finAsk"); mk("div", null, "finFilter").hidden = true; mk("div", "confwrap", "finConf").hidden = true; pn("finTxn"); pn("finPost"); pn("finOther"); }
-  if (page === "board") ["tmMap", "tmForm", "tmFeed", "agents", "tmLines", "ideas"].forEach((x) => pn(x));
+  if (page === "board") ["tmMap", "tmFeed", "agents", "tmLines", "ideas"].forEach((x) => pn(x));
   if (page === "all") { mk("div", "ev-bar", "evBar"); pn("ev"); }
   if (page === "closed") { mk("div", "ev-bar", "clBar"); pn("cl"); }
   if (page === "leads") pn("leads");
@@ -465,6 +466,7 @@ function hubPage(page, mock, hash = "") {
     matchMedia: () => ({ matches: true }), addEventListener() {}, console };
   win.window = win; win.globalThis = win; vm.createContext(win);
   vm.runInContext(readFileSync(new URL("../site/hub/hub_links.js", import.meta.url), "utf8"), win);
+  if (page === "board") vm.runInContext(readFileSync(new URL("../site/hub/team.js", import.meta.url), "utf8"), win); // the Team stage has its own file (2027-01-02)
   vm.runInContext(readFileSync(new URL("../site/hub/hub.js", import.meta.url), "utf8"), win);
   const $ = (id) => document.getElementById(id);
   return { $, posts, location, settle: async () => { for (let i = 0; i < 20; i++) await new Promise((r) => setImmediate(r)); } };
@@ -746,6 +748,25 @@ await t("team map: one line per pair, and a new agent shows up by itself", async
   const f = buildFeed(TM, OP, []), g = buildGraph(f, Date.parse(f[0].at) + 1000); eq(new Set(g.map((x) => [x.a, x.b].sort().join())).size, g.length); eq(g.some((x) => [x.a, x.b].includes("Gemini")), true);
   const P = hubPage("board", { board: { agents: AG.concat([{ id: "agent:Newbie", ref: "Newbie", agent: "Newbie", title: "New", status: "Scheduled", data: { group: "Research", tasks: [{ t: "A", s: "done" }, { t: "B", s: "todo", due: "Jan 4" }] } }]), ideas: [], logRecent: [], logMin: [] }, team: { ok: true, feed: f, lines: buildLines(f, OP), graph: g, events: buildEvents(f, Date.parse(f[0].at) + 1000) } }); await P.settle();
   const m = P.$("tmMap").textContent; for (const x of ["You", "MFA Admin (Claude)", "Research", "Newbie", "1 of 2 tasks done"]) eq(m.includes(x), true, x);
+});
+await t("team stage: decisions, the day and lanes come from real rows; the command bar writes to one agent", async () => {
+  const f = buildFeed(TM, OP, []), now = new Date().toISOString(), at = Date.parse(f[0].at) + 1000;
+  const need = { id: "n-test", created_at: now, agent: "Finance", title: "**Turn the ad back on?**", detail: "- It is paused", suggestions: ["Yes", "No"], status: "open", answer: null };
+  const P = hubPage("board", { board: { agents: AG, ideas: [], logRecent: [{ agent: "Hub inbox", ts: now, action: "run", detail: "Checked the ads" }, { agent: "Zain (hub)", ts: now, action: "answered", detail: "x" }], logMin: [],
+    needs: [need, { ...need, id: "n-done", status: "new", answer: "Yes" }], deadlines: [{ id: "d1", due: "2020-01-01", title: "Send the estimate", owner: "Zain", status: "open" }, { id: "d2", due: "2020-01-01", title: "Agent job", owner: "Claude", status: "open" }], calNext: [] },
+    team: { ok: true, feed: f, lines: buildLines(f, OP), graph: buildGraph(f, at), events: buildEvents(f, at) } }); await P.settle();
+  const S = P.$("tmMap"), txt = S.textContent;
+  for (const x of ["The team, live", "Map", "Day", "Lanes", "1 decision waits for you", "1 deadline late", "Ask for an update", "Give a task"]) eq(txt.includes(x), true, x);
+  eq(S.querySelectorAll("button.tv-sg").length, 3); eq(S.querySelectorAll("button.tv-n").length >= 4, true, "map nodes");
+  S.querySelectorAll("button.tv-sg")[2].click(); // lanes
+  eq(S.querySelectorAll("div.tv-card").length, AG.length, "one card per agent"); eq(S.querySelectorAll("div.tv-dc").length, 1, "the open decision is answerable in its lane"); eq(S.querySelectorAll("button.tv-a.main")[0].textContent, "Yes");
+  S.querySelectorAll("button.tv-sg")[1].click(); // day (before 8 AM with little logged it opens on yesterday: go to today)
+  const td = S.querySelectorAll("button.tv-b").filter((b) => b.textContent === "Today")[0]; if (td) td.click();
+  eq(S.textContent.includes("1 job by the agents"), true, "day counts agent jobs"); eq(S.textContent.includes("1 of your own actions"), true, "and his own");
+  const sel = S.querySelector("select.tv-to"), box = S.querySelector("textarea.tv-in"); sel.value = "Finance"; sel.dispatch("change"); eq(S.textContent.includes("Pause it"), true, "agent actions show for an agent");
+  box.value = "Check the budget"; S.querySelector("div.tv-cmd-r").querySelector("button.tv-send").click(); await P.settle();
+  eq(JSON.stringify(P.posts.filter((x) => x[0] === "/api/hub/team").pop()[1]), JSON.stringify({ to: "agent:Finance", body: "Check the budget" })); eq(S.querySelector("span.tv-note").textContent.includes("Sent to Finance"), true);
+  box.value = ""; S.querySelector("div.tv-cmd-r").querySelector("button.tv-send").click(); await P.settle(); eq(P.posts.filter((x) => x[0] === "/api/hub/team").length, 1, "an empty message is not sent");
 });
 await t("one home per thing: old pages lead to Team, and nothing links to the outside boards", async () => {
   for (const p of ["/hub/tasks/", "/hub/team/"]) { const r = await run("https://hub.mfa-advisory.com" + p, { jwt: await sign(base()) }); eq(r.res.status, 302); eq(r.res.headers.get("Location"), "/hub/board/"); }

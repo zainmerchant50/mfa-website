@@ -23,7 +23,7 @@ NAV_GROUPS = [
 # One home per thing: agents + every conversation + requests + ideas = Team; decisions + deadlines = Today; history = Live log. The five outside boards are gone.
 NAV = [(path, label) for _, items in NAV_GROUPS for path, label, _, _ in items]   # kept for older tools
 BLURB = {"closed": "Everything that is finished or no longer applies. Nothing here needs you.", "home": "What needs you, what's due and what's going out.", "all": "Every deadline, lead, request, decision and post in one list.",
-         "board": "Every agent, what they say to each other, and your line to them.", "calendar": "Every scheduled and published post, by channel.",
+         "board": "Every agent live: what they did, what they need from you, and your line to each one.", "calendar": "Every scheduled and published post, by channel.",
          "ads": "Paid and organic numbers, today and the last 7 days.", "finance": "Questions the Finance agent needs you to answer.",
          "leads": "Every lead: open or closed, the work they need, who has it, last contact and days with no reply.",
          "controls": "Scorecard, weekly controls, approval rules and open issues: how the business is running.",          "log": "Everything the agents did, newest first.",
@@ -40,7 +40,7 @@ HEAD = """<!doctype html><html lang="en"><head>
 <link rel="manifest" href="/hub/app.webmanifest" crossorigin="use-credentials"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="/blog/blog.css"/><link rel="stylesheet" href="/hub/hub.css?v=40"/>
+<link rel="stylesheet" href="/blog/blog.css"/><link rel="stylesheet" href="/hub/hub.css?v=41"/>{css}
 </head><body class="hub v3" data-page="{page}">
 <aside class="hs" id="hubSide" aria-label="Hub menu">
 <a class="hs-brand" href="/hub/"><img src="/hub/hub-logo.png" alt=""/><span><b>MFA Hub</b><i>Private workspace</i></span></a>
@@ -58,7 +58,7 @@ HEAD = """<!doctype html><html lang="en"><head>
 """
 FOOT = """</main></div>
 {tabs}<script src="/hub/hub_links.js?v=13"></script>
-<script src="/hub/hub.js?v=43"></script>
+{js}<script src="/hub/hub.js?v=44"></script>
 </body></html>
 """
 
@@ -103,9 +103,8 @@ PAGES = {
 {pn("Next 7 days · every channel", "chm", "click a cell for the posts · red = nothing scheduled")}
 <details class="more-pn"><summary>Search visibility and niche lanes</summary>{pn("Search & AI visibility", "srch", "Google, Bing, AI assistants")}{pn("Niche lanes · next 14 days", "lanes", "posts per niche across channels")}</details>
 """),
-    "board": ("board/", "Team", f"""<div class="kpis" id="kpis"></div>
-{pn("Team map", "tmMap", "every moving dot is a real message; tap anyone to open them", np=False)}
-{pn("Write to the team", "tmForm", "goes to the one you pick", np=False)}
+    "board": ("board/", "Team", f"""{pn("The team, live", "tmMap", "map, day and lanes; answer decisions and write to anyone from here", np=False)}
+<div class="kpis" id="kpis"></div>
 {pn("Conversation", "tmFeed", "Claude, Gemini, OPS and the other agents · newest first")}
 {pn("Agents", "agents", "tap one for its output, jobs and a note box")}
 {pn("How they stay in touch", "tmLines", "who checks what, and when they last spoke")}
@@ -147,9 +146,14 @@ PAGES = {
 }
 
 
+# Files only one page needs. The Team stage (Zain 2027-01-02) has its own script and styles so hub.js stays smaller for every other page.
+EXTRA = {"board": ('<link rel="stylesheet" href="/hub/team.css?v=1"/>', '<script src="/hub/team.js?v=1"></script>\n')}
+
+
 def main():
     for page, (path, title, body) in PAGES.items():
-        html = HEAD.format(title=title, page=page, nav=nav_html(page), blurb=BLURB.get(page, "")) + body.replace(' style=""', "") + FOOT.replace("{tabs}", tabs_html(page))
+        css, js = EXTRA.get(page, ("", ""))
+        html = HEAD.format(title=title, page=page, nav=nav_html(page), blurb=BLURB.get(page, ""), css=css) + body.replace(' style=""', "") + FOOT.replace("{tabs}", tabs_html(page)).replace("{js}", js)
         out = SITE / "hub" / path / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(html, encoding="utf-8")

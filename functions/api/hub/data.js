@@ -61,7 +61,8 @@ export async function onRequestGet(ctx) {
 
   const want = {
     home: ["kpis", "leads", "needs", "financeOpen", "agents", "calNext", "deadlines", "requests", "links"],
-    board: ["agents", "ideas", "logRecent", "logMin", "links"],
+    // needs + deadlines + calNext: the Team stage answers decisions, closes Zain's deadlines and shows the day (Zain 2027-01-02)
+    board: ["agents", "ideas", "logRecent", "logMin", "needs", "deadlines", "calNext", "links"],
     calendar: ["calendar", "calSince", "metricsDaily", "links"],
     ads: ["ads", "kpis", "links"],
     finance: ["finance", "toPost", "needs", "links"],
