@@ -851,3 +851,12 @@ a.sw-tab,a.sw-tab:hover{text-decoration:none;color:var(--navy)}a.sw-tab:hover{bo
 .an ol>li,.an ul>li{display:list-item;border:0;background:none;box-shadow:none;padding:0 0 0 3px;margin:0}
 
 @media (prefers-reduced-motion:no-preference){.hub{interpolate-size:allow-keywords}.ag-d::details-content{height:0;overflow:hidden;transition:height .28s ease,content-visibility .28s allow-discrete}.ag-d[open]::details-content{height:auto}}
+
+/* Swanson "To send" (2027-01-02): one card per message, grouped by the person it goes to */
+.sw-fl{padding:10px 12px 2px}.sw-kh{margin:12px 12px 2px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.sw-pg{padding:8px 0 6px}.sw-all{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:0 12px 4px}
+.sw-sr{margin:6px 12px 10px;padding:10px 12px;border:1px solid var(--h-line);border-left:3px solid var(--gold-b);border-radius:8px;background:#fff;display:grid;gap:7px;min-width:0}
+.sw-sh{display:flex;flex-wrap:wrap;gap:3px 10px;align-items:baseline;min-width:0}.sw-sh b{color:var(--navy)}.sw-sh .muted{overflow-wrap:anywhere}
+.sw-msg{background:var(--h-row);border-radius:6px;padding:8px 11px;max-height:230px;overflow:auto;max-width:none;font-size:13.5px}
+.sw-s .sw-sr{margin:6px 0 8px}
+@media (max-width:900px){.sw-sr .btn-s{padding:9px 13px}.sw-sr{margin:6px 8px 10px}}

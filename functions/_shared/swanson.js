@@ -90,7 +90,7 @@ export function parseDigest(body, day) {
     const h = HEAD.find((x) => x[1].test(line)); if (h) { cur = h[0]; continue; }
     if (/^(No )?MFA messages/i.test(line)) { cur = null; continue; }
     if (!cur) continue;
-    if (/^[-•]\s*/.test(line)) sec[cur].push(line.replace(/^[-•]\s*/, "")); else if (sec[cur].length) sec[cur][sec[cur].length - 1] += " " + line; else sec[cur].push(line);
+    if (/^(?:[-•]\s*|\d{1,2}[.)]\s+)/.test(line)) sec[cur].push(line.replace(/^(?:[-•]\s*|\d{1,2}[.)]\s+)/, "")); else if (sec[cur].length) sec[cur][sec[cur].length - 1] += " " + line; else sec[cur].push(line);
   }
   const out = { news: [], quiet: [], deadlines: [], waiting: [], blocked: [] };
   for (const b of sec.news) {

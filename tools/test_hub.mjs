@@ -808,6 +808,19 @@ await t("render: draft window opens, needs a pick, and 'I sent it' closes the it
   const P = hubPage("swanson", { swanson: { ok: true, today: "2026-12-26", ...buildView(swRows(), "2026-12-26", HELP) } }); await P.settle();
   eq(P.$("swNeeds").querySelectorAll("button.sw-open").length, 1); eq(P.$("swDrafts").textContent.includes("Re: case"), true);
 });
+await t("render: To send groups ready messages by person, team first, with copy and 'I sent it' in the row", async () => {
+  const help = [{ ...HELP[0], via: "Teams", to_name: "Makayla Wilson, with Bjorn on CC" }, ...HELP.slice(1)];
+  const P = hubPage("swanson", { swanson: { ok: true, today: "2026-12-26", ...buildView(swRows(), "2026-12-26", help) } }); await P.settle();
+  const D = P.$("swDrafts"), txt = D.textContent;
+  eq(txt.includes("Team"), true); eq(txt.includes("Makayla Wilson"), true); eq(txt.includes("with Bjorn"), false, "group name is the person only");
+  eq(D.querySelectorAll(".sw-sr").length >= 1, true); eq(D.querySelectorAll(".sw-fl button").length >= 3, true, "All, Team, Clients and the channel");
+  eq([...D.querySelectorAll(".sw-sr button")].some((b) => b.textContent === "I sent it"), true);
+  eq(P.$("swClients").textContent.includes("1 to send"), true, "the client row says a message is ready");
+});
+await t("swanson: a numbered 'waiting on Zain' list is split by client like a bulleted one", async () => {
+  const body = "NEWS BY CLIENT\n- Kerri K (OPS): Bill 8605 $500 routine.\n\nWAITING ON ZAIN\n1. DC: confirm the 12/30 deposit; send M-044\n2. Colby: OK/no on Bjorn's 4 items + send Bjorn the reply\n3. Team: AccountantsWorld notice\n\nBLOCKED\n- Hurraw feed down.";
+  const p = parseDigest(body, "2027-01-01"); eq(p.waiting.map((w) => w.clients.join()).join("|"), "dc|dc|colby|team"); eq(p.waiting[2].text.startsWith("OK/no"), true);
+});
 await t("swanson: POST with a draft id closes that draft, bad ids refused", async () => {
   const calls = [], db = { prepare: (q) => ({ bind: (...a) => { calls.push([q, a]); return { first: async () => ({ id: 31 }), run: async () => ({}) }; } }) };
   const go = async (draft) => { const { ctx } = apiCtx(SWU, { body: { to: "swanson", type: "decision", body: "Sent by me.", draft } }); ctx.env.HUB_DB = db; return (await swPost(ctx)).status; };

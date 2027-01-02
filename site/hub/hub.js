@@ -1560,7 +1560,7 @@
     function send(p, keep) {
       return post("/api/hub/swanson", p, keep).then(function (j) { d.messages.unshift(j.message); kpis(); return j; });
     }
-    var TABS = [["clients", "Clients", ["swClients"]], ["needs", "Needs you", ["swNeeds"]], ["drafts", "Drafts", ["swDrafts"]], ["dates", "Deadlines", ["swDue", "swBlocked"]], ["messages", "Send a message", ["swForm"]], ["reports", "Daily reports", ["swReports"]]];
+    var TABS = [["clients", "Clients", ["swClients"]], ["needs", "Needs you", ["swNeeds"]], ["drafts", "To send", ["swDrafts"]], ["dates", "Deadlines", ["swDue", "swBlocked"]], ["messages", "Send a message", ["swForm"]], ["reports", "Daily reports", ["swReports"]]];
     var TAB = TABS.some(function (x) { return x[0] === H.tab; }) ? H.tab : "clients";
     function kpis() {
       var W = (d.waiting || []).filter(isOpen).length, late = (d.deadlines || []).filter(function (x) { return x.late; }).length, open = (d.messages || []).filter(function (m) { return m.from !== "Swanson Admin" && /^(new|seen|in_progress|part answered)$/.test(m.status); }).length;
@@ -1596,7 +1596,8 @@
       list.forEach(function (c) {
         var item = el("article", "sw-c"), last = c.history[0], head = el("button", "sw-h"), body = el("div", "sw-b"); head.type = "button"; body.hidden = true;
         var lt = (d.deadlines || []).filter(function (x) { return x.late && x.clients.indexOf(c.key) >= 0; })[0];
-        var facts = [c.needs ? c.needs + " for you" : "", lt ? "Late: " + lt.text : c.next ? "Next: " + c.next.text + " · " + c.next.when : ""].filter(Boolean).join(" · ");
+        var ts = (d.drafts || []).filter(function (x) { return !x.sent && x.current && x.clients.indexOf(c.key) >= 0; });
+        var facts = [c.needs ? c.needs + " for you" : "", ts.length ? ts.length + " to send" : "", lt ? "Late: " + lt.text : c.next ? "Next: " + c.next.text + " · " + c.next.when : ""].filter(Boolean).join(" · ");
         add(head, tag(SW_ST[c.status]), el("b", "", c.name), add(el("span", "sw-l"), el("span", "sw-day", last ? fmtD(last.day) : ""), last ? last.points[0] : "No news yet"), el("span", "sw-f", facts || (c.quietToday ? "No change in the last report" : "")));
         head.setAttribute("aria-expanded", "false");
         var draw = function () {
@@ -1605,6 +1606,8 @@
           var left = el("div", "sw-col"), right = el("div", "sw-col"); add(left, chipLinks(c.links));
           if (last) add(left, sec("Latest · " + fmtD(last.day), bullets(last.points)));
           if (c.history.length > 1) { var de = el("details", "sw-old"); de.appendChild(el("summary", "", "Earlier updates (" + (c.history.length - 1) + ")")); c.history.slice(1).forEach(function (x) { de.appendChild(sec(fmtD(x.day), bullets(x.points))); }); left.appendChild(de); }
+          var tsn = (d.drafts || []).filter(function (x) { return !x.sent && x.current && x.clients.indexOf(c.key) >= 0; });
+          if (tsn.length) { var sl = el("div"); tsn.forEach(function (x) { sl.appendChild(sendRow(x)); }); add(right, sec("To send (" + tsn.length + ")", sl)); }
           if (w.length) { var wl = el("div"); w.forEach(function (x) { wl.appendChild(need(x)); }); add(right, sec("Needs you", wl)); }
           if (dl.length) { var ul = el("ul", "sw-pts"); dl.forEach(function (x) { ul.appendChild(add(el("li"), due(x), " " + x.text, chipLinks(x.links))); }); add(right, sec("Deadlines", ul)); }
           if (bl.length) add(right, sec("Blocked", bullets(bl.map(function (x) { return x.text; }))));
@@ -1692,15 +1695,57 @@
       }
       draw(); return n;
     }
+    // ---- To send (Zain 2027-01-02: "see what messages and emails need to be sent out to the team members as well by me").
+    // Every ready message sits under the person it goes to, team first, with its text, links, Copy and "I sent it" in the row.
+    var TEAM = /\b(makayla|kassidy|janett|bjorn|chelsea|saad)\b/i, SF = "all";
+    var who = function (x) { return String(x.to || "").split(/,| with | and |\(/)[0].trim() || "No name yet"; };
+    var kind = function (x) { return TEAM.test(x.to || "") ? "team" : "client"; };
+    var chan = function (x) { var v = String(x.via || "").toLowerCase(); return /teams/.test(v) ? "Teams" : /outlook|email|mail/.test(v) ? "Email" : /missive/.test(v) ? "Missive" : /double/.test(v) ? "Double" : x.via ? "Other" : ""; };
+    var waitOf = function (x) { return (d.waiting || []).filter(function (y) { return y.draft === x.id; })[0] || null; };
+    function markSent(x, w) {
+      var old = w && w.answer, note = "Sent by me" + (x.to ? " to " + x.to : "") + ".";
+      x.sent = true; if (w) w.answer = { body: note, ts: new Date().toISOString(), fresh: true }; kpis(); refresh(); drafts();
+      var undo = function () { x.sent = false; if (w) w.answer = old; kpis(); refresh(); drafts(); };
+      toast("Marked as sent. Telling Swanson Admin.", { secs: 5, onUndo: undo, onGo: function (keep) {
+        send({ to: "swanson", type: "decision", client: x.clients.length === 1 ? x.clients[0] : "", subject: (w ? w.text : x.subject || "Draft message").slice(0, 280), body: note, draft: x.id }, keep).catch(function (e) { undo(); toast("Not saved (" + e.message + "). Try again.", { secs: 6 }); });
+      } });
+    }
+    function sendRow(x) {
+      var w = waitOf(x), txt = x.edited || x.body, pick = PICK.test(txt), msg = el("span", "st-msg"), r = el("div", "sw-sr");
+      var cp = btn("btn-s gold", "Copy", function () { var ta = el("textarea"); ta.value = x.edited || x.body; copyText(ta.value, ta).then(function () { msg.className = "st-msg ok-msg"; msg.textContent = "Copied ✓ Paste it in " + (chan(x) || "the app") + "."; }, function () { openDraft(x, w); }); });
+      var ed = btn("btn-s line", pick ? "Pick an option" : "Edit", function () { openDraft(x, w); });
+      var ok = btn("btn-s", "I sent it", function () { markSent(x, w); });
+      cp.disabled = ok.disabled = pick;
+      add(r, add(el("div", "sw-sh"), el("b", "", names(x.clients) || "Team"), el("span", "muted", [x.subject || (w && w.text) || "", x.via ? "Send in " + x.via : ""].filter(Boolean).join(" · ")), x.current ? null : tag(["Older, check first", "g-closed"])),
+        x.check ? add(el("div", "sw-chk"), el("b", "", "Check first: "), x.check) : null, lt("div", "sw-msg sw-x", txt), add(el("div", "sw-df"), cp, ed, ok, msg), chipLinks(x.links));
+      return r;
+    }
     function drafts() {
-      var h = clear($("swDrafts")), L = (d.drafts || []).filter(function (x) { return !x.sent; }), cur = L.filter(function (x) { return x.current; }), old = L.filter(function (x) { return !x.current; });
-      var row = function (x) {
-        var w = (d.waiting || []).filter(function (y) { return y.draft === x.id; })[0];
-        return add(el("div", "sw-r sw-dr"), add(el("div"), el("div", "sw-t", x.subject || (w && w.text) || "Message"), el("div", "muted", [names(x.clients), x.to ? "To " + x.to : "", x.via].filter(Boolean).join(" · "))), btn("btn-s gold", "Open", function () { openDraft(x, w || null); }));
-      };
-      if (!cur.length) h.appendChild(el("div", "empty", "No drafts are waiting to be sent."));
-      cur.forEach(function (x) { h.appendChild(row(x)); });
-      if (old.length) { var de = el("details", "sw-old pad"); de.appendChild(el("summary", "", "Older, no longer in the newest report (" + old.length + ")")); old.forEach(function (x) { de.appendChild(row(x)); }); h.appendChild(de); }
+      var h = clear($("swDrafts")), L = (d.drafts || []).filter(function (x) { return !x.sent; }), F = [["all", "All"], ["team", "Team"], ["client", "Clients and others"]], seen = {};
+      L.forEach(function (x) { var c = chan(x); if (c && x.current && !seen[c]) { seen[c] = 1; F.push(["ch:" + c, c]); } });
+      if (!F.some(function (f) { return f[0] === SF; })) SF = "all";
+      var fit = function (f, x) { return f === "all" || f === kind(x) || f === "ch:" + chan(x); };
+      var bar = el("div", "chips sw-fl"); bar.setAttribute("role", "group"); bar.setAttribute("aria-label", "Show");
+      F.forEach(function (f) { var b = btn("chip" + (SF === f[0] ? " on" : ""), f[1] + " " + L.filter(function (x) { return x.current && fit(f[0], x); }).length, function () { SF = f[0]; drafts(); }); b.setAttribute("aria-pressed", String(SF === f[0])); bar.appendChild(b); });
+      h.appendChild(bar);
+      var cur = L.filter(function (x) { return x.current && fit(SF, x); }), old = L.filter(function (x) { return !x.current && fit(SF, x); });
+      if (!cur.length) h.appendChild(el("div", "empty", "Nothing is waiting to be sent" + (SF === "all" ? "." : " here.")));
+      [["team", "Team"], ["client", "Clients and others"]].forEach(function (k) {
+        var G = {}, order = []; cur.filter(function (x) { return kind(x) === k[0]; }).forEach(function (x) { var p = who(x); if (!G[p]) { G[p] = []; order.push(p); } G[p].push(x); });
+        if (!order.length) return;
+        h.appendChild(el("h3", "sw-kh", k[1]));
+        order.forEach(function (p) {
+          var g = el("details", "sw-g sw-pg"), sm = add(el("summary"), el("b", "", p), el("span", "sw-cnt", String(G[p].length)), el("span", "muted", G[p].map(chan).filter(function (c, i, a) { return c && a.indexOf(c) === i; }).join(", ")));
+          g.open = true; g.appendChild(sm);
+          if (G[p].length > 1 && !G[p].some(function (x) { return PICK.test(x.edited || x.body); })) {
+            var m = el("span", "st-msg"); g.appendChild(add(el("div", "sw-all"), btn("btn-s line", "Copy all " + G[p].length + " as one message", function () {
+              var ta = el("textarea"); ta.value = G[p].map(function (x) { return x.edited || x.body; }).join("\n\n"); copyText(ta.value, ta).then(function () { m.className = "st-msg ok-msg"; m.textContent = "Copied ✓"; }, function () { m.className = "st-msg err-msg"; m.textContent = "Couldn't copy. Copy them one by one."; });
+            }), m));
+          }
+          G[p].forEach(function (x) { g.appendChild(sendRow(x)); }); h.appendChild(g);
+        });
+      });
+      if (old.length) { var de = el("details", "sw-old pad"); de.appendChild(el("summary", "", "Older, no longer in the newest report (" + old.length + ")")); old.forEach(function (x) { de.appendChild(sendRow(x)); }); h.appendChild(de); }
     }
     var GO = {}; // which client groups are open
     function needs() {
