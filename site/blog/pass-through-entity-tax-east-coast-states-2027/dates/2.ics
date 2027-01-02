@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Merchant Financial Advisory//MFA Insights//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+ ses)
+BEGIN:VEVENT
+UID:pass-through-entity-tax-east-coast-states-2027-1@mfa-advisory.com
+DTSTAMP:20270102T041710Z
+DTSTART;VALUE=DATE:20270415
+DTEND;VALUE=DATE:20270416
+SUMMARY:VA: 2026 Form 502PTET and payment due (calendar-year businesses)
+DESCRIPTION:An automatic six-month extension to file applies. The payment
+  is still due April 15.\n\nDetails: https://mfa-advisory.com/blog/pass-th
+ rough-entity-tax-east-coast-states-2027/\nGeneral information\, not tax a
+ dvice. Merchant Financial Advisory\, mfa-advisory.com
+URL:https://mfa-advisory.com/blog/pass-through-entity-tax-east-coast-stat
+ es-2027/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:VA: 2026 Form 502PTET and payment due (calendar-year business
+ es)
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

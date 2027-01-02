@@ -1,6 +1,14 @@
 {
  "posts": [
   {
+   "title": "Pass-Through Entity Tax on the East Coast: 2026 and 2027 Elections by State",
+   "url": "/blog/pass-through-entity-tax-east-coast-states-2027/",
+   "date": "2027-01-03",
+   "category": "Tax Planning",
+   "thumb": "/blog/pass-through-entity-tax-east-coast-states-2027/og-card.webp",
+   "description": "Which East Coast states let an S corp or partnership pay state tax at the entity level, the rate, what owners get back, and the 2027 election deadlines."
+  },
+  {
    "title": "California Software and SaaS Sales Tax 2027: What Is Taxed Now",
    "url": "/blog/california-software-saas-sales-tax-2027/",
    "date": "2027-01-01",
@@ -31,14 +39,6 @@
    "category": "Tax Deadlines",
    "thumb": "/blog/irs-late-filing-penalty-by-month-2027/og-card.webp",
    "description": "The IRS late filing penalty is 5% of unpaid tax a month, up to 25%. After 60 days the minimum is $525 or $535. See the cost month by month."
-  },
-  {
-   "title": "Can't Pay Your Taxes? How an IRS Payment Plan Works (2027)",
-   "url": "/blog/irs-payment-plan-cant-pay-taxes-2027/",
-   "date": "2026-12-27",
-   "category": "Tax Deadlines",
-   "thumb": "/blog/irs-payment-plan-cant-pay-taxes-2027/og-card.webp",
-   "description": "Can't pay your taxes? An IRS payment plan costs $0 to $178 to set up, cuts the late-payment penalty to 0.25% a month, and NJ and NY have their own plans."
   }
  ]
 }

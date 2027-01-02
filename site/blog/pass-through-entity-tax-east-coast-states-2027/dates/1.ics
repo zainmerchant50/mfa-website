@@ -1,0 +1,29 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Merchant Financial Advisory//MFA Insights//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+ ar businesses)
+BEGIN:VEVENT
+UID:pass-through-entity-tax-east-coast-states-2027-0@mfa-advisory.com
+DTSTAMP:20270102T041710Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270316
+SUMMARY:CT\, MA\, ME: 2026 entity-level tax returns due (calendar-year bu
+ sinesses)
+DESCRIPTION:Connecticut Form CT-PET\, Massachusetts Form 355S or Form 3\,
+  and Maine's PTET return. A valid extension gives you more time to file\,
+  not more time to pay.\n\nDetails: https://mfa-advisory.com/blog/pass-thr
+ ough-entity-tax-east-coast-states-2027/\nGeneral information\, not tax ad
+ vice. Merchant Financial Advisory\, mfa-advisory.com
+URL:https://mfa-advisory.com/blog/pass-through-entity-tax-east-coast-stat
+ es-2027/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CT\, MA\, ME: 2026 entity-level tax returns due (calendar-yea
+ r businesses)
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+END:VCALENDAR
