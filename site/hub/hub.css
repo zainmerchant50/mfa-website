@@ -860,3 +860,7 @@ a.sw-tab,a.sw-tab:hover{text-decoration:none;color:var(--navy)}a.sw-tab:hover{bo
 .sw-msg{background:var(--h-row);border-radius:6px;padding:8px 11px;max-height:230px;overflow:auto;max-width:none;font-size:13.5px}
 .sw-s .sw-sr{margin:6px 0 8px}
 @media (max-width:900px){.sw-sr .btn-s{padding:9px 13px}.sw-sr{margin:6px 8px 10px}}
+
+/* Today: answered deadlines fold away under the open ones (2027-01-02) */
+.dl-ans{margin-top:10px}.dl-ans>summary{cursor:pointer;font-size:.82rem;font-weight:600;color:var(--muted);padding:6px 4px}.dl-ans>summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.dl-ans .dl-list>li{opacity:.86}.dl-ans .dl-list>li.od{border-color:var(--hair,#E6E2D8);background:#fff}.dl-ans .dl-list>li.od .dw{color:var(--muted)}.dl-st{margin-left:6px;font-size:.7rem;vertical-align:middle}

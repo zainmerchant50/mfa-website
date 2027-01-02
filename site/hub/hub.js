@@ -179,6 +179,7 @@
       var from = all ? 0 : lastTurn(list), hid = from;
       if (hid > 0 || all) { if (all ? lastTurn(list) > 0 : true) talk.appendChild(btn("tk-more", all ? "Hide earlier messages" : "Show " + hid + " earlier message" + (hid === 1 ? "" : "s"), function () { all = !all; draw(); })); }
       list.slice(from).forEach(function (m) { talk.appendChild(talkMsg(m)); });
+      if (typeof w.onState === "function") w.onState(closed);
     }
     b.addEventListener("click", function () {
       b.disabled = true; b.textContent = "Asking…";
@@ -187,6 +188,19 @@
     });
     RUNBTN.push(draw); draw();
     return add(w, st, talk, acts, replyBox(ref, draw));
+  }
+  // Zain 2027-01-02: "as i answer i only see the ones that are open or unanswered". An item is settled when his last message
+  // is a statement or decision and Claude has not asked anything back. A question of his comes back to the open list once it is answered.
+  var ASKS = /\?|^\s*(what|why|how|when|where|who|which|can|could|should|is|are|do|does|did)\b|\b(explain|not sure|don'?t (know|understand))\b/i;
+  function settled(ref) {
+    var r = RUNS[ref], list = talkOf(ref), i;
+    if (r && r.note && !list.some(function (m) { return m.who === "Claude" && m.text === r.note; })) list.push({ who: "Claude", at: r.done_at || r.at, text: r.note, status: r.status });
+    list.sort(function (x, y) { return x.at < y.at ? -1 : x.at > y.at ? 1 : 0; });
+    for (i = list.length - 1; i >= 0; i--) if (list[i].who === "You") break;
+    if (i < 0) return "";
+    var back = list.slice(i + 1).filter(function (m) { return m.who === "Claude"; }).pop();
+    if (!back) return "With Claude";
+    return back.status !== "done" || ASKS.test(list[i].text) ? "" : "Answered";
   }
   // show the last thing you said (if any) and everything after it; with no message from you, the newest answer
   function lastTurn(list) { for (var i = list.length - 1; i >= 0; i--) if (list[i].who === "You") return i; return Math.max(0, list.length - 1); }
@@ -793,16 +807,28 @@
     // deadlines
     var dh = clear($("dls"));
     if (!soon.length) dh.appendChild(el("p", "empty", "Nothing dated in the next 14 days."));
-    var ul = el("ul", "dl-list");
+    var ul = el("ul", "dl-list"), al = el("ul", "dl-list"), ad = el("details", "dl-ans"), sm = el("summary", "", ""), rows = [], none = el("p", "empty", "Nothing open for you here. Everything dated is answered or with Claude."); add(ad, sm, al);
     soon.forEach(function (x) {
       var n = daysBetween(t, x.due), li = el("li", n < 0 ? "od" : n <= 2 ? "near" : null);
       var when = el("span", "dw", n < 0 ? Math.abs(n) + "d late" : n === 0 ? "Today" : n === 1 ? "Tomorrow" : fmtD(x.due));
-      var main = el("span", "dt"); add(main, x.href ? hl(x.title, x.href) : (x.link && link(x.link, x.title + " ↗")) || x.title);
-      main.title = x.title + (x.note ? "\n" + x.note : ""); 
-      add(li, when, main, el("span", "da", x.owner && x.owner !== x.area ? x.area + " · " + who(x.owner) : x.area), x.ref ? linkRow(x.ref, x.title) : null, x.ref ? actionCell(x.ref, x.owner, x.action) : null);
-      ul.appendChild(li);
+      var main = el("span", "dt"), tg = el("span", "pill g-done dl-st", ""); tg.hidden = true; add(main, x.href ? hl(x.title, x.href) : (x.link && link(x.link, x.title + " ↗")) || x.title);
+      main.title = x.title + (x.note ? "\n" + x.note : "");
+      var cell = x.ref ? actionCell(x.ref, x.owner, x.action) : null;
+      add(li, when, main, add(el("span", "da", x.owner && x.owner !== x.area ? x.area + " · " + who(x.owner) : x.area), " ", tg), x.ref ? linkRow(x.ref, x.title) : null, cell);
+      ul.appendChild(li); rows.push({ li: li, ref: x.ref, cell: cell, tg: tg });
     });
-    dh.appendChild(ul);
+    // answered items leave the open list at once and wait, folded, under it; they come back if Claude asks something
+    function place() {
+      var n = 0;
+      rows.forEach(function (o, i) {
+        var h = !o.cell ? "" : o.cell.classList.contains("is-closed") ? "Finished" : settled(o.ref), to = h ? al : ul;
+        if (o.li.parentNode !== to) { var nx = null; for (var j = i + 1; j < rows.length; j++) if (rows[j].li.parentNode === to) { nx = rows[j].li; break; } if (nx) to.insertBefore(o.li, nx); else to.appendChild(o.li); }
+        o.tg.hidden = !h; o.tg.textContent = h; if (h) n++;
+      });
+      ad.hidden = !n; sm.textContent = "Answered or with Claude, nothing for you right now (" + n + ")"; none.hidden = !(n && n === rows.length);
+    }
+    rows.forEach(function (o) { if (o.cell) o.cell.onState = place; });
+    add(dh, none, ul, ad); place();
     var later = items.length - soon.length; if (later > 0) dh.appendChild(el("p", "chm-note", later + " more after " + fmtD(horizon) + "."));
     // niche lanes: calendar notes carry "lane: <niche>"
     var lh = clear($("lanes")), LN = {}, end14 = addDays(t, 14);
@@ -1892,9 +1918,9 @@
     });
   }
   function phoneShorten() {
-    var ul = PHONE && PAGE === "home" && document.querySelector("#dls .dl-list"); if (!ul || ul.children.length <= 6) return;
-    var rest = Array.prototype.slice.call(ul.children, 5); rest.forEach(function (li) { li.hidden = true; li.style.display = "none"; });
-    var b = el("button", "showall", "Show all " + ul.children.length); b.type = "button"; b.addEventListener("click", function () { rest.forEach(function (li) { li.hidden = false; li.style.display = ""; }); b.remove(); }); ul.parentNode.insertBefore(b, ul.nextSibling);
+    var ul = PHONE && PAGE === "home" && $("dls") && $("dls").querySelector("ul.dl-list"), kids = ul && (ul.children || ul.childNodes); if (!ul || kids.length <= 6) return;
+    var rest = Array.prototype.slice.call(kids, 5); rest.forEach(function (li) { li.hidden = true; li.style.display = "none"; });
+    var b = el("button", "showall", "Show all " + kids.length); b.type = "button"; b.addEventListener("click", function () { rest.forEach(function (li) { li.hidden = false; li.style.display = ""; }); b.remove(); }); ul.parentNode.insertBefore(b, ul.nextSibling);
   }
   function openFold(id) { var n = $(id), pn = n && n.closest(".pn.shut"); if (pn) pn.classList.remove("shut"); }
 

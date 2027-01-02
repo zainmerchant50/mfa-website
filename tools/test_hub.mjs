@@ -451,6 +451,7 @@ function hubPage(page, mock, hash = "") {
   if (page === "all") { mk("div", "ev-bar", "evBar"); pn("ev"); }
   if (page === "closed") { mk("div", "ev-bar", "clBar"); pn("cl"); }
   if (page === "leads") pn("leads");
+  if (page === "home") ["chm", "dls", "lanes", "srch", "needs", "agents", "recent", "stuck", "pulse"].forEach((x) => pn(x));
   if (page === "swanson") { mk("div", null, "swTabs"); mk("p", "sub", "swAsOf"); mk("div", null, "swNote"); ["swClients", "swNeeds", "swDrafts", "swForm", "swDue", "swBlocked", "swMsgs", "swReports"].forEach((x) => pn(x)); }
   if (page === "calendar") { mk("div", "ev-bar", "totBar"); pn("tot"); }
   const posts = [], location = { hash, search: "", reload() {} };
@@ -820,6 +821,19 @@ await t("render: To send groups ready messages by person, team first, with copy 
 await t("swanson: a numbered 'waiting on Zain' list is split by client like a bulleted one", async () => {
   const body = "NEWS BY CLIENT\n- Kerri K (OPS): Bill 8605 $500 routine.\n\nWAITING ON ZAIN\n1. DC: confirm the 12/30 deposit; send M-044\n2. Colby: OK/no on Bjorn's 4 items + send Bjorn the reply\n3. Team: AccountantsWorld notice\n\nBLOCKED\n- Hurraw feed down.";
   const p = parseDigest(body, "2027-01-01"); eq(p.waiting.map((w) => w.clients.join()).join("|"), "dc|dc|colby|team"); eq(p.waiting[2].text.startsWith("OK/no"), true);
+});
+await t("today: an answered deadline folds away, an unanswered one stays, and a reply moves the item at once", async () => {
+  const now = new Date().toISOString(), ago = new Date(Date.now() - 6e5).toISOString();
+  const home = { deadlines: [{ id: "a1", due: dAdd(-1), title: "Send the estimate", status: "open", owner: "Zain", area: "Clients", action: "Press Send." }, { id: "b1", due: dAdd(1), title: "Renew the licence", status: "open", owner: "Zain", area: "Compliance", action: "Renew it." }, { id: "c1", due: dAdd(2), title: "Pick a date", status: "open", owner: "Zain", area: "Clients", action: "Choose." }], needs: [], leads: [], calNext: [], agents: [], kpis: [] };
+  const talk = { "deadline:a1": [{ who: "You", at: ago, text: "scheduled to send at 8 today", status: "done", cid: 1 }, { who: "Claude", at: now, text: "Confirmed. Nothing for you to do.", status: "done" }], "deadline:c1": [{ who: "You", at: ago, text: "what is this for?", status: "done", cid: 2 }, { who: "Claude", at: now, text: "It is the filing date.", status: "done" }] };
+  const P = hubPage("home", { home, sync: { ok: true, last: { done_at: now }, pending: null, failed: null, runs: {}, talk } }); await P.settle();
+  const lists = P.$("dls").querySelectorAll("ul.dl-list"), txt = (u) => u.textContent; eq(lists.length, 2);
+  eq(txt(lists[0]).includes("Send the estimate"), false, "answered: off the open list"); eq(txt(lists[1]).includes("Send the estimate"), true); eq(txt(lists[1]).includes("Answered"), true);
+  eq(txt(lists[0]).includes("Renew the licence"), true, "no reply yet: stays open"); eq(txt(lists[0]).includes("Pick a date"), true, "his question was answered: he still has to read it");
+  eq(P.$("dls").querySelector("details.dl-ans").hidden, false); eq(P.$("dls").textContent.includes("nothing for you right now (1)"), true);
+  const li = [...lists[0].querySelectorAll("li")].find((x) => x.textContent.includes("Renew the licence")), ta = li.querySelector("textarea"); ta.value = "done yesterday";
+  [...li.querySelectorAll("button")].find((b) => b.textContent === "Send").click(); await P.settle();
+  eq(txt(lists[0]).includes("Renew the licence"), false, "moves as soon as he replies"); eq(txt(lists[1]).includes("With Claude"), true); eq(P.$("dls").textContent.includes("right now (2)"), true);
 });
 await t("swanson: POST with a draft id closes that draft, bad ids refused", async () => {
   const calls = [], db = { prepare: (q) => ({ bind: (...a) => { calls.push([q, a]); return { first: async () => ({ id: 31 }), run: async () => ({}) }; } }) };

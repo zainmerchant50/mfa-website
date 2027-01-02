@@ -40,7 +40,7 @@ HEAD = """<!doctype html><html lang="en"><head>
 <link rel="manifest" href="/hub/app.webmanifest" crossorigin="use-credentials"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="/blog/blog.css"/><link rel="stylesheet" href="/hub/hub.css?v=42"/>{css}
+<link rel="stylesheet" href="/blog/blog.css"/><link rel="stylesheet" href="/hub/hub.css?v=43"/>{css}
 </head><body class="hub v3" data-page="{page}">
 <aside class="hs" id="hubSide" aria-label="Hub menu">
 <a class="hs-brand" href="/hub/"><img src="/hub/hub-logo.png" alt=""/><span><b>MFA Hub</b><i>Private workspace</i></span></a>
@@ -58,7 +58,7 @@ HEAD = """<!doctype html><html lang="en"><head>
 """
 FOOT = """</main></div>
 {tabs}<script src="/hub/hub_links.js?v=13"></script>
-{js}<script src="/hub/hub.js?v=45"></script>
+{js}<script src="/hub/hub.js?v=46"></script>
 </body></html>
 """
 
@@ -99,7 +99,7 @@ def chart(title, cid, sub=""):
 
 PAGES = {
     "home": ("", "Today", f"""<div class="rbar" id="rbar" hidden></div><div class="kpis" id="kpis"></div>
-<div class="g2 g-main today">{pn("Needs you", "needs", "one click answers; Undo for 10 s")}{pn("Deadlines & follow-ups", "dls", "next 14 days · hover for notes")}</div>
+<div class="g2 g-main today">{pn("Needs you", "needs", "one click answers; Undo for 10 s")}{pn("Deadlines & follow-ups", "dls", "next 14 days · answered ones fold away below")}</div>
 {pn("Next 7 days · every channel", "chm", "click a cell for the posts · red = nothing scheduled")}
 <details class="more-pn"><summary>Search visibility and niche lanes</summary>{pn("Search & AI visibility", "srch", "Google, Bing, AI assistants")}{pn("Niche lanes · next 14 days", "lanes", "posts per niche across channels")}</details>
 """),
