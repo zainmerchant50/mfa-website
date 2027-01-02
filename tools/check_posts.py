@@ -9,7 +9,7 @@ Fails a post that:
   - overlaps an older post's topic too closely (keyword cannibalization)
   - has no factsAsOf date
   - has an "updated" date (from 2027-01-01) newer than its factsAsOf (date-only refresh)
-Also fails the batch if more than 1 post is dated the same day or more than 5 fall in any 7 days.
+Also fails the batch if more than 1 post is dated the same day or more than 4 fall in any 7 days, or (from Jan 2, 2027) posts sit on back-to-back days.
 Usage: python3 tools/check_posts.py [--since YYYY-MM-DD]   (default: last 21 days)
 """
 import datetime, json, re, sys
@@ -70,15 +70,18 @@ def main():
             if mine and other and len(mine & other) / len(mine | other) >= 0.6:
                 errs.append(f"{name}: overlaps older post {m2.get('slug')} (update that one instead)")
     # Publishing pace (Zain, Dec 20 2026, after the "Google banned my Claude SEO site" reel):
-    # no bulk publishing. Max 1 post a day and 5 in any 7 days (plan is 4 a week).
+    # no bulk publishing. Max 1 post a day and 4 in any 7 days, with a day between posts (Zain, Nov 6 and Jan 1).
     live = sorted(datetime.date.fromisoformat(m["date"][:10]) for _, m, _ in posts
                   if m.get("status") != "draft" and m.get("date", "") >= since)
     for d in sorted(set(live)):
         if live.count(d) > 1:
             errs.append(f"pace: {live.count(d)} posts dated {d} (max 1 a day)")
         week = sum(1 for x in live if 0 <= (x - d).days < 7)
-        if week > 5:
-            errs.append(f"pace: {week} posts in the 7 days from {d} (max 5)")
+        last = d + datetime.timedelta(days=6)
+        if week > (4 if last >= datetime.date(2027, 1, 4) else 5):
+            errs.append(f"pace: {week} posts in the 7 days from {d} (max 4)")
+        if d >= datetime.date(2027, 1, 2) and d - datetime.timedelta(days=1) in live:
+            errs.append(f"pace: posts on {d - datetime.timedelta(days=1)} and {d} (leave a day between posts)")
     # Date-only refresh (reel idea Jan 1 2027, edward.builds "scaled content"): Google is hitting sites that
     # bump "updated"/"2027" without re-checking the content. An "updated" date newer than factsAsOf means the
     # post says it was updated but its facts were not re-read that day. Fails for updates from 2027-01-01 on;
