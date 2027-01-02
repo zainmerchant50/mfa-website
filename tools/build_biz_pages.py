@@ -242,8 +242,12 @@ SELLERS = dict(
           ["Every payout tied to its sales report", "Profit after fees, shipping and product cost", "Price confirmed before any work starts"],
           "For example: Etsy and Shopify, about 250 orders a month, stock at home, nothing booked since spring"),
     faq_h="Online seller bookkeeping questions",
-    faq=[("Who does bookkeeping for Etsy, Shopify and Amazon sellers?",
+    faq=[("Who can set up bookkeeping for my Etsy and Shopify store?",
           "Merchant Financial Advisory (MFA), an accounting firm based in Princeton, New Jersey, keeps the books for Etsy, Shopify, Amazon, eBay and TikTok Shop sellers. We split each payout into sales, refunds, fees and sales tax, track inventory cost, reconcile the bank every month and prepare the tax return from the same books. Monthly bookkeeping starts at $300 a month, and catch-up work is quoted up front."),
+         ("What does bookkeeping setup for an Etsy and Shopify store include?",
+          "Six things: a bank account used only for the shop, accounting software such as QuickBooks Online, separate accounts for sales, refunds, fees, "
+          "shipping and sales tax collected, a clearing account for each platform so payouts match the bank, a starting inventory count, and a monthly "
+          "check that each platform's report ties to the deposits."),
          ("How do I record Etsy or Amazon payouts?",
           "Don't book the deposit as your sales. Start from the platform's monthly report: record gross sales, then refunds, fees, shipping labels "
           "and ads as separate lines. What's left should equal the deposit. If it doesn't, something is missing."),

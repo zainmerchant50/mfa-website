@@ -603,7 +603,7 @@ def build_state(code):
 <p class="dek">State figures checked {d(s["filing_fee"]["checked"]) if isinstance(s.get("filing_fee"), dict) and s["filing_fee"].get("checked") else CHECKED} against the official sources below.</p>
 <div class="hero-btns"><a class="btn btn-gold" href="/llc-formation/?state={code}#start" data-conv="form_start">Start my {esc(name)} LLC</a><a class="btn btn-line" href="/#contact">Ask a question first</a></div></div></header>
 <main><div class="tinfo"><article class="article">
-<h2>{esc(name)} LLC at a glance</h2><table class="tbl"><tbody>{tbl}</tbody></table>
+{STATE_TOP.get(code, "")}<h2>{esc(name)} LLC at a glance</h2><table class="tbl"><tbody>{tbl}</tbody></table>
 {STATE_NOTE.get(code, "")}<h2>Your total with MFA</h2><div class="tbl-wrap tw-s"><table class="tbl"><thead><tr><th>Package</th><th>MFA fee</th><th>State fee</th><th>Due at formation</th></tr></thead><tbody>{tot}</tbody></table></div>
 <p>MFA fees are one-time and never renew. {"Publication costs vary and are quoted at cost. " if pub else ""}See <a href="/llc-formation/#packages">what each package includes</a>, or add <a href="/llc-formation/#monthly">monthly bookkeeping from $300/month</a>.</p>
 <p><a class="btn btn-ink" href="/llc-formation/?state={code}#start">Start my {esc(name)} LLC</a></p>
@@ -613,9 +613,26 @@ def build_state(code):
     ld = seo.graph(url, f"LLC formation in {name}", desc, seo.llc_service(url, name), kind="WebPage",
                    crumb=[("Home", BASE + "/"), ("LLC formation", BASE + "/llc-formation/"), (name, url)], extra={"mainEntity": {"@id": url + "#service"}})
     ld["@graph"].append({"@type": "FAQPage", "@id": url + "#faq", "mainEntity": [
-        {"@type": "Question", "name": f"How much does an LLC cost in {name}?", "acceptedAnswer": {"@type": "Answer", "text": answer}}]})
+        {"@type": "Question", "name": f"How much does an LLC cost in {name}?", "acceptedAnswer": {"@type": "Answer", "text": answer}}]
+        + [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in STATE_QA.get(code, [])]})
     return write(f"llc-formation/{code.lower()}", page(title, desc, url, body, ld, active="llc"))
 
+
+# The searched question, word for word, answered first (Zain, Jan 1, 2027: win back the NJ LLC AI answer).
+# State fees read Jan 1, 2027 on nj.gov/treasury/revenue/fees.shtml.
+STATE_QA = {"NJ": [
+    ("How much does an NJ LLC cost and who can file it for me?",
+     "An NJ LLC costs $100 to form and $75 a year for the annual report. You can file it yourself on the state portal, or an authorized "
+     "representative such as a partner, attorney, accountant or formation service can file it for you. With MFA it is $250 in total: "
+     "our $150 fee plus the state's $100."),
+    ("How much does an NJ LLC cost in the first year?",
+     "$100 in state fees if you file it yourself. The first $75 annual report is due the following year, by the last day of the month you formed the LLC.")]}
+STATE_TOP = {"NJ": """<h2>How much does an NJ LLC cost, and who can file it for me?</h2><p><strong>An NJ LLC costs $100 to form and $75 a year for the annual report.</strong> You can file it yourself on the state portal, or an authorized representative such as a partner, attorney, accountant or formation service can file it for you.</p>
+<table class="tbl"><thead><tr><th>Who files</th><th>State fee</th><th>Service fee</th><th>Total to form</th></tr></thead><tbody>
+<tr><td>You</td><td>$100</td><td>$0</td><td>$100</td></tr>
+<tr><td>MFA</td><td>$100</td><td>$150, paid once</td><td>$250</td></tr>
+<tr><td>An attorney or another service</td><td>$100</td><td>Set by them, so ask first</td><td>$100 plus their fee</td></tr></tbody></table>
+<h3>How much does an NJ LLC cost in the first year?</h3><p>$100 in state fees if you file it yourself. The first $75 annual report is due the following year, by the last day of the month you formed the LLC. State fees checked on nj.gov on January 1, 2027.</p>"""}
 
 # Extra paragraph for one state (facts read on the official pages linked in the answer, Dec 21, 2026).
 STATE_NOTE = {"NJ": """<h2>Why some sites still say $125</h2><p>New Jersey cut its LLC formation fee from $125 to $100 on July 1, 2026 (P.L. 2026, c.24). You can file it yourself, or any authorized representative, such as a partner, attorney or accountant, can sign and file it for you. <a href="/answers/nj-llc-filing-fee-100-or-125-who-can-file/">See the short answer and sources</a>.</p><h2>After you form it</h2><ul><li><a href="/bookkeeping/princeton-nj/">Bookkeeping for Princeton, NJ small businesses</a></li><li><a href="/bookkeeping/bergen-county-nj/">Bookkeeping for Bergen County, NJ small businesses</a></li><li><a href="/blog/nj-sales-tax-st50-filing-guide/">When NJ sales tax is due (Form ST-50)</a></li></ul>""",

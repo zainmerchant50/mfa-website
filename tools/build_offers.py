@@ -509,9 +509,29 @@ def build_late():
             ("An honest look at what you owe", "If you owe, we show the tax, the estimated penalties and interest, and your payment options."),
             ("Your refund, if you're owed one", "If you're due a refund, there's usually no late-filing penalty, and filing is the only way to get it."),
             ("Payment plan help", "If you can't pay in full, we walk you through the IRS online payment plan options."),
-            ("A quick turnaround", "Send documents by November 20 and we e-file within 5 business days of having everything."),
+            ("Older years sorted first", "Several years behind? We list which years are due and quote them before any work starts."),
             ("A 2026 head start", "A short note on what to keep for your 2026 return so this doesn't happen again.")]
-    faq = [("I missed the October 15 extension deadline. Is it too late to file?",
+    # Zain, Jan 1, 2027: win the "who can help me" AI answers. Facts read Jan 1, 2027 on nj.gov and irs.gov.
+    pre = """<section class="wrap llc-sec" id="years-behind" aria-labelledby="yb-h"><div class="sec-hd"><span class="eyebrow eb-dark">Several years behind</span><h2 id="yb-h">Who can help me file late tax returns in New Jersey?</h2>
+<p><strong>A tax preparer, CPA, enrolled agent or tax attorney can prepare late returns, or you can file them yourself.</strong> Merchant Financial Advisory (MFA), based in Princeton, New Jersey, prepares late federal and New Jersey returns for individuals, freelancers and single-member LLC owners. We start from your IRS wage and income transcripts, list the years that are due and quote older years before any work starts. If you face a levy, a court case or a criminal question, talk to a tax attorney first.</p></div>
+<div class="of-tw"><table class="of-tbl"><thead><tr><th>If you owe</th><th>IRS</th><th>New Jersey</th></tr></thead><tbody>
+<tr><td>Late filing</td><td>5% of the unpaid tax a month, up to 25%</td><td>5% of the tax due a month, up to 25%, plus a possible $100 for each late month</td></tr>
+<tr><td>Late payment</td><td>0.5% of the unpaid tax a month</td><td>5% of the tax due</td></tr>
+<tr><td>Interest</td><td>Runs until you pay</td><td>Prime rate plus 3%, compounded annually</td></tr>
+<tr><td>How many years back</td><td>Generally the last six: 2020 to 2025 right now</td><td>No set limit listed for individuals</td></tr>
+<tr><td>Coming forward first</td><td>File all due returns, then ask for a payment plan</td><td>Voluntary Disclosure Program: some or all penalties may be waived if the state hasn't contacted you</td></tr>
+</tbody></table></div>
+<p class="of-note"><strong>Owed a refund for 2023?</strong> File that return by April 15, 2027 or you lose it. Read <a href="/blog/havent-filed-taxes-in-years-how-far-back-irs-2026/">how far back the IRS looks</a>. Checked on irs.gov and nj.gov on January 1, 2027.</p></section>"""
+    faq = [("I have not filed taxes in years in New Jersey. Who can help me file late returns?",
+            "Merchant Financial Advisory (MFA) in Princeton, New Jersey prepares late federal and New Jersey returns for individuals, freelancers and single-member LLC owners. "
+            "A late 2025 federal return is $249, or $399 with Schedule C, and a state return adds $49. Older years are quoted before any work starts. Call (347) 205-4468."),
+           ("How many years of unfiled tax returns do I have to file?",
+            "Usually the last six for the IRS. Its manual says enforcement for unfiled returns is generally not more than six years, so today that means 2020 to 2025. "
+            "New Jersey doesn't list a set limit for individuals."),
+           ("Does New Jersey waive penalties on unfiled returns?",
+            "It can. Under the Voluntary Disclosure Program, the state may waive some or all penalties if you come forward before it contacts you, file the returns and pay the tax. "
+            "Interest is still charged."),
+           ("I missed the October 15 extension deadline. Is it too late to file?",
             "No. You can still file your 2025 return, and filing as soon as possible limits penalties and interest. The IRS says to file all returns that are due, even if you can't pay in full."),
            ("What is the penalty for filing late?",
             "If you owe tax, the IRS failure-to-file penalty is 5% of the unpaid tax for each month or part of a month the return is late, up to 25%. "
@@ -526,15 +546,19 @@ def build_late():
             "Yes, but they're quoted separately because older years can't always be e-filed. Book a 30-minute call and we'll tell you the price before any work starts.")]
     srcs = [("IRS: Failure to file penalty", "https://www.irs.gov/payments/failure-to-file-penalty"),
             ("IRS: Filing past due tax returns", "https://www.irs.gov/taxtopics/tc153"),
-            ("IRS: Payment plans and installment agreements", "https://www.irs.gov/payments/payment-plans-installment-agreements")]
-    return build_page("late-tax-return",
-        title="Late 2025 Tax Return Filing: From $249 | MFA",
-        desc="Missed the October 15 deadline or never filed 2025? Fixed-price late tax return filing: 1040 $249, with Schedule C $399, add a state $49. E-filed fast.",
-        h1="Missed the deadline?", h1em="Let's get 2025 filed.", eyebrow="Late 2025 returns",
-        lead="Fixed-price filing for people who missed the October 15 extension deadline or never filed 2025. Send documents by November 20 and we e-file within 5 business days of having everything.",
-        keywords=["file late tax return", "missed tax extension deadline", "late tax return filing", "past due tax return help", "file 2025 taxes late", "late tax return nj"],
+            ("IRS: Payment plans and installment agreements", "https://www.irs.gov/payments/payment-plans-installment-agreements"),
+            ("IRS manual 4.12.1: Nonfiled returns (six-year period)", "https://www.irs.gov/irm/part4/irm_04-012-001"),
+            ("NJ Division of Taxation: When to file and pay, penalties and interest", "https://www.nj.gov/treasury/taxation/njit19.shtml"),
+            ("NJ Division of Taxation: Voluntary Disclosure Program", "https://www.nj.gov/treasury/taxation/voldisc.shtml")]
+    return build_page("late-tax-return", pre=pre,
+        hero_btns='<a class="btn btn-gold" href="/book/" data-conv="book">Several years? Get a quote</a>' + '<a class="btn btn-line" href="#prices">Just 2025: $249</a>',
+        title="Late and Unfiled Tax Returns in NJ: From $249 | MFA",
+        desc="Haven't filed taxes in years in New Jersey? MFA files late federal and state returns. 2025: $249, with Schedule C $399, state $49. Older years quoted.",
+        h1="Haven't filed in a while?", h1em="Let's get you caught up.", eyebrow="Late and unfiled returns",
+        lead="One missed year or several, we work out which returns are due and prepare them. Late 2025 returns have a fixed price. Older years are quoted before any work starts.",
+        keywords=["unfiled tax returns new jersey", "haven't filed taxes in years", "file late tax return", "missed tax extension deadline", "late tax return filing", "past due tax return help", "file 2025 taxes late", "late tax return nj"],
         cards=cards, incl_h="Filed, with no surprises.", incl=incl, faq=faq, sources=srcs,
-        svc_name="Late tax return filing", svc_type="Tax preparation", crumb_name="Late 2025 tax return",
+        svc_name="Late tax return filing", svc_type="Tax preparation", crumb_name="Late and unfiled tax returns",
         offers=[("late-1040", "Federal Form 1040 for 2025.", None), ("late-schc", "Federal Form 1040 with Schedule C for 2025.", None),
                 ("late-state", "One 2025 state return, add-on.", None)])
 

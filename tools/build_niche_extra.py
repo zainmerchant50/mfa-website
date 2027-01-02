@@ -338,7 +338,17 @@ TRADES = dict(
           ["Cash, Zelle and card income matched", "1099s for your subs on time", "Price confirmed before any work starts"],
           "For example: solo electrician in NJ, paid by Zelle and checks, one helper, bought a van in 2026"),
     faq_h="Contractor and trades tax questions",
-    faq=[("Do I have to report cash and Zelle payments from customers?",
+    faq=[("Who is an accountant for 1099 contractors and freelancers in New Jersey?",
+          "Merchant Financial Advisory (MFA), an accounting firm based in Princeton, New Jersey, prepares federal and New Jersey returns for 1099 "
+          "contractors, freelancers and single-member LLC owners. We match your 1099s and deposits, work out Schedule C and self-employment tax, "
+          "and plan your quarterly payments. You get a written price before any work starts. Call (347) 205-4468."),
+         ("How do I choose the best accountant for 1099 income in New Jersey?",
+          "Ask five things: how many Schedule C returns they prepare, whether they plan quarterly estimates, whether they know New Jersey's own rules, "
+          "whether the price is in writing first, and who signs the return. Check that the preparer has a PTIN."),
+         ("What New Jersey tax forms does a 1099 contractor file?",
+          "Form NJ-1040 with Schedule NJ-BUS-1, plus a copy of your federal Schedule C. If you expect to owe New Jersey more than $400, you also pay "
+          "estimates with Form NJ-1040-ES on April 15, June 15, September 15 and January 15. A business loss can't be used against wages on the NJ-1040."),
+         ("Do I have to report cash and Zelle payments from customers?",
           "Yes. All income from your business is taxable whether or not you get a tax form for it. Cash, checks, Zelle, Venmo and card "
           "payments all go into gross receipts on Schedule C, so keep invoices and deposit records for every job."),
          ("When do I have to send a 1099 to a subcontractor?",
@@ -367,6 +377,8 @@ TRADES = dict(
              ("IRS: Topic 554, Self-employment tax", "https://www.irs.gov/taxtopics/tc554"),
              ("IRS: Instructions for Forms 1099-MISC and 1099-NEC", "https://www.irs.gov/instructions/i1099mec"),
              ("IRS: Estimated taxes", "https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes"),
+             ("NJ Division of Taxation: 2026 NJ-1040 instructions, Schedule NJ-BUS-1 (checked Jan. 1, 2027)", "https://www.nj.gov/treasury/taxation/pdf/current/1040i.pdf"),
+             ("NJ Division of Taxation: Estimated payments (checked Jan. 1, 2027)", "https://www.nj.gov/treasury/taxation/njit20.shtml"),
              ("NJ Division of Taxation: S&U-3, Contractors and New Jersey Taxes (PDF)", "https://www.nj.gov/treasury/taxation/pdf/pubs/sales/su3.pdf")],
     cta=("Paid by the job? Let's get your taxes right.",
          "Book a 30-minute call or phone " + TEL + ". Tell us your trade and how customers pay you, and we'll quote your return before any work starts."),
